@@ -7,6 +7,7 @@
 <meta name="description" content="Free, practice-based business and commerce education: browser simulations with facilitator guides, student briefs and rubrics. No login, no fees, works on a phone.">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/js/prof-bit.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -51,8 +52,8 @@
           </div>
           <div class="slide">
             <div class="mascot-pane">
-              <img src="assets/img/mascot-teaching.svg" alt="An illustration of The AI Prof: an AI facilitator presenting a chart to a student" width="320" height="160" loading="lazy">
-              <p>Built with teachers, not instead of them — every simulation comes with a guide made for the classroom, not a black box.</p>
+              <div class="pb-slide" data-prof-bit="idea" aria-hidden="true"></div>
+              <p>Prof Bit guides students through every simulation, built with teachers, not instead of them — every simulation comes with a guide made for the classroom, not a black box.</p>
             </div>
           </div>
           <div class="slide">
@@ -66,6 +67,14 @@
         </div>
       </div>
       <p class="img-caption">Real screens from the real console, no mockups.</p>
+    </div>
+  </section>
+
+  <section class="wrap pb-strip">
+    <div class="pb-strip-bit" data-prof-bit="welcome" data-follow aria-hidden="true"></div>
+    <div class="pb-strip-copy">
+      <p class="pb-bubble">Namaste! I'm <strong>Prof Bit</strong>, your guide in every simulation. I cheer good reasoning, and when a result goes wrong, I help you work out why. The decisions stay yours.</p>
+      <a class="link-strong" href="prof-bit/">Meet Prof Bit →</a>
     </div>
   </section>
 
@@ -123,7 +132,7 @@
 
     <div class="tabpanel" id="panel-cases" role="tabpanel">
       <div class="tab-intro">
-        <img class="mascot-small" src="assets/img/mascot-cases.svg" alt="An illustration of The AI Prof holding a case file" width="320" height="160" loading="lazy">
+        <div class="mascot-small" data-prof-bit="chai" aria-hidden="true"></div>
         <div class="copy">
           <h3 style="font-size:1.3rem">Case studies with teaching notes</h3>
           <p style="color:var(--muted);max-width:36em">In preparation, same free, no-login approach as the simulation library. Have a case that works well in your classroom? <a href="about/#contribute">Share it</a>.</p>
@@ -134,7 +143,7 @@
 
     <div class="tabpanel" id="panel-teachers" role="tabpanel">
       <div class="tab-intro">
-        <img class="mascot-small" src="assets/img/mascot-teaching.svg" alt="An illustration of The AI Prof presenting to a student" width="320" height="160" loading="lazy">
+        <div class="mascot-small" data-prof-bit="think" aria-hidden="true"></div>
         <div class="copy">
           <h3 style="font-size:1.3rem">Never run a simulation before?</h3>
           <p style="color:var(--muted);max-width:36em">Every simulation comes with a facilitator guide, a student brief and a marking rubric, printable from its own page. Read the guide, open the console, start the class.</p>
