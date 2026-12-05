@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the Gap — SIM-004 — Play</title>
+<meta name="description" content="Diagnose why a home-collection diagnostics lab is losing customers using SERVQUAL data and the Gaps Model, then spend a fixed budget to close the gaps. A free services-marketing simulation on service quality. No login.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<style>
+:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4;--bad:#9B2C2C;--good:#1E5A47;--soft:#EDE9DF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2;margin:0 0 .4rem}
+h1{font-size:1.5rem}h2{font-size:1.3rem}h3{font-size:1.05rem;margin-top:1rem}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
+header{padding-top:16px;padding-bottom:10px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--ledger);text-decoration:none}
+.sub{color:var(--muted);font-size:.9rem;margin:2px 0 0;width:100%}
+a{color:var(--ledger)}
+.hud{display:flex;gap:18px;font-size:.85rem;color:var(--muted)}
+.hud b{color:var(--ink);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px;margin:16px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--ledger);color:var(--ledger);border-radius:4px;padding:1px 8px}
+.progress{display:flex;gap:4px;margin:14px 0 0}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.progress span.done{background:var(--ledger)}
+.progress span.now{background:var(--marigold)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--muted);border-radius:6px;padding:14px;background:#fff;cursor:pointer}
+.opt input{margin-top:5px;flex:none;width:18px;height:18px;accent-color:var(--ledger)}
+.opt:hover{border-color:var(--ledger)}
+.opt.sel{border-color:var(--ledger);box-shadow:inset 0 0 0 2px var(--ledger);background:#F3F8F5}
+.opt b{display:block}
+.opt .cost{font-size:.85rem;color:var(--muted)}
+button{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
+button.primary{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.locked{font-size:.88rem;background:var(--soft);border-radius:6px;padding:10px 12px;margin-top:12px}
+.locked ol{margin:4px 0 0;padding-left:20px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.kpi div{border:1px solid var(--rule);border-radius:6px;padding:10px;background:#fff}
+.kpi div>span{font-size:.8rem;color:var(--muted)}
+.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;font-family:"Iowan Old Style","Charter","Georgia",serif}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.verdict{border-left:6px solid var(--marigold);padding:6px 0 6px 16px;margin:6px 0 10px}
+.verdict h2{font-size:1.7rem;margin:0}
+.verdict p{margin:4px 0 0;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:.85rem;border-radius:999px;padding:3px 12px;border:1px solid var(--rule);background:#fff}
+.chip b{color:var(--ledger)}
+.tierline{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
+th,td{border:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.why{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:10px 0;background:#fff}
+.why h3{margin:0 0 6px}
+.why .yours{font-size:.8rem;font-weight:700;color:#8a5a0f;background:#fff6e8;border:1px solid var(--marigold);border-radius:4px;padding:0 6px;margin-left:6px}
+.why ul{margin:6px 0 0;padding-left:20px}
+.why li{margin-bottom:6px}
+.ixbox{border-left:4px solid var(--bad);background:#FBF3F3;padding:8px 12px;margin:8px 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.ixbox.good{border-left-color:var(--ledger);background:#F1F7F4}
+textarea{width:100%;min-height:110px;padding:10px 12px;font:inherit;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);resize:vertical}
+select{min-height:44px;padding:0 10px;font:inherit;font-size:.95rem;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);max-width:100%}
+.whatif{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.whatif label{font-size:.8rem;color:var(--muted);display:block}
+.whatif select{width:100%}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.hidden{display:none !important}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:28px;font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.verdict h2{font-size:1.4rem}}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .noprint,button,.progress{display:none !important}
+  .card{border:none;padding:0;margin:10px 0;break-inside:avoid-page}
+  .why{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+
+.cards9{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ev{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.ev p{margin:0;flex:1 1 380px}
+.ev select{flex:0 0 250px}
+.ev.done{border-color:var(--ledger)}
+.gapdefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+.gapdefs div{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:.86rem}
+.budget{height:14px;border-radius:7px;background:var(--rule);overflow:hidden;margin-top:6px}
+.budget i{display:block;height:100%;background:var(--ledger)}
+.budget.over i{background:var(--bad)}
+.chk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--muted);border-radius:6px;padding:12px 14px;background:#fff;cursor:pointer}
+.chk input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--ledger)}
+.chk.sel{border-color:var(--ledger);box-shadow:inset 0 0 0 2px var(--ledger);background:#F3F8F5}
+.chk b{display:block}
+.chk .price{margin-left:auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mark-ok{color:var(--good);font-weight:700}.mark-no{color:var(--bad);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <a class="wm" href="../../">The AI Prof</a>
+  <span class="hud"><span>Step <b id="hud-step">0</b>/3</span></span>
+  <p class="sub">SIM-004 · Mind the Gap · v1.0 · <a href="./">Guide, brief and rubric</a></p>
+</header>
+<main>
+
+<section class="screen card" id="s-intro">
+  <p class="tag">Marketing of Services · Service quality, SERVQUAL and the Gaps Model</p>
+  <h1 style="margin-top:8px">Nidaan Labs, Delhi NCR</h1>
+  <p><strong>Nidaan Labs</strong> collects blood and other samples from customers' homes across Delhi NCR and delivers reports by app. Eighteen months ago its Net Promoter Score was <strong>+42</strong>. Today it is <strong>+11</strong>, and repeat bookings are falling.</p>
+  <p>The CEO has two theories. The founder thinks the walk-in centres look tired and should be renovated. The marketing head thinks the brand needs a big campaign. You have been hired as a quality consultant with a budget of <strong>₹50 lakh</strong> and three tasks:</p>
+  <ol>
+    <li><strong>Read the survey.</strong> Nidaan ran a SERVQUAL survey. Find where the quality shortfall really is.</li>
+    <li><strong>Trace the causes.</strong> Nine pieces of evidence from inside the company. Match each to the gap in the Gaps Model where the problem starts.</li>
+    <li><strong>Spend the budget.</strong> Choose the interventions that will close the gap customers feel.</li>
+  </ol>
+  <p>Each step locks when you confirm it. The answers and explanations unlock only after step 3.</p>
+  <p class="note">A fixed-rule model, not AI: the same answers always give the same result. Nidaan Labs and all data are fictional. Nothing you do here is sent anywhere; progress is kept in this browser only. Allow 30–40 minutes.</p>
+  <div class="row"><button class="primary" id="btn-start">Begin</button><button id="btn-resume" class="hidden">Resume where I left off</button></div>
+</section>
+
+<section class="screen card hidden" id="s-1">
+  <div class="progress" id="prog1"></div>
+  <p class="tag" style="margin-top:14px">Step 1 of 3 · Read the survey</p>
+  <h2 style="margin-top:8px">Where is the quality shortfall?</h2>
+  <p>612 recent customers rated what they <em>expect</em> from an excellent diagnostics lab (E) and what they <em>experienced</em> at Nidaan (P), on a 7-point scale, across the five SERVQUAL dimensions. They also split 100 points across the dimensions by how much each matters to them.</p>
+  <div class="tbl"><table id="sq-table"></table></div>
+  <p class="note">Gap score = P − E. A negative score means the service falls short of what customers expect.</p>
+  <h3>a) Which dimension has the largest gap score?</h3>
+  <div class="opts" id="q-raw"></div>
+  <h3>b) Which dimension has the largest gap once you weight it by importance?</h3>
+  <div class="opts" id="q-w"></div>
+  <div class="row"><button class="primary" id="btn-lock1" disabled>Lock step 1</button><span class="note">Use a calculator if you like.</span></div>
+</section>
+
+<section class="screen card hidden" id="s-2">
+  <div class="progress" id="prog2"></div>
+  <p class="tag" style="margin-top:14px">Step 2 of 3 · Trace the causes</p>
+  <h2 style="margin-top:8px">Where does each problem start?</h2>
+  <p>The customer gap — the difference between what customers expect and what they perceive — is caused by four gaps inside the company. Match each piece of evidence to the gap it reveals.</p>
+  <div class="gapdefs">
+    <div><strong>Gap 1 · Listening</strong><br>Management does not know what customers expect.</div>
+    <div><strong>Gap 2 · Design &amp; standards</strong><br>The firm has not turned customer expectations into specific service designs and standards.</div>
+    <div><strong>Gap 3 · Performance</strong><br>Staff and systems do not deliver to the standards.</div>
+    <div><strong>Gap 4 · Communication</strong><br>What the firm promises does not match what it delivers.</div>
+    <div><strong>Not a root cause</strong><br>True, but not one of the four gaps driving the decline.</div>
+  </div>
+  <div class="cards9" id="cards"></div>
+  <div class="row"><button class="primary" id="btn-lock2" disabled>Lock step 2</button><span class="note" id="n2"></span></div>
+</section>
+
+<section class="screen card hidden" id="s-3">
+  <div class="progress" id="prog3"></div>
+  <p class="tag" style="margin-top:14px">Step 3 of 3 · Spend the budget</p>
+  <h2 style="margin-top:8px">₹50 lakh. Where does it go?</h2>
+  <p>Choose any combination that fits the budget. Unspent money is returned to the board; it earns you nothing.</p>
+  <p style="margin:0"><strong id="b-used">₹0 lakh</strong> of ₹50 lakh committed</p>
+  <div class="budget" id="b-bar"><i style="width:0"></i></div>
+  <div class="opts" id="items"></div>
+  <div class="row"><button class="primary" id="btn-lock3" disabled>Lock the plan and see the result</button><span class="note" id="n3"></span></div>
+</section>
+
+<section class="screen hidden" id="s-result">
+  <div class="card">
+    <p class="tag">Your engagement with Nidaan Labs</p>
+    <div class="verdict"><h2 id="v-title"></h2><p id="v-line"></p></div>
+    <div class="chips" id="v-chips"></div>
+    <p class="tierline">Diagnosis: Sharp = step 1 fully right and at least 8 of 9 cards · Partial = at least one survey answer and 6 cards · otherwise Off target. Prescription is judged by the importance-weighted SERVQUAL gap after your plan: Closes ≥ −0.45 · Narrows ≥ −0.95 · Treats symptoms ≥ −1.45 · Widens below that (the starting gap is −1.44).</p>
+    <div class="kpi" id="kpis"></div>
+    <h3>SERVQUAL before and after your plan</h3>
+    <div class="tbl"><table id="ba-table"></table></div>
+  </div>
+  <div class="card">
+    <h2>How your interventions interacted</h2>
+    <div id="ix"></div>
+  </div>
+  <div class="card">
+    <h2>Why — answers and concepts</h2>
+    <p class="note">Unlocked because you committed all three steps.</p>
+    <div class="why" id="why1"></div>
+    <div class="why"><h3>Step 2 · The evidence, gap by gap</h3><div class="tbl"><table id="why2"></table></div></div>
+    <div class="why" id="why3"></div>
+  </div>
+  <div class="card noprint">
+    <h2>What if?</h2>
+    <p class="note">Try other plans within ₹50 lakh and compare the weighted gap. Your committed result above does not change.</p>
+    <div class="opts" id="wi-items"></div>
+    <div id="wi-out" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Reflection</h2>
+    <p class="note">Write 150–250 words before you print: which gap did you misjudge or underweight, and why does closing the gap customers feel depend on closing the four gaps inside the firm? Your text stays on this device.</p>
+    <textarea id="reflection" placeholder="Type here…"></textarea>
+    <div class="row noprint"><button class="primary" onclick="window.print()">Print or save as PDF</button><button id="btn-restart">Start again</button></div>
+  </div>
+</section>
+
+</main>
+<footer>SIM-004 v1.0 (December 2026) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Fictional company and data · No accounts, no analytics.</footer>
+
+<script id="engine">
+// SIM-004 engine — Mind the Gap (Gaps model, SERVQUAL, quality strategy)
+(function(G){
+var DIMS=['Reliability','Responsiveness','Assurance','Empathy','Tangibles'];
+// Baseline SERVQUAL (7-point): expectation, perception, importance weight (points out of 100)
+var BASE={
+  Reliability:   {E:6.6,P:4.6,w:32},
+  Responsiveness:{E:6.2,P:4.7,w:24},
+  Assurance:     {E:6.3,P:5.7,w:20},
+  Empathy:       {E:5.8,P:5.0,w:16},
+  Tangibles:     {E:5.0,P:2.6,w:8}
+};
+// Step 1 answers
+var STEP1={raw:'Tangibles', weighted:'Reliability'};
+// Step 2 evidence cards: correct gap (1-4 provider gaps, 0 = not a provider-gap root cause)
+var CARDS=[
+ {id:'c1',gap:1,t:'Leadership offsite deck: "Our customers choose us on price — we must stay 10% cheaper than rivals." Exit interviews with lapsed customers rank price 5th, after on-time collection and report accuracy.'},
+ {id:'c2',gap:2,t:'The booking app offers a "Morning" slot that runs 6:00–11:00 am. There is no written standard for how late a phlebotomist may arrive.'},
+ {id:'c3',gap:3,t:'Phlebotomists are paid per sample collected. Many stack 14+ home visits into one morning; 31% of visits start more than 45 minutes after the customer\'s slot opened.'},
+ {id:'c4',gap:4,t:'The current TV campaign says "Reports in 6 hours. Guaranteed." The median report time for home-collected samples is 14 hours.'},
+ {id:'c5',gap:1,t:'The call centre logs about 900 complaints a month in a spreadsheet. Nobody in operations or the leadership team has seen a summary in the last year.'},
+ {id:'c6',gap:3,t:'New phlebotomists get two days of induction. There is no training on handling anxious, elderly or child patients, and no refresher training at all.'},
+ {id:'c7',gap:4,t:'Corporate sales has been promising HR clients a "dedicated phlebotomist for your office" — something operations has never agreed to or staffed.'},
+ {id:'c8',gap:2,t:'Operations dashboards track samples per phlebotomist per day. No metric anywhere tracks arrival punctuality or report turnaround as the customer experiences it.'},
+ {id:'c9',gap:0,t:'Customers who visited a walk-in centre rated it shabby. But 86% of customers never visit a centre — their sample is collected at home.'}
+];
+// Step 3 interventions (cost in ₹ lakh)
+var ITEMS=[
+ {id:'listen', cost:10, gap:1, name:'Customer listening system', desc:'Complaint analytics reviewed monthly by leadership, plus a 40-member customer panel each quarter.'},
+ {id:'standards', cost:10, gap:2, name:'Customer-defined service standards', desc:'A 30-minute arrival window, report-time standards by test type, and a cap on home visits per phlebotomist per morning.'},
+ {id:'people', cost:25, gap:3, name:'Phlebotomist pay and training redesign', desc:'Salary plus a punctuality-and-feedback bonus instead of per-sample pay; a 7-day programme including care for elderly and anxious patients.'},
+ {id:'promise', cost:5, gap:4, name:'Honest promise + sales-ops protocol', desc:'Replace "6 hours, guaranteed" with "same-day reports, tracked live"; sales may only promise what operations has signed off.'},
+ {id:'renovate', cost:30, gap:0, name:'Renovate all 40 walk-in centres', desc:'New interiors, signage and waiting areas.'},
+ {id:'campaign', cost:20, gap:0, name:'Brand campaign: "India\'s most trusted lab"', desc:'Six weeks of TV, OTT and outdoor advertising.'},
+ {id:'discount', cost:15, gap:0, name:'15% loyalty discount', desc:'Every repeat customer gets 15% off, funded for one year.'}
+];
+var BUDGET=50;
+
+function apply(sel){ // sel = set/array of item ids
+  var has={}; (sel||[]).forEach(function(i){has[i]=true;});
+  var E={},P={},k; for(k in BASE){E[k]=BASE[k].E;P[k]=BASE[k].P;}
+  var notes=[], ix=[];
+  if(has.listen){ P.Reliability+=0.2; P.Responsiveness+=0.3; P.Empathy+=0.3; }
+  if(has.standards){ P.Reliability+=0.5; P.Responsiveness+=0.5;
+    if(!has.people){ P.Reliability-=0.4; P.Responsiveness-=0.3; P.Assurance-=0.2; ix.push('standards-without-capability'); } }
+  if(has.listen && has.standards){ P.Reliability+=0.2; P.Responsiveness+=0.1; ix.push('listening-informs-standards'); }
+  if(has.people){ P.Reliability+=0.5; P.Responsiveness+=0.3; P.Assurance+=0.5; P.Empathy+=0.5;
+    if(!has.standards){ P.Reliability-=0.2; ix.push('capability-without-standards'); } }
+  if(has.promise){ E.Reliability-=0.4; E.Responsiveness-=0.2; }
+  if(has.campaign){ E.Reliability+=0.3; E.Assurance+=0.3; P.Assurance+=0.1;
+    if(!has.promise) { E.Reliability+=0.2; ix.push('campaign-on-open-promise-gap'); } }
+  if(has.renovate){ P.Tangibles+=1.8; }
+  if(has.discount){ P.Empathy+=0.1; }
+  var dims={}, wsum=0, rawsum=0;
+  DIMS.forEach(function(d){ var g=P[d]-E[d]; dims[d]={E:E[d],P:P[d],gap:g,w:BASE[d].w,wg:g*BASE[d].w/100}; wsum+=g*BASE[d].w/100; rawsum+=g; });
+  var cost=0; ITEMS.forEach(function(i){ if(has[i.id]) cost+=i.cost; });
+  // Net Promoter Score projection: baseline +11 at weighted gap -1.384
+  var nps=Math.round(11 + (wsum - baseline()) * 35 + (has.discount?3:0));
+  return {dims:dims,weightedGap:wsum,rawGap:rawsum/5,cost:cost,nps:nps,interactions:ix,over:cost>BUDGET};
+}
+var _b=null; function baseline(){ if(_b===null){ _b=0; DIMS.forEach(function(d){_b+=(BASE[d].P-BASE[d].E)*BASE[d].w/100;}); } return _b; }
+
+function diagnosisScore(step1, step2){ // step1 {raw,weighted}; step2 {cardId: gap}
+  var s1=(step1.raw===STEP1.raw?1:0)+(step1.weighted===STEP1.weighted?1:0);
+  var s2=0; CARDS.forEach(function(c){ if(step2[c.id]!==undefined && +step2[c.id]===c.gap) s2++; });
+  return {step1:s1, step2:s2, of1:2, of2:CARDS.length};
+}
+function tiers(diag, res){
+  var d = (diag.step1===2 && diag.step2>=8)?'Sharp':(diag.step1>=1 && diag.step2>=6)?'Partial':'Off target';
+  var p = res.weightedGap>=-0.45?'Closes the gap':(res.weightedGap>=-0.95?'Narrows the gap':(res.weightedGap>=-1.45?'Treats symptoms':'Widens the gap'));
+  return {diagnosis:d, prescription:p};
+}
+var VERDICTS={
+ 'Sharp|Closes the gap':['Root-Cause Surgeon','You found where the gaps start and spent the budget there.'],
+ 'Sharp|Narrows the gap':['Right Diagnosis, Half a Cure','You read the evidence well, but the budget did not follow the diagnosis all the way.'],
+ 'Sharp|Treats symptoms':['Knew It, Didn\'t Fund It','The diagnosis was right; the money went elsewhere.'],
+ 'Sharp|Widens the gap':['Knew It, Made It Worse','You saw the problem clearly, then chose moves that raised expectations or broke delivery.'],
+ 'Partial|Closes the gap':['Good Instincts, Shaky Reasoning','The plan works, but parts of the diagnosis would not survive a board question.'],
+ 'Partial|Narrows the gap':['On the Way','Some gaps found, some fixed. Revisit the cards you misread.'],
+ 'Partial|Treats symptoms':['Painting the Walls','Visible spending, little change where customers feel it.'],
+ 'Partial|Widens the gap':['Louder Promises','Expectations went up faster than delivery.'],
+ 'Off target|Closes the gap':['Lucky Prescription','The plan helps, but the diagnosis behind it would not hold up — next time, it may not be luck.'],
+ 'Off target|Narrows the gap':['Guesswork','Some improvement, without a clear reading of why.'],
+ 'Off target|Treats symptoms':['Symptom Treater','Money spent on what is visible, not on what is broken.'],
+ 'Off target|Widens the gap':['Gap Widener','Customers now expect more and get less. Start again from the evidence.']
+};
+function verdict(diag,res){ var t=tiers(diag,res); var v=VERDICTS[t.diagnosis+'|'+t.prescription]; return {tiers:t,title:v[0],line:v[1]}; }
+function portfolios(){ var out=[], n=ITEMS.length; for(var m=0;m<(1<<n);m++){ var s=[]; for(var i=0;i<n;i++) if(m&(1<<i)) s.push(ITEMS[i].id); var r=apply(s); if(!r.over) out.push({sel:s,r:r}); } return out; }
+G.SIM004={DIMS:DIMS,BASE:BASE,STEP1:STEP1,CARDS:CARDS,ITEMS:ITEMS,BUDGET:BUDGET,apply:apply,baseline:baseline,diagnosisScore:diagnosisScore,tiers:tiers,verdict:verdict,portfolios:portfolios};
+})(typeof globalThis!=='undefined'?globalThis:window);
+
+</script>
+<script>
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function money(x){ var a=Math.abs(x), s=x<0?'−':''; return a>=1e7 ? s+'₹'+(a/1e7).toFixed(2)+' Cr' : s+'₹'+(a/1e5).toFixed(1)+' lakh'; }
+function rupees(x){ return '₹'+Math.round(x).toLocaleString('en-IN'); }
+function pct(x){ return Math.round(x*100)+'%'; }
+// Browser storage is a convenience only: it may be unavailable, and nothing ever leaves this device.
+var Store={
+  get:function(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } },
+  set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function showScreen(id){
+  Array.prototype.forEach.call(document.querySelectorAll('section.screen'), function(s){ s.classList.add('hidden'); });
+  $(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function progressBar(el, total, done){
+  var h=''; for(var i=0;i<total;i++) h+='<span class="'+(i<done?'done':(i===done?'now':''))+'"></span>';
+  el.innerHTML=h;
+}
+// Radio-style option list. options: [{v, html}] ; onPick(v)
+function renderOptions(el, name, options, selected, onPick){
+  el.innerHTML=options.map(function(o){
+    var sel=o.v===selected;
+    return '<label class="opt'+(sel?' sel':'')+'"><input type="radio" name="'+name+'" value="'+esc(o.v)+'"'+(sel?' checked':'')+'><span>'+o.html+'</span></label>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('input'), function(inp){
+    inp.addEventListener('change', function(){
+      Array.prototype.forEach.call(el.querySelectorAll('.opt'), function(l){ l.classList.remove('sel'); });
+      inp.parentNode.classList.add('sel');
+      onPick(inp.value);
+    });
+  });
+}
+
+(function(){
+var S=SIM004, KEY='aiprof-sim004-v1';
+var GAPN={0:'Not a root cause',1:'Gap 1 · Listening',2:'Gap 2 · Design & standards',3:'Gap 3 · Performance',4:'Gap 4 · Communication'};
+var CARD_ORDER=['c3','c9','c1','c6','c4','c8','c5','c2','c7'];
+var ITEM_ORDER=['renovate','listen','campaign','people','promise','discount','standards'];
+var CARD_WHY={
+ c1:'Management\'s picture of what customers value (price) differs from what customers say they value (punctuality, accurate reports). That is the <strong>listening gap</strong>.',
+ c2:'A five-hour "slot" is not a standard. Nothing turns the customer\'s expectation of punctuality into a specific, measurable promise: a <strong>design and standards gap</strong>.',
+ c3:'There may be a standard on paper, but the pay system rewards volume over punctuality, so staff cannot and will not deliver it: a <strong>performance gap</strong> rooted in the reward system.',
+ c4:'The advertising promises more than operations delivers. Expectations rise; perceptions do not: a <strong>communication gap</strong> (over-promising).',
+ c5:'Complaints are the cheapest customer research a firm owns. Here they never travel upward to the people who could act: <strong>inadequate upward communication</strong>, part of the listening gap.',
+ c6:'Staff lack the skills to deliver — especially the empathy and assurance a nervous patient needs: a <strong>performance gap</strong> caused by inadequate training.',
+ c7:'Sales promises what operations has not agreed to deliver. <strong>Inadequate horizontal communication</strong> is a classic cause of the communication gap.',
+ c8:'Standards exist, but they are <strong>company-defined</strong> (samples per day) rather than <strong>customer-defined</strong> (arrival on time, report on time): a design and standards gap.',
+ c9:'True, and the tangibles score is the lowest raw score in the survey. But 86% of customers never see a centre, and tangibles carry only 8 of 100 importance points. It is a symptom of a visible problem, not the cause of the decline.'
+};
+var ITEM_WHY={
+ listen:'Closes <strong>Gap 1</strong>. On its own it changes little that customers can feel — but it makes the standards that follow customer-defined.',
+ standards:'Closes <strong>Gap 2</strong>. Without the pay and training changes, a 30-minute promise that staff cannot keep makes every late arrival a visible, measurable failure.',
+ people:'Closes <strong>Gap 3</strong>, the single biggest lever on reliability, responsiveness, assurance and empathy. Without standards, though, trained staff still have no clear target.',
+ promise:'Closes <strong>Gap 4</strong> by bringing expectations down to what you deliver. The cheapest intervention on the list moves the most heavily weighted dimension.',
+ renovate:'Improves tangibles — a dimension worth 8 of 100 importance points, which 86% of customers never see. It treats the most visible symptom, not the cause.',
+ campaign:'Raises expectations of reliability and assurance. With the "6-hour" promise still running, it pushes expectations further from what customers get, and widens the gap they feel.',
+ discount:'Rests on the leadership\'s belief that customers choose on price — the very belief the evidence contradicts (Gap 1). It buys a small, short-lived NPS lift at a large cost to margin.'
+};
+var IX={
+ 'standards-without-capability':{bad:true,t:'<strong>Standards without capability.</strong> You published a 30-minute arrival window while phlebotomists were still paid per sample and untrained. The standard made failures visible without making them less frequent (reliability −0.4, responsiveness −0.3, assurance −0.2).'},
+ 'capability-without-standards':{bad:true,t:'<strong>Capability without standards.</strong> Better-paid, better-trained staff, but no customer-defined standard telling them what "on time" means (reliability −0.2).'},
+ 'listening-informs-standards':{bad:false,t:'<strong>Listening informs standards.</strong> Because complaint data and the customer panel shaped the new standards, they target what customers actually notice (reliability +0.2, responsiveness +0.1).'},
+ 'campaign-on-open-promise-gap':{bad:true,t:'<strong>A louder promise on top of a broken one.</strong> The brand campaign ran while "Reports in 6 hours. Guaranteed." was still on air, raising reliability expectations further.'}
+};
+var st=Store.get(KEY)||{};
+function save(){ Store.set(KEY, st); }
+function f1(x){ return (x>0?'+':'')+x.toFixed(2); }
+
+function sqTable(){
+  var h='<tr><th>Dimension</th><th>What it covers</th><th class="num">Expectation (E)</th><th class="num">Perception (P)</th><th class="num">Importance (of 100)</th></tr>';
+  var what={Reliability:'Doing what was promised, accurately and on time',Responsiveness:'Willingness and speed in helping',Assurance:'Competence, courtesy, trust',Empathy:'Individual care and attention',Tangibles:'Facilities, equipment, appearance'};
+  S.DIMS.forEach(function(d){ var b=S.BASE[d]; h+='<tr><td><strong>'+d+'</strong></td><td>'+what[d]+'</td><td class="num">'+b.E.toFixed(1)+'</td><td class="num">'+b.P.toFixed(1)+'</td><td class="num">'+b.w+'</td></tr>'; });
+  return h;
+}
+function step1(){
+  $('hud-step').textContent=1; progressBar($('prog1'),3,0);
+  $('sq-table').innerHTML=sqTable();
+  var a={}; function chk(){ $('btn-lock1').disabled=!(a.raw&&a.weighted); }
+  var o=S.DIMS.map(function(d){ return {v:d, html:d}; });
+  renderOptions($('q-raw'),'qraw',o,null,function(v){ a.raw=v; chk(); });
+  renderOptions($('q-w'),'qw',o,null,function(v){ a.weighted=v; chk(); });
+  $('btn-lock1').onclick=function(){ st.s1=a; st.step=1; save(); step2(); };
+  showScreen('s-1');
+}
+function step2(){
+  $('hud-step').textContent=2; progressBar($('prog2'),3,1);
+  var a={};
+  $('cards').innerHTML=CARD_ORDER.map(function(id,i){
+    var c=S.CARDS.filter(function(x){return x.id===id;})[0];
+    return '<div class="ev" id="ev-'+id+'"><p><strong>Evidence '+(i+1)+'.</strong> '+esc(c.t)+'</p><select data-id="'+id+'" aria-label="Gap for evidence '+(i+1)+'"><option value="">Choose…</option>'+[1,2,3,4,0].map(function(g){ return '<option value="'+g+'">'+esc(GAPN[g])+'</option>'; }).join('')+'</select></div>';
+  }).join('');
+  function chk(){ var n=Object.keys(a).length; $('n2').textContent=n+' of 9 matched'; $('btn-lock2').disabled=n<9; }
+  Array.prototype.forEach.call($('cards').querySelectorAll('select'),function(s){
+    s.addEventListener('change',function(){ if(s.value==='') delete a[s.dataset.id]; else a[s.dataset.id]=+s.value; $('ev-'+s.dataset.id).classList.toggle('done', s.value!==''); chk(); });
+  });
+  chk();
+  $('btn-lock2').onclick=function(){ st.s2=a; st.step=2; save(); step3(); };
+  showScreen('s-2');
+}
+function itemList(el, sel, onChange){
+  el.innerHTML=ITEM_ORDER.map(function(id){
+    var it=S.ITEMS.filter(function(x){return x.id===id;})[0], on=sel.indexOf(id)>=0;
+    return '<label class="chk'+(on?' sel':'')+'"><input type="checkbox" value="'+id+'"'+(on?' checked':'')+'><span><b>'+esc(it.name)+'</b>'+esc(it.desc)+'</span><span class="price">₹'+it.cost+' lakh</span></label>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('input'),function(inp){
+    inp.addEventListener('change',function(){
+      var i=sel.indexOf(inp.value); if(inp.checked && i<0) sel.push(inp.value); if(!inp.checked && i>=0) sel.splice(i,1);
+      inp.parentNode.classList.toggle('sel', inp.checked); onChange();
+    });
+  });
+}
+function step3(){
+  $('hud-step').textContent=3; progressBar($('prog3'),3,2);
+  var sel=[];
+  function upd(){
+    var r=S.apply(sel); $('b-used').textContent='₹'+r.cost+' lakh';
+    $('b-bar').classList.toggle('over', r.over); $('b-bar').firstChild.style.width=Math.min(100,r.cost/S.BUDGET*100)+'%';
+    $('n3').textContent=r.over?'Over budget by ₹'+(r.cost-S.BUDGET)+' lakh':(sel.length?'':'Choose at least one intervention');
+    $('btn-lock3').disabled=r.over||!sel.length;
+  }
+  itemList($('items'), sel, upd); upd();
+  $('btn-lock3').onclick=function(){ st.s3=sel.slice(); st.step=3; save(); showResult(); };
+  showScreen('s-3');
+}
+function baTable(r){
+  var b=S.apply([]);
+  var h='<tr><th>Dimension</th><th class="num">Weight</th><th class="num">Gap before</th><th class="num">Gap after</th><th class="num">Weighted after</th></tr>';
+  S.DIMS.forEach(function(d){ var x=r.dims[d], y=b.dims[d]; var dlt=x.gap-y.gap;
+    h+='<tr><td>'+d+'</td><td class="num">'+x.w+'</td><td class="num">'+f1(y.gap)+'</td><td class="num"><span class="'+(dlt>0.001?'pos':(dlt<-0.001?'neg':''))+'">'+f1(x.gap)+'</span></td><td class="num">'+f1(x.wg)+'</td></tr>'; });
+  h+='<tr><th colspan="2">Importance-weighted SERVQUAL gap</th><th class="num">'+f1(b.weightedGap)+'</th><th class="num" colspan="2">'+f1(r.weightedGap)+'</th></tr>';
+  return h;
+}
+function showResult(){
+  var r=S.apply(st.s3), dg=S.diagnosisScore(st.s1, st.s2), v=S.verdict(dg,r);
+  $('hud-step').textContent=3;
+  $('v-title').textContent=v.title; $('v-line').textContent=v.line;
+  $('v-chips').innerHTML='<span class="chip">Diagnosis: <b>'+v.tiers.diagnosis+'</b></span><span class="chip">Prescription: <b>'+v.tiers.prescription+'</b></span>';
+  $('kpis').innerHTML=[
+    ['Survey reading (step 1)', dg.step1+' / 2'],['Evidence matched (step 2)', dg.step2+' / 9'],
+    ['Weighted gap: before → after', f1(S.baseline())+' → '+f1(r.weightedGap)],['Projected NPS (from +11)', (r.nps>0?'+':'')+r.nps],
+    ['Budget used', '₹'+r.cost+' of ₹50 lakh']
+  ].map(function(k){ return '<div><span>'+k[0]+'</span><b>'+k[1]+'</b></div>'; }).join('');
+  $('ba-table').innerHTML=baTable(r);
+  $('ix').innerHTML=r.interactions.map(function(k){ var x=IX[k]; return '<div class="ixbox'+(x.bad?'':' good')+'">'+x.t+'</div>'; }).join('') || '<div class="ixbox good"><strong>No interaction effects.</strong> Your interventions neither reinforced nor undercut each other.</div>';
+  // why 1
+  var rows=S.DIMS.map(function(d){ var b=S.BASE[d]; return '<li><strong>'+d+'</strong>: '+(b.P-b.E).toFixed(1)+' × '+b.w+'/100 = '+((b.P-b.E)*b.w/100).toFixed(2)+'</li>'; }).join('');
+  $('why1').innerHTML='<h3>Step 1 · Raw gap vs weighted gap</h3><p>Your answers: (a) '+esc(st.s1.raw)+' '+(st.s1.raw===S.STEP1.raw?'<span class="mark-ok">✓</span>':'<span class="mark-no">✗ — Tangibles</span>')+' · (b) '+esc(st.s1.weighted)+' '+(st.s1.weighted===S.STEP1.weighted?'<span class="mark-ok">✓</span>':'<span class="mark-no">✗ — Reliability</span>')+'</p><ul>'+rows+'</ul><p><strong>Tangibles</strong> has the largest raw gap (−2.4), which is why the founder wants to renovate. Weighted by what customers say matters, <strong>Reliability</strong> (−0.64) is more than three times as large. A SERVQUAL score tells you where the shortfall is; importance weights tell you which shortfall is costing you customers. Across many industries, reliability is the dimension customers weight most — the promise kept.</p>';
+  $('why2').innerHTML='<tr><th>Evidence</th><th>Your answer</th><th>Gap</th><th>Why</th></tr>'+CARD_ORDER.map(function(id,i){
+    var c=S.CARDS.filter(function(x){return x.id===id;})[0], y=st.s2[id], ok=+y===c.gap;
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(GAPN[y])+' '+(ok?'<span class="mark-ok">✓</span>':'<span class="mark-no">✗</span>')+'</td><td>'+esc(GAPN[c.gap])+'</td><td>'+CARD_WHY[id]+'</td></tr>';
+  }).join('');
+  $('why3').innerHTML='<h3>Step 3 · What each intervention does</h3><ul>'+ITEM_ORDER.map(function(id){
+    var it=S.ITEMS.filter(function(x){return x.id===id;})[0];
+    return '<li><b>'+esc(it.name)+'</b> (₹'+it.cost+' lakh)'+(st.s3.indexOf(id)>=0?'<span class="yours">in your plan</span>':'')+'<br>'+ITEM_WHY[id]+'</li>';
+  }).join('')+'</ul><p>The customer gap closes when the four provider gaps close together: listen (1), turn what you hear into customer-defined standards (2), give people the incentives and skills to meet them (3), and promise only what you deliver (4).</p>';
+  $('reflection').value=st.reflection||'';
+  whatIf();
+  showScreen('s-result');
+}
+function whatIf(){
+  var sel=st.s3.slice();
+  function upd(){
+    var r=S.apply(sel), base=S.apply(st.s3), d=r.weightedGap-base.weightedGap;
+    $('wi-out').innerHTML=r.over?'<div class="ixbox">Over budget by ₹'+(r.cost-S.BUDGET)+' lakh.</div>':'<div class="kpi"><div><span>Cost</span><b>₹'+r.cost+' lakh</b></div><div><span>Weighted gap</span><b>'+f1(r.weightedGap)+'</b></div><div><span>vs your plan</span><b class="'+(d<0?'neg':'pos')+'">'+f1(d)+'</b></div><div><span>Projected NPS</span><b>'+(r.nps>0?'+':'')+r.nps+'</b></div></div>';
+  }
+  itemList($('wi-items'), sel, upd); upd();
+}
+$('reflection').addEventListener('input', function(){ st.reflection=this.value; save(); });
+$('btn-start').addEventListener('click', function(){ st={step:0}; save(); step1(); });
+$('btn-resume').addEventListener('click', function(){ [step1,step2,step3,showResult][Math.min(st.step,3)](); });
+$('btn-restart').addEventListener('click', function(){ st={step:0}; save(); $('btn-resume').classList.add('hidden'); showScreen('s-intro'); });
+if(st.step>0) $('btn-resume').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
