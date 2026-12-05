@@ -68,7 +68,7 @@ nav.primary a[aria-current]{color:var(--ledger);font-weight:700;border-bottom:2p
 .tabpanel{display:none}
 .tabpanel.active{display:block}
 .tab-intro{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
-.tab-intro .mascot-small{flex:0 0 140px;max-width:140px}
+.tab-intro .mascot-small{flex:0 0 120px;max-width:120px;aspect-ratio:220/262}
 .tab-intro .copy{flex:1 1 320px}
 
 /* syllabus request (client-side only, no backend, nothing stored) */
@@ -163,3 +163,11 @@ footer.site{border-top:1px solid var(--rule);margin-top:0}
   .reveal:nth-of-type(3){animation-delay:.16s}
   @keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+
+/* Prof Bit (assets/js/prof-bit.js) */
+.pb-slide{width:150px;aspect-ratio:220/262}
+.pb-strip{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding-top:8px;padding-bottom:32px}
+.pb-strip-bit{aspect-ratio:220/262}
+.pb-bubble{position:relative;margin:0 0 12px;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 4px 0 var(--ink);max-width:40em}
+.pb-bubble::before{content:"";position:absolute;left:-12px;top:24px;border:11px solid transparent;border-right-color:var(--ink);border-left:0}
+@media (max-width:600px){.pb-strip{grid-template-columns:96px minmax(0,1fr);gap:14px}.pb-bubble{font-size:.95rem;padding:12px 14px}}
