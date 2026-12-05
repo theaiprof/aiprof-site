@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulations — The AI Prof</title>
-<meta name="description" content="Free classroom business simulations with facilitator guides, student briefs and rubrics.">
+<meta name="description" content="Free classroom business simulations by subject and topic: marketing, finance, strategy and more, each with a facilitator guide, student brief and rubric.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/data/catalogue.js"></script>
+<script src="../assets/js/prof-bit.js" defer></script>
+<script src="../assets/js/prof-bit-chat.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -26,78 +29,28 @@
 <main class="wrap">
   <section style="padding-top:40px">
     <h1 style="font-size:2rem">Simulations</h1>
-    <p style="color:var(--muted);max-width:40em">Each simulation has a facilitator guide, a student brief and an assessment rubric, printable from its own page. <span class="tag">Pilot</span> means the simulation is complete and verified, and its first classroom run is under way. <span class="tag">New</span> means complete and checked by running every possible path, not yet run in a classroom.</p>
-    <label for="q" style="font-size:.9rem;color:var(--muted);display:block;margin-top:14px">Search by topic or course</label>
-    <input id="q" type="search" placeholder="e.g. trading, pricing, working capital" style="max-width:420px">
+    <p style="color:var(--muted);max-width:42em">Each simulation has a facilitator guide, a student brief and an assessment rubric, printable from its own page. <span class="tag">Pilot</span> means complete and verified, with its first classroom run under way. <span class="tag">New</span> means complete and checked by running every possible path, not yet run in a classroom.</p>
+    <div class="lib-search">
+      <label for="q">Search by topic, concept, course or keyword</label>
+      <input id="q" type="search" placeholder="e.g. pricing, SERVQUAL, 7 Ps, stock market, hotel" autocomplete="off">
+      <p class="lib-hint">Try: <button type="button" class="hint" data-q="yield management">yield management</button><button type="button" class="hint" data-q="service quality">service quality</button><button type="button" class="hint" data-q="positioning">positioning</button><button type="button" class="hint" data-q="investing">investing</button></p>
+    </div>
   </section>
-
   <section aria-label="Filters" style="padding-top:0">
-    <div class="filters" id="runtime-filters">
-      <span style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">How it runs</span>
-      <button type="button" class="active" data-mode="all">All</button>
-      <button type="button" data-mode="browser">In browser</button>
-      <button type="button" data-mode="prompt">Prompt pack</button>
-    </div>
+    <p class="lib-label">Subjects</p>
+    <div class="subject-chips" id="subjects" role="group" aria-label="Filter by subject"></div>
     <div class="filter-grid">
-      <div><label for="domain">Domain</label><select id="domain"><option>Any</option><option>Finance</option><option>Marketing</option><option>Strategy</option></select></div>
-      <div><label for="level">Level</label><select id="level"><option>Any</option><option>UG</option><option>PG</option></select></div>
+      <div><label for="level">Level</label><select id="level"><option value="">Any</option><option>UG</option><option>PG</option></select></div>
+      <div><label for="runtime">How it runs</label><select id="runtime"><option value="">Any</option><option value="browser">In browser</option><option value="prompt">Prompt pack</option></select></div>
     </div>
-    <p class="result-count" id="count">5 simulations</p>
-    <p class="result-count hidden" id="empty-msg">No simulations match those filters. <a href="#" id="clear-filters">Clear filters</a> or <a href="../about/#contribute">suggest one</a>.</p>
+    <p class="result-count" id="count" aria-live="polite"></p>
   </section>
-
+  <section style="padding-top:0" id="results"></section>
   <section style="padding-top:0">
-    <div class="cards" id="sim-list">
-      <a class="card" href="sim-002-zero-sum-trading/" data-mode="browser" data-domain="Finance" data-level="UG PG" data-text="zero-sum trading fund divest parimutuel investment thesis">
-        <div class="thumb"><img src="../assets/img/card-thumb-sim002.webp" alt="Cumulative standings table from a real Zero-Sum Trading session" width="900" height="333" loading="lazy"></div>
-        <div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">Pilot</span><span class="meta">UG / PG</span></div>
-        <h3>Zero-Sum Trading</h3>
-        <p>Fund or Divest a company before and after a team pitch; the losing side's stakes are paid to the winning side, in proportion. Teaches investment theses, position sizing, belief revision.</p>
-        <div class="tagset"><span>In browser</span><span>Solo practice</span><span>Finance / Strategy</span><span>60–75 min / round</span></div>
-        <div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div>
-      </a>
-
-      <a class="card" href="sim-003-empty-rooms/" data-mode="browser" data-domain="Marketing" data-level="UG PG" data-text="empty rooms hotel perishability demand capacity yield management pricing overbooking services marketing mos">
-        <div class="thumb"><img src="../assets/img/card-thumb-sim003.webp" alt="Monthly demand against 40 rooms at a fictional Udaipur heritage hotel" width="900" height="333" loading="lazy"></div>
-        <div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">New</span><span class="meta">UG / PG</span></div>
-        <h3>Empty Rooms Don't Keep</h3>
-        <p>Run a 40-room heritage hotel for a year: price the season, build monsoon demand, handle the winter peak and staff for the swings. Teaches perishability, yield management, overbooking, chase staffing.</p>
-        <div class="tagset"><span>In browser</span><span>Solo or teams</span><span>Services Marketing</span><span>25–35 min</span></div>
-        <div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div>
-      </a>
-
-      <a class="card" href="sim-004-mind-the-gap/" data-mode="browser" data-domain="Marketing" data-level="UG PG" data-text="mind the gap servqual gaps model service quality diagnostics standards services marketing mos">
-        <div class="thumb"><img src="../assets/img/card-thumb-sim004.webp" alt="SERVQUAL expectation and perception scores for a fictional diagnostics lab" width="900" height="333" loading="lazy"></div>
-        <div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">New</span><span class="meta">UG / PG</span></div>
-        <h3>Mind the Gap</h3>
-        <p>Diagnose why a home-collection diagnostics lab is losing customers with SERVQUAL data and the Gaps Model, then spend ₹50 lakh to close the gaps. Teaches service quality, standards, managing expectations.</p>
-        <div class="tagset"><span>In browser</span><span>Solo or pairs</span><span>Services Marketing</span><span>30–40 min</span></div>
-        <div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div>
-      </a>
-
-      <a class="card" href="sim-005-seven-ps/" data-mode="browser" data-domain="Marketing" data-level="UG PG" data-text="seven ps 7ps positioning differentiation services mix perceptual map gig economy services marketing mos">
-        <div class="thumb"><img src="../assets/img/card-thumb-sim005.webp" alt="Market map of three fictional fitness rivals by price and personal attention" width="900" height="333" loading="lazy"></div>
-        <div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">New</span><span class="meta">UG / PG</span></div>
-        <h3>Seven Ps, One Promise</h3>
-        <p>Position a new fitness studio against three rivals and design all seven Ps. See where customers place you and which P breaks the promise. Teaches positioning, the services mix, differentiation.</p>
-        <div class="tagset"><span>In browser</span><span>Solo or teams</span><span>Services Marketing</span><span>25–35 min</span></div>
-        <div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div>
-      </a>
-
-      <div class="card dashed" data-mode="prompt" data-domain="Strategy" data-level="PG" data-text="reality engine ai adjudication red team buy short">
-        <div class="thumb-placeholder" aria-hidden="true">Coming soon</div>
-        <div style="display:flex;justify-content:space-between;gap:8px"><span class="meta">In rebuild</span><span class="meta">PG</span></div>
-        <h3>Reality Engine</h3>
-        <p>Teams pitch a market strategy; a red team attacks it; an AI adjudicator returns a binary Fund or Divest verdict. This one genuinely runs on AI.</p>
-        <div class="tagset"><span>Prompt pack</span><span>Finance / Strategy</span></div>
-        <p class="link-strong" style="font-size:.85rem;margin:0"><a href="mailto:hey@aiprof.org.in?subject=Notify%20me%3A%20Reality%20Engine">Ask to be notified when it's live →</a></p>
-      </div>
-
-      <div class="card dashed" data-filler="true" data-mode="all" data-domain="" data-level="" data-text="suggest a topic contribute">
-        <h3>Have a simulation that works in your class?</h3>
-        <p>Share it. We package it with a guide and rubric and credit you.</p>
-        <a class="link-strong" href="../about/#contribute">Contribute →</a>
-      </div>
+    <div class="card dashed" style="max-width:520px">
+      <h3>Can't find your topic?</h3>
+      <p>Ask Prof Bit, or tell us the topic and we'll consider building it. Have a simulation that works in your class? We package it with a guide and rubric and credit you.</p>
+      <a class="link-strong" href="../about/#contribute">Suggest or contribute →</a>
     </div>
   </section>
 </main>
@@ -118,51 +71,58 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
   this.setAttribute('aria-expanded', open);
 });
 (function(){
-  var q = document.getElementById('q'), domain = document.getElementById('domain'), level = document.getElementById('level');
-  var mode = 'all', cards = Array.prototype.slice.call(document.querySelectorAll('#sim-list > [data-text]'));
-  var count = document.getElementById('count');
-  var emptyMsg = document.getElementById('empty-msg');
-  var clearLink = document.getElementById('clear-filters');
-  if (clearLink) clearLink.addEventListener('click', function(e){
-    e.preventDefault();
-    q.value = ''; domain.value = 'Any'; level.value = 'Any'; mode = 'all';
-    document.querySelectorAll('#runtime-filters button').forEach(function(x){x.classList.remove('active');});
-    document.querySelector('#runtime-filters button[data-mode="all"]').classList.add('active');
-    apply();
+  var C = window.AIPROF, q = document.getElementById('q'), lvl = document.getElementById('level'), rt = document.getElementById('runtime');
+  var chips = document.getElementById('subjects'), res = document.getElementById('results'), count = document.getElementById('count'), subj = '';
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var live = C.sims.filter(function(s){ return s.status !== 'Coming soon'; });
+  function n(k){ return C.sims.filter(function(s){ return s.subjects.indexOf(k) >= 0; }).length; }
+  chips.innerHTML = '<button type="button" class="chip active" data-s="">All <b>' + C.sims.length + '</b></button>' + C.subjects.map(function(x){
+    var c = n(x.k);
+    return c ? '<button type="button" class="chip" data-s="' + esc(x.k) + '" title="' + esc(x.d) + '">' + esc(x.k) + ' <b>' + c + '</b></button>'
+             : '<a class="chip empty" href="mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + x.k) + '" title="No simulation yet. Ask for one.">' + esc(x.k) + ' <span>Request</span></a>';
+  }).join('');
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('button.chip'); if (!b) return;
+    subj = b.dataset.s; chips.querySelectorAll('button.chip').forEach(function(x){ x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); }); apply();
   });
-  document.querySelectorAll('#runtime-filters button').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('#runtime-filters button').forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active'); mode = b.dataset.mode; apply();
-    });
-  });
-  [q, domain, level].forEach(function(el){ el.addEventListener('input', apply); });
-  try { var pq = new URLSearchParams(location.search).get('q'); if (pq) { q.value = pq; setTimeout(apply, 0); } } catch (e) {}
-  function apply(){
-    var text = q.value.trim().toLowerCase(), d = domain.value, l = level.value;
-    var shown = 0;
-    cards.forEach(function(c){
-      var okMode = mode === 'all' || c.dataset.mode === mode || c.dataset.mode === 'all';
-      var okText = !text || c.dataset.text.indexOf(text) !== -1;
-      var okDomain = d === 'Any' || !c.dataset.domain || c.dataset.domain.indexOf(d) !== -1;
-      var okLevel = l === 'Any' || !c.dataset.level || c.dataset.level.indexOf(l) !== -1;
-      var show = okMode && okText && okDomain && okLevel;
-      c.style.display = show ? '' : 'none';
-      if (show && c.dataset.filler !== 'true') shown++;
-    });
-    count.textContent = shown + (shown === 1 ? ' simulation' : ' simulations');
-    emptyMsg.classList.toggle('hidden', shown !== 0);
+  function card(s){
+    var soon = s.status === 'Coming soon';
+    return (soon ? '<div class="card dashed" data-id="' + s.id + '">' : '<a class="card" href="../' + s.href + '" data-id="' + s.id + '">')
+      + (s.thumb ? '<div class="thumb"><img src="../' + s.thumb + '" alt="' + esc(s.thumbAlt) + '" width="900" height="333" loading="lazy"></div>' : '<div class="thumb-placeholder" aria-hidden="true">Coming soon</div>')
+      + '<div style="display:flex;justify-content:space-between;gap:8px">' + (soon ? '<span class="meta">In rebuild</span>' : '<span class="tag">' + esc(s.status) + '</span>') + '<span class="meta">' + s.level.join(' / ') + '</span></div>'
+      + '<h3>' + esc(s.title) + '</h3><p>' + esc(s.summary) + '</p>'
+      + '<div class="tagset"><span>' + (s.runtime === 'browser' ? 'In browser' : 'Prompt pack') + '</span><span>' + esc(s.area) + '</span>' + (s.minutes ? '<span>' + esc(s.minutes) + '</span>' : '') + '</div>'
+      + '<p class="teaches"><b>Teaches:</b> ' + esc(s.teaches.join(', ')) + '</p>'
+      + (soon ? '<p class="link-strong" style="font-size:.85rem;margin:0"><a href="mailto:hey@aiprof.org.in?subject=Notify%20me%3A%20' + encodeURIComponent(s.title) + '">Ask to be notified when it\'s live →</a></p></div>'
+              : '<div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div></a>');
   }
+  function apply(){
+    var list = C.search(q.value, {subject: subj, level: lvl.value, runtime: rt.value}), groups = {}, order = [];
+    list.forEach(function(s){ var g = subj || s.subjects[0]; if (!groups[g]){ groups[g] = []; order.push(g); } groups[g].push(s); });
+    if (!q.value.trim()) order.sort(function(a, b){ return C.subjects.map(function(x){return x.k;}).indexOf(a) - C.subjects.map(function(x){return x.k;}).indexOf(b); });
+    var nl = list.filter(function(s){ return s.status !== 'Coming soon'; }).length;
+    count.textContent = list.length ? (nl + (nl === 1 ? ' simulation' : ' simulations') + (list.length > nl ? ' + ' + (list.length - nl) + ' coming soon' : '') + (q.value.trim() ? ' for “' + q.value.trim() + '”' : '')) : '';
+    res.innerHTML = list.length ? order.map(function(g){
+      return '<h2 class="group-h">' + esc(g) + ' <span>' + groups[g].length + '</span></h2><div class="cards">' + groups[g].map(card).join('') + '</div>';
+    }).join('') : '<div class="empty-state"><p><strong>No simulation matches “' + esc(q.value.trim()) + '” yet.</strong> Try a broader word (pricing, quality, investing), pick a subject above, or <a href="mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + q.value.trim()) + '">ask us to build it</a> (hey@aiprof.org.in).</p></div>';
+    tilt();
+    try { var u = new URL(location.href); q.value.trim() ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u); } catch (e) {}
+  }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+  [lvl, rt].forEach(function(el){ el.addEventListener('change', apply); });
+  document.querySelectorAll('.hint').forEach(function(b){ b.addEventListener('click', function(){ q.value = b.dataset.q; apply(); q.focus(); }); });
+  try { var pq = new URLSearchParams(location.search); if (pq.get('q')) q.value = pq.get('q'); if (pq.get('subject')) subj = pq.get('subject'); } catch (e) {}
+  if (subj) chips.querySelectorAll('button.chip').forEach(function(x){ x.classList.toggle('active', x.dataset.s === subj); });
+  apply();
 })();
-
 // Card 3D tilt: CSS perspective + rotateX/Y only, no library. Pointer-fine
 // devices (mouse/trackpad) get a continuous tilt-toward-cursor; touch
 // devices get a brief tilt "pulse" on tap instead, since tracking a finger
 // would fight with scrolling the page. Off entirely for reduced-motion.
-(function(){
+function tilt(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
-  var cards = document.querySelectorAll('#sim-list .card');
+  var cards = document.querySelectorAll('#results .card');
   if (window.matchMedia('(pointer: fine)').matches) {
     cards.forEach(function(card){
       card.addEventListener('mousemove', function(e){
@@ -182,7 +142,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
       }, { passive: true });
     });
   }
-})();
+}
 </script>
 </body>
 </html>
