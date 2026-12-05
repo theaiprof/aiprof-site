@@ -47,10 +47,11 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
   <p class="tags"><span>Solo or teams</span><span>In browser</span><span>No login</span><span>Offline-capable</span><span>Rule-based, not AI</span></p>
   <a class="cta" href="play.html">Play the simulation</a>
   <a class="cta" style="background:transparent;border:1px solid var(--ledger);color:var(--ledger)" href="#brief">Read the student brief</a>
+  <p class="meta noprint">Teaching this? <a href="guide.html">Facilitator guide</a> (contains answers).</p>
 </header>
 <main>
 <nav class="toc" aria-label="On this page">
-  <a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#guide">Facilitator guide</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a>
+  <a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a>
 </nav>
 
 <h2 id="theory">1 Theory</h2>
@@ -89,28 +90,11 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
   <li><strong>Interactions matter.</strong> Choices that are sensible alone can undercut each other; the results name every interaction that fired.</li>
   <li><strong>What-if after commit.</strong> Students can change one decision at a time and compare, without changing their committed result.</li>
 </ul>
-<p>The engine is tested by full enumeration (<code>tests/enumeration_test.js</code>, run with Node): all 6,561 paths, one unique top path that is also the most profitable, perfectly coherent copies of the two incumbents confirmed as loss-making, no exploit from pricing a segment above what it will pay, and the "right" options deliberately placed in different positions on each screen.</p>
+<p>Every possible path through the simulation has been run and checked automatically; the details, which give away the answers, are in the facilitator guide.</p>
 
 
 <h2 id="reality">3 Reality</h2>
 <p>Indian fitness is a ready-made perceptual map: low-cost big-box gyms, app-booked class chains, boutique studios, and premium personal training, often within one neighbourhood. The same exercise works for coaching institutes, salons, clinics and cafés. Ask students to place four real local providers on a price-by-attention map, then audit one of them P by P: which element keeps the promise, and which quietly breaks it?</p>
-
-<h2 id="guide">Facilitator guide</h2>
-<div class="box" style="border-color:var(--marigold);background:#fff6e8"><strong>Spoiler warning.</strong> This guide discusses the answers. Students: play the simulation first.</div>
-<button class="print noprint" onclick="window.print()">Print this page</button>
-<h3>§1 Formats</h3>
-<ul>
-  <li><strong>Teams in class (recommended):</strong> teams of 3–4. Assign the three positionings across teams so that all three are played, then compare maps in the debrief. 30 minutes play, 25 minutes debrief.</li>
-  <li><strong>Individual, before class:</strong> 25–35 minutes. Students bring their printed map and fit table.</li>
-</ul>
-<h3>§2 Debrief questions</h3>
-<ol>
-  <li><strong>Copied, not differentiated (LO4):</strong> Show a "Clear but Copied" result. The team did everything consistently. Why did it still lose money?</li>
-  <li><strong>The extra three Ps (LO1):</strong> Which of people, physical evidence and process did the most to keep — or break — the promise in this room's results?</li>
-  <li><strong>Clashes (LO3):</strong> Which clash fired most often? Why is "premium price, gig trainers" a contradiction a member feels in the first week?</li>
-  <li><strong>Gig economy:</strong> Freelance trainers were the cheapest people option. For which positioning are they the right choice, and why?</li>
-  <li><strong>White space (LO2):</strong> Empty space on a map is not always an opportunity. What has to be true for it to be one?</li>
-</ol>
 
 <h2 id="brief">Student brief</h2>
 <button class="print noprint" onclick="window.print()">Print this page</button>
