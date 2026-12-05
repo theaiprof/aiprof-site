@@ -171,3 +171,24 @@ footer.site{border-top:1px solid var(--rule);margin-top:0}
 .pb-bubble{position:relative;margin:0 0 12px;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 4px 0 var(--ink);max-width:40em}
 .pb-bubble::before{content:"";position:absolute;left:-12px;top:24px;border:11px solid transparent;border-right-color:var(--ink);border-left:0}
 @media (max-width:600px){.pb-strip{grid-template-columns:96px minmax(0,1fr);gap:14px}.pb-bubble{font-size:.95rem;padding:12px 14px}}
+
+/* Library search and subject grouping (catalogue.js) */
+.lib-search{margin-top:18px;max-width:560px}.lib-search label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.lib-search input{width:100%;font-size:16px}
+.lib-hint{font-size:.85rem;color:var(--muted);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lib-hint .hint{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.lib-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.subject-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ledger);background:var(--card);color:var(--ledger);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:none}
+.chip b{font-size:.8rem;background:var(--paper);border-radius:999px;padding:1px 8px}.chip.active{background:var(--ledger);color:#fff}.chip.active b{color:var(--ink)}
+.chip.empty{border-style:dashed;border-color:var(--muted);color:var(--muted)}.chip.empty span{font-size:.75rem;color:var(--marigold);font-weight:700}
+.group-h{font-size:1.35rem;margin:26px 0 12px;display:flex;align-items:center;gap:10px}.group-h span{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:1px 9px}
+.teaches{font-size:.85rem;color:var(--muted);margin:6px 0}.teaches b{color:var(--ink)}
+.empty-state{border:1.5px dashed var(--rule);border-radius:12px;padding:16px 18px;background:var(--card)}
+/* Ask Prof Bit page */
+.pb-page>*{min-width:0}.pb-page{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-top:36px}
+.pb-page-bit{width:150px;aspect-ratio:220/262;margin-bottom:8px}
+.pb-page h1{font-size:clamp(2rem,4vw,2.6rem);margin:0 0 10px}
+.pb-facts{padding-left:20px;color:var(--muted);font-size:.95rem}.pb-facts li{margin-bottom:4px}
+@media (max-width:820px){.pb-page{grid-template-columns:minmax(0,1fr)}.pb-page-bit{width:110px}}
+body:has(#pb-chat-inline) .pbc-launch{display:none}
