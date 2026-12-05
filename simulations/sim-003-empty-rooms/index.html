@@ -47,10 +47,11 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
   <p class="tags"><span>Solo or teams</span><span>In browser</span><span>No login</span><span>Offline-capable</span><span>Rule-based, not AI</span></p>
   <a class="cta" href="play.html">Play the simulation</a>
   <a class="cta" style="background:transparent;border:1px solid var(--ledger);color:var(--ledger)" href="#brief">Read the student brief</a>
+  <p class="meta noprint">Teaching this? <a href="guide.html">Facilitator guide</a> (contains answers).</p>
 </header>
 <main>
 <nav class="toc" aria-label="On this page">
-  <a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#guide">Facilitator guide</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a>
+  <a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a>
 </nav>
 
 <h2 id="theory">1 Theory</h2>
@@ -91,40 +92,11 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
   <li><strong>Interactions matter.</strong> Choices that are sensible alone can undercut each other; the results name every interaction that fired.</li>
   <li><strong>What-if after commit.</strong> Students can change one decision at a time and compare, without changing their committed result.</li>
 </ul>
-<p>The engine is tested by full enumeration (<code>tests/enumeration_test.js</code>, run with Node): all 81 paths, one unique top path that no other path beats on both profit and guest experience, and each interaction penalty checked to fire when theory says it should — overbooking walks guests when pricing has made no-shows rare, and walks no one when free-cancellation bookings make them common.</p>
+<p>Every possible path through the simulation has been run and checked automatically; the details, which give away the answers, are in the facilitator guide.</p>
 
 
 <h2 id="reality">3 Reality</h2>
 <p>Every capacity-constrained service lives with this calendar: hotels in Goa, Udaipur and the hill stations; airlines on festival routes; wedding venues; coaching centres in exam season; restaurants at lunch and at 4 pm. Ask students to find one Indian service business near them and identify (a) its peak and trough, (b) one way it shapes demand, (c) one way it flexes capacity, and (d) one rate fence it uses. Airline fare rules (advance purchase, change fees, non-refundable fares) and hotel "pay now" versus "pay at hotel" rates are the most visible fences most students have already met as customers.</p>
-
-<h2 id="guide">Facilitator guide</h2>
-<div class="box" style="border-color:var(--marigold);background:#fff6e8"><strong>Spoiler warning.</strong> This guide discusses the answers. Students: play the simulation first.</div>
-<button class="print noprint" onclick="window.print()">Print this page</button>
-<h3>§1 Formats</h3>
-<ul>
-  <li><strong>Individual, out of class (recommended first run):</strong> students play before the session, print their results with a reflection, and bring them. Class time goes to the debrief.</li>
-  <li><strong>Teams in class:</strong> teams of 3–4, one device per team. Each decision is argued for two minutes before it is locked. 35–40 minutes plus a 20-minute debrief.</li>
-  <li><strong>Projected:</strong> run it once at the front with the class voting on each decision by show of hands, then let students replay individually.</li>
-</ul>
-<h3>§2 Timing (teams in class)</h3>
-<div class="tbl"><table>
-<tr><th>Min</th><th>Step</th></tr>
-<tr><td>0–5</td><td>Read the brief and the demand chart. Ask: "Which months are you losing money in, and which are you losing customers in?"</td></tr>
-<tr><td>5–30</td><td>Four decisions, about six minutes each including team argument.</td></tr>
-<tr><td>30–40</td><td>Results, interactions and the "Why" section; teams note one thing that surprised them.</td></tr>
-<tr><td>40–60</td><td>Debrief (§3). Put three teams' month charts side by side.</td></tr>
-</table></div>
-<h3>§3 Debrief questions</h3>
-<ol>
-  <li><strong>Perishability (LO1):</strong> Point at one empty bar in July and one marigold bar in December. Which loss is bigger, and can either be recovered later?</li>
-  <li><strong>Shape or flex? (LO2):</strong> Sort the twelve options into "changes demand" and "changes capacity". Which team relied mostly on one side, and what did it cost them?</li>
-  <li><strong>Fences (LO3):</strong> Why did seasonal pricing work better than a lower single price, even though average price was similar? What would happen without the 21-day, non-refundable conditions?</li>
-  <li><strong>Overbooking (LO4):</strong> Compare a team that overbooked with OTA pricing and one that overbooked with seasonal pricing. Same decision, opposite result — why?</li>
-  <li><strong>Interactions (LO5):</strong> Which interaction penalty fired most often in the room? Was it predictable before the result?</li>
-  <li><strong>People:</strong> If the staff are part of the product, what exactly is lost when they are outsourced?</li>
-</ol>
-<h3>§4 Using the result for marks</h3>
-<p>Use the rubric below, not the verdict. The "What if?" panel makes the top path discoverable after commit; that is deliberate. Marks should go to the explanation of why it works.</p>
 
 <h2 id="brief">Student brief</h2>
 <button class="print noprint" onclick="window.print()">Print this page</button>
