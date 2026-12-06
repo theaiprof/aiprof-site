@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
 
 <!-- INTRO -->
 <section class="card" id="screen-intro">
-  <h2>Play it yourself before you run it in class</h2>
+  <h1>Play it yourself before you run it in class</h1>
   <p>You take the investor seat. Three rounds, three fictional companies, a simulated class of 17 other investors generated fresh each time you play. The scoring is the exact rule set from the <a href="./#guide">facilitator guide §5</a> — nothing here is simplified for practice.</p>
   <p class="note">This is a solo demo with made-up companies and a simulated class, so you can feel the mechanic before bringing it to a real room. A live class uses the <a href="play.html">facilitator console</a> with your own students and your own verdicts. Nothing on this page is saved or sent anywhere — refresh and it starts over.</p>
   <button class="primary" id="btn-start">Start round 1</button>
@@ -88,7 +88,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
       <label class="choice"><input type="radio" name="pre-stake" value="Divest">Divest</label>
     </div>
     <div class="sliderow">
-      <input type="range" id="pre-value" min="1" max="15" value="8">
+      <input type="range" id="pre-value" min="1" max="15" value="8" aria-label="Stake before the pitch, ₹ crore">
       <b id="pre-value-out">₹8 Cr</b>
     </div>
   </fieldset>
@@ -116,13 +116,13 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
       <label class="choice"><input type="radio" name="post-stake" value="Divest">Divest</label>
     </div>
     <div class="sliderow">
-      <input type="range" id="post-value" min="1" max="15" value="8">
+      <input type="range" id="post-value" min="1" max="15" value="8" aria-label="Stake after the pitch, ₹ crore">
       <b id="post-value-out">₹8 Cr</b>
     </div>
   </fieldset>
   <fieldset style="margin-top:10px">
     <legend>Strategic driver behind this decision</legend>
-    <select id="post-driver">
+    <select id="post-driver" aria-label="Strategic driver behind this decision">
       <option>Market growth and demand</option>
       <option>Cost structure and margins</option>
       <option>Competitive position / moat</option>
