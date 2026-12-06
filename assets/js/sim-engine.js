@@ -110,7 +110,7 @@
         + '<div class="card noprint"><h2>What if?</h2><p class="note">Change one or more decisions and compare with the result you committed. Your committed result does not change.</p><div class="whatif">'
         + ls.map(function(l){ return '<div><label for="wi-' + l.id + '">' + esc(l.title) + '</label><select id="wi-' + l.id + '">' + l.opts.map(function(o){ return '<option value="' + o.k + '"' + (st.c[l.id] === o.k ? ' selected' : '') + '>' + esc(o.t) + '</option>'; }).join('') + '</select></div>'; }).join('')
         + '</div><div id="wi-out" style="margin-top:12px"></div></div>'
-        + '<div class="card"><h2>Reflection</h2><p class="note">Write 150–250 words before you print: which single decision did the most work in your result, and what would you change first? Use at least two concepts from the “Why” section and one number from your result. Your text stays on this device.</p><textarea id="refl" placeholder="Type here…"></textarea>'
+        + '<div class="card"><h2>Reflection</h2><p class="note">Write 150–250 words before you print: which single decision did the most work in your result, and what would you change first? Use at least two concepts from the “Why” section and one number from your result. Your text stays on this device.</p><textarea id="refl" aria-label="Your reflection" placeholder="Type here…"></textarea>'
         + '<div class="row noprint"><button class="primary" onclick="window.print()">Print or save as PDF</button><button id="btn-restart">Start again</button></div></div>';
       show('s-result'); ensureBit();
       var top = r.verdict.rank === 1, good = r.verdict.rank <= 2;
