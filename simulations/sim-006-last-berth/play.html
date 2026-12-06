@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Berth — SIM-006 — Play</title>
+<meta name="description" content="You are the Pricing Directorate, Railway Board, 1 September 2016. Write the rule that prices a berth for 140 trains, then defend it to the auditor. A free services-marketing simulation on perishability and yield management. No login.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<style>
+:root{--paper:#0E1A12;--paper2:#F4EFE3;--ink:#1A1F16;--board:#0E1A12;--amber:#F2A93B;--green:#2F7A4D;--card:#FFFFFF;--muted:#5A6250;--rule:#D9D2BC;--bad:#B23A3A;--good:#2F7A4D;--soft:#EFE9D6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper2);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2;margin:0 0 .4rem}
+h1{font-size:1.4rem}h2{font-size:1.25rem}h3{font-size:1.02rem;margin-top:.8rem}
+header,main,footer{max-width:800px;margin:0 auto;padding:0 16px}
+header{padding:14px 16px 10px;background:var(--board);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header .wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--amber);text-decoration:none}
+.board{background:var(--board);color:var(--amber);font-family:"Courier New",monospace;letter-spacing:.04em;font-size:.85rem;padding:8px 16px;display:flex;justify-content:space-between;max-width:800px;margin:0 auto;border-top:1px solid #1e2e23}
+main{padding-top:18px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px;margin:14px 0}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;border:1px solid var(--green);color:var(--green);border-radius:4px;padding:2px 8px;letter-spacing:.03em}
+.progress{display:flex;gap:4px;margin:12px 0 0}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.progress span.done{background:var(--green)}
+.progress span.now{background:var(--amber)}
+button{min-height:46px;padding:0 18px;border-radius:4px;border:1px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+button.primary{background:var(--amber);border-color:var(--amber);color:#1A1F16}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.note{font-size:.87rem;color:var(--muted)}
+.hidden{display:none !important}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--muted);border-radius:6px;padding:12px;cursor:pointer}
+.opt input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--green)}
+.opt:hover{border-color:var(--green)}
+.opt.sel{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green);background:#F1F8F3}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.kpi div{border:1px solid var(--rule);border-radius:6px;padding:10px;background:#fff}
+.kpi div>span{font-size:.78rem;color:var(--muted)}
+.kpi b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums;font-family:"Iowan Old Style","Charter","Georgia",serif}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.berth33{border-left:5px solid var(--amber);background:#FFF8EA;border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0;font-size:.93rem}
+.coach{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:10px 0}
+.coach i{display:block;aspect-ratio:1;border-radius:2px;background:var(--rule)}
+.coach i.sold{background:var(--green)}
+.coach i.grey{background:#ccc}
+.slider-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.slider-row input[type=range]{flex:1;accent-color:var(--green)}
+label.field{display:block;font-size:.85rem;color:var(--muted);margin-top:10px}
+input[type=number],select{min-height:42px;padding:0 10px;font:inherit;border:1px solid var(--muted);border-radius:4px;width:100%;max-width:220px}
+.exhibit{border-left:4px solid var(--bad);background:#FBF2F2;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0}
+.exhibit.good{border-left-color:var(--green);background:#F1F8F3}
+textarea{width:100%;min-height:70px;padding:10px;font:inherit;border:1px solid var(--muted);border-radius:4px;resize:vertical}
+code.code{display:block;background:#1A1F16;color:#d8f0da;padding:10px 12px;border-radius:6px;font-size:.82rem;overflow-wrap:anywhere;margin-top:10px}
+footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:12px;padding-bottom:26px;font-size:.84rem;color:var(--muted)}
+.chip{display:inline-block;font-size:.8rem;border-radius:999px;padding:2px 10px;border:1px solid var(--rule);background:#fff;margin:2px 4px 2px 0}
+@media print{button,.noprint{display:none !important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="wm" href="index.html">LAST BERTH</a>
+  <span style="font-size:.8rem;color:#cfd8c9">Railway Board Pricing Directorate · 1 Sep 2016</span>
+</header>
+<div class="board" id="boardStrip">BERTH 33 · COACH B4 · MUMBAI RAJDHANI 3A &nbsp;—&nbsp; STATUS: <span id="b33status">AWAITING BOOKING</span></div>
+<main id="app"></main>
+<footer>
+  Modelled passenger behaviour, declared on screen where it appears. Sources and the facilitator guide are on the
+  <a href="guide.html">guide page</a>. No answers appear until you commit each round's decision.
+</footer>
+
+<script src="engine.js"></script>
+<script>
+const E = window.LastBerthEngine;
+const SEED = "S42";
+const app = document.getElementById("app");
+const b33status = document.getElementById("b33status");
+
+// ---- shared state across the run ----
+const state = {
+  busyPassengers: E.buildPassengerStream(E.ROUTES.busy, SEED),
+  leanPassengers: E.buildPassengerStream(E.ROUTES.lean, SEED),
+  berth33Id: null,
+  r1Prediction: null,
+  r1FixedResult: null, r1FlexiResult: null,
+  r2Multiplier: 1.0, r2Result: null,
+  r3Prediction: null, r3Card: {}, r3BusyResult: null, r3LeanResult: null,
+  r5Diagnosis: null, r5Stance: null, r5ConcedeSetting: null, r5GhostShown: false,
+  closingAnswer: "",
+};
+state.berth33Id = E.pickBerth33(E.ROUTES.busy, state.busyPassengers);
+
+function money(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function pct(n){ return (n>=0?"+":"") + n.toFixed(1) + "%"; }
+
+function berth33Card(result, label){
+  const booked = result.booked.find(p=>p.id===state.berth33Id);
+  const walked = result.walked.find(p=>p.id===state.berth33Id);
+  let line;
+  if (booked) line = `Booked at ${money(booked.farePaid)} (${booked.seg.replace('_',' ')} traveller, ${booked.dayOut} days out).`;
+  else if (walked) line = `Walked away — ${walked.reason} (${walked.mechanism}).`;
+  else line = "Not in this route's stream.";
+  return `<div class="berth33"><b>Berth 33, ${label}:</b> ${line}</div>`;
+}
+
+function progressBar(step, total){
+  let s = '<div class="progress">';
+  for (let i=1;i<=total;i++) s += `<span class="${i<step?'done':i===step?'now':''}"></span>`;
+  return s + '</div>';
+}
+
+function coachGrid(result){
+  let html = '<div class="coach">';
+  for (let i=0;i<result.total;i++) html += `<i class="${i<result.sold?'sold':'grey'}"></i>`;
+  return html + '</div><div class="note">Green = sold · grey = empty at departure.</div>';
+}
+
+// ---------------- R0 ----------------
+function screenR0(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R0 · THE BERTH</span>
+    <h1>Coach B4, Berth 33.</h1>
+    <p>Mumbai Rajdhani, 3AC. It leaves in 120 days. If nobody is in that berth when the train pulls out,
+    it is gone forever — nobody ever pays for today's empty seat tomorrow. That is perishability, and it is
+    the whole problem you're about to be handed.</p>
+    <p class="note">You are the Railway Board's Pricing Directorate. In eight days — 9 September 2016 — you
+    will set one fare rule for the whole network. This is that story.</p>
+    <div class="row"><button class="primary" onclick="screenR1Brief()">Begin</button></div>
+  </div>`;
+}
+
+// ---------------- R1 ----------------
+function screenR1Brief(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R1 · SEPTEMBER 2016</span>
+    ${progressBar(1,6)}
+    <h2>The rule you're about to run</h2>
+    <p>Fare rises 10% every time another 10% of a coach's berths sell. Capped at 1.4× base fare on 3AC.
+    Base fare on this route: <b>${money(E.ROUTES.busy.baseFare)}</b>. Cap: <b>${money(E.ROUTES.busy.baseFare*E.ROUTES.busy.cap3A)}</b>.</p>
+    <p class="note">Passengers can also fly, or take a slower mail/express train — both modelled from real
+    fare and journey-time differences, not invented.</p>
+    <h3>Predict, before you watch</h3>
+    <p>Compared with a flat, never-changing fare, what will this rule do to <b>revenue</b> and to
+    <b>passengers carried</b>, on this one coach?</p>
+    <div class="opts" id="predictOpts"></div>
+    <div class="row"><button class="primary" id="predictGo" disabled onclick="runR1()">Lock prediction, run it</button></div>
+  </div>`;
+  const opts = [
+    ["both_up","Both revenue and passengers rise"],
+    ["rev_up_pax_down","Revenue rises, passengers fall"],
+    ["rev_down_pax_up","Revenue falls, passengers rise"],
+    ["both_down","Both fall"],
+  ];
+  const box = document.getElementById("predictOpts");
+  opts.forEach(([val,label])=>{
+    const d = document.createElement("div"); d.className="opt";
+    d.innerHTML = `<input type="radio" name="predict" value="${val}"><div>${label}</div>`;
+    d.onclick = ()=>{ document.querySelectorAll('#predictOpts .opt').forEach(o=>o.classList.remove('sel'));
+      d.classList.add('sel'); d.querySelector('input').checked=true; state.r1Prediction=val;
+      document.getElementById('predictGo').disabled=false; };
+    box.appendChild(d);
+  });
+}
+
+function runR1(){
+  state.r1FixedResult = E.runRule(E.ROUTES.busy, state.busyPassengers, E.fixedFareRule(E.ROUTES.busy));
+  state.r1FlexiResult = E.runRule(E.ROUTES.busy, state.busyPassengers, E.flexi2016Rule(E.ROUTES.busy));
+  b33status.textContent = state.r1FlexiResult.booked.find(p=>p.id===state.berth33Id) ? "BOOKED" : "WATCH";
+  screenR1Reveal();
+}
+
+function screenR1Reveal(){
+  const f = state.r1FixedResult, x = state.r1FlexiResult;
+  const revD = ((x.revenue-f.revenue)/f.revenue*100);
+  const paxD = ((x.sold-f.sold)/f.sold*100);
+  const actual = (revD>0 && paxD<0) ? "rev_up_pax_down" : (revD>0&&paxD>0)?"both_up":(revD<0&&paxD<0)?"both_down":"rev_down_pax_up";
+  const correct = state.r1Prediction === actual;
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R1 · RESULT</span>
+    ${progressBar(1,6)}
+    <h2>Your prediction was ${correct?'<span class="pos">right</span>':'<span class="neg">off</span>'}.</h2>
+    <p>Fixed fare: ${money(f.revenue)} from ${f.sold}/${f.total} berths. 2016 rule: ${money(x.revenue)} from ${x.sold}/${x.total} berths.</p>
+    <div class="kpi">
+      <div><span>Revenue, this coach</span><b class="${revD>=0?'pos':'neg'}">${pct(revD)}</b></div>
+      <div><span>Passengers, this coach</span><b class="${paxD>=0?'pos':'neg'}">${pct(paxD)}</b></div>
+    </div>
+    ${coachGrid(x)}
+    ${berth33Card(x,"2016 rule")}
+    <p class="note">The real network-wide figure, from the CAG's 2018 audit comparing the year before and
+    after: revenue <b>+16.28%</b>, passengers <b>−2.65%</b>. This single flagship coach moved the same
+    direction — and further, because it's the busiest route on the network, not the average one.</p>
+    <div class="row"><button class="primary" onclick="screenR2Brief()">Continue to R2 — your dial</button></div>
+  </div>`;
+}
+
+// ---------------- R2 ----------------
+function screenR2Brief(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R2 · YOUR DIAL</span>
+    ${progressBar(2,6)}
+    <h2>Set a single multiplier for the whole window</h2>
+    <p>Same passengers as R1 (same seed — a fair comparison). Move the dial, then run it.</p>
+    <div class="slider-row">
+      <span>0.8×</span>
+      <input type="range" min="0.8" max="1.5" step="0.05" value="1.0" id="dial">
+      <span>1.5×</span>
+    </div>
+    <p class="note">Your multiplier: <b id="dialVal">1.00×</b> (${money(E.ROUTES.busy.baseFare)} base)</p>
+    <div class="row"><button class="primary" onclick="runR2()">Run it</button></div>
+  </div>`;
+  const dial = document.getElementById("dial");
+  dial.oninput = ()=>{ state.r2Multiplier = parseFloat(dial.value); document.getElementById("dialVal").textContent = state.r2Multiplier.toFixed(2)+"×"; };
+}
+function runR2(){
+  state.r2Result = E.runRule(E.ROUTES.busy, state.busyPassengers, E.liveDialRule(state.r2Multiplier));
+  const f = state.r1FixedResult, x = state.r1FlexiResult, y = state.r2Result;
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R2 · RESULT</span>
+    ${progressBar(2,6)}
+    <h2>Three coaches, same passengers</h2>
+    <div class="kpi">
+      <div><span>Fixed fare</span><b>${money(f.revenue)}</b><span class="note">${f.sold}/${f.total} sold</span></div>
+      <div><span>2016 rule</span><b>${money(x.revenue)}</b><span class="note">${x.sold}/${x.total} sold</span></div>
+      <div><span>Your dial (${state.r2Multiplier.toFixed(2)}×)</span><b>${money(y.revenue)}</b><span class="note">${y.sold}/${y.total} sold</span></div>
+    </div>
+    ${berth33Card(y,"your dial")}
+    <div class="row"><button class="primary" onclick="screenR3Brief()">Continue to R3 — the twist</button></div>
+  </div>`;
+}
+
+// ---------------- R3 ----------------
+function screenR3Brief(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R3 · ONE RULE, 140 TRAINS</span>
+    ${progressBar(3,6)}
+    <h2>You can't sit at a dial for 140 trains a day. Write one rule.</h2>
+    <p>It will run on two trains at once: the Mumbai Rajdhani you've been pricing (busy, often sold out),
+    and the February Kalka–New Delhi Shatabdi CC (lean — well under half full most days).</p>
+    <p class="note"><b>Internal audit guideline under debate:</b> protect ≥50% of berths at base fare before
+    any tier rise begins. Optional — you may override it for revenue. It is not an answer key; it's one
+    contested input among several.</p>
+    <h3>Before you run it — predict</h3>
+    <p>Which route suffers more under a single rigid rule?</p>
+    <div class="opts" id="r3predict">
+      <div class="opt" data-v="busy"><input type="radio" name="r3p" value="busy"><div><b>Busy route</b> — passengers defect to airlines as fare climbs</div></div>
+      <div class="opt" data-v="lean"><input type="radio" name="r3p" value="lean"><div><b>Lean route</b> — berths empty out because demand was never there to begin with</div></div>
+    </div>
+    <h3>Your rule card</h3>
+    <label class="field">Share of berths sold at normal (base) fare before any rise: <span id="nsOut">40%</span></label>
+    <input type="range" min="0" max="80" step="5" value="40" id="normalShare">
+    <label class="field">Fare step per tier</label>
+    <select id="step"><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option></select>
+    <label class="field">Cap (× base fare)</label>
+    <select id="cap"><option value="1.2">1.2×</option><option value="1.4" selected>1.4×</option><option value="1.5">1.5×</option></select>
+    <label class="field">Late discount: if occupancy below X% at Y days out, cut fare by Z%</label>
+    <div class="row">
+      <select id="ldOcc"><option value="0">off</option><option value="50">50%</option><option value="65" selected>65%</option><option value="80">80%</option></select>
+      <select id="ldDays"><option value="2">2 days out</option><option value="4" selected>4 days out</option><option value="7">7 days out</option></select>
+      <select id="ldSize"><option value="0.10">10%</option><option value="0.20" selected>20%</option><option value="0.30">30%</option></select>
+    </div>
+    <label class="field"><input type="checkbox" id="routeSwitch" style="width:auto;margin-right:6px;accent-color:var(--green)">Switch the rule off entirely on routes under a chosen yearly occupancy (the "route switch")</label>
+    <div class="row"><button class="primary" id="r3go" disabled onclick="runR3()">Lock prediction + rule, run it</button></div>
+  </div>`;
+  document.getElementById("normalShare").oninput = e => document.getElementById("nsOut").textContent = e.target.value+"%";
+  document.querySelectorAll("#r3predict .opt").forEach(o=>{
+    o.onclick = ()=>{ document.querySelectorAll('#r3predict .opt').forEach(x=>x.classList.remove('sel'));
+      o.classList.add('sel'); o.querySelector('input').checked=true; state.r3Prediction=o.dataset.v;
+      document.getElementById('r3go').disabled=false; };
+  });
+}
+function runR3(){
+  const ns = parseInt(document.getElementById("normalShare").value)/100;
+  const step = parseFloat(document.getElementById("step").value);
+  const cap = parseFloat(document.getElementById("cap").value);
+  const ldOcc = parseInt(document.getElementById("ldOcc").value);
+  const ldDays = parseInt(document.getElementById("ldDays").value);
+  const ldSize = parseFloat(document.getElementById("ldSize").value);
+  const routeOccOff = document.getElementById("routeSwitch").checked;
+  const card = { normalShare: ns, step, cap, routeOccOff };
+  if (ldOcc>0) card.lateDiscountTrigger = { occBelow: ldOcc, daysOut: ldDays }, card.lateDiscountSize = ldSize;
+  state.r3Card = card;
+  state.r3BusyResult = E.runRule(E.ROUTES.busy, state.busyPassengers, E.ruleCardRule(card, E.ROUTES.busy, false));
+  state.r3LeanResult = E.runRule(E.ROUTES.lean, state.leanPassengers, E.ruleCardRule(card, E.ROUTES.lean, true));
+  screenR3Result();
+}
+function screenR3Result(){
+  const b = state.r3BusyResult, l = state.r3LeanResult;
+  const busyVacPct = (b.vacancy/b.total*100).toFixed(0), leanVacPct=(l.vacancy/l.total*100).toFixed(0);
+  const actualWorse = (l.vacancy/l.total) > (b.vacancy/b.total) + 0.05 ? "lean" : (b.vacancy/b.total) > (l.vacancy/l.total)+0.05 ? "busy" : "close";
+  const predictedRight = state.r3Prediction === actualWorse;
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R3 · RESULT</span>
+    ${progressBar(3,6)}
+    <h2>Your prediction: ${predictedRight ? '<span class="pos">confirmed</span>' : actualWorse==='close' ? 'too close to call cleanly' : '<span class="neg">contradicted</span>'}</h2>
+    <div class="kpi">
+      <div><span>Busy route revenue</span><b>${money(b.revenue)}</b></div>
+      <div><span>Busy vacancy</span><b>${busyVacPct}%</b></div>
+      <div><span>Lean route revenue</span><b>${money(l.revenue)}</b></div>
+      <div><span>Lean vacancy</span><b class="${l.vacancy/l.total>0.6?'neg':''}">${leanVacPct}%</b></div>
+    </div>
+    ${berth33Card(b,"busy route, your rule")}
+    <p class="note">A rule tuned only for the busy route, with no route switch, tends to hollow out the
+    lean one — the same thing the Railway Board found in practice and acted on in 2018–19.</p>
+    <div class="row"><button class="primary" onclick="screenR5Bridge()">Continue to R5 — the cross-examination</button></div>
+  </div>`;
+}
+
+// ---------------- R5 ----------------
+function screenR5Bridge(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R5 · BEFORE THE AUDITOR</span>
+    ${progressBar(5,6)}
+    <h2>Two ideas, in one sentence each</h2>
+    <p><b>Producer vs. consumer surplus:</b> every rupee a passenger would have paid above the fare they
+    actually paid is value that stayed with them, not the railway — pricing decisions move that value
+    between the two sides, they don't create or destroy it outright.</p>
+    <p><b>Kimes (1994):</b> how fair a dynamic price feels to the customer limits how far a service business
+    can actually push it, whatever the revenue math says.</p>
+    <div class="row"><button class="primary" onclick="screenR5Exhibit()">Face the Auditor</button></div>
+  </div>`;
+}
+function screenR5Exhibit(){
+  const b = state.r3BusyResult;
+  const accepted = E.acceptableMechanisms(b);
+  const mechanisms = [
+    "affordability constraint — fare exceeded what this segment could pay",
+    "cross-price substitution — the airline undercut the train on effective cost",
+    "cross-price substitution — a slower but cheaper alternative won on effective cost",
+    "capacity constraint — berths ran out before this passenger arrived",
+    E.NO_WALKAWAY_MECHANISM,
+  ];
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">R5 · EXHIBIT — BUSY ROUTE</span>
+    ${progressBar(5,6)}
+    <h2>"You sold ${(state.r3Card.normalShare*100).toFixed(0)}% of berths at normal fare. My recommendation was at least 50%."</h2>
+    <p class="note">— Comptroller and Auditor General, Report No. 5 of 2018, §2.1.7</p>
+    <h3>Step 1 — Diagnose</h3>
+    <p>${b.walked.length} of ${b.booked.length+b.walked.length} passengers on this route walked away under your rule.
+    Which mechanism actually explains most of that?</p>
+    <div class="opts" id="diagOpts"></div>
+    <div id="diagResult"></div>
+    <div id="step2" class="hidden"></div>
+  </div>`;
+  const box = document.getElementById("diagOpts");
+  mechanisms.forEach(m=>{
+    const d = document.createElement("div"); d.className="opt";
+    d.innerHTML = `<input type="radio" name="diag"><div>${m}</div>`;
+    d.onclick = ()=>{
+      document.querySelectorAll('#diagOpts .opt').forEach(o=>o.classList.remove('sel'));
+      d.classList.add('sel'); d.querySelector('input').checked=true;
+      const ok = accepted.includes(m);
+      state.r5Diagnosis = { chosen: m, correct: ok };
+      document.getElementById('diagResult').innerHTML = ok
+        ? `<p class="pos">That matches your own data.</p>`
+        : `<p class="neg">That's not what your own R3 data shows. Look at the breakdown again and try another.</p>`;
+      if (ok) showStep2();
+    };
+    box.appendChild(d);
+  });
+}
+function showStep2(){
+  const box = document.getElementById("step2");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+  <h3>Step 2 — Defend, or concede with a counterfactual</h3>
+  <div class="opts">
+    <div class="opt" id="defendOpt"><input type="radio" name="stance"><div><b>Defend</b> — your reasoning stands</div></div>
+    <div class="opt" id="concedeOpt"><input type="radio" name="stance"><div><b>Concede</b> — pick one setting you'd change</div></div>
+  </div>
+  <div id="stanceBody"></div>`;
+  document.getElementById("defendOpt").onclick = ()=>{
+    selectStance("defendOpt"); state.r5Stance="defend";
+    document.getElementById("stanceBody").innerHTML = `<div class="exhibit good">Defence accepted on the record — argued, not scored. The debrief is where this gets contested.</div>` + ghostOverlayBlock() + closingBlock();
+  };
+  document.getElementById("concedeOpt").onclick = ()=>{
+    selectStance("concedeOpt"); state.r5Stance="concede";
+    document.getElementById("stanceBody").innerHTML = `
+    <div id="concedeControls">
+      <label class="field">Which setting would you change?</label>
+      <select id="concedeSetting">
+        <option value="normalShare">Normal-fare share</option>
+        <option value="step">Fare step</option>
+        <option value="cap">Cap</option>
+        <option value="lateDiscount">Late discount</option>
+        <option value="routeSwitch">Route switch</option>
+      </select>
+      <div class="row"><button class="primary" onclick="runConcedeCheck()">Test it against your own data</button></div>
+      <div id="concedeResult"></div>
+    </div>
+    <div id="concedeResolved"></div>`;
+  };
+}
+function selectStance(id){ document.querySelectorAll('[name=stance]').forEach(i=>i.closest('.opt').classList.remove('sel'));
+  document.getElementById(id).classList.add('sel'); document.getElementById(id).querySelector('input').checked=true; }
+function runConcedeCheck(){
+  const setting = document.getElementById("concedeSetting").value;
+  const base = { ...state.r3Card };
+  const swapped = { ...base };
+  if (setting==="normalShare") swapped.normalShare = E.AUDITOR_RECOMMENDED_CARD.normalShare;
+  if (setting==="step") swapped.step = E.AUDITOR_RECOMMENDED_CARD.step;
+  if (setting==="cap") swapped.cap = E.AUDITOR_RECOMMENDED_CARD.cap;
+  if (setting==="lateDiscount") { swapped.lateDiscountTrigger = { occBelow: 65, daysOut: 4 }; swapped.lateDiscountSize = 0.20; }
+  if (setting==="routeSwitch") swapped.routeOccOff = true;
+  const before = state.r3BusyResult;
+  const after = E.counterfactualRun(E.ROUTES.busy, state.busyPassengers, swapped, false);
+  const cmp = E.compareRuns(after, before);
+  const helped = cmp.revenueDeltaPct > 0.5 || cmp.soldDelta > 0;
+  state.r5ConcedeSetting = { setting, helped };
+  if (helped) {
+    document.getElementById("concedeControls").remove();
+    document.getElementById("concedeResolved").innerHTML =
+      `<div class="exhibit good">Changing <b>${setting}</b> to the Board's value: revenue ${pct(cmp.revenueDeltaPct)}, passengers ${cmp.soldDelta>=0?'+':''}${cmp.soldDelta}. That change holds up — concession accepted.</div>${ghostOverlayBlock()}${closingBlock()}`;
+  } else {
+    document.getElementById("concedeResult").innerHTML =
+      `<div class="exhibit">Changing <b>${setting}</b> to the Board's value: revenue ${pct(cmp.revenueDeltaPct)}, passengers ${cmp.soldDelta>=0?'+':''}${cmp.soldDelta}. That didn't actually fix it — look again at which setting was really driving the result, or try another.</div>
+       <div class="row"><button onclick="giveUpConcede('${setting}')">Record as unresolved and continue anyway</button></div>`;
+  }
+}
+// Escape hatch: a sincere attempt that genuinely doesn't pan out (plausible — several settings interact)
+// must not trap the student. It's logged as unresolved, not silently passed as correct. Replaces the
+// picker entirely (not appended) so exactly one Ghost Overlay / Closing block ever exists on screen.
+function giveUpConcede(setting){
+  state.r5ConcedeSetting = { setting, helped: false, unresolved: true };
+  document.getElementById("concedeControls").remove();
+  document.getElementById("concedeResolved").innerHTML =
+    `<div class="exhibit">Concession recorded as unresolved (tried: ${setting}).</div>${ghostOverlayBlock()}${closingBlock()}`;
+}
+function ghostOverlayBlock(){
+  const before = state.r3BusyResult;
+  const ghost = E.counterfactualRun(E.ROUTES.busy, state.busyPassengers, E.AUDITOR_RECOMMENDED_CARD, false);
+  const cmp = E.compareRuns(ghost, before);
+  return `<h3>CAG Ghost Overlay</h3>
+  <p>The Auditor's own recommended rule, run on your exact same passengers:</p>
+  <div class="kpi">
+    <div><span>Your rule</span><b>${money(before.revenue)}</b><span class="note">${before.sold} sold</span></div>
+    <div><span>Auditor's rule</span><b>${money(ghost.revenue)}</b><span class="note">${ghost.sold} sold</span></div>
+  </div>
+  <p class="note">Difference: revenue ${pct(cmp.revenueDeltaPct)}, passengers ${cmp.soldDelta>=0?'+':''}${cmp.soldDelta} — a real number from the same passengers, not an opinion.</p>`;
+}
+function closingBlock(){
+  return `<h3>Closing — unscored</h3>
+  <p>Revenue rose. Passengers fell. Which number should this railway be judged on?</p>
+  <textarea id="closingText" placeholder="In your own words..."></textarea>
+  <div class="row"><button class="primary" onclick="finish()">Finish and generate my coherence code</button></div>`;
+}
+
+// ---------------- Done ----------------
+function finish(){
+  state.closingAnswer = (document.getElementById("closingText")||{}).value || "";
+  const b = state.r3BusyResult;
+  const stanceStr = state.r5Stance === "concede"
+    ? `Conceded (${state.r5ConcedeSetting.setting}${state.r5ConcedeSetting.helped?", engine-confirmed improvement":state.r5ConcedeSetting.unresolved?", unresolved":", did not actually help"})`
+    : "Defended";
+  const summary = `R3: ${(state.r3Card.normalShare*100).toFixed(0)}% normal-fare, cap ${state.r3Card.cap}x | R5: ${stanceStr}, mechanism ${state.r5Diagnosis.correct?"correct":"incorrect"}`;
+  const code = E.buildCoherenceCode(summary, SEED);
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">DONE</span>
+    ${progressBar(6,6)}
+    <h2>Your run, for the record</h2>
+    <p>Your closing view: <i>${state.closingAnswer ? state.closingAnswer.replace(/</g,"&lt;") : "(left blank)"}</i></p>
+    <p class="note">Give this code to your instructor — it's tamper-evident; editing even one character breaks it.</p>
+    <code class="code">${code}</code>
+    <div class="row"><button onclick="window.print()">Print / save as PDF</button></div>
+  </div>`;
+}
+
+screenR0();
+</script>
+</body>
+</html>
