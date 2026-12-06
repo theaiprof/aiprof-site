@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Illustrated avatar of the founder: a smiling teacher in round glasses holding a glass of chai, with Prof Bit on the shoulder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Illustrated avatar of the founder: a smiling teacher in round glasses with Prof Bit on the shoulder">
   <style>
     .fa-eyes{transform-origin:120px 114px;animation:faBlink 5s infinite}
     @keyframes faBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
     .fa-head{transform-origin:120px 160px;animation:faNod 7s ease-in-out infinite}
     @keyframes faNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg)}60%{transform:rotate(1.5deg)}}
-    .fa-steam{animation:faSteam 2.4s ease-in-out infinite}.fa-steam+.fa-steam{animation-delay:1.2s}
-    @keyframes faSteam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
     .fa-bulb{animation:faBulb 3.2s ease-in-out infinite}
     @keyframes faBulb{0%,60%,100%{fill:#E39B2D}75%{fill:#FFD27A}}
     .fa-bit{transform-origin:62px 186px;animation:faBit 4s ease-in-out infinite}
@@ -30,12 +28,6 @@
       <path d="M120 116Q117 126 121 128" stroke="#A8704A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
       <path d="M108 136Q120 146 132 136" stroke="#17202A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
       <ellipse cx="96" cy="130" rx="6" ry="3.5" fill="#E8876B" opacity=".45"/><ellipse cx="144" cy="130" rx="6" ry="3.5" fill="#E8876B" opacity=".45"/>
-    </g>
-    <path d="M168 240Q170 214 160 200" stroke="#1E5A47" stroke-width="20" stroke-linecap="round" fill="none"/>
-    <circle cx="160" cy="196" r="11" fill="#D19A6B"/>
-    <g transform="translate(148 168)">
-      <path d="M0 0H26L23 30H3Z" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1.5"/><path d="M1.2 8H24.8L23 30H3Z" fill="#BA7517"/>
-      <path class="fa-steam" d="M8 -4q-4-6 0-11t0-11" stroke="#B4B2A9" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="fa-steam" d="M17 -4q4-6 0-11t0-11" stroke="#B4B2A9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     </g>
     <g class="fa-bit">
       <path d="M62 160V151" stroke="#17202A" stroke-width="2.4" stroke-linecap="round"/><circle class="fa-bulb" cx="62" cy="149" r="4" fill="#E39B2D"/>
