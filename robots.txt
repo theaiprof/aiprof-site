@@ -1,0 +1,6 @@
+# aiprof.org.in: free educational content. Search engines and AI assistants are welcome to index and cite it.
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://aiprof.org.in/sitemap.xml

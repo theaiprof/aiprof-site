@@ -56,9 +56,10 @@ nav.primary a[aria-current]{color:var(--ledger);font-weight:700;border-bottom:2p
 .slide .mascot-pane{padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .slide .mascot-pane img{width:100%;max-width:280px;height:auto}
 .slide .mascot-pane p{margin:0;font-size:.95rem;color:var(--muted);max-width:28em}
-.slider-dots{display:flex;gap:8px;justify-content:center;padding:12px}
-.slider-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--rule);cursor:pointer}
-.slider-dots button[aria-current="true"]{background:var(--ledger)}
+.slider-dots{display:flex;gap:0;justify-content:center;padding:4px}
+.slider-dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.slider-dots button::after{content:"";position:absolute;inset:7.5px;border-radius:50%;background:var(--rule)}
+.slider-dots button[aria-current="true"]::after{background:var(--ledger)}
 @media (prefers-reduced-motion: reduce){.slider-track{transition:none}}
 
 /* explore tabs */

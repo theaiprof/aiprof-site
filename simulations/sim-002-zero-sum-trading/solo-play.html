@@ -44,6 +44,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:28px;font-size:.85rem;color:var(--muted)}
 @media (max-width:480px){.sidebyside{flex-direction:column}}
 </style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Zero-Sum Trading — Practice Solo">
+<meta property="og:description" content="Play SIM-002 Zero-Sum Trading on your own against a simulated class of 17 investors. Free, no login, runs entirely in your browser.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Zero-Sum Trading", "url": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html", "description": "Play SIM-002 Zero-Sum Trading on your own against a simulated class of 17 investors. Free, no login, runs entirely in your browser.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Zero-Sum Trading", "item": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 <body>
 <header>
@@ -55,7 +69,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
 
 <!-- INTRO -->
 <section class="card" id="screen-intro">
-  <h2>Play it yourself before you run it in class</h2>
+  <h1>Play it yourself before you run it in class</h1>
   <p>You take the investor seat. Three rounds, three fictional companies, a simulated class of 17 other investors generated fresh each time you play. The scoring is the exact rule set from the <a href="./#guide">facilitator guide §5</a> — nothing here is simplified for practice.</p>
   <p class="note">This is a solo demo with made-up companies and a simulated class, so you can feel the mechanic before bringing it to a real room. A live class uses the <a href="play.html">facilitator console</a> with your own students and your own verdicts. Nothing on this page is saved or sent anywhere — refresh and it starts over.</p>
   <button class="primary" id="btn-start">Start round 1</button>
@@ -74,7 +88,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
       <label class="choice"><input type="radio" name="pre-stake" value="Divest">Divest</label>
     </div>
     <div class="sliderow">
-      <input type="range" id="pre-value" min="1" max="15" value="8">
+      <input type="range" id="pre-value" min="1" max="15" value="8" aria-label="Stake before the pitch, ₹ crore">
       <b id="pre-value-out">₹8 Cr</b>
     </div>
   </fieldset>
@@ -102,13 +116,13 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
       <label class="choice"><input type="radio" name="post-stake" value="Divest">Divest</label>
     </div>
     <div class="sliderow">
-      <input type="range" id="post-value" min="1" max="15" value="8">
+      <input type="range" id="post-value" min="1" max="15" value="8" aria-label="Stake after the pitch, ₹ crore">
       <b id="post-value-out">₹8 Cr</b>
     </div>
   </fieldset>
   <fieldset style="margin-top:10px">
     <legend>Strategic driver behind this decision</legend>
-    <select id="post-driver">
+    <select id="post-driver" aria-label="Strategic driver behind this decision">
       <option>Market growth and demand</option>
       <option>Cost structure and margins</option>
       <option>Competitive position / moat</option>
