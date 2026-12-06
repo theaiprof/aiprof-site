@@ -12,8 +12,8 @@
     if (window.ProfBit) done(); else load('assets/js/prof-bit.js', done); }
 
   var GLOSS = [
-    {k:['perishability','perishable'], t:"Perishability means a service can't be stored. An empty hotel room tonight or an unsold seat on today's flight is lost for good, so firms shape demand (price, promotions) and flex capacity to match it.", s:['SIM-003']},
-    {k:['yield management','revenue management','dynamic pricing'], t:'Yield (revenue) management prices the same capacity differently depending on when demand arrives and how much customers value it, so busy dates earn more and quiet dates still fill.', s:['SIM-003']},
+    {k:['perishability','perishable'], t:"Perishability means a service can't be stored. An empty hotel room tonight or an unsold seat on today's flight is lost for good, so firms shape demand (price, promotions) and flex capacity to match it.", s:['SIM-003', 'SIM-010']},
+    {k:['yield management','revenue management','dynamic pricing'], t:'Yield (revenue) management prices the same capacity differently depending on when demand arrives and how much customers value it, so busy dates earn more and quiet dates still fill.', s:['SIM-003', 'SIM-010']},
     {k:['rate fence','rate fences','fences'], t:"Rate fences are conditions (non-refundable, minimum stay, advance purchase) that stop high-value customers from trading down to a lower price meant for someone else.", s:['SIM-003']},
     {k:['overbooking','no show','no shows'], t:"Overbooking means accepting more bookings than capacity because some guests won't turn up. Too little leaves rooms empty; too much 'walks' guests to another hotel, which damages loyalty.", s:['SIM-003']},
     {k:['chase','level strategy','chase strategy','staffing'], t:'A level strategy keeps the same staff all year; a chase strategy adds and removes capacity as demand rises and falls. Most services mix a permanent core with seasonal staff.', s:['SIM-003']},
@@ -46,6 +46,7 @@
     {k:['equity theory','procedural justice','pay equity','fairness'], t:'Equity theory: people compare what they get for what they give with others. Procedural justice: people accept outcomes better when the process behind them is transparent and fair.', s:['SIM-009']},
     {k:['conflict','thomas kilmann','conflict styles','conflict management'], t:'The Thomas\u2013Kilmann model describes five ways to handle conflict: competing, collaborating, compromising, avoiding and accommodating. Each suits different situations; avoiding work conflicts usually lets them grow.', s:['SIM-009']},
     {k:['motivation','expectancy','herzberg','rewards','incentives'], t:'Motivation depends on whether effort leads to performance and performance to a valued reward (expectancy theory). Reward design has side-effects: individual prizes can undermine teamwork.', s:['SIM-009']},
+    {k:['flexi fare','flexi-fare','surge pricing'], t:'Indian Railways\u2019 flexi fare (2016) raised the base fare 10% for every 10% of berths sold on Rajdhani, Shatabdi and Duronto trains. The CAG found earnings up \u20b9552 crore but passengers down 2.65%, and the scheme was later withdrawn from 15 low-occupancy trains.', s:['SIM-010']},
     {k:['zero sum','zero-sum'], t:"In a zero-sum game one side's gain is exactly the other side's loss; the total stays the same. Short-term trading against each other works this way.", s:['SIM-002']},
     {k:['parimutuel'], t:'Parimutuel scoring pools all stakes and pays the winning side from the losing side, in proportion to what each staked.', s:['SIM-002']},
     {k:['position sizing','conviction'], t:'Position sizing is deciding how much to stake, not just which way. A good thesis with an oversized bet can still ruin you.', s:['SIM-002']}

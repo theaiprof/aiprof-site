@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Berth: free services marketing simulation (UG &amp; PG) — The AI Prof</title>
+<meta name="description" content="A free services-marketing simulation: as the Railway Board's Pricing Directorate in 2016, write the single rule that prices a berth across 140 trains — then defend it to the real CAG auditor. Perishability, yield management, dynamic pricing. No login.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<style>
+:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2}
+h1{font-size:1.75rem;margin:.25rem 0 .5rem}h2{font-size:1.35rem;margin:2rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--rule)}h3{font-size:1.05rem;margin:1.25rem 0 .25rem}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:16px}
+.wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--ledger);text-decoration:none}
+.meta{color:var(--muted);font-size:.9rem}
+.tags span{display:inline-block;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-size:.8rem;background:var(--card)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:var(--marigold);color:var(--ink);font-weight:700;text-decoration:none;margin:12px 0}
+nav.toc{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 16px;margin:16px 0}
+nav.toc a{color:var(--ledger)}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 16px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+th,td{border:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+a{color:var(--ledger)}
+code{font-size:.9em}
+.print{min-height:48px;padding:0 16px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:24px;font-size:.85rem;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11pt}.cta,.print,nav.toc,.noprint{display:none!important}
+  h2{break-before:page;border:none}h2:first-of-type{break-before:auto}
+  table{font-size:9.5pt}a{color:inherit;text-decoration:none}
+}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-010-last-berth/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Last Berth: free services marketing simulation (UG &amp; PG) — The AI Prof">
+<meta property="og:description" content="A free services-marketing simulation: as the Railway Board&#x27;s Pricing Directorate in 2016, write the single rule that prices a berth across 140 trains — then defend it to the real CAG auditor. Perishability, yield management, dynamic pricing. No login.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-010-last-berth/">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "LearningResource", "@id": "https://aiprof.org.in/simulations/sim-010-last-berth/#resource", "name": "Last Berth", "url": "https://aiprof.org.in/simulations/sim-010-last-berth/", "description": "A real case: as Indian Railways' pricing directorate in 2016, write the one fare rule for 140 premium trains, play it on a busy and a lean route, then defend it to the CAG auditor. Calibrated against CAG Report No. 5 of 2018.", "learningResourceType": "Simulation", "interactivityType": "active", "educationalLevel": ["Undergraduate", "Postgraduate"], "teaches": ["perishability", "yield management", "dynamic pricing", "cross-price substitution", "fairness in public-service pricing", "consumer surplus"], "keywords": "real case, case study, indian railways, railways, train, rajdhani, shatabdi, duronto, flexi fare, flexi-fare, surge pricing, dynamic pricing, yield management, revenue management, perishability, perishable, capacity, occupancy, tatkal, cag, audit, comptroller and auditor general, public sector, government, fairness, consumer surplus, pricing, price, services, mos, marketing of services, transport, travel, airline pricing", "about": [{"@type": "Thing", "name": "Marketing"}, {"@type": "Thing", "name": "Economics"}, {"@type": "Thing", "name": "Operations"}, {"@type": "Thing", "name": "Services Marketing"}], "inLanguage": "en-IN", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "provider": {"@id": "https://aiprof.org.in/#org"}, "publisher": {"@id": "https://aiprof.org.in/#org"}, "audience": {"@type": "EducationalAudience", "educationalRole": ["student", "teacher"]}, "educationalUse": ["classroom activity", "self-study"], "isPartOf": {"@type": "CollectionPage", "url": "https://aiprof.org.in/simulations/"}, "image": "https://aiprof.org.in/assets/img/card-thumb-sim010.webp", "timeRequired": "PT50M"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Last Berth", "item": "https://aiprof.org.in/simulations/sim-010-last-berth/"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+  <a class="wm" href="../../">The AI Prof</a>
+  <p class="meta"><a href="../">Simulations</a> / SIM-010 · v1.0 · <span style="border:1px solid var(--ledger);border-radius:4px;padding:0 6px;color:var(--ledger);font-weight:600">New</span> · Marketing of Services · UG &amp; PG · 25–30 min solo, 50 min with debrief</p>
+  <h1>Last Berth</h1>
+  <p>You are the Railway Board's Pricing Directorate, 1 September 2016. In eight days you will introduce one fare rule across 140 premium trains. Students predict the 2016 flexi-fare rule, play it live, then write their own rule for a busy Mumbai Rajdhani and a half-empty February Shatabdi at the same time — and defend it to the real CAG auditor whose 2018 report challenged the whole experiment.</p>
+  <p style="color:var(--muted);font-size:.92rem;margin:4px 0 0">Concepts: perishability, yield management, dynamic pricing, cross-price substitution, public-service pricing accountability, consumer surplus and fairness (Kimes 1994).</p>
+  <p class="tags"><span>Solo or teams</span><span>In browser</span><span>No login</span><span>Rule-based, not AI</span><span>Real public data</span></p>
+  <a class="cta" href="play.html">Play the simulation</a>
+  <a class="cta" style="background:transparent;border:1px solid var(--ledger);color:var(--ledger)" href="#brief">Read the student brief</a>
+  <p class="meta noprint">Teaching this? <a href="guide.html">Facilitator guide</a> (contains answers and the auditor's exhibit script).</p>
+</header>
+<main>
+<nav class="toc" aria-label="On this page">
+  <a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a>
+</nav>
+
+<h2 id="theory">1 Theory</h2>
+<h3>Learning outcomes</h3>
+<p>By the end of a session, students should be able to:</p>
+<ol>
+  <li><strong>LO1</strong> Explain perishability and why an unsold berth at departure is a permanent loss, not a deferred sale.</li>
+  <li><strong>LO2</strong> Distinguish demand-triggered dynamic pricing (flexi fare) from time-triggered dynamic pricing (Tatkal, late discounts), and name when each helps.</li>
+  <li><strong>LO3</strong> Explain cross-price substitution: how the customer's alternatives (air, mail/express) set a ceiling on how far a fare can climb before passengers walk.</li>
+  <li><strong>LO4</strong> Diagnose a pricing failure by naming the economic mechanism (affordability, substitution, capacity) that drove it, from one's own data.</li>
+  <li><strong>LO5</strong> Judge a public-service pricing decision against competing measures (revenue, passengers carried, perceived fairness) rather than a single bottom line.</li>
+</ol>
+<h3>Course mapping: Marketing of Services (University of Delhi, DSE-2)</h3>
+<div class="tbl"><table>
+<tr><th>Syllabus unit</th><th>Topics the simulation works on</th><th>Course learning outcome</th><th>LOs</th></tr>
+<tr><td>Unit 1 · Introduction</td><td>Nature of services; distinguishing features (perishability, inseparability)</td><td>Explore the concept and importance of services</td><td>1</td></tr>
+<tr><td>Unit 2 · Services in India</td><td>Services sector in the Indian economy; Indian Railways as a major player answerable to Parliament and the CAG</td><td>Discuss the relevance of services to the Indian economy</td><td>5</td></tr>
+<tr><td>Unit 4 · Quality and strategies</td><td>Managing customer demand; pricing of services; customer value proposition against alternatives</td><td>Analyse the role and relevance of quality in services</td><td>2, 3, 4</td></tr>
+</table></div>
+<p class="meta">Also fits any revenue-management, transport-economics, or public-policy course that covers dynamic pricing and regulatory accountability.</p>
+<h3>Model</h3>
+<p>A deterministic, seeded passenger stream of four segments (early families, students, business travellers, emergency travellers) with distinct arrival-time, budget and time-cost profiles books across a 120-day window. Every passenger compares the fare, plus the time cost of the train journey, against the effective cost of flying or taking a slower mail/express. The real 2016 flexi rule (10% fare rise per 10% of berths sold, capped at 1.4× on 3AC) is calibrated against the CAG's Report No. 5 of 2018: on a flagship coach the model gives revenue +25.8% and passengers −1.6% against a flat fare — same direction as CAG's network-wide +16.28%/−2.65%, and larger because this is the busiest route. The same rule on a lean February Shatabdi drops revenue 46.7% and empties the coach — the finding that led the Railways to withdraw flexi from 15 low-occupancy trains in 2018–19.</p>
+<h3>Further reading</h3>
+<ul class="meta">
+  <li>Comptroller and Auditor General of India. (2018). <em>Report No. 5 of 2018 — Railways (Compliance Audit)</em>, §2.1 Flexi fare system. cag.gov.in</li>
+  <li>Press Information Bureau. (2023, 8 July). <em>Discount scheme in AC Chair Car and Executive classes</em>.</li>
+  <li>Kimes, S. E. (1989). Yield management: A tool for capacity-constrained service firms. <em>Journal of Operations Management, 8</em>(4), 348–363.</li>
+  <li>Kimes, S. E. (1994). Perceived fairness of yield management. <em>Cornell Hotel and Restaurant Administration Quarterly, 35</em>(1), 22–29.</li>
+  <li>Wirtz, J., Lovelock, C. H., &amp; Chatterjee, J. <em>Services Marketing: People, Technology, Strategy</em> (8th ed.). Pearson — chapters on balancing demand and capacity, and on revenue management.</li>
+</ul>
+
+<h2 id="tool">2 Tool</h2>
+<p>The simulation doesn't use AI. It runs fixed rules on a seeded passenger stream, so every student who makes the same choices gets the same result and the results can be checked and discussed in class. It runs entirely in the browser: no account, no server, nothing sent anywhere. Progress is kept in the student's own browser. It works on a phone.</p>
+<p>The design follows the rules behind every simulation on this site:</p>
+<ul>
+  <li><strong>Step-by-step intake.</strong> One decision per screen; never a single form.</li>
+  <li><strong>Commit before you learn.</strong> Each round locks a prediction before the result appears. The explanations unlock only after you've committed to your own reasoning.</li>
+  <li><strong>Diagnose, not just concede.</strong> The cross-examination at the end asks you to name the economic mechanism that actually drove your result, checked against your own run's data — a concession without a reason doesn't count.</li>
+  <li><strong>Counterfactuals are real, not rhetorical.</strong> When the auditor's recommended rule is cited, you can run it live on your exact same passengers and see the real revenue and passenger numbers side by side with your own.</li>
+  <li><strong>Tamper-evident coherence code.</strong> The one-line summary you submit carries a 4-character checksum so instructors can grade 100 submissions in minutes and spot any that were hand-edited after the fact.</li>
+</ul>
+<p>Every modelled element — passengers, budgets, airfares — is declared as such on screen where it appears. The engine is covered by an automated test suite (15 checks, including the CAG calibration) in <code>tests/calibration_test.js</code>.</p>
+
+<h2 id="reality">3 Reality</h2>
+<p>This is not a scenario invented for the classroom. Between 9 September 2016 and 2023, Indian Railways' flexi-fare experiment played out in public under the eye of a national auditor. The CAG's 2018 report compared the year before and after the scheme's introduction and found revenue up by ₹552 crore but passengers down 2.65% and total vacancy rising from 10.1% to 15.1%. Over the next five years the Railways partly reversed course — withdrawing flexi from 15 low-occupancy trains, capping it tighter, adding graded discounts in 2019, and in 2023 cutting fares by up to 25% where class occupancy was poor. Ask students to find one Indian service business whose pricing has drawn a public complaint or regulatory response in the last five years — hospitals, surge pricing, airline fare caps, hostel and PG rentals — and name the two measures its critics and defenders disagreed on.</p>
+
+<h2 id="brief">Student brief</h2>
+<button class="print noprint" onclick="window.print()">Print this page</button>
+<p>It is 1 September 2016. You are the Railway Board's Pricing Directorate. In eight days, one fare rule you write will go live across 140 premium trains. You will play this through in six rounds (about 25–30 minutes) and finish with a one-line coherence code to submit.</p>
+<h3>What you do</h3>
+<ol>
+  <li><strong>R0.</strong> Meet Berth 33 — one specific passenger on the Mumbai Rajdhani whose status you will see at every step from now on.</li>
+  <li><strong>R1.</strong> Predict the effect of the real 2016 flexi rule on revenue and passengers, then watch it run.</li>
+  <li><strong>R2.</strong> Set a single fare multiplier (your own "dial") on the same passengers; compare three coaches side by side.</li>
+  <li><strong>R3.</strong> Predict which route will suffer more. Write one rule card (five settings) that must work on both the busy Mumbai Rajdhani and the lean February Shatabdi, with the real "guideline under debate" (≥50% at base fare) visible as a reference.</li>
+  <li><strong>R5.</strong> Face the CAG Auditor. Diagnose the mechanism behind your own R3 result, then defend your rule — or concede with a specific counterfactual the engine will check against your own data.</li>
+  <li>Answer the closing question on which measure should judge a public service. Submit the tamper-evident coherence code at the end.</li>
+</ol>
+<h3>How results are judged</h3>
+<ul>
+  <li><strong>There is no verdict tier and no top path.</strong> The engine checks that your diagnosis matches your own data's main driver (allowing any mechanism within 10 percentage points of the top one), and that a concession, if you choose to concede, names a setting that the engine confirms would actually have helped. Defending, conceding and "unresolved" all record as distinct outcomes — none is scored above the others.</li>
+  <li><strong>The closing question is unscored by the software.</strong> Your instructor's rubric (3 levels, published on the facilitator guide) marks your written answer on reasoning, not on which side you picked.</li>
+</ul>
+<p class="meta">Your grade depends on your reasoning (see the rubric), not on winning or conceding.</p>
+
+<h2 id="rubric">Assessment rubric</h2>
+<button class="print noprint" onclick="window.print()">Print this page</button>
+<p>The coherence code records a run; the rubric assesses <strong>reasoning</strong>. Students submit the coherence code (one line with a 4-character checksum) and their written answer to the closing question (150–250 words).</p>
+<div class="tbl"><table>
+<tr><th>Criterion (weight)</th><th>4 Excellent</th><th>3 Good</th><th>2 Developing</th><th>1 Weak</th></tr>
+<tr><td><strong>Prediction &amp; diagnosis</strong> (30%) · LO1, LO4</td><td>Both prediction gates answered with reasoning in the closing text; diagnosis matches own data</td><td>One prediction with reasoning; diagnosis correct</td><td>Predictions made but not explained; diagnosis correct</td><td>Diagnosis incorrect or unresolved without explanation</td></tr>
+<tr><td><strong>Mechanism &amp; counterfactual</strong> (25%) · LO2, LO3</td><td>Names the economic mechanism precisely; if conceding, picks a setting the engine confirmed helped, and explains why</td><td>Mechanism named; counterfactual tested</td><td>Mechanism named but counterfactual untested, or untested change</td><td>Mechanism absent or misnamed</td></tr>
+<tr><td><strong>Public-service judgment</strong> (25%) · LO5</td><td>Closing answer at Level 3 on the guide-page rubric (ties metric choice to institutional mandate)</td><td>Level 2 (acknowledges the trade-off between revenue and passengers)</td><td>Level 1 (picks one metric only)</td><td>No position taken or irrelevant answer</td></tr>
+<tr><td><strong>Transfer</strong> (20%)</td><td>Applies the logic to a named real Indian service business whose pricing has drawn a public complaint; names the two measures the sides disagreed on</td><td>Applies to a real business, partly</td><td>Generic application</td><td>None</td></tr>
+</table></div>
+<p class="meta">The coherence code's "defended" / "conceded" / "unresolved" should not count toward marks. A student who honestly recorded "unresolved" after testing three settings should score higher than one who defended thoughtlessly.</p>
+
+<h2 id="licence">Licence</h2>
+<p>Text, guide, brief and rubric: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". The real-world events, figures and recommendations are drawn from public records (CAG Report No. 5 of 2018; PIB releases; parliamentary answers) and cited in the facilitator guide. Modelled passenger behaviour is declared as such on screen.</p>
+<p class="meta">Version 1.0 (December 2026). Feedback: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></p>
+</main>
+<footer>The AI Prof · aiprof.org.in · No accounts, no analytics.</footer>
+</body>
+</html>
