@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facilitator guide — Last Berth — SIM-006</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Facilitator guide for Last Berth. Contains answers, the CAG Auditor's full exhibit script, the 3-level rubric for the closing question, and a coherence-code verifier.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<style>
+:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4;--good:#1E5A47;--bad:#9B2C2C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2}
+h1{font-size:1.75rem;margin:.25rem 0 .5rem}h2{font-size:1.35rem;margin:2rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--rule)}h3{font-size:1.05rem;margin:1.25rem 0 .25rem}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:16px}
+.wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--ledger);text-decoration:none}
+.meta{color:var(--muted);font-size:.9rem}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:var(--marigold);color:var(--ink);font-weight:700;text-decoration:none;margin:12px 0}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 16px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+th,td{border:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+a{color:var(--ledger)}
+code{font-size:.9em;background:#eee;padding:1px 4px;border-radius:3px}
+.print{min-height:48px;padding:0 16px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+.exhibit{border-left:4px solid var(--ledger);background:#fff;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+textarea,input[type=text]{width:100%;padding:10px;font:inherit;border:1px solid var(--muted);border-radius:4px}
+.verify-result{margin-top:10px;padding:10px;border-radius:4px;font-weight:600}
+.verify-result.ok{background:#F1F7F4;color:var(--good);border:1px solid var(--good)}
+.verify-result.bad{background:#FBF3F3;color:var(--bad);border:1px solid var(--bad)}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:24px;font-size:.85rem;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11pt}.cta,.print,.noprint,.verify-tool{display:none!important}
+  h2{break-before:page;border:none}h2:first-of-type{break-before:auto}
+  table{font-size:9.5pt}a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="wm" href="../../">The AI Prof</a>
+  <p class="meta"><a href="../">Simulations</a> / <a href="./">Last Berth</a> / Facilitator guide</p>
+  <h1>Facilitator guide: Last Berth</h1>
+  <p class="meta">For teachers. Share the <a href="./#brief">student brief</a> and the <a href="play.html">play link</a> with students, not this page.</p>
+</header>
+<main>
+
+<div class="box" style="border-color:var(--marigold);background:#fff6e8"><strong>Spoiler warning.</strong> This guide discusses the answers, the Auditor's full exhibit script, and the grading rubric for the closing question. Students: play the simulation first.</div>
+<button class="print noprint" onclick="window.print()">Print this page</button>
+
+<h2 id="formats">§1 Formats</h2>
+<ul>
+  <li><strong>Individual, out of class (recommended first run):</strong> students play before the session, submit their coherence code and 150–250 word closing answer, bring both to class. Class time goes to debrief and inter-student comparison.</li>
+  <li><strong>Teams in class (solo version):</strong> teams of 3–4 at one phone, argue each prediction and each rule-card setting before locking. 30–35 minutes plus a 15-minute debrief.</li>
+  <li><strong>Live, server-backed (teacher version):</strong> planned but not yet shipped — see §10. Teams join a room from their own phones; rules are submitted once simultaneously; the race runs live on the projector in 90–120 seconds; the teacher chooses when to trigger the airline-sale shock and when to reveal exhibits.</li>
+</ul>
+
+<h2 id="timing">§2 Classroom timing (solo version, teams in class, 50-min period)</h2>
+<div class="tbl"><table>
+<tr><th>Min</th><th>Step</th></tr>
+<tr><td>0–3</td><td>Set the scene: 1 Sep 2016; what perishability means for a berth that never fills; what the CAG is and why Indian Railways answers to Parliament.</td></tr>
+<tr><td>3–10</td><td>R0, R1 (predict and watch the real 2016 rule).</td></tr>
+<tr><td>10–15</td><td>R2 (the dial).</td></tr>
+<tr><td>15–25</td><td>R3 (prediction + rule card) — this is where team arguments matter most.</td></tr>
+<tr><td>25–38</td><td>R5 (diagnose, defend-or-concede with the counterfactual, CAG Ghost Overlay). Walk around; nudge teams whose diagnosis didn't match their data to look at the walked-passenger breakdown again.</td></tr>
+<tr><td>38–50</td><td><strong>Debrief (§3) — protected. Don't let the earlier rounds eat into this.</strong></td></tr>
+</table></div>
+
+<h2 id="debrief">§3 Debrief questions</h2>
+<ol>
+  <li><strong>Perishability (LO1):</strong> At the end of R1, how many berths went grey (empty at departure)? Each of those is an empty seat nobody will ever pay for. Why is this fundamentally different from, say, unsold inventory at a shop?</li>
+  <li><strong>Substitution vs affordability (LO3):</strong> On the busy route, which mechanism dominated in your R3 result — passengers who found the train too expensive outright, or passengers who saw a flight was cheaper once their time was costed in? Ask two teams with different diagnoses to say so, and read the engine's own breakdown.</li>
+  <li><strong>The twist (LO2, LO3):</strong> Which team wrote a rule that worked on both routes without using the route switch? If none did, why not? If any did, interrogate the five settings — did they trade revenue on the busy route to protect the lean one? The real Railway Board didn't find such a rule either; they withdrew flexi from 15 trains instead.</li>
+  <li><strong>Public-service judgment (LO5):</strong> Revenue up, passengers down. For a freight-subsidising national rail operator, which number matters more, and why? Use the 3-level rubric below as a scaffold, not a scoreboard.</li>
+  <li><strong>Fairness (Kimes 1994, LO5):</strong> Is a waitlisted passenger paying 40% more for the same berth being charged fairly? CAG recommended the Railways consider lower fares for them. What are your students' intuitions, and what justifies dynamic pricing in a hotel room but not in a berth?</li>
+</ol>
+
+<h2 id="closing-rubric">§4 Rubric for the unscored closing question</h2>
+<p>The closing question — <em>"Revenue rose. Passengers fell. Which number should this railway be judged on?"</em> — is unscored by the software. A student-level mark is yours to give. Use this 3-level rubric:</p>
+<div class="tbl"><table>
+<tr><th>Level</th><th>What the answer does</th><th>Example cue</th></tr>
+<tr><td><strong>1 — Picks one metric only</strong></td><td>Chooses revenue or passengers and defends it, without acknowledging the other side.</td><td>"Revenue is what any business runs on."</td></tr>
+<tr><td><strong>2 — Acknowledges the trade-off</strong></td><td>Names both metrics, notes they moved in opposite directions, picks one, but treats the choice as a judgment call rather than obvious.</td><td>"Revenue rose, but 2.65% fewer passengers used the service — that's a real cost. On balance I'd still pick revenue because without it the network can't invest."</td></tr>
+<tr><td><strong>3 — Ties the metric to institutional mandate</strong></td><td>Grounds the choice in what kind of institution Indian Railways is: a commercial service, a cross-subsidy for freight, a public obligation, or a mix. Different mandates imply different answers; the student says which they're assuming.</td><td>"If the Railways is a commercial operator, revenue wins. But it carries 2.3 crore passengers a day and cross-subsidises goods traffic; under that mandate, carrying fewer passengers at higher fares is a partial withdrawal from public service, and the CAG was right to flag it."</td></tr>
+</table></div>
+
+<h2 id="exhibit-script">§5 CAG Auditor's full exhibit script (what the simulation says, where it comes from)</h2>
+<p>Each exhibit the Auditor puts to the student in R5 is drawn directly from CAG Report No. 5 of 2018, §2.1.7. The simulation currently puts one exhibit (the ≥50% normal-fare recommendation) to the student; the rest are in the briefing text and timeline cards, and a teacher can bring them into the debrief verbatim. Sources for each:</p>
+<div class="tbl"><table>
+<tr><th>Exhibit (Auditor's line)</th><th>Source</th></tr>
+<tr><td>"You sold X% of berths at normal fare. My recommendation was at least 50%."</td><td>CAG Report No. 5 of 2018, §2.1.7 (ii) — "Railways may consider … at least 50% of berths offered at normal fare"</td></tr>
+<tr><td>"Revenue rose by ₹552.42 crore. Passenger numbers fell from 2,47,36,469 to 2,40,79,899 — down 2.65%. Total vacancy rose from 10.11% to 15.10%."</td><td>CAG Report No. 5 of 2018, §2.1.6, comparing 9 Sep 2015–31 Jul 2016 with 9 Sep 2016–31 Jul 2017</td></tr>
+<tr><td>"In 17 of 26 directions, flying was cheaper than the flexi fare at 120 days advance booking."</td><td>CAG Report No. 5 of 2018, §2.1.5</td></tr>
+<tr><td>"Shatabdi AC Chair Car occupancy fell in 44 of 46 trains."</td><td>CAG Report No. 5 of 2018, §2.1.6</td></tr>
+<tr><td>"Flexi fare was withdrawn from 15 trains with sub-50% average annual occupancy, including the Kalka–New Delhi Shatabdi (12005/12006), from 15 March 2019."</td><td>Rajya Sabha Unstarred Question No. 2149, 19 July 2019</td></tr>
+<tr><td>"In July 2023 the Ministry approved discounts of up to 25% in AC Chair Car and Executive classes where class occupancy was under 50% over the preceding 30 days."</td><td>Press Information Bureau release, 8 July 2023</td></tr>
+</table></div>
+
+<h2 id="answers">§6 Verification and answers</h2>
+<p>The engine is covered by an automated test suite (<code>tests/calibration_test.js</code>, run with Node): 15 checks including CAG calibration (busy route: revenue +25.8%, passengers −1.6% against a fixed fare, same direction as CAG's network-wide +16.28%/−2.65%; lean route: revenue −46.7%, confirming a single rule cannot work across both routes without the route switch), the no-dominant-rule check (no five-setting rule beats a flat fare on the lean route unless the route switch is used), near-tie diagnosis acceptance (any mechanism within 10 percentage points of the top driver counts), and coherence-code tamper-evidence.</p>
+<p>Students are not expected to reach a single "right" rule. The engine is deliberately designed so that:</p>
+<ul>
+  <li>Protecting ≥50% of berths at normal fare (the auditor's recommendation) does not maximise revenue; it modestly reduces it on the busy route while reducing walkers.</li>
+  <li>Raising the cap to 1.5× maximises revenue but accelerates walkers.</li>
+  <li>The late-discount late trigger (below 65% occupancy at 4 days out) rescues some lean-route revenue without changing the busy route much.</li>
+  <li>The <strong>only</strong> setting that fully protects the lean route is the route switch — which is exactly what the Railway Board did in March 2019.</li>
+</ul>
+<p>The R5 diagnosis step accepts any mechanism within 10pp of the top walked-passenger driver in the student's own R3 run. On the default busy route, that is usually cross-price substitution to air (business and emergency segments walking because the staircase hit the flight price), sometimes near-tied with affordability constraint for the student segment. On the lean route, affordability is almost always dominant.</p>
+
+<h2 id="code-verify">§7 Coherence-code verifier</h2>
+<p class="meta">Paste a student's coherence code to check it hasn't been edited. The check runs in your browser; nothing is sent anywhere.</p>
+<div class="verify-tool">
+  <label for="codeIn">Paste coherence code</label>
+  <textarea id="codeIn" rows="2" placeholder="S:S42 | R3: 40% normal-fare, cap 1.4x | R5: Defended, mechanism correct [#CD26]"></textarea>
+  <div style="margin-top:8px"><button class="print" onclick="verifyIt()">Verify</button></div>
+  <div id="verifyOut"></div>
+</div>
+
+<h2 id="usage">§8 Using the result for marks</h2>
+<p>Use the rubric on the <a href="./#rubric">info page</a>, not the coherence code's defended/conceded/unresolved status. A student who honestly recorded "unresolved" after testing three counterfactuals showed more work than one who defended thoughtlessly. The coherence code is a grading triage tool — spot which runs used plausible rule-card settings, which concessions landed on settings the engine confirmed, and which closing answers sit at Level 1 vs Level 3 — not a mark in itself.</p>
+
+<h2 id="pitfalls">§9 Common classroom pitfalls</h2>
+<ul>
+  <li><strong>Students set normal-fare share to exactly 50% because the reference line nudges them there.</strong> This is a known risk of the "guideline under debate" reframing (see v0.5 design notes). Counter-nudge in R3's framing: ask teams to commit to an overriding reason either way, in one sentence, before they lock the card.</li>
+  <li><strong>"Revenue and passengers both fell? The engine is broken."</strong> Not necessarily. On a weak route that is exactly what the Railways found in practice; on a busy route it means the student's step or cap was aggressive enough to push even business travellers to the airline. Point to R3's walked-passenger breakdown.</li>
+  <li><strong>"Defended" clicked without reading the exhibit.</strong> Treat the defend-or-concede step as a 60-second written moment, not a click; in a team setting, require one sentence of reasoning spoken aloud before the click.</li>
+</ul>
+
+<h2 id="teacher-version">§10 Teacher version (status)</h2>
+<p>A live, server-backed teacher version (Cloudflare Worker + Durable Object, WebSockets, teams join via room code + QR from their own phones, authoritative server clock, teacher-only shock and reveal controls, diagnostic HUD, hot-seat flow) is in the design. See the project design document (v0.6) for the full architecture. Until it ships, the solo version runs well as a projected "class vote" or as teams-at-one-phone, and the facilitator script above covers both.</p>
+
+<h2 id="extensions">§11 Extension packs (planned)</h2>
+<ul>
+  <li><strong>Pack 1 (Track A — Pricing Mechanics) — Tatkal surcharge:</strong> engine already implements real inventory cannibalization (<code>runWithTatkal</code>). UI not yet wired.</li>
+  <li><strong>Pack 2 (Track A) — The 2020 shock:</strong> COVID suspension and 2021–22 reduced-service restart as a one-round addendum on perishability under total demand collapse.</li>
+  <li><strong>Pack 3 (Track B — Public-Service &amp; Incentives) — Senior-citizen concession withdrawal:</strong> requires the bridge screen (producer/consumer surplus + Kimes 1994) before use.</li>
+  <li><strong>Pack 4 (Track B) — Zone Rivalry:</strong> format device for the live teacher version; several zones race the identical single train simultaneously.</li>
+</ul>
+
+<p class="meta">Licence: CC BY-NC-SA 4.0 (text), MIT (code). Credit "The AI Prof — aiprof.org.in".</p>
+</main>
+<footer>The AI Prof · aiprof.org.in · No accounts, no analytics.</footer>
+
+<script src="engine.js"></script>
+<script>
+function verifyIt(){
+  const code = document.getElementById("codeIn").value.trim();
+  const out = document.getElementById("verifyOut");
+  if (!code) { out.className = ""; out.textContent = ""; return; }
+  const res = window.LastBerthEngine.verifyCoherenceCode(code);
+  out.className = "verify-result " + (res.valid ? "ok" : "bad");
+  out.textContent = res.valid ? "✓ Verified — this code was not edited after generation." : "✗ " + res.reason;
+}
+</script>
+</body>
+</html>
