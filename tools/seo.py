@@ -66,6 +66,7 @@ pages += [p for p in subprocess.check_output(['git', 'ls-files', '--others', '--
 sitemap = []
 for p in pages:
     fp = os.path.join(ROOT, p); s = open(fp).read()
+    if 'name="aiprof-redirect"' in s: continue  # old /pulse/ links that forward to /reality/
     noindex = 'name="robots" content="noindex"' in s
     path = p[:-10] if p.endswith('index.html') else p
     m = re.search(r'<title>(.*?)</title>', s, re.S); title = html.unescape(m.group(1)) if m else 'The AI Prof'
@@ -87,14 +88,14 @@ for p in pages:
     elif not noindex:
         name = title.split(' — ')[0]
         ld = [ORG, {'@type': 'WebPage', 'name': name, 'url': SITE + path, 'description': desc, 'isPartOf': {'@id': SITE + '#site'}},
-              crumbs([('Home', ''), (name, path)] if '/' not in path.strip('/') else [('Home', ''), ('Pulse', 'pulse/'), (name, path)] if path.startswith('pulse/') else [('Home', ''), ('Simulations', 'simulations/'), (name, path)])]
+              crumbs([('Home', ''), (name, path)] if '/' not in path.strip('/') else [('Home', ''), ('Reality', 'reality/'), (name, path)] if path.startswith('reality/') else [('Home', ''), ('Simulations', 'simulations/'), (name, path)])]
     if not desc:
         desc = title
         s = s.replace('</title>', '</title>\n<meta name="description" content="' + e(desc) + '">', 1)
     s = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', s, flags=re.S)
     s = s.replace('</head>', block(path, title, desc, None if noindex else ld) + '</head>', 1)
     open(fp, 'w').write(s)
-    if not noindex and (path in SIMS or '/' not in path.strip('/') or path == '' or path.startswith('pulse/')):
+    if not noindex and (path in SIMS or '/' not in path.strip('/') or path == '' or path.startswith('reality/')):
         sitemap.append((path, '1.0' if path == '' else '0.9' if path in ('simulations/',) or path in SIMS else '0.6'))
 
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -105,10 +106,10 @@ lines = ['# The AI Prof (aiprof.org.in)', '', '> Free, practice-based business a
 for s in cat['sims']:
     if s['status'] == 'Coming soon': continue
     lines.append(f"- [{s['title']}]({SITE}{s['href']}): {s['summary']} Subject: {', '.join(s['subjects'])}. Teaches: {', '.join(s['teaches'])}. Fits: {'; '.join(s['courses'])}. Levels: {'/'.join(s['level'])}. Time: {s['minutes']}.")
-PULSE = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, 'pulse', 'cards', '*.json'))), key=lambda c: c['move_date'], reverse=True)
+PULSE = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, 'reality', 'cards', '*.json'))), key=lambda c: c['move_date'], reverse=True)
 if PULSE:
-    lines += ['', '## Pulse: recent business moves explained with theory', '', f'Short cards on recent company moves, each tied to strategy theory, with up to three past parallels, a classic case, a quiz and cited sources. Feed: {SITE}pulse/ (search with {SITE}pulse/?q=TOPIC).', '']
-    lines += [f"- [{c['title']}]({SITE}pulse/{c['slug']}/): {c['summary_short']} Theory: {', '.join(c['theories'])}. Move date: {c['move_date']}." for c in PULSE if c['status'] == 'published']
+    lines += ['', '## Reality: recent business moves explained with theory', '', f'Short cards on recent company moves, each tied to strategy theory, with up to three past parallels, a classic case, a quiz and cited sources. Feed: {SITE}reality/ (search with {SITE}reality/?q=TOPIC).', '']
+    lines += [f"- [{c['title']}]({SITE}reality/{c['slug']}/): {c['summary_short']} Theory: {', '.join(c['theories'])}. Move date: {c['move_date']}." for c in PULSE if c['status'] == 'published']
 lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines))
 print('pages:', len(pages), '| sitemap urls:', len(sitemap))
