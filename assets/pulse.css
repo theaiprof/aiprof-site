@@ -12,6 +12,8 @@ html.pf-snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--pf-top,132px)
 .pf-page header.site{z-index:20}
 .pf-tools{position:sticky;top:var(--pf-hdr,73px);z-index:15;background:var(--paper);border-bottom:1px solid var(--rule)}
 .pf-tools .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.pf-tools .pf-filters{display:block;padding-top:0}
+.pf-tools .pf-filters[hidden]{display:none}
 .pf-search{flex:1;min-width:0;position:relative}
 .pf-search input{width:100%;min-height:44px;padding:0 40px 0 38px;border:1px solid var(--rule);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:.98rem}
 .pf-search input:focus{outline:2px solid var(--ledger);outline-offset:1px}
