@@ -1,0 +1,114 @@
+{
+  "id": "PUL-0020",
+  "slug": "tcs-unit-restructure",
+  "title": "TCS splits US banking and creates five new business groups",
+  "company": "Tata Consultancy Services",
+  "sector": "IT services",
+  "region": "India and global",
+  "move_date": "2026-07-12",
+  "move_type": "restructure",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 4
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "structure-culture-leadership",
+    "levels-of-strategy"
+  ],
+  "summary_short": "TCS reorganised its units in July 2026, Reuters reported from internal memos. It split its Americas banking and financial services unit into US East and US West, and created new groups for its ServiceNow practice, travel and transport clients, energy and utility clients, the US West Coast, and autonomous business operations.",
+  "body": [
+    "The memos, as reported, did not give reasons. Reuters noted the changes came as AI is seen as a risk to India's IT services industry. Several of the new groups sit close to a client segment or to one technology platform.",
+    "This is structure following strategy. Smaller units closer to clients can respond faster, and a unit for one platform builds deep skill in it. The trade-off is more units to coordinate and more leaders to keep aligned."
+  ],
+  "fit_limits": "TCS gave no reasons, so any link to strategy here is our reading, not the company's. Restructures also reflect internal factors that the theory leaves out.",
+  "parallels": [
+    {
+      "year": 1995,
+      "text": "IBM reorganised around industries and services in the 1990s to sit closer to clients.",
+      "source": null
+    }
+  ],
+  "classic_case": "ABB's matrix structure in the 1990s, organised by both country and business line.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains the changes?",
+      "options": [
+        "Structure follows strategy",
+        "Experience curve",
+        "Five forces",
+        "Porter's Diamond"
+      ],
+      "answer": 0,
+      "why": "TCS changed its structure to fit where it wants to compete."
+    },
+    {
+      "kind": "fact",
+      "q": "What happened to the Americas banking unit?",
+      "options": [
+        "It was split into US East and US West units",
+        "It was closed",
+        "It was sold",
+        "It merged with HR"
+      ],
+      "answer": 0,
+      "why": "One unit became two."
+    },
+    {
+      "kind": "call",
+      "q": "What is the main trade-off of more, smaller units?",
+      "options": [
+        "More coordination across units",
+        "Fewer clients",
+        "Lower skills",
+        "No leaders needed"
+      ],
+      "answer": 0,
+      "why": "Each new unit adds a boundary to manage."
+    }
+  ],
+  "visual": {
+    "type": "tree",
+    "data": {
+      "root": "TCS, July 2026",
+      "children": [
+        "Banking: US East",
+        "Banking: US West",
+        "ServiceNow",
+        "Travel and transport",
+        "Energy and utilities",
+        "Autonomous operations"
+      ]
+    },
+    "alt": "Diagram: TCS with new units below it: US East banking, US West banking, ServiceNow, travel and transport, energy and utilities, autonomous operations."
+  },
+  "sources": [
+    {
+      "publisher": "MarketScreener (Reuters)",
+      "title": "India's TCS rejigs leadership team, creates new business units",
+      "url": "https://www.marketscreener.com/news/india-s-tcs-rejigs-leadership-team-creates-new-business-units-ce7f5edfdf8af423",
+      "date": "2026-07-13",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": [
+      "simulations/sim-009-first-team/"
+    ]
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}
