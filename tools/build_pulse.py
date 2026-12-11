@@ -1,0 +1,306 @@
+"""Builds Pulse, the swipeable current-knowledge cards, from pulse/cards/*.json and pulse/theories.json.
+Run after editing any card:  python3 tools/build_pulse.py   (then python3 tools/seo.py)
+Writes (all generated, do not edit by hand):
+  assets/data/pulse-index.js     feed data: short fields, the Name the Lens question, search fields
+  pulse/data/<id>.json           full card, fetched only when a reader taps Read more
+  pulse/covers/<id>.svg          cover image drawn from the card's own data (no photos, no logos)
+  pulse/<slug>/index.html        one static page per card, for sharing, search engines and no-JS readers
+  pulse/theory/<slug>/index.html one page per theory, listing its cards
+  the crawlable card list inside pulse/index.html (between pulse:list markers)
+  pulse/sw.js cache version
+It stops with an error if a card breaks the rules in check()."""
+import datetime, glob, hashlib, html, json, os, re, subprocess, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+P = lambda *a: os.path.join(ROOT, *a)
+SITE = 'https://aiprof.org.in/'
+
+THEORIES = {k: v for k, v in json.load(open(P('pulse', 'theories.json'))).items() if not k.startswith('_')}
+CARDS = [json.load(open(f)) for f in sorted(glob.glob(P('pulse', 'cards', '*.json')))]
+cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');console.log(JSON.stringify(AIPROF.sims.map(s=>({href:s.href,title:s.title}))))"], cwd=ROOT))
+SIMS = {s['href']: s['title'] for s in cat}
+
+TYPES = {  # move_type: (label, cover colour)
+    'acquisition': ('Acquisition', '#1E5A47'), 'market-entry': ('Market entry', '#2B4C7E'), 'demerger': ('Demerger', '#5E3F6E'),
+    'restructure': ('Restructure', '#5E3F6E'), 'roadmap': ('Roadmap', '#8A4F0E'), 'pricing': ('Pricing move', '#A2452F'),
+    'turnaround': ('Turnaround', '#7A3B2E'), 'alliance': ('Joint venture', '#1F6B71'), 'rebrand': ('Rebrand', '#434A86'),
+    'supply-shock': ('Supply shock', '#8C2F39'), 'industry-data': ('Industry data', '#34495E'), 'operating-model': ('Operating model', '#4F5F22')}
+RESERVED = {'cards', 'covers', 'data', 'theory'}
+REQUIRED = ['id', 'slug', 'title', 'company', 'sector', 'region', 'move_date', 'move_type', 'subjects', 'courses', 'level', 'theories',
+            'summary_short', 'body', 'fit_limits', 'parallels', 'classic_case', 'quiz', 'visual', 'sources', 'links', 'status', 'verified_by']
+
+def check():
+    errs, ids, slugs = [], set(), set()
+    for c in CARDS:
+        n = c.get('id', '?')
+        for k in REQUIRED:
+            if k not in c: errs.append(f'{n}: missing {k}')
+        if errs: continue
+        if not re.fullmatch(r'PUL-\d{4}', c['id']): errs.append(f'{n}: id must look like PUL-0001')
+        if c['id'] in ids: errs.append(f'{n}: duplicate id')
+        if c['slug'] in slugs or c['slug'] in RESERVED or not re.fullmatch(r'[a-z0-9-]+', c['slug']): errs.append(f'{n}: bad or duplicate slug')
+        ids.add(c['id']); slugs.add(c['slug'])
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', c['move_date']): errs.append(f'{n}: move_date must be YYYY-MM-DD')
+        if c['move_type'] not in TYPES: errs.append(f'{n}: unknown move_type {c["move_type"]}')
+        for t in c['theories']:
+            if t not in THEORIES: errs.append(f'{n}: unknown theory {t}')
+        if not c['theories']: errs.append(f'{n}: needs at least one theory')
+        if len(c['summary_short'].split()) > 65: errs.append(f'{n}: summary_short over 65 words')
+        if len(c['parallels']) > 3: errs.append(f'{n}: more than 3 past parallels')
+        if not c['fit_limits'].strip(): errs.append(f'{n}: every card needs a line on where the theory stops fitting')
+        if len(c['quiz']) != 3 or c['quiz'][0]['kind'] != 'lens': errs.append(f'{n}: needs 3 quiz items, the first of kind "lens"')
+        for q in c['quiz']:
+            if len(q['options']) != 4 or not 0 <= q['answer'] < 4: errs.append(f'{n}: quiz items need 4 options and a valid answer')
+        if not c['sources']: errs.append(f'{n}: needs at least one source')
+        for s in c['sources']:
+            if not s['url'].startswith('https://'): errs.append(f'{n}: source url must be https')
+            if not re.fullmatch(r'\d{4}-\d{2}(-\d{2})?', s['date']): errs.append(f'{n}: source date must be YYYY-MM or YYYY-MM-DD')
+        if c.get('quote') and not 0 <= c['quote']['source'] < len(c['sources']): errs.append(f'{n}: quote must point at a source')
+        for h in c['links'].get('sims', []):
+            if h not in SIMS: errs.append(f'{n}: unknown simulation {h}')
+        v = c['visual']
+        if v['type'] not in ('stat', 'bars', 'timeline', 'tree') or not v.get('alt'): errs.append(f'{n}: visual needs a known type and alt text')
+    if errs: sys.exit('Pulse check failed:\n  ' + '\n  '.join(errs))
+
+def e(s): return html.escape(str(s), quote=True)
+def fdate(d):
+    parts = [int(x) for x in d.split('-')]
+    dt = datetime.date(parts[0], parts[1], parts[2] if len(parts) > 2 else 1)
+    return dt.strftime('%-d %b %Y') if len(parts) > 2 else dt.strftime('%b %Y')
+def units(c): return sorted({x['unit'] for x in c['courses']})
+def shuffled(card_id, q_i, n=4):  # stable option order for static pages, so the answer is not always first
+    h = hashlib.sha1(f'{card_id}-{q_i}'.encode()).digest()
+    return sorted(range(n), key=lambda i: h[i])
+
+# ---------- covers ----------
+def wrap(text, width):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width: lines.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    if cur: lines.append(cur)
+    return lines
+def tspans(lines, x, y, lh):
+    return ''.join(f'<tspan x="{x}" y="{y + i * lh}">{e(l)}</tspan>' for i, l in enumerate(lines))
+def num(v):
+    a = abs(v)
+    s = f'{a:,.0f}' if a >= 100 else (f'{a:g}')
+    return ('-' if v < 0 else '') + s
+
+SERIF = "Iowan Old Style, Charter, Georgia, serif"
+SANS = "-apple-system, Segoe UI, Roboto, Noto Sans, sans-serif"
+def cover(c):
+    label, bg = TYPES[c['move_type']]
+    v, d, W, H = c['visual'], c['visual']['data'], 800, 450
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">',
+           f'<title id="t">{e(v["alt"])}</title>', f'<rect width="{W}" height="{H}" fill="{bg}"/>',
+           '<g stroke="#fff" stroke-opacity=".06" stroke-width="1">' + ''.join(f'<path d="M{x} 0 L{x - 300} {H}"/>' for x in range(0, W + 300, 28)) + '</g>',
+           f'<circle cx="{W - 70}" cy="70" r="150" fill="#E39B2D" fill-opacity=".12"/>',
+           f'<text x="40" y="58" font-family="{SANS}" font-size="20" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".8">{e(label.upper())} · {e(fdate(c["move_date"]).upper())}</text>',
+           f'<text x="40" y="{H - 34}" font-family="{SANS}" font-size="22" fill="#fff" fill-opacity=".85">{e(c["company"])}</text>',
+           f'<text x="{W - 40}" y="{H - 34}" text-anchor="end" font-family="{SERIF}" font-size="22" font-weight="700" fill="#E39B2D">Pulse</text>']
+    if v['type'] == 'stat':
+        size = 132 if len(d['value']) <= 6 else 110 if len(d['value']) <= 9 else 92
+        out.append(f'<text x="40" y="225" font-family="{SERIF}" font-size="{size}" font-weight="700" fill="#fff">{e(d["value"])}</text>')
+        out.append(f'<text font-family="{SANS}" font-size="28" fill="#fff">{tspans(wrap(d["label"], 44), 42, 282, 36)}</text>')
+        if d.get('sub'): out.append(f'<text x="42" y="{282 + 36 * len(wrap(d["label"], 44)) + 14}" font-family="{SANS}" font-size="21" fill="#fff" fill-opacity=".75">{e(d["sub"])}</text>')
+    elif v['type'] == 'bars':
+        items = d['items'][:4]; mx = max(abs(i['value']) for i in items) or 1
+        neg = any(i['value'] < 0 for i in items)
+        x0, full = (420, 260) if neg else (220, 470)
+        out.append(f'<text x="40" y="112" font-family="{SANS}" font-size="20" fill="#fff" fill-opacity=".75">{e(d["unit"])}</text>')
+        top, gap = 140, min(62, 230 // len(items))
+        for k, it in enumerate(items):
+            y = top + k * gap; w = max(6, abs(it['value']) / mx * full)
+            x = x0 - w if it['value'] < 0 else x0
+            fill = '#F4C987' if it['value'] < 0 else '#E39B2D'
+            out.append(f'<text x="40" y="{y + 30}" font-family="{SANS}" font-size="22" fill="#fff">{e(it["label"])}</text>')
+            out.append(f'<rect x="{x:.0f}" y="{y + 6}" width="{w:.0f}" height="34" rx="4" fill="{fill}"/>')
+            if neg:  # values sit inside the bars so long negative numbers never run off the edge
+                tx, anchor = ((x + 10), 'start') if it['value'] < 0 else ((x + w - 10), 'end')
+                out.append(f'<text x="{tx:.0f}" y="{y + 31}" text-anchor="{anchor}" font-family="{SERIF}" font-size="24" font-weight="700" fill="#17202A">{num(it["value"])}</text>')
+            else:
+                out.append(f'<text x="{x + w + 10:.0f}" y="{y + 31}" font-family="{SERIF}" font-size="26" font-weight="700" fill="#fff">{num(it["value"])}</text>')
+        if neg: out.append(f'<line x1="{x0}" y1="{top - 4}" x2="{x0}" y2="{top + len(items) * gap}" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>')
+    elif v['type'] == 'timeline':
+        n = len(d); a, b = (140, 660) if n > 2 else (190, 610); xs = [a + i * ((b - a) / max(1, n - 1)) for i in range(n)] if n > 1 else [400]
+        out.append(f'<line x1="{xs[0]}" y1="210" x2="{xs[-1]}" y2="210" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>')
+        for x, it in zip(xs, d):
+            out.append(f'<circle cx="{x:.0f}" cy="210" r="13" fill="#E39B2D" stroke="#fff" stroke-width="3"/>')
+            out.append(f'<text x="{x:.0f}" y="178" text-anchor="middle" font-family="{SERIF}" font-size="24" font-weight="700" fill="#fff">{e(it["d"])}</text>')
+            out.append(f'<text text-anchor="middle" font-family="{SANS}" font-size="20" fill="#fff">{tspans(wrap(it["t"], 16 if n > 2 else 20), round(x), 252, 26)}</text>')
+    elif v['type'] == 'tree':
+        kids = d['children']; rows = [kids] if len(kids) <= 4 else [kids[:3], kids[3:]]
+        out.append(f'<rect x="250" y="88" width="300" height="52" rx="8" fill="#fff"/>')
+        out.append(f'<text x="400" y="122" text-anchor="middle" font-family="{SERIF}" font-size="23" font-weight="700" fill="{bg}">{e(d["root"])}</text>')
+        for r, row in enumerate(rows):
+            n = len(row); bw = min(200, (720 - (n - 1) * 16) / n); total = n * bw + (n - 1) * 16; x0 = (W - total) / 2; y = 196 + r * 92
+            out.append(f'<line x1="400" y1="140" x2="400" y2="{y - 18}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>' if r == 0 else '')
+            out.append(f'<line x1="{x0 + bw / 2:.0f}" y1="{y - 18}" x2="{x0 + total - bw / 2:.0f}" y2="{y - 18}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
+            for k, name in enumerate(row):
+                x = x0 + k * (bw + 16); lines = wrap(name, int(bw / 11))[:2]
+                out.append(f'<line x1="{x + bw / 2:.0f}" y1="{y - 18}" x2="{x + bw / 2:.0f}" y2="{y}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
+                out.append(f'<rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="64" rx="8" fill="#fff" fill-opacity=".14" stroke="#E39B2D" stroke-width="2"/>')
+                ly = y + (38 if len(lines) == 1 else 27)
+                out.append(f'<text text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="600" fill="#fff">{tspans(lines, round(x + bw / 2), ly, 23)}</text>')
+    out.append('</svg>\n')
+    return ''.join(out)
+
+# ---------- shared page parts ----------
+def head(title, desc, depth, extra=''):
+    up = '../' * depth
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#1E5A47">
+<link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
+<link rel="manifest" href="{up}pulse/manifest.webmanifest">
+<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/pulse.css">
+<script src="{up}assets/js/pulse-theme.js"></script>
+{extra}</head>
+<body class="pulse-doc">
+<header class="site">
+  <div class="wrap bar">
+    <a class="wm" href="{up}"><img src="{up}assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="{up}simulations/">Simulations</a>
+      <a href="{up}pulse/" aria-current="page">Pulse</a>
+      <a href="{up}cases/">Cases</a>
+      <a href="{up}teachers/">Teachers</a>
+      <a href="{up}about/">About</a>
+    </nav>
+  </div>
+</header>
+'''
+def foot(depth):
+    up = '../' * depth
+    return f'''<footer class="site">
+  <div class="wrap footer-grid">
+    <p>The AI Prof is an initiative for free, practice-based business education. Content <a href="{up}about/#licence">CC BY-NC-SA 4.0</a>, code MIT. Pulse cards summarise public reports in our own words and link every source.</p>
+    <nav aria-label="Footer">
+      <a href="{up}about/#contribute">Contribute</a>
+      <a href="{up}about/#licence">Licence</a>
+      <a href="{up}about/#privacy">Privacy</a>
+      <a href="mailto:hey@aiprof.org.in">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-toggle').addEventListener('click', function(){{
+  var n = document.getElementById('nav-primary'), open = n.classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+}});
+</script>
+</body>
+</html>
+'''
+
+def theory_chips(c, up):
+    return ''.join(f'<a class="p-chip" href="{up}pulse/theory/{t}/">{e(THEORIES[t]["name"])}</a>' for t in c['theories'])
+
+def source_list(c):
+    li = []
+    for s in c['sources']:
+        kind = {'company': 'Company source', 'data': 'Data', 'news': 'News report'}.get(s['kind'], 'Source')
+        li.append(f'<li><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["title"])}</a>, {e(s["publisher"])}, {e(fdate(s["date"]))}. <span class="p-muted">{kind}.</span></li>')
+    return '<ol class="p-sources">' + ''.join(li) + '</ol>'
+
+def card_page(c):
+    up = '../../'
+    units_txt = ', '.join(f'Unit {u}' for u in units(c))
+    desc = c['summary_short'] if len(c['summary_short']) <= 160 else c['summary_short'][:157].rsplit(' ', 1)[0] + '...'
+    b = [head(f'{c["title"]}: Pulse card for strategy classes — The AI Prof', desc, 2)]
+    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../">Pulse</a> · {e(TYPES[c["move_type"]][0])} · DSC 16 Business Strategies, {units_txt}</p>')
+    b.append(f'<article>\n<img class="p-cover" src="../covers/{c["id"].lower()}.svg" alt="{e(c["visual"]["alt"])}" width="800" height="450">')
+    b.append(f'<h1>{e(c["title"])}</h1>\n<p class="p-meta">{e(c["company"])} · {e(c["sector"])} · {e(c["region"])} · Move date {e(fdate(c["move_date"]))}</p>')
+    b.append(f'<p class="p-lede">{e(c["summary_short"])}</p>\n<div class="p-chips">{theory_chips(c, up)}</div>')
+    b += [f'<p>{e(p)}</p>' for p in c['body']]
+    if c.get('quote'):
+        q = c['quote']; s = c['sources'][q['source']]
+        b.append(f'<blockquote class="p-quote"><p>“{e(q["text"])}”</p><footer>{e(q["who"])}, quoted in <a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["publisher"])}</a></footer></blockquote>')
+    b.append(f'<h2>Where the theory stops fitting</h2>\n<p>{e(c["fit_limits"])}</p>')
+    if c['parallels']:
+        b.append('<h2>Then and now</h2>\n<ul class="p-parallels">' + ''.join(f'<li><b>{p["year"]}</b> {e(p["text"])}</li>' for p in c['parallels']) + '</ul>')
+    b.append(f'<h2>Classic case</h2>\n<p>{e(c["classic_case"])}</p>')
+    b.append('<h2>Check yourself</h2>\n<ol class="p-static-quiz">')
+    for i, q in enumerate(c['quiz']):
+        order = shuffled(c['id'], i)
+        opts = ''.join(f'<li>{e(q["options"][k])}</li>' for k in order)
+        b.append(f'<li><p>{e(q["q"])}</p><ol type="a">{opts}</ol><details><summary>Show answer</summary><p><b>{e(q["options"][q["answer"]])}.</b> {e(q["why"])}</p></details></li>')
+    b.append('</ol>')
+    sims = c['links'].get('sims', [])
+    if sims:
+        b.append('<h2>Practise the idea</h2>\n<ul>' + ''.join(f'<li><a href="{up}{h}">{e(SIMS[h])}</a>, a free simulation</li>' for h in sims) + '</ul>')
+    b.append(f'<h2>Sources</h2>\n{source_list(c)}')
+    b.append(f'<p class="p-muted p-note">Written in our own words from the sources above. Past parallels and classic cases are general background and are not yet individually sourced. Card {c["id"]}; second check: {e(c["verified_by"])}. Spotted an error? <a href="mailto:hey@aiprof.org.in?subject=Pulse%20{c["id"]}">Tell us</a>.</p>')
+    b.append(f'<p><a class="cta" href="../?card={c["id"]}">Open in the swipe feed</a></p>\n</article>\n</main>')
+    b.append(foot(2))
+    return '\n'.join(b)
+
+def theory_page(slug, cards):
+    t = THEORIES[slug]; up = '../../../'
+    desc = f'{t["name"]}: recent business moves that show the idea at work, each with sources, a quiz and where the theory stops fitting.'
+    b = [head(f'{t["name"]} in recent business moves — Pulse, The AI Prof', desc, 3)]
+    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../../">Pulse</a> · Theory · DSC 16 Unit {t["unit"]}</p>\n<h1>{e(t["name"])}</h1>\n<p class="p-lede">{e(t["line"])}</p>')
+    b.append(f'<p><a class="cta" href="../../?theory={slug}">Swipe these cards</a></p>\n<ul class="p-list">')
+    for c in cards:
+        b.append(f'<li><a href="../../{c["slug"]}/"><img src="../../covers/{c["id"].lower()}.svg" alt="" width="160" height="90" loading="lazy"><span><b>{e(c["title"])}</b><br><span class="p-muted">{e(c["company"])} · {e(fdate(c["move_date"]))}</span></span></a></li>')
+    b.append('</ul>\n</main>')
+    b.append(foot(3))
+    return '\n'.join(b)
+
+def static_list(cards):
+    out = ['<!-- static list for crawlers and no-JS visitors; the swipe feed replaces it on load -->', '<ul class="p-list">']
+    for c in cards:
+        out.append(f'<li><a href="{c["slug"]}/"><img src="covers/{c["id"].lower()}.svg" alt="" width="160" height="90" loading="lazy"><span><b>{e(c["title"])}</b><br><span class="p-muted">{e(c["company"])} · {e(fdate(c["move_date"]))}</span></span></a></li>')
+    out.append('</ul>')
+    return '\n'.join(out)
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w').write(text)
+
+def main():
+    check()
+    cards = sorted([c for c in CARDS if c['status'] == 'published'], key=lambda c: c['move_date'], reverse=True)
+    # clean generated output so a removed card leaves nothing behind
+    for f in glob.glob(P('pulse', 'data', '*.json')) + glob.glob(P('pulse', 'covers', '*.svg')): os.remove(f)
+    for f in glob.glob(P('pulse', '*', 'index.html')) + glob.glob(P('pulse', 'theory', '*', 'index.html')):
+        if open(f).read().find('<body class="pulse-doc">') >= 0: os.remove(f)
+    used = {}
+    idx = []
+    for c in cards:
+        write(P('pulse', 'covers', c['id'].lower() + '.svg'), cover(c))
+        full = dict(c); full['theory_names'] = {t: THEORIES[t]['name'] for t in c['theories']}
+        full['sim_titles'] = {h: SIMS[h] for h in c['links'].get('sims', [])}
+        full['type_label'] = TYPES[c['move_type']][0]
+        write(P('pulse', 'data', c['id'].lower() + '.json'), json.dumps(full, ensure_ascii=False, separators=(',', ':')))
+        write(P('pulse', c['slug'], 'index.html'), card_page(c))
+        for t in c['theories']: used.setdefault(t, []).append(c)
+        lens = c['quiz'][0]; src = c['sources'][0]
+        idx.append({'id': c['id'], 'slug': c['slug'], 'title': c['title'], 'company': c['company'], 'sector': c['sector'], 'date': c['move_date'],
+                    'type': c['move_type'], 'typeLabel': TYPES[c['move_type']][0], 'color': TYPES[c['move_type']][1], 'units': units(c), 'theories': c['theories'], 'subjects': c['subjects'],
+                    'summary': c['summary_short'], 'alt': c['visual']['alt'], 'src': {'publisher': src['publisher'], 'date': src['date']}, 'nsrc': len(c['sources']),
+                    'lens': {'q': lens['q'], 'options': lens['options'], 'answer': lens['answer'], 'why': lens['why']}})
+    for t, cs in used.items(): write(P('pulse', 'theory', t, 'index.html'), theory_page(t, cs))
+    th = {k: {'name': v['name'], 'unit': v['unit']} for k, v in THEORIES.items() if k in used}
+    data = json.dumps({'built': datetime.date.today().isoformat(), 'theories': th, 'types': {k: v[0] for k, v in TYPES.items()}, 'cards': idx}, ensure_ascii=False, separators=(',', ':'))
+    write(P('assets', 'data', 'pulse-index.js'), '/* Generated by tools/build_pulse.py from pulse/cards/*.json. Do not edit by hand. */\nwindow.PULSE=' + data + ';\n')
+    feed = P('pulse', 'index.html'); s = open(feed).read()
+    s = re.sub(r'<!-- pulse:list:start -->.*?<!-- pulse:list:end -->', '<!-- pulse:list:start -->\n' + static_list(cards) + '\n<!-- pulse:list:end -->', s, count=1, flags=re.S)
+    open(feed, 'w').write(s)
+    ver = hashlib.sha1(data.encode() + b''.join(open(f, 'rb').read() for f in [P('assets', 'js', 'pulse.js'), P('assets', 'pulse.css')] + sorted(glob.glob(P('pulse', 'covers', '*.svg'))))).hexdigest()[:10]
+    sw = P('pulse', 'sw.js'); s = open(sw).read()
+    open(sw, 'w').write(re.sub(r"var VERSION = '[^']*';", f"var VERSION = 'pulse-{ver}';", s, count=1))
+    print(f'pulse: {len(cards)} cards, {len(used)} theory pages, cache pulse-{ver}')
+
+if __name__ == '__main__':
+    main()

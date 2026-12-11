@@ -1,0 +1,119 @@
+{
+  "id": "PUL-0012",
+  "slug": "blinkit-owned-inventory",
+  "title": "Blinkit now owns about 90% of the stock it sells",
+  "company": "Blinkit (Eternal)",
+  "sector": "Quick commerce",
+  "region": "India",
+  "move_date": "2026-07-24",
+  "move_type": "operating-model",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 2
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "value-chain",
+    "integration",
+    "core-competence"
+  ],
+  "summary_short": "Blinkit now owns about 90% of the stock it sells, up from about 3% in July 2025, Eternal's Q1 FY27 letter shows. Its dark stores grew from 1,544 to 2,443 in a year, and each new store needs more capital. Blinkit is now about three quarters of Eternal's adjusted revenue.",
+  "body": [
+    "Owning stock means Blinkit buys goods and resells them, instead of sellers keeping their stock in its stores. Capital per store rose from about Rs 1 crore to Rs 2.5 crore. In the quarter, adjusted revenue was Rs 15,664 crore and adjusted EBITDA Rs 102 crore, a 0.6% margin; the company expects 6% at steady state.",
+    "Value chain analysis looks at which activities a firm does itself. By owning stock, Blinkit takes control of buying, availability and pricing, a form of backward integration. The cost is more capital tied up in every store, and the risk of goods that do not sell."
+  ],
+  "fit_limits": "The value chain shows where control moves. It cannot show whether a 0.6% margin will reach 6%, which depends on scale and on how much stock goes to waste.",
+  "parallels": [
+    {
+      "year": 1999,
+      "text": "Amazon spent heavily on its own US warehouses instead of relying on partners.",
+      "source": null
+    }
+  ],
+  "classic_case": "Zara (Inditex): a vertically integrated fashion chain that controls design, much of production and logistics.",
+  "quote": {
+    "text": "Quick commerce is not asset-light, unlike our other businesses",
+    "who": "Eternal, Q1 FY27 shareholder letter",
+    "source": 0
+  },
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains Blinkit's shift?",
+      "options": [
+        "Value chain and vertical integration",
+        "Porter's Diamond",
+        "Strategic intent",
+        "Retrenchment"
+      ],
+      "answer": 0,
+      "why": "Blinkit took on the buying and stocking activity itself."
+    },
+    {
+      "kind": "fact",
+      "q": "What is the main cost of owning stock?",
+      "options": [
+        "More capital tied up, and the risk of unsold goods",
+        "Fewer customers",
+        "Higher import duties",
+        "A new brand"
+      ],
+      "answer": 0,
+      "why": "Owned stock ties up money and can go to waste."
+    },
+    {
+      "kind": "call",
+      "q": "Owning stock moves Blinkit into which activity?",
+      "options": [
+        "Buying and managing stock (backward integration)",
+        "Making phones",
+        "Cooking food",
+        "Lending money"
+      ],
+      "answer": 0,
+      "why": "It takes over an activity earlier in the chain."
+    }
+  ],
+  "visual": {
+    "type": "bars",
+    "data": {
+      "unit": "% of sales from owned stock",
+      "items": [
+        {
+          "label": "Jul 2025",
+          "value": 3
+        },
+        {
+          "label": "Jun 2026",
+          "value": 90
+        }
+      ]
+    },
+    "alt": "Bar chart: owned stock about 3% of sales in July 2025 and about 90% by June 2026."
+  },
+  "sources": [
+    {
+      "publisher": "Business Today",
+      "title": "Blinkit is coming for Amazon's shelf",
+      "url": "https://www.businesstoday.in/amp/markets/story/blinkit-is-coming-for-amazons-shelf-544999-2026-07-24",
+      "date": "2026-07-24",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

@@ -1,0 +1,120 @@
+{
+  "id": "PUL-0015",
+  "slug": "vodafone-idea-fy26",
+  "title": "Vodafone Idea reports a FY26 profit on one-time gains",
+  "company": "Vodafone Idea",
+  "sector": "Telecom",
+  "region": "India",
+  "move_date": "2026-05-18",
+  "move_type": "turnaround",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 3
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "retrenchment-turnaround"
+  ],
+  "summary_short": "Vodafone Idea reported a FY26 net profit of Rs 34,552 crore, against a loss of Rs 27,384 crore in FY25. The profit came from one-time gains of Rs 58,607 crore linked to relief on its AGR dues. Its deferred dues fell from about Rs 1.94 lakh crore to about Rs 1.45 lakh crore.",
+  "body": [
+    "AGR dues are licence and spectrum payments that telecom firms owe, based on their revenue. Without the one-time gains, the year would still have shown a loss. Net worth was still negative, at about Rs 35,758 crore. The company has raised equity through a Rs 17,696 crore follow-on offer and a Rs 6,441 crore preferential issue.",
+    "Turnaround strategy runs in stages: stop the bleeding, repair the balance sheet, then rebuild the business. FY26 shows progress on the balance sheet. The test of a real turnaround is the core business: customers, revenue per user and network investment."
+  ],
+  "fit_limits": "A headline profit can hide the operating picture. Turnaround theory says judge the core business, and this profit came from one-time gains, so it is too early to call it a turnaround.",
+  "parallels": [
+    {
+      "year": 2012,
+      "text": "Kingfisher Airlines stopped flying when it could not raise fresh money.",
+      "source": null
+    },
+    {
+      "year": 2022,
+      "text": "Tata Group took over Air India and began a long rebuild of the airline.",
+      "source": null
+    }
+  ],
+  "classic_case": "IBM under Lou Gerstner in the 1990s: the classic large-company turnaround.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best fits Vi's situation?",
+      "options": [
+        "Turnaround strategy",
+        "Cost leadership",
+        "Porter's Diamond",
+        "Experience curve"
+      ],
+      "answer": 0,
+      "why": "Vi is trying to recover from years of losses and debt."
+    },
+    {
+      "kind": "fact",
+      "q": "Without the one-time gains, Vi's FY26 result would have been...",
+      "options": [
+        "A loss of about Rs 24,000 crore",
+        "A bigger profit",
+        "Exactly break-even",
+        "Not reported"
+      ],
+      "answer": 0,
+      "why": "Rs 34,552 crore minus Rs 58,607 crore is a loss of about Rs 24,055 crore."
+    },
+    {
+      "kind": "call",
+      "q": "Which sign best shows a real turnaround?",
+      "options": [
+        "Rising customers and revenue per user in the core business",
+        "A one-time accounting gain",
+        "A new logo",
+        "A higher share price on one day"
+      ],
+      "answer": 0,
+      "why": "Turnarounds are proven in the core business."
+    }
+  ],
+  "visual": {
+    "type": "bars",
+    "data": {
+      "unit": "Rs crore, net result",
+      "items": [
+        {
+          "label": "FY25",
+          "value": -27384
+        },
+        {
+          "label": "FY26",
+          "value": 34552
+        }
+      ]
+    },
+    "alt": "Bar chart: a net loss of Rs 27,384 crore in FY25 and a net profit of Rs 34,552 crore in FY26."
+  },
+  "sources": [
+    {
+      "publisher": "Indian Television",
+      "title": "Vodafone Idea swings to FY26 profit after AGR relief boost",
+      "url": "https://www.indiantelevision.com/iworld/vodafone-idea-swings-to-fy26-profit-after-agr-relief-boost/",
+      "date": "2026-05-18",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": [
+      "simulations/sim-008-capital-call/"
+    ]
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

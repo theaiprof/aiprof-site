@@ -1,0 +1,128 @@
+{
+  "id": "PUL-0001",
+  "slug": "sun-pharma-organon",
+  "title": "Sun Pharma completes its $11.75bn purchase of Organon",
+  "company": "Sun Pharmaceutical Industries",
+  "sector": "Pharmaceuticals",
+  "region": "India and global",
+  "move_date": "2026-12-11",
+  "move_type": "acquisition",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 3
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "mergers-acquisitions",
+    "international-expansion",
+    "diversification"
+  ],
+  "summary_short": "Sun Pharma has completed its purchase of US drugmaker Organon, agreed in April 2026 at $14 a share in cash, an enterprise value of about $11.75bn. Organon sells more than 70 products in about 140 countries. Sun says the combined company is among the world's top 25 drug companies.",
+  "body": [
+    "Sun signed the agreement on 26 April 2026 and is paying in cash, from its own reserves and bank loans. Organon brings women's health medicines, long-established brands and biosimilars, which are lower-cost versions of complex biologic drugs. Sun says the combined company ranks seventh in the world in biosimilars.",
+    "For a strategy class, this is growth by acquisition across borders. Sun gets products, a sales network in about 140 countries and a place in biosimilars at once, instead of building each over many years. The price of that speed is debt, and the hard work of joining two companies with different systems and cultures."
+  ],
+  "fit_limits": "Acquisition theory explains why Sun bought, not whether the price was right. That depends on how well the two firms are joined and how fast the debt comes down, which nobody can know yet.",
+  "parallels": [
+    {
+      "year": 2014,
+      "text": "Sun agreed to buy Ranbaxy, then India's largest drug-industry deal, and took on plants that were under US regulatory restrictions at the time.",
+      "source": null
+    },
+    {
+      "year": 2007,
+      "text": "Tata Steel bought Corus, a much larger European steelmaker, and then faced heavy debt when demand fell in the 2008 downturn.",
+      "source": null
+    }
+  ],
+  "classic_case": "Daimler and Chrysler (1998): the classic cross-border merger where the two cultures never joined, and the deal was undone in 2007.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains Sun's move?",
+      "options": [
+        "Mergers and acquisitions as a growth strategy",
+        "Retrenchment",
+        "Cost leadership",
+        "Strategic control"
+      ],
+      "answer": 0,
+      "why": "Sun bought a whole company to add products, markets and skills quickly. That is growth through acquisition."
+    },
+    {
+      "kind": "fact",
+      "q": "What does Organon add that Sun would take longest to build alone?",
+      "options": [
+        "A sales presence in about 140 countries and a biosimilars range",
+        "A cheaper factory in India",
+        "A new name for Sun",
+        "A pharmacy chain"
+      ],
+      "answer": 0,
+      "why": "A global sales network and a biosimilars range take many years to build from scratch."
+    },
+    {
+      "kind": "call",
+      "q": "Sun paid in cash with bank loans. What should a strategist watch most over the next two years?",
+      "options": [
+        "Debt repayment and how well the two firms are joined",
+        "Whether Sun keeps its stock listing",
+        "Whether Organon changes its logo",
+        "Rivals copying Sun's packaging"
+      ],
+      "answer": 0,
+      "why": "Most acquisitions succeed or fail on integration and on the cost of the money used to pay for them."
+    }
+  ],
+  "visual": {
+    "type": "stat",
+    "data": {
+      "value": "$11.75bn",
+      "label": "enterprise value of the deal",
+      "sub": "Agreed 26 Apr 2026, completed 11 Dec 2026"
+    },
+    "alt": "Large figure: $11.75bn enterprise value. Agreed 26 April 2026, completed 11 December 2026."
+  },
+  "sources": [
+    {
+      "publisher": "Sun Pharma",
+      "title": "Sun Pharma signs definitive agreement to acquire Organon (press release)",
+      "url": "https://sunpharma.com/wp-content/uploads/2026/04/PR-Sun-Organon-announcement-Apr-26.pdf",
+      "date": "2026-04-26",
+      "kind": "company"
+    },
+    {
+      "publisher": "Organon",
+      "title": "Sun Pharma signs definitive agreement to acquire Organon",
+      "url": "https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/",
+      "date": "2026-04-26",
+      "kind": "company"
+    },
+    {
+      "publisher": "Yahoo Finance",
+      "title": "Sun Pharma completes acquisition of Organon",
+      "url": "https://finance.yahoo.com/healthcare/articles/sun-pharma-completes-acquisition-organon-135700849.html",
+      "date": "2026-12-11",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": [
+      "simulations/sim-008-capital-call/"
+    ]
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}
