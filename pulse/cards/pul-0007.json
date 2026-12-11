@@ -1,0 +1,112 @@
+{
+  "id": "PUL-0007",
+  "slug": "motherson-vision-2030",
+  "title": "Motherson targets $108bn revenue by 2029-30",
+  "company": "Samvardhana Motherson International",
+  "sector": "Auto components",
+  "region": "India and global",
+  "move_date": "2026-11-15",
+  "move_type": "roadmap",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 1
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "vision-mission",
+    "diversification",
+    "mergers-acquisitions"
+  ],
+  "summary_short": "Auto parts maker Samvardhana Motherson has set a target of $108bn in gross revenue by 2029-30. It plans to get there by spreading across more product segments and countries, and through acquisitions and joint ventures. It also wants to bring technology from its global units into India.",
+  "body": [
+    "Motherson has grown for years by buying auto parts makers abroad and then expanding them. The new plan keeps that path, and adds a push to sell more in India using technology it already owns elsewhere.",
+    "This links vision to corporate strategy. A target is only half of a plan; the route matters too. Motherson names three routes: more product segments, more countries, and acquisitions or joint ventures."
+  ],
+  "fit_limits": "A revenue target says how big, not how profitable. Growth by acquisition can lift revenue fast while returns fall, so judge the plan on return on capital too.",
+  "parallels": [
+    {
+      "year": 2008,
+      "text": "Tata Motors bought Jaguar Land Rover to move into luxury cars and global markets.",
+      "source": null
+    },
+    {
+      "year": 2020,
+      "text": "Motherson ran an earlier five-year plan, Vision 2025, built on growth through acquisitions.",
+      "source": null
+    }
+  ],
+  "classic_case": "Ansoff's growth matrix (1957): growth through market penetration, market development, product development or diversification.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains Motherson's route to its target?",
+      "options": [
+        "Diversification and growth through acquisitions",
+        "Retrenchment",
+        "Cost leadership",
+        "Five forces"
+      ],
+      "answer": 0,
+      "why": "Motherson plans to grow into new segments and countries, often by buying firms."
+    },
+    {
+      "kind": "fact",
+      "q": "Which is NOT one of the routes Motherson named?",
+      "options": [
+        "Closing its overseas plants",
+        "Acquisitions and joint ventures",
+        "More product segments",
+        "More countries"
+      ],
+      "answer": 0,
+      "why": "The plan expands abroad; it does not pull back."
+    },
+    {
+      "kind": "call",
+      "q": "What should you check besides the revenue target?",
+      "options": [
+        "Return on capital from the acquisitions",
+        "The number of logos",
+        "Office locations",
+        "The share price on one day"
+      ],
+      "answer": 0,
+      "why": "Revenue can grow while returns shrink."
+    }
+  ],
+  "visual": {
+    "type": "stat",
+    "data": {
+      "value": "$108bn",
+      "label": "gross revenue target for 2029-30",
+      "sub": "Through new segments, countries and acquisitions"
+    },
+    "alt": "Large figure: $108bn gross revenue target for 2029-30."
+  },
+  "sources": [
+    {
+      "publisher": "Business Standard",
+      "title": "Motherson eyes bigger India play with global technologies to drive growth",
+      "url": "https://www.business-standard.com/companies/news/motherson-eyes-bigger-india-play-with-global-technologies-to-drive-growth-126111500169_1.html",
+      "date": "2026-11-15",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

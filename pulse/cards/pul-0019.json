@@ -1,0 +1,125 @@
+{
+  "id": "PUL-0019",
+  "slug": "battery-prices-rise-2026",
+  "title": "Battery pack prices rise for only the second time since 2010",
+  "company": "BloombergNEF (industry survey)",
+  "sector": "Energy storage",
+  "region": "Global",
+  "move_date": "2026-12-01",
+  "move_type": "industry-data",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 4
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "experience-curve",
+    "external-environment"
+  ],
+  "summary_short": "BloombergNEF says average lithium-ion battery pack prices rose 5% in 2026 to $117 per kWh, only the second rise since 2010. Packs in China averaged $88 per kWh, up 2%. BNEF links the rise to storage demand, raw material costs, cuts in tax rebates and tariffs, and expects prices to fall in 2027.",
+  "body": [
+    "Battery prices have fallen steeply for more than a decade as makers produced more and learned to make cells better and cheaper. That is the experience curve: unit costs fall as total output builds up.",
+    "This year shows the curve's limits. Costs also move with raw material prices, demand spikes and policy, and those pushed the other way in 2026."
+  ],
+  "fit_limits": "The experience curve predicts falling costs with volume, other things being equal. In 2026 other things were not equal, so the curve was not the main driver of price.",
+  "parallels": [
+    {
+      "year": 1910,
+      "text": "Ford cut the Model T's price again and again as output grew.",
+      "source": null
+    },
+    {
+      "year": 2015,
+      "text": "Solar panel prices fell steeply as world output rose.",
+      "source": null
+    }
+  ],
+  "classic_case": "Boston Consulting Group's experience curve work in the 1960s, often taught with Ford's Model T.",
+  "quote": {
+    "text": "The battery market is becoming increasingly differentiated, and the global average price no longer tells the full story.",
+    "who": "BloombergNEF analyst",
+    "source": 0
+  },
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea do falling battery prices usually illustrate?",
+      "options": [
+        "Experience curve",
+        "Strategic control",
+        "Value chain",
+        "Retrenchment"
+      ],
+      "answer": 0,
+      "why": "Unit costs fall as total output grows."
+    },
+    {
+      "kind": "fact",
+      "q": "Why did prices rise in 2026, according to BNEF?",
+      "options": [
+        "Storage demand, raw materials, rebate cuts and tariffs",
+        "Batteries got much bigger",
+        "Fewer firms make batteries",
+        "Makers forgot how to make cells"
+      ],
+      "answer": 0,
+      "why": "Outside factors outweighed learning effects."
+    },
+    {
+      "kind": "call",
+      "q": "What does the experience curve assume?",
+      "options": [
+        "Costs fall as output builds up, other things being equal",
+        "Prices always rise",
+        "Quality falls with volume",
+        "Firms stop learning"
+      ],
+      "answer": 0,
+      "why": "The 'other things equal' part is what broke in 2026."
+    }
+  ],
+  "visual": {
+    "type": "bars",
+    "data": {
+      "unit": "$ per kWh, 2026 average",
+      "items": [
+        {
+          "label": "Global",
+          "value": 117
+        },
+        {
+          "label": "China",
+          "value": 88
+        }
+      ]
+    },
+    "alt": "Bar chart: average battery pack price of $117 per kWh globally and $88 in China in 2026."
+  },
+  "sources": [
+    {
+      "publisher": "BloombergNEF",
+      "title": "Battery pack prices rise 5% to $117 per kilowatt-hour",
+      "url": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/",
+      "date": "2026-12-01",
+      "kind": "data"
+    }
+  ],
+  "links": {
+    "sims": [
+      "simulations/sim-006-chai-cart/"
+    ]
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

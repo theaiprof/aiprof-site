@@ -1,0 +1,107 @@
+{
+  "id": "PUL-0009",
+  "slug": "suzuki-india-roadmap",
+  "title": "Suzuki plans 4 million cars a year in India from FY30",
+  "company": "Suzuki Motor (Maruti Suzuki)",
+  "sector": "Automobiles",
+  "region": "India and Japan",
+  "move_date": "2026-09-25",
+  "move_type": "roadmap",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 1
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "vision-mission",
+    "functional-strategy",
+    "strategic-management-process"
+  ],
+  "summary_short": "Suzuki has set out a 10-year plan in which its India capacity reaches about 4 million vehicles a year from FY30. It also aims to halve the time it takes to develop a new car by 2030, and to raise development efficiency by 30% and manufacturing efficiency by 50%.",
+  "body": [
+    "India is Suzuki's largest market, through Maruti Suzuki, so the plan is as much about India as about Japan. More capacity alone is not enough; the company also wants to bring new models out faster.",
+    "This shows how a long-term goal turns into functional strategies. Capacity is an operations target. Halving development time is an engineering target. A long plan works only when each function has goals like these that add up to the whole."
+  ],
+  "fit_limits": "A capacity plan assumes demand will be there. If buyers move to other makers or other kinds of car faster than expected, the extra capacity becomes a cost, not an advantage.",
+  "parallels": [
+    {
+      "year": 1983,
+      "text": "Maruti Udyog, Suzuki's joint venture in India, launched the Maruti 800 and opened the small car market.",
+      "source": null
+    }
+  ],
+  "classic_case": "Toyota's product development system: the standard case on cutting the time from design to launch.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains how Suzuki's plan is built?",
+      "options": [
+        "Functional strategies linked to a long-term plan",
+        "Porter's Diamond",
+        "Retrenchment",
+        "BCG matrix"
+      ],
+      "answer": 0,
+      "why": "The plan sets operations and engineering targets under one long-term goal."
+    },
+    {
+      "kind": "fact",
+      "q": "Halving car development time is mainly which function's goal?",
+      "options": [
+        "R&D and engineering",
+        "Finance",
+        "Legal",
+        "HR"
+      ],
+      "answer": 0,
+      "why": "Developing cars is engineering work."
+    },
+    {
+      "kind": "call",
+      "q": "Which risk does a big capacity plan face?",
+      "options": [
+        "Demand may not grow as expected",
+        "Plants may be too small",
+        "The brand may be too famous",
+        "Too many suppliers want orders"
+      ],
+      "answer": 0,
+      "why": "Capacity pays off only if buyers turn up."
+    }
+  ],
+  "visual": {
+    "type": "stat",
+    "data": {
+      "value": "4 million",
+      "label": "vehicles a year of India capacity from FY30",
+      "sub": "New-car development time halved by 2030"
+    },
+    "alt": "Large figure: 4 million vehicles a year of India capacity from FY30."
+  },
+  "sources": [
+    {
+      "publisher": "Business Today",
+      "title": "Suzuki targets 4 million vehicles a year in India by FY30",
+      "url": "https://www.businesstoday.in/auto/story/suzuki-targets-4-million-vehicles-a-year-in-india-by-fy30-plans-to-halve-new-car-development-time-557785-2026-09-25",
+      "date": "2026-09-25",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

@@ -1,0 +1,116 @@
+{
+  "id": "PUL-0008",
+  "slug": "reliance-agm-2026",
+  "title": "Reliance's 2026 AGM: a Jio share sale and a Kutch energy hub",
+  "company": "Reliance Industries",
+  "sector": "Conglomerate",
+  "region": "India",
+  "move_date": "2026-06-19",
+  "move_type": "roadmap",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 1
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "levels-of-strategy",
+    "bcg-matrix",
+    "vision-mission"
+  ],
+  "summary_short": "At its annual meeting on 19 June 2026, Reliance said its board had approved filing papers for a Jio Platforms share sale through new shares. It also set out a renewable energy hub in Kutch on 5,50,000 acres and an export ambition of $125-150bn by 2032.",
+  "body": [
+    "Reliance runs very different businesses: oil to chemicals, retail, digital services through Jio, and new energy. A Jio listing lets outside investors buy into Jio directly and puts a market value on it alone. The company said its EBITDA could double in five years.",
+    "This is corporate strategy in a conglomerate. The parent decides which businesses get its capital and which raise their own. Portfolio tools like the BCG matrix ask which units fund growth and which need investment."
+  ],
+  "fit_limits": "The BCG matrix treats each business as separate. At Reliance they share customers, cash and data, so putting each in its own box misses how they support one another.",
+  "parallels": [
+    {
+      "year": 2016,
+      "text": "Reliance announced Jio's launch at its annual meeting and entered telecom at scale.",
+      "source": null
+    },
+    {
+      "year": 2023,
+      "text": "Reliance demerged and listed Jio Financial Services as a separate company.",
+      "source": null
+    }
+  ],
+  "classic_case": "General Electric under Jack Welch: a parent that kept only businesses that could be first or second in their markets.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains how Reliance manages these businesses?",
+      "options": [
+        "Portfolio analysis (BCG matrix)",
+        "CAGE distance",
+        "Experience curve",
+        "Value chain"
+      ],
+      "answer": 0,
+      "why": "A parent with several businesses decides where capital goes. That is portfolio thinking."
+    },
+    {
+      "kind": "fact",
+      "q": "What did the board approve for Jio Platforms?",
+      "options": [
+        "Filing papers for a share sale through new shares",
+        "Selling Jio to a rival",
+        "Closing Jio",
+        "Merging Jio with retail"
+      ],
+      "answer": 0,
+      "why": "The board approved the filing for a fresh issue of shares."
+    },
+    {
+      "kind": "call",
+      "q": "Why might a parent list one unit separately?",
+      "options": [
+        "To raise capital for it and show its value on its own",
+        "To stop it growing",
+        "To avoid having a board",
+        "To change its customers"
+      ],
+      "answer": 0,
+      "why": "A listing raises money and gives the unit its own market value."
+    }
+  ],
+  "visual": {
+    "type": "tree",
+    "data": {
+      "root": "Reliance Industries",
+      "children": [
+        "Jio Platforms",
+        "Retail",
+        "Oil to chemicals",
+        "New energy"
+      ]
+    },
+    "alt": "Diagram: Reliance Industries with four businesses below it: Jio Platforms, Retail, Oil to chemicals and New energy."
+  },
+  "sources": [
+    {
+      "publisher": "Indian Television",
+      "title": "Reliance AGM 2026: Jio IPO, AI push and energy plans",
+      "url": "https://www.indiantelevision.com/mam/reliance-agm-2026-jio-ipo-ai-push-and-energy-plans-dominate-ambani-roadmap/",
+      "date": "2026-06-19",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

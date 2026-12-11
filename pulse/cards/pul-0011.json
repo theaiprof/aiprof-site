@@ -1,0 +1,124 @@
+{
+  "id": "PUL-0011",
+  "slug": "rare-earth-magnets-ev",
+  "title": "Rare earth magnet shortage halves Bajaj's EV output",
+  "company": "Bajaj Auto",
+  "sector": "Automobiles",
+  "region": "India",
+  "move_date": "2025-07-25",
+  "move_type": "supply-shock",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 2
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "five-forces",
+    "external-environment"
+  ],
+  "summary_short": "After China suspended exports of rare earth magnets in April 2025, Bajaj Auto said its electric vehicle output in July was about half of normal, and warned it may make no EVs in August. These magnets go into the motors of many electric vehicles.",
+  "body": [
+    "China supplies most of the world's rare earth magnets, so few buyers had another source ready. A company can design a strong EV and still be unable to build it when one small part is missing.",
+    "This is supplier power in Porter's five forces. Power is high when there are few suppliers, no ready substitutes, and the part is critical. The strategic answers are second sources, larger stocks, or motor designs that need fewer magnets."
+  ],
+  "fit_limits": "Five forces treats supplier power as part of an industry's structure. Here the trigger was an export decision outside any firm's control, so environment scanning explains the cause better.",
+  "parallels": [
+    {
+      "year": 2021,
+      "text": "A global shortage of chips cut car production around the world.",
+      "source": null
+    },
+    {
+      "year": 2010,
+      "text": "Curbs on rare earth exports pushed Japanese firms to find other sources and to recycle magnets.",
+      "source": null
+    }
+  ],
+  "classic_case": "Toyota's supplier mapping after the 2011 earthquake in Japan, done to see risks deep in its supply chain.",
+  "quote": {
+    "text": "I am afraid that we are looking at a zero month in August as of now.",
+    "who": "Rajiv Bajaj, Bajaj Auto",
+    "source": 0
+  },
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains Bajaj's problem?",
+      "options": [
+        "Five forces: bargaining power of suppliers",
+        "Generic strategies",
+        "Strategic intent",
+        "BCG matrix"
+      ],
+      "answer": 0,
+      "why": "A critical part with few suppliers gives suppliers great power."
+    },
+    {
+      "kind": "fact",
+      "q": "Why is supplier power so high here?",
+      "options": [
+        "Few suppliers, no ready substitute, and the part is critical",
+        "Many suppliers compete on price",
+        "Magnets are cheap and plentiful",
+        "Buyers can make magnets easily"
+      ],
+      "answer": 0,
+      "why": "All three conditions for high supplier power hold."
+    },
+    {
+      "kind": "call",
+      "q": "Which response lowers this risk in the long run?",
+      "options": [
+        "Second sources, or motors that need fewer magnets",
+        "Raising EV prices only",
+        "Stopping EV advertising",
+        "Waiting for the problem to pass"
+      ],
+      "answer": 0,
+      "why": "Reducing dependence on one supplier is the lasting fix."
+    }
+  ],
+  "visual": {
+    "type": "timeline",
+    "data": [
+      {
+        "d": "Apr 2025",
+        "t": "China suspends magnet exports"
+      },
+      {
+        "d": "Jul 2025",
+        "t": "Bajaj EV output about half"
+      },
+      {
+        "d": "Aug 2025",
+        "t": "Bajaj warns of a zero month"
+      }
+    ],
+    "alt": "Timeline: April 2025 export suspension, July 2025 Bajaj EV output about half, August 2025 warning of a zero month."
+  },
+  "sources": [
+    {
+      "publisher": "Business Today",
+      "title": "Looking at zero month in August: Rajiv Bajaj on EV production",
+      "url": "https://www.businesstoday.in/latest/corporate/story/looking-at-zero-month-in-august-rajiv-bajaj-says-bajaj-autos-ev-production-hit-hard-by-chinas-rare-earth-move-486258-2025-07-25",
+      "date": "2025-07-25",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

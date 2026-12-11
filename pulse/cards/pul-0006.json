@@ -1,0 +1,124 @@
+{
+  "id": "PUL-0006",
+  "slug": "amazon-smbhav-2026",
+  "title": "Amazon sets 2030 targets for India at Smbhav 2026",
+  "company": "Amazon India",
+  "sector": "E-commerce",
+  "region": "India",
+  "move_date": "2026-12-11",
+  "move_type": "roadmap",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 1
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "vision-mission",
+    "strategic-management-process",
+    "functional-strategy"
+  ],
+  "summary_short": "At Smbhav 2026, Amazon pledged to help Indian sellers export $80bn by 2030, up from $27bn enabled so far. It plans to grow its rail delivery network from 100 to nearly 200 cities and bring AI tools to 15 million small businesses. It recently said it would invest $48bn in India from 2026 to 2030.",
+  "body": [
+    "More than 240,000 sellers sell abroad through Amazon's export programme, and the company says over 5 million small businesses already use its AI tools. Each goal comes with a number and a date.",
+    "This is strategic intent with measurable goals. A vision says where a firm wants to be; a plan breaks it into targets that managers can track. Note whose results these are: the exports are made by sellers, not by Amazon."
+  ],
+  "fit_limits": "Targets like these show intent, not results. Whether $80bn of exports happens depends on sellers, shipping costs and trade conditions that Amazon does not control.",
+  "parallels": [
+    {
+      "year": 2020,
+      "text": "Amazon pledged to help digitise 10 million small Indian businesses and enable $10bn of exports by 2025.",
+      "source": null
+    },
+    {
+      "year": 2020,
+      "text": "Walmart said it would source $10bn a year of goods from India by 2027.",
+      "source": null
+    }
+  ],
+  "classic_case": "Hamel and Prahalad's 'Strategic Intent' (1989): Komatsu's goal to 'encircle Caterpillar' guided its choices for decades.",
+  "quote": {
+    "text": "AI will play a defining role in how that vision takes shape",
+    "who": "Amazon India, at Smbhav 2026",
+    "source": 0
+  },
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains these announcements?",
+      "options": [
+        "Vision and strategic intent with measurable goals",
+        "Retrenchment",
+        "Porter's Diamond",
+        "Experience curve"
+      ],
+      "answer": 0,
+      "why": "Amazon set dated, numbered goals that express where it wants to be."
+    },
+    {
+      "kind": "fact",
+      "q": "Whose exports does the $80bn target count?",
+      "options": [
+        "Indian sellers selling abroad through Amazon",
+        "Amazon's own factories",
+        "The government",
+        "Amazon's US customers"
+      ],
+      "answer": 0,
+      "why": "The pledge is about exports by sellers on Amazon."
+    },
+    {
+      "kind": "call",
+      "q": "What makes a vision usable for managers?",
+      "options": [
+        "Targets with dates that can be tracked",
+        "A longer mission statement",
+        "A new logo",
+        "Keeping goals secret"
+      ],
+      "answer": 0,
+      "why": "Measurable goals turn a vision into a plan people can act on."
+    }
+  ],
+  "visual": {
+    "type": "bars",
+    "data": {
+      "unit": "$bn of seller exports",
+      "items": [
+        {
+          "label": "Enabled so far",
+          "value": 27
+        },
+        {
+          "label": "Target by 2030",
+          "value": 80
+        }
+      ]
+    },
+    "alt": "Bar chart: $27bn of seller exports enabled so far, against a target of $80bn by 2030."
+  },
+  "sources": [
+    {
+      "publisher": "SME Street",
+      "title": "Amazon's AI, export and logistics initiatives at Smbhav 2026",
+      "url": "https://www.smestreet.in/technology/amazon-ai-export-logistics-initiatives-smbhav-2026-12897772",
+      "date": "2026-12-11",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

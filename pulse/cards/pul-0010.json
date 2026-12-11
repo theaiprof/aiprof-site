@@ -1,0 +1,119 @@
+{
+  "id": "PUL-0010",
+  "slug": "iphone-exports-fy26",
+  "title": "India's iPhone exports reach about Rs 2 trillion",
+  "company": "Apple, Foxconn, Tata Electronics",
+  "sector": "Electronics manufacturing",
+  "region": "India",
+  "move_date": "2026-04-30",
+  "move_type": "industry-data",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 2
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "porters-diamond",
+    "external-environment"
+  ],
+  "summary_short": "India's iPhone exports reached about Rs 2 trillion in FY26, on 11 months of data, up from about Rs 1.5 trillion in FY25. Foxconn and Tata Electronics made almost equal shares. Apple is now India's largest branded export.",
+  "body": [
+    "The growth is tied to the production-linked incentive scheme, which pays makers for extra output and is in its final year. Apple does not assemble the phones itself; contract makers do.",
+    "Porter's Diamond asks why an industry grows in one country. You can see factor conditions (a large trained workforce), related and supporting industries (suppliers moving in), and firm rivalry (two big assemblers). Government policy sits outside the four parts and pushes on them."
+  ],
+  "fit_limits": "The Diamond explains advantage that builds over time. Much of this growth rests on incentives and on Apple's choice to spread its supply, so ask what happens when the scheme ends.",
+  "parallels": [
+    {
+      "year": 2010,
+      "text": "China became the main base for iPhone assembly, with suppliers clustering around the big plants.",
+      "source": null
+    },
+    {
+      "year": 1995,
+      "text": "Indian IT services grew into a large export industry on the back of trained engineers and early firms.",
+      "source": null
+    }
+  ],
+  "classic_case": "Porter's study of Italy's ceramic tile industry in The Competitive Advantage of Nations (1990).",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Which idea best explains why iPhone assembly is growing in India?",
+      "options": [
+        "Porter's Diamond",
+        "Experience curve",
+        "BCG matrix",
+        "Turnaround"
+      ],
+      "answer": 0,
+      "why": "It is about why an industry gains strength in one country."
+    },
+    {
+      "kind": "fact",
+      "q": "Which two firms made almost equal shares?",
+      "options": [
+        "Foxconn and Tata Electronics",
+        "Apple and Samsung",
+        "Dixon and Lava",
+        "Wipro and Infosys"
+      ],
+      "answer": 0,
+      "why": "The two contract makers split the exports almost evenly."
+    },
+    {
+      "kind": "call",
+      "q": "In Porter's model, the incentive scheme is best seen as...",
+      "options": [
+        "Government, an outside push on the four parts",
+        "Demand conditions",
+        "Firm rivalry",
+        "Factor conditions only"
+      ],
+      "answer": 0,
+      "why": "Porter treats government as an influence on the diamond, not one of its four corners."
+    }
+  ],
+  "visual": {
+    "type": "bars",
+    "data": {
+      "unit": "Rs trillion of iPhone exports",
+      "items": [
+        {
+          "label": "FY25",
+          "value": 1.5
+        },
+        {
+          "label": "FY26 (11 months)",
+          "value": 2.0
+        }
+      ]
+    },
+    "alt": "Bar chart: iPhone exports of about Rs 1.5 trillion in FY25 and about Rs 2 trillion in FY26."
+  },
+  "sources": [
+    {
+      "publisher": "Business Today",
+      "title": "India's iPhone exports hit Rs 2 trillion in FY26",
+      "url": "https://www.businesstoday.in/technology/story/india-iphone-exports-rs-2-trillion-fy26-top-branded-export-528219-2026-04-30",
+      "date": "2026-04-30",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": []
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}
