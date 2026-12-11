@@ -1,4 +1,4 @@
-"""Builds Pulse, the swipeable current-knowledge cards, from pulse/cards/*.json and pulse/theories.json.
+"""Builds Reality (internal name Pulse), the swipeable current-knowledge cards, from reality/cards/*.json and reality/theories.json.
 Run after editing any card:  python3 tools/build_pulse.py   (then python3 tools/seo.py)
 Writes (all generated, do not edit by hand):
   assets/data/pulse-index.js     feed data: short fields, the Name the Lens question, search fields
@@ -12,11 +12,13 @@ It stops with an error if a card breaks the rules in check()."""
 import datetime, glob, hashlib, html, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SEC = 'reality'  # the section's folder and URL path; /pulse/ redirects here
+LEGACY = 'pulse'
 P = lambda *a: os.path.join(ROOT, *a)
 SITE = 'https://aiprof.org.in/'
 
-THEORIES = {k: v for k, v in json.load(open(P('pulse', 'theories.json'))).items() if not k.startswith('_')}
-CARDS = [json.load(open(f)) for f in sorted(glob.glob(P('pulse', 'cards', '*.json')))]
+THEORIES = {k: v for k, v in json.load(open(P(SEC, 'theories.json'))).items() if not k.startswith('_')}
+CARDS = [json.load(open(f)) for f in sorted(glob.glob(P(SEC, 'cards', '*.json')))]
 cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');console.log(JSON.stringify(AIPROF.sims.map(s=>({href:s.href,title:s.title}))))"], cwd=ROOT))
 SIMS = {s['href']: s['title'] for s in cat}
 
@@ -98,7 +100,7 @@ def cover(c):
            f'<circle cx="{W - 70}" cy="70" r="150" fill="#E39B2D" fill-opacity=".12"/>',
            f'<text x="40" y="58" font-family="{SANS}" font-size="20" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".8">{e(label.upper())} · {e(fdate(c["move_date"]).upper())}</text>',
            f'<text x="40" y="{H - 34}" font-family="{SANS}" font-size="22" fill="#fff" fill-opacity=".85">{e(c["company"])}</text>',
-           f'<text x="{W - 40}" y="{H - 34}" text-anchor="end" font-family="{SERIF}" font-size="22" font-weight="700" fill="#E39B2D">Pulse</text>']
+           f'<text x="{W - 40}" y="{H - 34}" text-anchor="end" font-family="{SERIF}" font-size="22" font-weight="700" fill="#E39B2D">Reality</text>']
     if v['type'] == 'stat':
         size = 132 if len(d['value']) <= 6 else 110 if len(d['value']) <= 9 else 92
         out.append(f'<text x="40" y="225" font-family="{SERIF}" font-size="{size}" font-weight="700" fill="#fff">{e(d["value"])}</text>')
@@ -158,7 +160,7 @@ def head(title, desc, depth, extra=''):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#1E5A47">
 <link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
-<link rel="manifest" href="{up}pulse/manifest.webmanifest">
+<link rel="manifest" href="{up}reality/manifest.webmanifest">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/pulse.css">
 <script src="{up}assets/js/pulse-theme.js"></script>
@@ -172,7 +174,7 @@ def head(title, desc, depth, extra=''):
     </button>
     <nav class="primary" id="nav-primary" aria-label="Primary">
       <a href="{up}simulations/">Simulations</a>
-      <a href="{up}pulse/" aria-current="page">Pulse</a>
+      <a href="{up}reality/" aria-current="page">Reality</a>
       <a href="{up}cases/">Cases</a>
       <a href="{up}teachers/">Teachers</a>
       <a href="{up}about/">About</a>
@@ -184,7 +186,7 @@ def foot(depth):
     up = '../' * depth
     return f'''<footer class="site">
   <div class="wrap footer-grid">
-    <p>The AI Prof is an initiative for free, practice-based business education. Content <a href="{up}about/#licence">CC BY-NC-SA 4.0</a>, code MIT. Pulse cards summarise public reports in our own words and link every source.</p>
+    <p>The AI Prof is an initiative for free, practice-based business education. Content <a href="{up}about/#licence">CC BY-NC-SA 4.0</a>, code MIT. Reality cards summarise public reports in our own words and link every source.</p>
     <nav aria-label="Footer">
       <a href="{up}about/#contribute">Contribute</a>
       <a href="{up}about/#licence">Licence</a>
@@ -204,7 +206,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){{
 '''
 
 def theory_chips(c, up):
-    return ''.join(f'<a class="p-chip" href="{up}pulse/theory/{t}/">{e(THEORIES[t]["name"])}</a>' for t in c['theories'])
+    return ''.join(f'<a class="p-chip" href="{up}reality/theory/{t}/">{e(THEORIES[t]["name"])}</a>' for t in c['theories'])
 
 def source_list(c):
     li = []
@@ -217,8 +219,8 @@ def card_page(c):
     up = '../../'
     units_txt = ', '.join(f'Unit {u}' for u in units(c))
     desc = c['summary_short'] if len(c['summary_short']) <= 160 else c['summary_short'][:157].rsplit(' ', 1)[0] + '...'
-    b = [head(f'{c["title"]}: Pulse card for strategy classes — The AI Prof', desc, 2)]
-    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../">Pulse</a> · {e(TYPES[c["move_type"]][0])} · DSC 16 Business Strategies, {units_txt}</p>')
+    b = [head(f'{c["title"]}: Reality card for strategy classes — The AI Prof', desc, 2)]
+    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../">Reality</a> · {e(TYPES[c["move_type"]][0])} · DSC 16 Business Strategies, {units_txt}</p>')
     b.append(f'<article>\n<img class="p-cover" src="../covers/{c["id"].lower()}.svg" alt="{e(c["visual"]["alt"])}" width="800" height="450">')
     b.append(f'<h1>{e(c["title"])}</h1>\n<p class="p-meta">{e(c["company"])} · {e(c["sector"])} · {e(c["region"])} · Move date {e(fdate(c["move_date"]))}</p>')
     b.append(f'<p class="p-lede">{e(c["summary_short"])}</p>\n<div class="p-chips">{theory_chips(c, up)}</div>')
@@ -240,7 +242,7 @@ def card_page(c):
     if sims:
         b.append('<h2>Practise the idea</h2>\n<ul>' + ''.join(f'<li><a href="{up}{h}">{e(SIMS[h])}</a>, a free simulation</li>' for h in sims) + '</ul>')
     b.append(f'<h2>Sources</h2>\n{source_list(c)}')
-    b.append(f'<p class="p-muted p-note">Written in our own words from the sources above. Past parallels and classic cases are general background and are not yet individually sourced. Card {c["id"]}; second check: {e(c["verified_by"])}. Spotted an error? <a href="mailto:hey@aiprof.org.in?subject=Pulse%20{c["id"]}">Tell us</a>.</p>')
+    b.append(f'<p class="p-muted p-note">Written in our own words from the sources above. Past parallels and classic cases are general background and are not yet individually sourced. Card {c["id"]}; second check: {e(c["verified_by"])}. Spotted an error? <a href="mailto:hey@aiprof.org.in?subject=Reality%20{c["id"]}">Tell us</a>.</p>')
     b.append(f'<p><a class="cta" href="../?card={c["id"]}">Open in the swipe feed</a></p>\n</article>\n</main>')
     b.append(foot(2))
     return '\n'.join(b)
@@ -248,8 +250,8 @@ def card_page(c):
 def theory_page(slug, cards):
     t = THEORIES[slug]; up = '../../../'
     desc = f'{t["name"]}: recent business moves that show the idea at work, each with sources, a quiz and where the theory stops fitting.'
-    b = [head(f'{t["name"]} in recent business moves — Pulse, The AI Prof', desc, 3)]
-    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../../">Pulse</a> · Theory · DSC 16 Unit {t["unit"]}</p>\n<h1>{e(t["name"])}</h1>\n<p class="p-lede">{e(t["line"])}</p>')
+    b = [head(f'{t["name"]} in recent business moves — Reality, The AI Prof', desc, 3)]
+    b.append(f'<main class="wrap p-article">\n<p class="p-crumb"><a href="../../">Reality</a> · Theory · DSC 16 Unit {t["unit"]}</p>\n<h1>{e(t["name"])}</h1>\n<p class="p-lede">{e(t["line"])}</p>')
     b.append(f'<p><a class="cta" href="../../?theory={slug}">Swipe these cards</a></p>\n<ul class="p-list">')
     for c in cards:
         b.append(f'<li><a href="../../{c["slug"]}/"><img src="../../covers/{c["id"].lower()}.svg" alt="" width="160" height="90" loading="lazy"><span><b>{e(c["title"])}</b><br><span class="p-muted">{e(c["company"])} · {e(fdate(c["move_date"]))}</span></span></a></li>')
@@ -268,39 +270,81 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(text)
 
+REDIRECT = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="aiprof-redirect" content="reality">
+<meta name="robots" content="noindex">
+<title>Pulse is now Reality — The AI Prof</title>
+<link rel="canonical" href="https://aiprof.org.in/reality/{path}">
+<meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace('{to}' + location.search + location.hash);</script>
+</head>
+<body>
+<p>Pulse is now called Reality. <a href="{to}">Open the new page</a>.</p>
+</body>
+</html>
+'''
+LEGACY_SW = '''/* Pulse moved to /reality/. This retires the old service worker for anyone who installed it. Generated by tools/build_pulse.py. */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (ev) {
+  ev.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf('pulse-') === 0; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.registration.unregister(); }));
+});
+'''
+def legacy_redirects(cards, theories):
+    """Old /pulse/ links keep working: each old page sends the reader to its /reality/ twin."""
+    for f in glob.glob(P(LEGACY, '**', 'index.html'), recursive=True):
+        if 'name="aiprof-redirect"' in open(f).read(): os.remove(f)
+    write(P(LEGACY, 'index.html'), REDIRECT.format(path='', to='../reality/'))
+    for c in cards: write(P(LEGACY, c['slug'], 'index.html'), REDIRECT.format(path=c['slug'] + '/', to='../../reality/' + c['slug'] + '/'))
+    for t in theories: write(P(LEGACY, 'theory', t, 'index.html'), REDIRECT.format(path='theory/' + t + '/', to='../../../reality/theory/' + t + '/'))
+    write(P(LEGACY, 'sw.js'), LEGACY_SW)
+
+def stamp_assets(ver):
+    """Add ?v=<build> to the section's own CSS and JS so phones never pair new pages with an old cached stylesheet."""
+    for f in glob.glob(P(SEC, 'index.html')) + glob.glob(P(SEC, '*', 'index.html')) + glob.glob(P(SEC, 'theory', '*', 'index.html')):
+        s = open(f).read()
+        t = re.sub(r'(assets/(?:pulse\.css|js/pulse\.js|js/pulse-theme\.js|data/pulse-index\.js))(?:\?v=[0-9a-z]+)?"', r'\1?v=' + ver + '"', s)
+        if t != s: open(f, 'w').write(t)
+
 def main():
     check()
     cards = sorted([c for c in CARDS if c['status'] == 'published'], key=lambda c: c['move_date'], reverse=True)
     # clean generated output so a removed card leaves nothing behind
-    for f in glob.glob(P('pulse', 'data', '*.json')) + glob.glob(P('pulse', 'covers', '*.svg')): os.remove(f)
-    for f in glob.glob(P('pulse', '*', 'index.html')) + glob.glob(P('pulse', 'theory', '*', 'index.html')):
+    for f in glob.glob(P(SEC, 'data', '*.json')) + glob.glob(P(SEC, 'covers', '*.svg')): os.remove(f)
+    for f in glob.glob(P(SEC, '*', 'index.html')) + glob.glob(P(SEC, 'theory', '*', 'index.html')):
         if open(f).read().find('<body class="pulse-doc">') >= 0: os.remove(f)
     used = {}
     idx = []
     for c in cards:
-        write(P('pulse', 'covers', c['id'].lower() + '.svg'), cover(c))
+        write(P(SEC, 'covers', c['id'].lower() + '.svg'), cover(c))
         full = dict(c); full['theory_names'] = {t: THEORIES[t]['name'] for t in c['theories']}
         full['sim_titles'] = {h: SIMS[h] for h in c['links'].get('sims', [])}
         full['type_label'] = TYPES[c['move_type']][0]
-        write(P('pulse', 'data', c['id'].lower() + '.json'), json.dumps(full, ensure_ascii=False, separators=(',', ':')))
-        write(P('pulse', c['slug'], 'index.html'), card_page(c))
+        write(P(SEC, 'data', c['id'].lower() + '.json'), json.dumps(full, ensure_ascii=False, separators=(',', ':')))
+        write(P(SEC, c['slug'], 'index.html'), card_page(c))
         for t in c['theories']: used.setdefault(t, []).append(c)
         lens = c['quiz'][0]; src = c['sources'][0]
         idx.append({'id': c['id'], 'slug': c['slug'], 'title': c['title'], 'company': c['company'], 'sector': c['sector'], 'date': c['move_date'],
                     'type': c['move_type'], 'typeLabel': TYPES[c['move_type']][0], 'color': TYPES[c['move_type']][1], 'units': units(c), 'theories': c['theories'], 'subjects': c['subjects'],
                     'summary': c['summary_short'], 'alt': c['visual']['alt'], 'src': {'publisher': src['publisher'], 'date': src['date']}, 'nsrc': len(c['sources']),
                     'lens': {'q': lens['q'], 'options': lens['options'], 'answer': lens['answer'], 'why': lens['why']}})
-    for t, cs in used.items(): write(P('pulse', 'theory', t, 'index.html'), theory_page(t, cs))
+    for t, cs in used.items(): write(P(SEC, 'theory', t, 'index.html'), theory_page(t, cs))
     th = {k: {'name': v['name'], 'unit': v['unit']} for k, v in THEORIES.items() if k in used}
     data = json.dumps({'built': datetime.date.today().isoformat(), 'theories': th, 'types': {k: v[0] for k, v in TYPES.items()}, 'cards': idx}, ensure_ascii=False, separators=(',', ':'))
     write(P('assets', 'data', 'pulse-index.js'), '/* Generated by tools/build_pulse.py from pulse/cards/*.json. Do not edit by hand. */\nwindow.PULSE=' + data + ';\n')
-    feed = P('pulse', 'index.html'); s = open(feed).read()
+    feed = P(SEC, 'index.html'); s = open(feed).read()
     s = re.sub(r'<!-- pulse:list:start -->.*?<!-- pulse:list:end -->', '<!-- pulse:list:start -->\n' + static_list(cards) + '\n<!-- pulse:list:end -->', s, count=1, flags=re.S)
     open(feed, 'w').write(s)
-    ver = hashlib.sha1(data.encode() + b''.join(open(f, 'rb').read() for f in [P('assets', 'js', 'pulse.js'), P('assets', 'pulse.css')] + sorted(glob.glob(P('pulse', 'covers', '*.svg'))))).hexdigest()[:10]
-    sw = P('pulse', 'sw.js'); s = open(sw).read()
+    ver = hashlib.sha1(data.encode() + b''.join(open(f, 'rb').read() for f in [P('assets', 'js', 'pulse.js'), P('assets', 'pulse.css')] + sorted(glob.glob(P(SEC, 'covers', '*.svg'))))).hexdigest()[:10]
+    sw = P(SEC, 'sw.js'); s = open(sw).read()
     open(sw, 'w').write(re.sub(r"var VERSION = '[^']*';", f"var VERSION = 'pulse-{ver}';", s, count=1))
-    print(f'pulse: {len(cards)} cards, {len(used)} theory pages, cache pulse-{ver}')
+    stamp_assets(ver)
+    legacy_redirects(cards, used)
+    print(f'reality: {len(cards)} cards, {len(used)} theory pages, cache pulse-{ver}')
 
 if __name__ == '__main__':
     main()
