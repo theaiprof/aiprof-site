@@ -1,4 +1,4 @@
-/* Pulse feed: swipe cards, search, filters, Read more sheet, in-card quiz and the Name the Lens game.
+/* Reality feed (internal name Pulse): swipe cards, search, filters, Read more sheet, in-card quiz and the Name the Lens game.
    No library, no server, no tracking. Progress (cards seen, quiz results, best streak) is kept only in this
    browser's localStorage under "aiprof-pulse", and can be cleared from the last card. Data: window.PULSE,
    built by tools/build_pulse.py. Full card text is fetched from data/<id>.json only when a reader opens it. */
@@ -180,7 +180,7 @@
   function cardUrl(c) { return location.origin + location.pathname.replace(/[^/]*$/, '') + c.slug + '/'; }
   function share(c, b) {
     var u = cardUrl(c);
-    if (navigator.share) { navigator.share({ title: c.title, text: c.title + ' (Pulse, The AI Prof)', url: u }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: c.title, text: c.title + ' (Reality, The AI Prof)', url: u }).catch(function () {}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = 'Link copied'; }).catch(function () { b.textContent = 'Copy failed'; })
       .finally(function () { setTimeout(function () { b.textContent = 'Share'; }, 2000); });
   }
