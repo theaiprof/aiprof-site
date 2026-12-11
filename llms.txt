@@ -20,5 +20,4 @@ Most simulations have two levels, undergraduate (UG) and postgraduate (PG), and 
 
 - [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class.
 - [Ask Prof Bit](https://aiprof.org.in/prof-bit/): find a simulation by topic, or ask what a concept means.
-- [Research and data](https://aiprof.org.in/research/): what the site collects (nothing, in v1), draft pre and post concept tests for each simulation, and the rules any future research will follow.
 - [About](https://aiprof.org.in/about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in
