@@ -105,6 +105,6 @@ lines = ['# The AI Prof (aiprof.org.in)', '', '> Free, practice-based business a
 for s in cat['sims']:
     if s['status'] == 'Coming soon': continue
     lines.append(f"- [{s['title']}]({SITE}{s['href']}): {s['summary']} Subject: {', '.join(s['subjects'])}. Teaches: {', '.join(s['teaches'])}. Fits: {'; '.join(s['courses'])}. Levels: {'/'.join(s['level'])}. Time: {s['minutes']}.")
-lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
+lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [Research and data]({SITE}research/): what the site collects (nothing, in v1), draft pre and post concept tests for each simulation, and the rules any future research will follow.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines))
 print('pages:', len(pages), '| sitemap urls:', len(sitemap))
