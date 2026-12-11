@@ -1,0 +1,1278 @@
+{
+ "_note": "Practice content for Reality games, by theory. answer is the index of the right option; the game shuffles options. A fill text has one ___ blank. odd_avoid lists theory pairs too close to mix in Odd one out.",
+ "theories": {
+  "strategic-management-process": {
+   "keys": [
+    {
+     "term": "Strategic analysis",
+     "def": "Studying the firm and its environment before choosing a direction"
+    },
+    {
+     "term": "Strategy formulation",
+     "def": "Choosing a strategy from the options the analysis shows"
+    },
+    {
+     "term": "Strategy implementation",
+     "def": "Putting the chosen strategy into action through structure, money and people"
+    },
+    {
+     "term": "Evaluation and control",
+     "def": "Checking results against goals and correcting course"
+    }
+   ],
+   "fill": [
+    {
+     "text": "The strategic management process runs from analysis to formulation, then ___, then evaluation and control.",
+     "options": [
+      "implementation",
+      "diversification",
+      "integration",
+      "retrenchment"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "A strategy that forms from a pattern of actions over time, rather than from a plan made in advance, is an ___ strategy.",
+     "options": [
+      "emergent",
+      "deliberate",
+      "generic",
+      "functional"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Mintzberg's account of Honda's entry into the US motorcycle market is used to show what?",
+    "options": [
+     "Strategy can emerge from learning in the market, not only from a plan",
+     "Cost leadership always beats differentiation",
+     "Joint ventures fail when partners differ",
+     "Experience curves stop at maturity"
+    ],
+    "answer": 0,
+    "why": "Honda went to the US to sell big bikes, but buyers wanted its small Super Cub, and it changed course."
+   }
+  },
+  "levels-of-strategy": {
+   "keys": [
+    {
+     "term": "Corporate-level strategy",
+     "def": "Deciding which businesses the firm should be in"
+    },
+    {
+     "term": "Business-level strategy",
+     "def": "Deciding how one business competes in its market"
+    },
+    {
+     "term": "Functional-level strategy",
+     "def": "Deciding how each department supports the business strategy"
+    },
+    {
+     "term": "Strategic business unit",
+     "def": "A unit with its own market, rivals and strategy inside a larger firm"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Choosing which industries to be in is a ___-level decision.",
+     "options": [
+      "corporate",
+      "business",
+      "functional",
+      "operational"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Deciding whether one business competes on low cost or on difference is a ___-level decision.",
+     "options": [
+      "business",
+      "corporate",
+      "functional",
+      "national"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "When Google set up Alphabet as its parent company in 2015, which level of strategy changed most?",
+    "options": [
+     "Corporate level",
+     "Functional level",
+     "Operational level",
+     "No level changed"
+    ],
+    "answer": 0,
+    "why": "Alphabet became the parent that holds the businesses and decides where money goes, a corporate-level role."
+   }
+  },
+  "vision-mission": {
+   "keys": [
+    {
+     "term": "Vision",
+     "def": "Where the firm wants to be in the long run"
+    },
+    {
+     "term": "Mission",
+     "def": "Why the firm exists and whom it serves"
+    },
+    {
+     "term": "Strategic intent",
+     "def": "A stretch goal that guides choices for years"
+    },
+    {
+     "term": "Objectives",
+     "def": "Measurable targets with dates"
+    }
+   ],
+   "fill": [
+    {
+     "text": "A statement of why a firm exists and whom it serves is its ___.",
+     "options": [
+      "mission",
+      "vision",
+      "budget",
+      "policy"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Hamel and Prahalad called a stretch goal that guides a firm for years its strategic ___.",
+     "options": [
+      "intent",
+      "control",
+      "gap",
+      "fit"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Komatsu's slogan 'Encircle Caterpillar' is the classic example of what?",
+    "options": [
+     "Strategic intent",
+     "Cost leadership",
+     "Vertical integration",
+     "Retrenchment"
+    ],
+    "answer": 0,
+    "why": "Hamel and Prahalad (1989) used it to show a stretch goal guiding a firm for decades."
+   }
+  },
+  "external-environment": {
+   "keys": [
+    {
+     "term": "PESTEL",
+     "def": "A scan of political, economic, social, technological, environmental and legal changes"
+    },
+    {
+     "term": "Opportunity",
+     "def": "An outside change the firm can use to its advantage"
+    },
+    {
+     "term": "Threat",
+     "def": "An outside change that can hurt the firm"
+    },
+    {
+     "term": "Scenario planning",
+     "def": "Preparing for several possible futures instead of one forecast"
+    }
+   ],
+   "fill": [
+    {
+     "text": "In PESTEL, rising interest rates are an ___ factor.",
+     "options": [
+      "economic",
+      "social",
+      "legal",
+      "technological"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "An outside change that a firm can use to its advantage is an ___.",
+     "options": [
+      "opportunity",
+      "threat",
+      "strength",
+      "weakness"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Royal Dutch Shell is the classic case of a firm using which tool to prepare for the 1973 oil shock?",
+    "options": [
+     "Scenario planning",
+     "BCG matrix",
+     "Value chain",
+     "Experience curve"
+    ],
+    "answer": 0,
+    "why": "Shell's planners had worked through a scenario of sharply higher oil prices before the shock came."
+   }
+  },
+  "five-forces": {
+   "keys": [
+    {
+     "term": "Threat of new entrants",
+     "def": "How easily new firms can come into the industry"
+    },
+    {
+     "term": "Threat of substitutes",
+     "def": "Other products that meet the same need in a different way"
+    },
+    {
+     "term": "Buyer power",
+     "def": "Customers' ability to push prices down"
+    },
+    {
+     "term": "Supplier power",
+     "def": "Suppliers' ability to push input prices up"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Porter's five forces are rivalry, new entrants, substitutes, buyer power and ___ power.",
+     "options": [
+      "supplier",
+      "brand",
+      "government",
+      "market"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "High entry barriers lower the threat of new ___.",
+     "options": [
+      "entrants",
+      "substitutes",
+      "buyers",
+      "suppliers"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Porter's 1979 article 'How Competitive Forces Shape Strategy' argued that an industry's profits depend mainly on what?",
+    "options": [
+     "The strength of five competitive forces",
+     "The size of its largest firm",
+     "Government policy alone",
+     "How good the mission statements are"
+    ],
+    "answer": 0,
+    "why": "Porter showed that structure, not luck or one firm, sets how much profit an industry can earn."
+   }
+  },
+  "value-chain": {
+   "keys": [
+    {
+     "term": "Primary activities",
+     "def": "Inbound logistics, operations, outbound logistics, marketing and sales, and service"
+    },
+    {
+     "term": "Support activities",
+     "def": "Firm infrastructure, HR, technology development and procurement"
+    },
+    {
+     "term": "Inbound logistics",
+     "def": "Receiving, storing and handling inputs"
+    },
+    {
+     "term": "Margin",
+     "def": "The value created above the cost of all the activities"
+    }
+   ],
+   "fill": [
+    {
+     "text": "In Porter's value chain, procurement is a ___ activity.",
+     "options": [
+      "support",
+      "primary",
+      "outbound",
+      "margin"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Delivering finished goods to buyers is ___ logistics.",
+     "options": [
+      "outbound",
+      "inbound",
+      "reverse",
+      "internal"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Zara's fast trip from design to store is usually explained with which tool?",
+    "options": [
+     "Value chain",
+     "BCG matrix",
+     "CAGE distance framework",
+     "Porter's Diamond"
+    ],
+    "answer": 0,
+    "why": "Zara runs design, much of production and logistics itself, so the value chain shows where its speed comes from."
+   }
+  },
+  "core-competence": {
+   "keys": [
+    {
+     "term": "Core competence",
+     "def": "A skill set that opens many markets, adds value customers see and is hard to copy"
+    },
+    {
+     "term": "Capability",
+     "def": "Something a firm can do well with its resources"
+    },
+    {
+     "term": "VRIO",
+     "def": "A test of whether a resource is valuable, rare, hard to imitate and backed by the organisation"
+    },
+    {
+     "term": "Resource-based view",
+     "def": "The idea that lasting advantage comes from a firm's own resources and capabilities"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Prahalad and Hamel said a core competence should be hard for rivals to ___.",
+     "options": [
+      "copy",
+      "price",
+      "advertise",
+      "export"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "In the VRIO test, the I stands for ___.",
+     "options": [
+      "inimitability",
+      "innovation",
+      "integration",
+      "investment"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Prahalad and Hamel (1990) gave Honda's skill in which area as a core competence?",
+    "options": [
+     "Engines",
+     "Banking",
+     "Retail stores",
+     "Steel making"
+    ],
+    "answer": 0,
+    "why": "Honda used its engine skills in cars, motorcycles, lawn mowers and generators."
+   }
+  },
+  "porters-diamond": {
+   "keys": [
+    {
+     "term": "Factor conditions",
+     "def": "Skilled labour, infrastructure and other inputs at home"
+    },
+    {
+     "term": "Demand conditions",
+     "def": "Demanding home buyers who push firms to improve"
+    },
+    {
+     "term": "Related and supporting industries",
+     "def": "Strong suppliers and linked industries nearby"
+    },
+    {
+     "term": "Firm strategy, structure and rivalry",
+     "def": "How firms are run and how hard they compete at home"
+    }
+   ],
+   "fill": [
+    {
+     "text": "In Porter's Diamond, demanding home buyers are part of ___ conditions.",
+     "options": [
+      "demand",
+      "factor",
+      "supply",
+      "cost"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Besides the four corners of the Diamond, Porter added government and ___.",
+     "options": [
+      "chance",
+      "culture",
+      "capital",
+      "climate"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Porter's The Competitive Advantage of Nations (1990) studied which Italian industry as a case?",
+    "options": [
+     "Ceramic tiles",
+     "Steel",
+     "Software",
+     "Shipping"
+    ],
+    "answer": 0,
+    "why": "The Sassuolo tile cluster showed how rivalry, suppliers and demanding buyers can build a world-leading industry."
+   }
+  },
+  "generic-strategies": {
+   "keys": [
+    {
+     "term": "Cost leadership",
+     "def": "Being the lowest-cost producer in a broad market"
+    },
+    {
+     "term": "Differentiation",
+     "def": "Offering something buyers value and will pay more for"
+    },
+    {
+     "term": "Focus",
+     "def": "Serving a narrow segment better than broad rivals"
+    },
+    {
+     "term": "Stuck in the middle",
+     "def": "Trying every strategy and leading in none"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Serving a narrow segment at the lowest cost is a cost ___ strategy.",
+     "options": [
+      "focus",
+      "leadership",
+      "control",
+      "gap"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Porter warned that a firm with no clear position is stuck in the ___.",
+     "options": [
+      "middle",
+      "past",
+      "market",
+      "cycle"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Nirma's low-priced detergent in the 1970s and 1980s is a classic example of what?",
+    "options": [
+     "Cost leadership",
+     "Differentiation focus",
+     "Vertical integration",
+     "Unrelated diversification"
+    ],
+    "answer": 0,
+    "why": "Nirma kept costs low and sold far below Surf, reaching buyers the big brands had priced out."
+   }
+  },
+  "offensive-defensive-moves": {
+   "keys": [
+    {
+     "term": "Frontal attack",
+     "def": "Challenging a rival head-on with similar products and prices"
+    },
+    {
+     "term": "Flanking attack",
+     "def": "Attacking a segment the leader serves weakly"
+    },
+    {
+     "term": "Fighting brand",
+     "def": "A low-price brand launched to defend against a cheaper rival"
+    },
+    {
+     "term": "First-mover advantage",
+     "def": "Gains from moving into a market before others"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Attacking a segment that the market leader serves weakly is a ___ attack.",
+     "options": [
+      "flanking",
+      "frontal",
+      "encirclement",
+      "guerrilla"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Launching a low-priced brand to protect the main brand from a cheap rival creates a ___ brand.",
+     "options": [
+      "fighting",
+      "flagship",
+      "heritage",
+      "private"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Hindustan Lever's Wheel detergent, launched in answer to Nirma, is an example of what?",
+    "options": [
+     "A defensive move with a fighting brand",
+     "A frontal attack on Nirma's suppliers",
+     "Unrelated diversification",
+     "A joint venture"
+    ],
+    "answer": 0,
+    "why": "Wheel met Nirma on price so that Surf did not have to cut its own price."
+   }
+  },
+  "integration": {
+   "keys": [
+    {
+     "term": "Backward integration",
+     "def": "Taking over suppliers' activities"
+    },
+    {
+     "term": "Forward integration",
+     "def": "Taking over distribution or selling to the end customer"
+    },
+    {
+     "term": "Horizontal integration",
+     "def": "Joining with or buying rivals at the same stage"
+    },
+    {
+     "term": "Make or buy",
+     "def": "Deciding whether to do an activity in-house or buy it from others"
+    }
+   ],
+   "fill": [
+    {
+     "text": "A car maker buying a battery supplier is ___ integration.",
+     "options": [
+      "backward",
+      "forward",
+      "horizontal",
+      "lateral"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "A brand that opens its own shops is moving into ___ integration.",
+     "options": [
+      "forward",
+      "backward",
+      "horizontal",
+      "unrelated"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Ford's River Rouge plant, which took in raw materials at one end and sent out cars at the other, is a classic example of what?",
+    "options": [
+     "Vertical integration",
+     "Franchising",
+     "Unrelated diversification",
+     "A flanking attack"
+    ],
+    "answer": 0,
+    "why": "Ford ran almost every stage itself, from iron and glass to the finished car."
+   }
+  },
+  "diversification": {
+   "keys": [
+    {
+     "term": "Related diversification",
+     "def": "Moving into businesses that share skills, markets or technology"
+    },
+    {
+     "term": "Unrelated diversification",
+     "def": "Moving into businesses with little in common with the current ones"
+    },
+    {
+     "term": "Ansoff matrix",
+     "def": "Growth through market penetration, market development, product development or diversification"
+    },
+    {
+     "term": "Synergy",
+     "def": "When businesses are worth more together than apart"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Ansoff's four growth paths are market penetration, market development, product development and ___.",
+     "options": [
+      "diversification",
+      "integration",
+      "retrenchment",
+      "differentiation"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Moving into a business with little in common with the current ones is ___ diversification.",
+     "options": [
+      "unrelated",
+      "related",
+      "vertical",
+      "horizontal"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "In Ansoff's growth matrix (1957), diversification means what?",
+    "options": [
+     "New products for new markets",
+     "Existing products in existing markets",
+     "Existing products in new markets",
+     "New products in existing markets"
+    ],
+    "answer": 0,
+    "why": "Diversification is the corner furthest from what the firm already knows, so it carries the most risk."
+   }
+  },
+  "international-expansion": {
+   "keys": [
+    {
+     "term": "Exporting",
+     "def": "Making goods at home and selling them abroad"
+    },
+    {
+     "term": "Licensing",
+     "def": "Letting a foreign firm use your technology or brand for a fee"
+    },
+    {
+     "term": "Joint venture",
+     "def": "A new firm owned jointly by two or more partners"
+    },
+    {
+     "term": "Wholly owned subsidiary",
+     "def": "A unit in another country that the firm owns in full"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Entering a country with a local partner who shares ownership and control is a ___.",
+     "options": [
+      "joint venture",
+      "licence",
+      "export",
+      "franchise"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Letting a foreign firm use your technology in return for a royalty is ___.",
+     "options": [
+      "licensing",
+      "exporting",
+      "acquiring",
+      "merging"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Hero Honda (1984 to 2011) is a classic example of what?",
+    "options": [
+     "An international joint venture",
+     "A wholly owned subsidiary",
+     "Unrelated diversification",
+     "A hostile takeover"
+    ],
+    "answer": 0,
+    "why": "It joined Hero's Indian distribution with Honda's engine technology, then split as their goals changed."
+   }
+  },
+  "cage-distance": {
+   "keys": [
+    {
+     "term": "Cultural distance",
+     "def": "Differences in language, religion and social norms"
+    },
+    {
+     "term": "Administrative distance",
+     "def": "Differences in laws, policies and trade rules"
+    },
+    {
+     "term": "Geographic distance",
+     "def": "Physical distance, borders, time zones and transport links"
+    },
+    {
+     "term": "Economic distance",
+     "def": "Differences in incomes and costs"
+    }
+   ],
+   "fill": [
+    {
+     "text": "In the CAGE framework, high import duties add to ___ distance.",
+     "options": [
+      "administrative",
+      "cultural",
+      "geographic",
+      "economic"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "In the CAGE framework, a big gap in customers' incomes is ___ distance.",
+     "options": [
+      "economic",
+      "cultural",
+      "administrative",
+      "geographic"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Ghemawat's 'Distance Still Matters' (2001) warned that firms tend to do what?",
+    "options": [
+     "Overstate how attractive large foreign markets are",
+     "Enter small markets too late",
+     "Ignore their home market",
+     "Avoid joint ventures for no reason"
+    ],
+    "answer": 0,
+    "why": "Market size looks good on paper, but distance of all four kinds cuts how much of it a firm can win."
+   }
+  },
+  "retrenchment-turnaround": {
+   "keys": [
+    {
+     "term": "Retrenchment",
+     "def": "Cutting back operations to reduce costs or refocus"
+    },
+    {
+     "term": "Divestment",
+     "def": "Selling or closing a business unit"
+    },
+    {
+     "term": "Turnaround",
+     "def": "Rebuilding a declining business to bring back profits"
+    },
+    {
+     "term": "Liquidation",
+     "def": "Closing a business and selling its assets"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Selling off a business unit that no longer fits is ___.",
+     "options": [
+      "divestment",
+      "diversification",
+      "integration",
+      "expansion"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "A plan to bring a loss-making firm back to profit is a ___ strategy.",
+     "options": [
+      "turnaround",
+      "growth",
+      "stability",
+      "focus"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "IBM under Lou Gerstner in the 1990s is the classic case of what?",
+    "options": [
+     "A large-company turnaround",
+     "A start-up's market entry",
+     "Unrelated diversification",
+     "A franchise model"
+    ],
+    "answer": 0,
+    "why": "Gerstner kept IBM together, cut costs and moved it towards services, and it returned to profit."
+   }
+  },
+  "mergers-acquisitions": {
+   "keys": [
+    {
+     "term": "Merger",
+     "def": "Two firms combine into one"
+    },
+    {
+     "term": "Acquisition",
+     "def": "One firm buys control of another"
+    },
+    {
+     "term": "Due diligence",
+     "def": "Checking a target's finances, legal position and risks before a deal"
+    },
+    {
+     "term": "Post-merger integration",
+     "def": "Combining people, systems and culture after a deal"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Checking a target's accounts, legal position and risks before buying it is called due ___.",
+     "options": [
+      "diligence",
+      "process",
+      "care",
+      "review"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "After a deal, combining systems, people and cultures is post-merger ___.",
+     "options": [
+      "integration",
+      "valuation",
+      "announcement",
+      "financing"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "The Daimler-Chrysler merger (1998) is often taught as a deal that struggled mainly because of what?",
+    "options": [
+     "Clashing cultures",
+     "Too little money",
+     "No overlap in markets",
+     "A shortage of engineers"
+    ],
+    "answer": 0,
+    "why": "The German and US sides never worked as one company, and Daimler sold Chrysler in 2007."
+   }
+  },
+  "strategic-gap": {
+   "keys": [
+    {
+     "term": "Strategic gap",
+     "def": "The difference between expected and desired performance"
+    },
+    {
+     "term": "Desired position",
+     "def": "Where the firm wants to be by a set date"
+    },
+    {
+     "term": "Projected position",
+     "def": "Where the current strategy will take the firm if nothing changes"
+    },
+    {
+     "term": "Gap-closing actions",
+     "def": "New strategies chosen to close the difference"
+    }
+   ],
+   "fill": [
+    {
+     "text": "The difference between where a firm is heading and where it wants to be is the strategic ___.",
+     "options": [
+      "gap",
+      "intent",
+      "fit",
+      "control"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "If current plans fall short of the target, gap analysis tells the firm it needs ___ strategies.",
+     "options": [
+      "new",
+      "fewer",
+      "older",
+      "secret"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "In gap analysis, what are Ansoff's growth paths usually used for?",
+    "options": [
+     "Choosing ways to close the gap",
+     "Measuring the gap",
+     "Setting the vision",
+     "Ranking suppliers"
+    ],
+    "answer": 0,
+    "why": "Once the gap is known, penetration, market development, product development and diversification are the options to fill it."
+   }
+  },
+  "bcg-matrix": {
+   "keys": [
+    {
+     "term": "Star",
+     "def": "High market share in a fast-growing market"
+    },
+    {
+     "term": "Cash cow",
+     "def": "High market share in a slow-growing market"
+    },
+    {
+     "term": "Question mark",
+     "def": "Low market share in a fast-growing market"
+    },
+    {
+     "term": "Dog",
+     "def": "Low market share in a slow-growing market"
+    }
+   ],
+   "fill": [
+    {
+     "text": "A business with high share in a slow-growing market is a ___.",
+     "options": [
+      "cash cow",
+      "star",
+      "dog",
+      "question mark"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "The BCG matrix sorts businesses by market growth and relative market ___.",
+     "options": [
+      "share",
+      "size",
+      "price",
+      "profit"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Under Jack Welch, General Electric kept only businesses that could be what?",
+    "options": [
+     "First or second in their market",
+     "The fastest growing in the world",
+     "Based in the United States",
+     "Older than 50 years"
+    ],
+    "answer": 0,
+    "why": "Welch fixed, sold or closed any business that could not lead its market."
+   }
+  },
+  "ge-matrix": {
+   "keys": [
+    {
+     "term": "Industry attractiveness",
+     "def": "How appealing a market is, from its size, growth, margins and rivalry"
+    },
+    {
+     "term": "Business strength",
+     "def": "How well a unit can compete, from its share, brand and costs"
+    },
+    {
+     "term": "Invest and grow",
+     "def": "The cells where attractiveness and strength are both high"
+    },
+    {
+     "term": "Harvest or divest",
+     "def": "The cells where attractiveness and strength are both low"
+    }
+   ],
+   "fill": [
+    {
+     "text": "The GE-McKinsey matrix has ___ cells.",
+     "options": [
+      "nine",
+      "four",
+      "six",
+      "twelve"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Its two axes are industry attractiveness and business ___.",
+     "options": [
+      "strength",
+      "share",
+      "growth",
+      "size"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "The GE-McKinsey matrix was built in the 1970s to help General Electric do what?",
+    "options": [
+     "Decide which businesses to fund and which to sell",
+     "Price its light bulbs",
+     "Hire senior managers",
+     "Choose an advertising agency"
+    ],
+    "answer": 0,
+    "why": "GE had many businesses and needed a fuller test than growth and share alone."
+   }
+  },
+  "experience-curve": {
+   "keys": [
+    {
+     "term": "Experience curve",
+     "def": "Unit costs fall by a steady share each time total output doubles"
+    },
+    {
+     "term": "Learning effects",
+     "def": "Workers get faster and make fewer mistakes with practice"
+    },
+    {
+     "term": "Economies of scale",
+     "def": "Lower unit costs from producing more in a given period"
+    },
+    {
+     "term": "Cumulative output",
+     "def": "The total number of units made since the start"
+    }
+   ],
+   "fill": [
+    {
+     "text": "On an 80% experience curve, unit cost falls by ___ each time total output doubles.",
+     "options": [
+      "20%",
+      "80%",
+      "50%",
+      "8%"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "The experience curve tracks cost against ___ output.",
+     "options": [
+      "cumulative",
+      "annual",
+      "planned",
+      "exported"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Which product is often used to show the experience curve, because its price kept falling as total output grew?",
+    "options": [
+     "Ford's Model T",
+     "Coca-Cola's bottle",
+     "IBM's mainframe services",
+     "Komatsu's bulldozer slogan"
+    ],
+    "answer": 0,
+    "why": "As Ford made more Model Ts, its costs and price fell year after year."
+   }
+  },
+  "structure-culture-leadership": {
+   "keys": [
+    {
+     "term": "Structure follows strategy",
+     "def": "Chandler's finding that firms change their structure after their strategy changes"
+    },
+    {
+     "term": "Divisional structure",
+     "def": "Units organised by product or region, each with its own results"
+    },
+    {
+     "term": "Matrix structure",
+     "def": "Staff report along two lines, such as product and country"
+    },
+    {
+     "term": "Organisational culture",
+     "def": "Shared values and habits that shape how work gets done"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Chandler found that structure ___ strategy.",
+     "options": [
+      "follows",
+      "precedes",
+      "replaces",
+      "ignores"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "A structure where staff report to both a product head and a country head is a ___ structure.",
+     "options": [
+      "matrix",
+      "functional",
+      "simple",
+      "flat"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "ABB in the 1990s is the classic case of which structure?",
+    "options": [
+     "Matrix structure",
+     "Functional structure",
+     "Simple structure",
+     "Owner-run structure"
+    ],
+    "answer": 0,
+    "why": "ABB organised by both country and business line, so many managers had two bosses."
+   }
+  },
+  "functional-strategy": {
+   "keys": [
+    {
+     "term": "Marketing strategy",
+     "def": "Choices on product, price, place and promotion"
+    },
+    {
+     "term": "Operations strategy",
+     "def": "Choices on making and delivering at the right cost and quality"
+    },
+    {
+     "term": "Financial strategy",
+     "def": "Choices on raising and using money"
+    },
+    {
+     "term": "HR strategy",
+     "def": "Choices on hiring, training and rewarding people"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Decisions on how to raise capital belong to ___ strategy.",
+     "options": [
+      "financial",
+      "marketing",
+      "operations",
+      "HR"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "Functional strategies should add up to the ___-level strategy.",
+     "options": [
+      "business",
+      "national",
+      "personal",
+      "global"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Toyota's production system is taught mainly as a strength in which functional strategy?",
+    "options": [
+     "Operations",
+     "Finance",
+     "HR",
+     "Legal"
+    ],
+    "answer": 0,
+    "why": "Just-in-time and constant improvement are operations choices that support Toyota's cost and quality."
+   }
+  },
+  "strategic-control": {
+   "keys": [
+    {
+     "term": "Premise control",
+     "def": "Checking whether the assumptions behind a plan still hold"
+    },
+    {
+     "term": "Implementation control",
+     "def": "Checking whether the steps are delivering as planned"
+    },
+    {
+     "term": "Strategic surveillance",
+     "def": "A broad watch for events that may affect the strategy"
+    },
+    {
+     "term": "Special alert control",
+     "def": "A quick review after a sudden, major event"
+    }
+   ],
+   "fill": [
+    {
+     "text": "Checking whether the assumptions behind a plan still hold is ___ control.",
+     "options": [
+      "premise",
+      "budget",
+      "quality",
+      "special"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "A fast review of strategy after a sudden shock is ___ alert control.",
+     "options": [
+      "special",
+      "premise",
+      "routine",
+      "annual"
+     ],
+     "answer": 0
+    }
+   ],
+   "classic": {
+    "q": "Honda's US motorcycle story suggests that strategic control should do what?",
+    "options": [
+     "Let managers change course when the market shows something new",
+     "Stop all changes until the plan ends",
+     "Measure costs and nothing else",
+     "Happen once every ten years"
+    ],
+    "answer": 0,
+    "why": "Honda changed its plan once it saw what buyers wanted, which is what good control allows."
+   }
+  }
+ },
+ "odd_avoid": [
+  [
+   "vision-mission",
+   "strategic-gap"
+  ],
+  [
+   "levels-of-strategy",
+   "functional-strategy"
+  ],
+  [
+   "strategic-management-process",
+   "strategic-control"
+  ],
+  [
+   "external-environment",
+   "strategic-control"
+  ],
+  [
+   "porters-diamond",
+   "structure-culture-leadership"
+  ],
+  [
+   "experience-curve",
+   "generic-strategies"
+  ],
+  [
+   "ge-matrix",
+   "retrenchment-turnaround"
+  ],
+  [
+   "bcg-matrix",
+   "retrenchment-turnaround"
+  ],
+  [
+   "strategic-gap",
+   "diversification"
+  ],
+  [
+   "levels-of-strategy",
+   "diversification"
+  ],
+  [
+   "strategic-management-process",
+   "vision-mission"
+  ],
+  [
+   "five-forces",
+   "offensive-defensive-moves"
+  ],
+  [
+   "integration",
+   "value-chain"
+  ]
+ ]
+}
