@@ -1,7 +1,7 @@
 /* Pulse service worker. Network first, so readers always get the newest cards when online;
    the cache is only a fallback for a dropped connection. Scope: /pulse/ only. Stores no personal data.
    VERSION is rewritten by tools/build_pulse.py on every build. */
-var VERSION = 'pulse-11a6b6b389';
+var VERSION = 'pulse-8b513dbdcb';
 var CORE = ['./', 'manifest.webmanifest', '../assets/site.css', '../assets/pulse.css', '../assets/js/pulse.js', '../assets/js/pulse-theme.js',
             '../assets/data/pulse-index.js', '../assets/img/logo-mark.svg'];
 self.addEventListener('install', function (ev) {

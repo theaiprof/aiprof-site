@@ -27,7 +27,7 @@
     "international-expansion",
     "generic-strategies"
   ],
-  "summary_short": "Tesla opened its first Indian showroom in Mumbai on 15 July 2025. The Model Y starts at about Rs 60 lakh, far above its US price of $44,990, because the cars are imported and duties on fully built imported cars can go above 100%. A Delhi showroom was planned next.",
+  "summary_short": "Tesla opened its first Indian showroom in Mumbai on 15 July 2025. The Model Y starts at about Rs 60 lakh, far above its US price of $44,990 at the time, because the cars are imported and duties on fully built imported cars can go above 100%. A Delhi showroom was planned next.",
   "body": [
     "The cars come from Tesla's Shanghai plant, which builds right-hand-drive models for markets like India. Tesla chose to sell before building any local factory, which keeps its risk low but its price high.",
     "The CAGE framework shows the distance Tesla has to cover. Administrative distance is the import duty and rules. Economic distance is a car priced far above what most Indian buyers spend. For now Tesla's answer is focused differentiation aimed at a small group of premium buyers."
@@ -95,15 +95,22 @@
     "data": {
       "value": "Rs 60 lakh",
       "label": "starting price of the Model Y in India",
-      "sub": "US price: $44,990"
+      "sub": "US price at launch: $44,990"
     },
-    "alt": "Large figure: Rs 60 lakh starting price in India, compared with a US price of $44,990."
+    "alt": "Large figure: Rs 60 lakh starting price in India, compared with a US price of $44,990 at launch."
   },
   "sources": [
     {
       "publisher": "Al Jazeera",
       "title": "Tesla launches Model Y in India with elevated price tag amid high tariffs",
       "url": "https://www.aljazeera.com/economy/2025/7/15/tesla-launches-model-y-in-india-with-elevated-price-tag-amid-high-tariffs",
+      "date": "2025-07-15",
+      "kind": "news"
+    },
+    {
+      "publisher": "Business Standard",
+      "title": "Tesla Model Y launches at Rs 60L in India: here's how much it costs worldwide",
+      "url": "https://www.business-standard.com/industry/auto/url-tesla-model-y-price-in-india-vs-us-china-dubai-europe-canada-125071500358_1.html",
       "date": "2025-07-15",
       "kind": "news"
     },
