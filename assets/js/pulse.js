@@ -1,4 +1,5 @@
-/* Reality feed (internal name Pulse): swipe cards, search, filters, Read more sheet, in-card quiz and the Name the Lens game.
+/* Reality feed (internal name Pulse): swipe cards, search, filters, Read more sheet, in-card quiz and the Practice games
+   (mixed quiz, fill the gap, match the keywords, odd one out, Name the Lens).
    No library, no server, no tracking. Progress (cards seen, quiz results, best streak) is kept only in this
    browser's localStorage under "aiprof-pulse", and can be cleared from the last card. Data: window.PULSE,
    built by tools/build_pulse.py. Full card text is fetched from data/<id>.json only when a reader opens it. */
@@ -12,7 +13,7 @@
 
   // ---------- storage (this browser only) ----------
   var store = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-  store.seen = store.seen || {}; store.quiz = store.quiz || {}; store.lens = store.lens || { best: 0, played: 0 };
+  store.seen = store.seen || {}; store.quiz = store.quiz || {}; store.lens = store.lens || { best: 0, played: 0 }; store.prac = store.prac || {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
   // ---------- helpers ----------
@@ -130,10 +131,10 @@
     var a = document.createElement('article'); a.className = 'pc pc-end'; a.id = 'c-end';
     var n = Object.keys(store.seen).length;
     a.innerHTML = '<div class="pc-in">' + (list.length ?
-      '<h2>You are all caught up</h2><p>You have seen ' + Math.min(n, cards.length) + ' of ' + cards.length + ' cards. New cards come in batches through the term.</p><button type="button" class="cta" data-act="play">Play Name the Lens</button>' :
+      '<h2>You are all caught up</h2><p>You have seen ' + Math.min(n, cards.length) + ' of ' + cards.length + ' cards. New cards come in batches through the term.</p><button type="button" class="cta" data-act="play">Practise with games</button>' :
       '<h2>No cards match</h2><p>Try another word, or clear the filters.</p><button type="button" class="cta" data-act="clear">Clear search and filters</button>') +
       '<p class="p-muted" style="font-size:.85rem">Your progress stays in this browser only. <button type="button" class="pf-chip" data-act="forget">Clear my progress</button></p>' +
-      '<nav aria-label="Footer"><a href="../about/#licence">Licence</a><a href="../about/#privacy">Privacy</a><a href="../about/#contribute">Contribute</a><a href="mailto:hey@aiprof.org.in?subject=Pulse">Suggest a card</a></nav></div>';
+      '<nav aria-label="Footer"><a href="../about/#licence">Licence</a><a href="../about/#privacy">Privacy</a><a href="../about/#contribute">Contribute</a><a href="mailto:hey@aiprof.org.in?subject=Reality">Suggest a card</a></nav></div>';
     seenObs.observe(a);
     return a;
   }
@@ -173,9 +174,9 @@
     if (act === 'read') openCard(c, false);
     else if (act === 'quiz') openCard(c, true);
     else if (act === 'share') share(c, b);
-    else if (act === 'play') startGame();
+    else if (act === 'play') openHub(st.unit);
     else if (act === 'clear') { st = { q: '', unit: '', fresh: '', theory: '', card: '' }; qi.value = ''; $('pf-clear').hidden = true; sync(); }
-    else if (act === 'forget') { store = { seen: {}, quiz: {}, lens: { best: 0, played: 0 } }; try { localStorage.removeItem(KEY); } catch (e) {} b.textContent = 'Cleared'; }
+    else if (act === 'forget') { store = { seen: {}, quiz: {}, lens: { best: 0, played: 0 }, prac: {} }; try { localStorage.removeItem(KEY); } catch (e) {} b.textContent = 'Cleared'; }
   });
   function cardUrl(c) { return location.origin + location.pathname.replace(/[^/]*$/, '') + c.slug + '/'; }
   function share(c, b) {
@@ -218,7 +219,7 @@
     var sims = f.links.sims || [];
     if (sims.length) h += '<h3>Practise the idea</h3><ul>' + sims.map(function (x) { return '<li><a href="../' + esc(x) + '">' + esc(f.sim_titles[x]) + '</a>, a free simulation</li>'; }).join('') + '</ul>';
     h += '<h3>Sources</h3><ol class="p-sources">' + f.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.title) + '</a>, ' + esc(s.publisher) + ', ' + fdate(s.date) + '</li>'; }).join('') + '</ol>';
-    h += '<p class="p-muted p-note">Written in our own words from the sources above. Past parallels and classic cases are general background. <a href="' + esc(f.slug) + '/">Open the full page</a> · <a href="mailto:hey@aiprof.org.in?subject=Pulse%20' + f.id + '">Report an error</a></p>';
+    h += '<p class="p-muted p-note">Written in our own words from the sources above. Past parallels and classic cases are general background. <a href="' + esc(f.slug) + '/">Open the full page</a> · <a href="mailto:hey@aiprof.org.in?subject=Reality%20' + f.id + '">Report an error</a></p>';
     return h;
   }
   function wireQuiz(el, f, i) {
@@ -236,46 +237,159 @@
     });
   }
 
-  // ---------- Name the Lens: pick the theory that best explains the move ----------
-  var g = null;
-  $('pf-play').addEventListener('click', startGame);
-  function startGame() {
-    var pool = filtered(); if (pool.length < 3) pool = cards;
-    g = { deck: shuffle(pool).slice(0, 10), i: 0, score: 0, streak: 0 };
-    openDialog(game); roundGame();
+  // ---------- Practice: solo games, played alone at your own pace; best scores stay in this browser ----------
+  // Content comes from data/practice.json (keywords, fill-ins and classic cases per theory, plus every card question),
+  // fetched only when the reader opens Practice.
+  var MODES = [
+    { k: 'mixed', name: 'Mixed quiz', n: 10, line: 'Questions on recent moves and on classic cases, mixed together.' },
+    { k: 'fill', name: 'Fill the gap', n: 8, line: 'Pick the word that completes each idea.' },
+    { k: 'match', name: 'Match the keywords', n: 3, line: 'Pair four terms of one concept with their meanings.' },
+    { k: 'odd', name: 'Odd one out', n: 8, line: 'Spot the term that belongs to a different concept.' },
+    { k: 'lens', name: 'Name the Lens', n: 10, line: 'Read a real move and pick the theory that explains it.' }];
+  var PR = null, pUnit = '', g = null, gbody = $('game-body');
+  store.prac = store.prac || {};
+  function getPractice() {
+    if (PR) return Promise.resolve(PR);
+    return fetch('data/practice.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) { PR = j; return j; });
   }
-  function stats() {
-    return '<div class="pg-stats"><div><b>' + g.score + '/' + g.deck.length + '</b><span>Score</span></div><div><b>' + g.streak + '</b><span>Streak</span></div><div><b>' + (store.lens.best || 0) + '</b><span>Best streak</span></div></div>';
+  $('pf-play').addEventListener('click', function () { openHub(st.unit); });
+  function openHub(unit) {
+    if (unit !== undefined) pUnit = unit || '';
+    g = null; $('game-title').textContent = 'Practice'; openDialog(game);
+    gbody.innerHTML = '<p class="ps-loading">Loading the games…</p>';
+    getPractice().then(hub).catch(function () { gbody.innerHTML = '<p>The games could not load. Check your connection and try again.</p>'; });
   }
-  function roundGame() {
-    var c = g.deck[g.i], body = $('game-body'), q = c.lens, order = shuffle([0, 1, 2, 3]);
-    $('game-title').textContent = 'Name the Lens · ' + (g.i + 1) + ' of ' + g.deck.length;
-    body.innerHTML = stats() + '<div class="pg-card"><h3>' + esc(c.title) + '</h3><p>' + esc(c.summary) + '</p></div>' +
-      '<div class="pq"><p class="q">' + esc(q.q) + '</p>' + order.map(function (k) { return '<button type="button" data-k="' + k + '">' + esc(q.options[k]) + '</button>'; }).join('') + '<p class="why" hidden></p></div>' +
-      '<button type="button" class="ps-btn primary" id="pg-next" hidden>' + (g.i + 1 < g.deck.length ? 'Next card' : 'See my score') + '</button>';
-    body.parentNode.scrollTop = 0;
-    var box = body.querySelector('.pq');
-    box.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button[data-k]'); if (!b || box.dataset.done) return;
-      box.dataset.done = '1'; var right = +b.dataset.k === q.answer;
-      box.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (+x.dataset.k === q.answer) x.classList.add('ok'); });
-      if (!right) b.classList.add('no');
-      if (right) { g.score++; g.streak++; } else g.streak = 0;
-      if (g.streak > (store.lens.best || 0)) store.lens.best = g.streak;
-      save();
-      var w = box.querySelector('.why'); w.hidden = false; w.textContent = (right ? 'Right. ' : 'Not quite. ') + q.why;
-      body.querySelector('.pg-stats').outerHTML = stats();
-      var n = $('pg-next'); n.hidden = false; n.focus();
-      n.addEventListener('click', function () { g.i++; if (g.i < g.deck.length) roundGame(); else endGame(); });
+  function bestOf(k) { var b = store.prac[k]; return b && b.of ? b.best + '/' + b.of : ''; }
+  function hub() {
+    var h = '<p class="pg-solo"><b>Solo practice.</b> Play on your own, at your own pace. There is no sign-in, and your best scores stay on this phone.</p>';
+    h += '<div class="pg-units" role="group" aria-label="Unit"><b>Unit</b>' + ['', '1', '2', '3', '4'].map(function (u) { return '<button type="button" class="pf-chip" data-unit="' + u + '" aria-pressed="' + (pUnit === u) + '">' + (u ? 'Unit ' + u : 'All') + '</button>'; }).join('') + '</div>';
+    h += '<div class="pg-modes">' + MODES.map(function (m) {
+      var b = bestOf(m.k);
+      return '<button type="button" class="pg-mode" data-mode="' + m.k + '"><b>' + m.name + '</b><span>' + m.line + '</span><em>' + (b ? 'Your best: ' + b : 'Not played yet') + '</em></button>';
+    }).join('') + '</div>';
+    gbody.innerHTML = h; gbody.parentNode.scrollTop = 0;
+  }
+  function inUnit(units) { return !pUnit || units.indexOf(+pUnit) >= 0; }
+  function theoryKeys() { return Object.keys(PR.theories).filter(function (t) { return inUnit([PR.theories[t].unit]); }); }
+  function near(a, b) { return (PR.oddAvoid || []).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
+  function mcq(head, qHtml, options, answer, why, review) { return { head: head, qHtml: qHtml, options: options, answer: answer, why: why, review: review }; }
+  function tag(t) { return '<p class="pg-tag">' + t + '</p>'; }
+  function buildDeck(k) {
+    var ts = shuffle(theoryKeys()), out = [];
+    if (k === 'mixed') {
+      var cq = shuffle(PR.cardq.filter(function (q) { return inUnit(q.units); })).slice(0, 6);
+      var cl = ts.map(function (t) { return [t, PR.theories[t].classic]; });
+      cq.forEach(function (q) { out.push(mcq(tag('Recent move · ' + esc(q.title)), esc(q.q), q.options, q.answer, q.why, q.q)); });
+      cl.slice(0, 10 - out.length).forEach(function (x) { var th = PR.theories[x[0]]; out.push(mcq(tag('Classic case · ' + esc(th.name)), esc(x[1].q), x[1].options, x[1].answer, x[1].why, x[1].q)); });
+      return shuffle(out);
+    }
+    if (k === 'fill') {
+      ts.forEach(function (t) { var th = PR.theories[t]; th.fill.forEach(function (f) {
+        out.push(mcq(tag('Fill the gap · Unit ' + th.unit), esc(f.text).replace('___', '<span class="pg-blank">_____</span>'), f.options, f.answer, th.name + ': ' + th.line, f.text.replace('___', '_____')));
+      }); });
+      return shuffle(out).slice(0, 8);
+    }
+    if (k === 'odd') {
+      var all = Object.keys(PR.theories);
+      for (var i = 0; i < 8 && ts.length; i++) {
+        var ak = ts[i % ts.length], A = PR.theories[ak], others = all.filter(function (t) { return PR.theories[t].unit !== A.unit && !near(ak, t); });
+        var B = PR.theories[others[Math.floor(Math.random() * others.length)]], bk = B.keys[Math.floor(Math.random() * 4)];
+        var opts = shuffle(A.keys).slice(0, 3).map(function (x) { return x.term; }).concat([bk.term]);
+        out.push(mcq(tag('Odd one out'), 'Three of these belong to <b>' + esc(A.name) + '</b>. Which one does not?', opts, 3,
+          bk.term + ' belongs to ' + B.name + ': ' + bk.def + '.', 'Odd one out in ' + A.name));
+      }
+      return out;
+    }
+    if (k === 'match') return ts.slice(0, 3).map(function (t) { return { match: t }; });
+    if (k === 'lens') return shuffle(cards.filter(function (c) { return inUnit(c.units); })).slice(0, 10).map(function (c) {
+      return mcq('<div class="pg-card"><h3>' + esc(c.title) + '</h3><p>' + esc(c.summary) + '</p></div>', esc(c.lens.q), c.lens.options, c.lens.answer, c.lens.why, c.lens.q);
     });
   }
-  function endGame() {
-    store.lens.played = (store.lens.played || 0) + 1; save();
-    $('game-title').textContent = 'Name the Lens · done';
-    $('game-body').innerHTML = stats() + '<p>You named ' + g.score + ' of ' + g.deck.length + ' lenses. Each card\'s Read more shows where its theory stops fitting, which is where a good answer in an exam goes further.</p>' +
-      '<button type="button" class="ps-btn primary" id="pg-again">Play again</button><button type="button" class="ps-btn" data-close>Back to the cards</button>';
-    $('pg-again').addEventListener('click', startGame);
+  function startMode(k) {
+    var deck = buildDeck(k); if (!deck.length) { hub(); return; }
+    var m = MODES.filter(function (x) { return x.k === k; })[0];
+    g = { k: k, name: m.name, deck: deck, i: 0, score: 0, streak: 0, of: k === 'match' ? deck.length * 4 : deck.length, missed: [] };
+    round();
   }
+  function stats() {
+    var b = store.prac[g.k];
+    return '<div class="pg-stats"><div><b>' + g.score + '/' + g.of + '</b><span>Score</span></div><div><b>' + g.streak + '</b><span>Streak</span></div><div><b>' + (b && b.of ? b.best + '/' + b.of : '–') + '</b><span>Your best</span></div></div>';
+  }
+  function nextBtn() { return '<button type="button" class="ps-btn primary" data-next hidden>' + (g.i + 1 < g.deck.length ? 'Next' : 'See my score') + '</button>'; }
+  function round() {
+    var r = g.deck[g.i];
+    $('game-title').textContent = g.name + ' · ' + (g.i + 1) + ' of ' + g.deck.length;
+    if (r.match) {
+      var th = PR.theories[r.match], tord = shuffle([0, 1, 2, 3]), dord = shuffle([0, 1, 2, 3]);
+      g.sel = null; g.tries = [0, 0, 0, 0]; g.done = 0;
+      gbody.innerHTML = stats() + tag('Match the keywords · Unit ' + th.unit) + '<div class="pq pg-match-box"><p class="q">Match each term of <b>' + esc(th.name) + '</b> to its meaning. Tap a term, then its meaning.</p>' +
+        '<div class="pg-match"><div class="pg-col">' + tord.map(function (i) { return '<button type="button" data-pair="t" data-i="' + i + '">' + esc(th.keys[i].term) + '</button>'; }).join('') + '</div>' +
+        '<div class="pg-col">' + dord.map(function (i) { return '<button type="button" data-pair="d" data-i="' + i + '">' + esc(th.keys[i].def) + '</button>'; }).join('') + '</div></div>' +
+        '<p class="why" id="pg-why" hidden></p></div>' + nextBtn();
+    } else {
+      var order = shuffle([0, 1, 2, 3]);
+      gbody.innerHTML = stats() + (r.head || '') + '<div class="pq" id="pg-q"><p class="q">' + r.qHtml + '</p>' +
+        order.map(function (k) { return '<button type="button" data-k="' + k + '">' + esc(r.options[k]) + '</button>'; }).join('') + '<p class="why" id="pg-why" hidden></p></div>' + nextBtn();
+    }
+    g.answered = false; gbody.parentNode.scrollTop = 0;
+  }
+  function refreshStats() { var s = gbody.querySelector('.pg-stats'); if (s) s.outerHTML = stats(); }
+  function finishRound(text) {
+    g.answered = true; refreshStats();
+    var w = gbody.querySelector('#pg-why'); if (w) { w.hidden = false; w.textContent = text; }
+    var n = gbody.querySelector('[data-next]'); if (n) { n.hidden = false; n.focus(); }
+  }
+  function answer(b) {
+    var r = g.deck[g.i]; if (g.answered || !r || r.match) return;
+    var right = +b.dataset.k === r.answer;
+    gbody.querySelectorAll('#pg-q button').forEach(function (x) { x.disabled = true; if (+x.dataset.k === r.answer) x.classList.add('ok'); });
+    if (right) { g.score++; g.streak++; } else { b.classList.add('no'); g.streak = 0; g.missed.push({ q: r.review, a: r.options[r.answer] }); }
+    if (g.k === 'lens' && g.streak > (store.lens.best || 0)) { store.lens.best = g.streak; save(); }
+    finishRound((right ? 'Right. ' : 'Not quite. ') + r.why);
+  }
+  function pair(b) {
+    var r = g.deck[g.i], th = PR.theories[r.match]; if (g.answered || b.disabled) return;
+    var side = b.dataset.pair, i = +b.dataset.i;
+    if (!g.sel || g.sel.side === side) {
+      gbody.querySelectorAll('[data-pair="' + side + '"]').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel'); g.sel = { side: side, i: i, el: b }; return;
+    }
+    var other = g.sel; g.sel = null; other.el.classList.remove('sel');
+    if (other.i === i) {
+      [b, other.el].forEach(function (x) { x.classList.add('ok'); x.disabled = true; });
+      if (!g.tries[i]) { g.score++; g.streak++; } g.done++;
+      refreshStats();
+      if (g.done === 4) finishRound(g.tries.some(Boolean) ? 'All four matched. Terms you missed first time count as wrong.' : 'All four matched on the first try.');
+    } else {
+      var t = side === 't' ? i : other.i; g.tries[t]++; g.streak = 0;
+      if (g.tries[t] === 1) g.missed.push({ q: th.keys[t].term, a: th.keys[t].def });
+      [b, other.el].forEach(function (x) { x.classList.add('no'); });
+      setTimeout(function () { [b, other.el].forEach(function (x) { x.classList.remove('no'); }); }, 600);
+      refreshStats();
+    }
+  }
+  function endMode() {
+    var b = store.prac[g.k] || { best: 0, of: g.of, played: 0 }, isBest = !b.played || g.score / g.of > b.best / b.of;
+    b.played = (b.played || 0) + 1; if (isBest) { b.best = g.score; b.of = g.of; }
+    store.prac[g.k] = b; if (g.k === 'lens') store.lens.played = (store.lens.played || 0) + 1; save();
+    $('game-title').textContent = g.name + ' · done';
+    var h = stats() + '<p class="pg-result">You scored ' + g.score + ' of ' + g.of + '.' + (isBest && b.played > 1 ? ' That is your best so far.' : '') + '</p>';
+    if (g.missed.length) h += '<h3>Worth another look</h3><ul class="pg-review">' + g.missed.slice(0, 10).map(function (m) { return '<li><span>' + esc(m.q) + '</span><b>' + esc(m.a) + '</b></li>'; }).join('') + '</ul>';
+    else h += '<p>No misses this time.</p>';
+    h += '<button type="button" class="ps-btn primary" data-again>Play again</button><button type="button" class="ps-btn" data-hub>Other games</button><button type="button" class="ps-btn" data-close>Back to the cards</button>';
+    gbody.innerHTML = h; gbody.parentNode.scrollTop = 0;
+  }
+  gbody.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-unit],[data-mode],[data-k],[data-pair],[data-next],[data-again],[data-hub]'); if (!t) return;
+    var d = t.dataset;
+    if (d.unit !== undefined && !g) { pUnit = d.unit; hub(); }
+    else if (d.mode) startMode(d.mode);
+    else if (d.k !== undefined && g) answer(t);
+    else if (d.pair && g) pair(t);
+    else if (d.next !== undefined && g) { g.i++; if (g.i < g.deck.length) round(); else endMode(); }
+    else if (d.again !== undefined && g) startMode(g.k);
+    else if (d.hub !== undefined) openHub();
+  });
 
   // ---------- keyboard ----------
   document.addEventListener('keydown', function (ev) {
