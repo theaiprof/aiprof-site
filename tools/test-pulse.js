@@ -75,8 +75,53 @@ check('search finds a company', () => {
 });
 check('search by theory name', () => { const q = byId['pf-q']; q.value = 'five forces'; q.fire('input'); assert(articles().length >= 3, String(articles().length)); });
 check('no results shows the empty card', () => { const q = byId['pf-q']; q.value = 'zzzxq'; q.fire('input'); assert.strictEqual(articles().length, 0); assert(/No cards match/.test(byId.feed.children[0].innerHTML)); });
-byId['game-body'].querySelector = () => el('div'); // the fake page can't parse HTML
-check('game opens', () => { byId['pf-q'].value = ''; byId['pf-q'].fire('input'); byId['pf-play'].fire('click'); assert(byId.game.open); assert(/Name the Lens/.test(byId['game-title'].textContent)); });
-
-console.log(fails ? `${fails} Reality check(s) failed` : `Reality OK: ${D.cards.length} cards`);
-process.exit(fails ? 1 : 0);
+// ---------- practice games ----------
+const PRAC = JSON.parse(fs.readFileSync(P('reality', 'data', 'practice.json'), 'utf8'));
+check('practice data covers every theory', () => {
+  const th = JSON.parse(fs.readFileSync(P('reality', 'theories.json'), 'utf8'));
+  Object.keys(th).filter(k => k[0] !== '_').forEach(t => { const x = PRAC.theories[t]; assert(x, 'no practice for ' + t); assert.strictEqual(x.keys.length, 4); assert(x.fill.length >= 2); assert(x.classic.q); });
+  assert.strictEqual(PRAC.cardq.length, D.cards.length * 3, 'every card question should be in the mixed quiz pool');
+});
+const gb = byId['game-body'], made = {};
+gb.querySelector = s => (made[s] = made[s] || el('div')); // the fake page can't parse HTML, so hand back stand-ins
+gb.querySelectorAll = () => [];
+const tap = d => gb.fire('click', { target: Object.assign(el('button'), { dataset: d, closest() { return this; } }) });
+global.fetch = u => (/practice\.json$/.test(u) ? Promise.resolve({ ok: true, json: () => PRAC }) : Promise.reject(new Error('no network in test')));
+const tick = () => new Promise(r => setImmediate(r));
+(async () => {
+  byId['pf-q'].value = ''; byId['pf-q'].fire('input');
+  byId['pf-play'].fire('click'); await tick(); await tick();
+  check('practice opens with solo mode and five games', () => {
+    assert(byId.game.open); assert.strictEqual(byId['game-title'].textContent, 'Practice');
+    assert(/Solo practice/.test(gb.innerHTML)); ['mixed', 'fill', 'match', 'odd', 'lens'].forEach(m => assert(gb.innerHTML.includes('data-mode="' + m + '"'), 'no ' + m));
+  });
+  check('unit chip narrows the games', () => { tap({ unit: '2' }); assert(/data-unit="2" aria-pressed="true"/.test(gb.innerHTML)); });
+  for (const m of ['mixed', 'fill', 'odd', 'lens']) {
+    check(m + ' plays to the end', () => {
+      tap({ mode: m }); let rounds = 0;
+      while (/data-next/.test(gb.innerHTML) && rounds < 20) {
+        assert(/data-k="\d"/.test(gb.innerHTML), 'round has no answer buttons'); rounds++;
+        tap({ k: '0' }); tap({ next: '' });
+      }
+      assert(rounds >= 3, 'only ' + rounds + ' rounds'); assert(/You scored \d+ of \d+/.test(gb.innerHTML), 'no end screen');
+      const best = JSON.parse(mem['aiprof-pulse']).prac[m]; assert(best && best.of === rounds, 'best score not kept on the phone');
+      tap({ hub: '' });
+    });
+  }
+  check('mixed quiz mixes recent moves and classic cases', () => {
+    let cur = 0, cls = 0;
+    for (let n = 0; n < 5; n++) { tap({ unit: '' }); tap({ mode: 'mixed' }); for (let r = 0; r < 10 && /data-next/.test(gb.innerHTML); r++) { if (/Recent move/.test(gb.innerHTML)) cur++; if (/Classic case/.test(gb.innerHTML)) cls++; tap({ k: '0' }); tap({ next: '' }); } tap({ hub: '' }); }
+    assert(cur > 0 && cls > 0, cur + ' recent, ' + cls + ' classic');
+  });
+  check('keyword match scores first-try pairs', () => {
+    tap({ unit: '4' }); tap({ mode: 'match' });
+    assert(/data-pair="t"/.test(gb.innerHTML) && /data-pair="d"/.test(gb.innerHTML));
+    const b = (side, i) => Object.assign(el('button'), { dataset: { pair: side, i: String(i) }, closest() { return this; } });
+    const press = x => gb.fire('click', { target: x });
+    press(b('t', 0)); press(b('d', 1)); // wrong pair
+    for (let i = 0; i < 4; i++) { press(b('t', i)); press(b('d', i)); }
+    assert(/data-next/.test(gb.innerHTML)); assert(/<b>3\/12<\/b>/.test(made['.pg-stats'].outerHTML), 'expected 3 of 12 after one miss');
+  });
+  console.log(fails ? `${fails} Reality check(s) failed` : `Reality OK: ${D.cards.length} cards, practice for ${Object.keys(PRAC.theories).length} theories`);
+  process.exit(fails ? 1 : 0);
+})();
