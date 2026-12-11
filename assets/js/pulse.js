@@ -69,7 +69,7 @@
     root.style.setProperty('--pf-top', (h + tools.offsetHeight) + 'px');
   }
   measure(); window.addEventListener('resize', measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('header.site'));
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(measure); ro.observe(document.querySelector('header.site')); ro.observe(tools); }
 
   // ---------- filters UI ----------
   function chip(row, label, key, val) {
