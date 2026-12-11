@@ -38,6 +38,7 @@ def teach(s):
   <a class="wm" href="../../">The AI Prof</a>
   <p class="sub"><a href="./">{s['id']} · {e(s['title'])}</a> / Teaching note · v{s['ver']} · <button class="noprint" style="min-height:36px;padding:0 12px" onclick="window.print()">Print</button></p>
   <h1 style="width:100%;margin-top:8px">Teaching note: {e(s['title'])}</h1>
+  <p class="sub noprint"><a href="concept-tests.html">Concept tests</a>: two short pre and post forms with an answer key, to check what students learned from the session (draft, not yet piloted).</p>
 </header>
 <main id="sim-main" data-mode="teach"><noscript><p class="card">The teaching note is generated from the simulation itself and needs JavaScript turned on.</p></noscript></main>
 ''' + FOOT.format(id=s['id'], ver=s['ver']))
