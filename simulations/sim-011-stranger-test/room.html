@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stranger Test: projector</title>
+<meta name="description" content="The Stranger Test: projector">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="st.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;font-size:clamp(17px,1.9vw,30px);background:var(--paper)}
+#stage{flex:1;overflow:auto;padding:2.5vh 4vw 1vh;max-width:1500px;width:100%;margin:0 auto}
+#stage h1{font-size:2.1em;margin-bottom:.4em}
+#stage h2{font-size:1.35em}
+#stage p,#stage li{max-width:60em}
+.timer{display:block;font-size:max(15vh,3.2em);line-height:1;margin:.1em 0 .2em;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.timer.paused{color:var(--muted)}
+.prompt{background:#fff4dc;border-left:6px solid var(--marigold);padding:.4em .7em;font-weight:700}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 2vw;background:var(--ledger);color:#fff;font-size:15px}
+.ctrl button{min-height:42px;background:transparent;color:#fff;border-color:#9cc3b4}
+.ctrl .pos{color:#d7e6df}
+.ctrl .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dbtn{display:flex;flex-wrap:wrap;gap:12px;margin:.6em 0}
+.dbtn button{font-size:1.1em;min-width:5.2em;min-height:2.6em}
+.desks p{margin:.25em 0;font-size:.82em}
+.rules{font-size:.82em}
+#over{position:fixed;inset:0;background:var(--paper);overflow:auto;padding:3vh 5vw;z-index:5;cursor:pointer;font-size:clamp(18px,2vw,32px)}
+#over .ln{margin:.5em 0;max-width:62em}
+#over .k{border-top:3px solid var(--marigold);margin-top:1em;padding-top:.6em}
+.keybox{border:2px dashed var(--marigold);border-radius:8px;padding:.5em .8em;margin:.6em 0;background:#fff}
+.ring{width:min(70vh,92vw);height:auto;display:block;margin:0 auto}
+.ring text{font:700 20px sans-serif;fill:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:.6em}
+.cols div{border:2px solid var(--ink);border-radius:6px;padding:.4em;text-align:center;font-weight:700;min-height:4em}
+.panels{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){.panels{grid-template-columns:1fr 1fr}}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.8em}
+.src{font-size:.6em;color:var(--muted)}
+.lv td{cursor:pointer;height:2.4em;font-size:.8em}
+.lv td.empty{background:#fbfaf6}
+.close{font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:2.2em;line-height:1.3;margin-top:12vh;max-width:24em}
+.packbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.75em}
+.missing{border:2px solid var(--marigold);background:#fff;border-radius:8px;padding:.6em .9em;font-size:.85em}
+svg .lab{opacity:0;transition:opacity .4s}
+svg .lab.on{opacity:1}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-011-stranger-test/room.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="The Stranger Test: projector">
+<meta property="og:description" content="The Stranger Test: projector">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-011-stranger-test/room.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "The Stranger Test: projector", "url": "https://aiprof.org.in/simulations/sim-011-stranger-test/room.html", "description": "The Stranger Test: projector", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "The Stranger Test: projector", "item": "https://aiprof.org.in/simulations/sim-011-stranger-test/room.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="stage" aria-live="polite"></div>
+<div class="ctrl">
+  <div class="grp"><button type="button" id="bBack" title="Back (B or left arrow)">Back</button><button type="button" id="bNext" title="Next (N or right arrow)">Next</button><span class="pos" id="pos"></span></div>
+  <div class="grp" id="tctrl"><button type="button" id="bTime" title="Start or pause (space)">Start</button><button type="button" id="bPlus" title="Add one minute (+)">+1 min</button><button type="button" id="bReset">Reset</button></div>
+  <div class="grp"><button type="button" id="bKey" class="hidden" title="Show key (K)">Key: off</button><button type="button" id="bFull">Full screen</button></div>
+</div>
+<div id="over" class="hidden" role="dialog" aria-modal="true"></div>
+<input type="file" id="file" accept=".json,application/json" class="hidden">
+<script src="varnoli.js"></script>
+<script>
+(function () {
+  'use strict';
+  var V = window.VARNOLI;
+  var stage = document.getElementById('stage'), over = document.getElementById('over'), fileIn = document.getElementById('file');
+  var SKEY = 'strangertest.room.screen';
+  var PACK = null, packMsg = '', KEY = false, ring = 12, ext = false, step = 0;
+  var timer = { total: 0, left: 0, running: false, last: 0 };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function item(id) { if (!PACK) return null; for (var i = 0; i < PACK.items.length; i++) if (PACK.items[i].id === id) return PACK.items[i]; return null; }
+
+  var NOPACK = '<div class="missing"><b>No Class pack loaded.</b> This page holds no dilemma text and no keys. ' +
+    'Load the Class pack file (stranger-test-class-pack.json); it is read on this laptop only and nothing is uploaded. A reload of this page forgets it, so load it again here. ' +
+    'Teachers get the Class pack from the site owner; see the facilitator guide. Without it, read the dilemmas from the printed Field Packs.' +
+    '<div class="row noprint"><button type="button" class="loadPack">Load Class pack</button></div></div>';
+
+  function ringSvg(k) {
+    var n = ring, R = 150, c = 200, pts = [], s = '';
+    for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; pts.push([c + R * Math.cos(a), c + R * Math.sin(a)]); }
+    s += '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E5A47"/></marker></defs>';
+    for (var j = 0; j < n; j++) {
+      var p = pts[j], q = pts[(j + k) % n], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy), sh = 24 / L;
+      s += '<line x1="' + (p[0] + dx * sh).toFixed(1) + '" y1="' + (p[1] + dy * sh).toFixed(1) + '" x2="' + (q[0] - dx * sh).toFixed(1) + '" y2="' + (q[1] - dy * sh).toFixed(1) + '" stroke="#1E5A47" stroke-width="2.5" marker-end="url(#ah)"/>';
+    }
+    pts.forEach(function (p, i) { s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="20" fill="#fff" stroke="#17202A" stroke-width="2"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 7).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text>'; });
+    return '<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="Pass map: each team passes ' + (k === 1 ? 'one' : 'two') + ' along, ' + n + ' teams">' + s + '</svg>';
+  }
+  function ringCtl() {
+    return '<div class="row noprint" style="font-size:.7em"><span>Teams in the ring: <b>' + ring + '</b></span><button type="button" data-ring="-1">One fewer</button><button type="button" data-ring="1">One more</button></div>';
+  }
+  function passList(k) {
+    var a = [];
+    for (var i = 1; i <= ring; i++) a.push(i + ' to ' + ((i - 1 + k) % ring + 1));
+    return a.join(', ');
+  }
+  function dButtons(ids) {
+    if (!PACK) return NOPACK;
+    var h = '<div class="dbtn">' + ids.map(function (id) { return '<button type="button" data-d="' + id + '">' + id + '</button>'; }).join('') + '</div>';
+    if (KEY) {
+      h += '<div class="keybox"><b>Routing key</b><div class="tbl"><table><tr><th>Item</th><th>Keyed desk</th><th>Also accepted</th></tr>' +
+        ids.map(function (id) { var it = item(id); return '<tr><td>' + id + '</td><td>' + deskName(it.desk) + '</td><td>' + (it.alt ? deskName(it.alt) : 'none') + '</td></tr>'; }).join('') +
+        '</table></div><p class="note">Tap an item to see its full key lines.</p></div>';
+    }
+    return h;
+  }
+  function deskName(d) { return { C: 'Corporate', B: 'Business', F: 'Functional' }[d] || d; }
+  function openItem(id) {
+    var it = item(id); if (!it) return;
+    openId = id;
+    var h = '<h1>' + esc(it.id) + ' ' + esc(it.title) + '</h1>' + it.card.map(function (l) { return '<p class="ln"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') +
+      '<p class="ln"><b>Go</b> = ' + esc(it.go) + ' <b>No-Go</b> = ' + esc(it.nogo) + '</p>';
+    if (KEY) h += '<div class="k">' + it.keyLines.map(function (l) { return '<p class="ln">' + esc(l) + '</p>'; }).join('') + '</div>';
+    h += '<p class="note">Tap anywhere or press Escape to close.</p>';
+    over.innerHTML = h; over.classList.remove('hidden'); over.scrollTop = 0;
+  }
+  function closeItem() { over.classList.add('hidden'); over.innerHTML = ''; }
+
+  var DESKS = '<div class="desks">' + V.desks + '</div>';
+  var HANDLING = '<div class="rules"><p><b>Every item you route C needs one handling.</b> Board Slot: clip a chit; the board’s sealed call applies. ' +
+    'Under policy: a line on the card settles it. <b>Under policy: write UP beside the D number on the card.</b> Decided by us: you decide it yourselves. Risky.</p>' +
+    '<p>Underline the deciding words on the card and write the D number beside them. Strike out words past 20 (vision) or 40 (mission).</p></div>';
+
+  var MINTZ = ['Intended strategy', 'Deliberate strategy', 'Unrealised strategy', 'Emergent strategy', 'Realised strategy', 'D3, D4'];
+  function mintzSvg(n) {
+    function on(i) { return 'lab' + (n > i ? ' on' : ''); }
+    return '<svg viewBox="0 0 900 360" style="width:100%;max-width:1100px" role="img" aria-label="Intended, deliberate, unrealised, emergent and realised strategy">' +
+      '<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17202A"/></marker></defs>' +
+      '<g class="' + on(0) + '"><line x1="30" y1="120" x2="330" y2="120" stroke="#17202A" stroke-width="5"/><text x="40" y="100" font-size="26" font-weight="700">Intended strategy</text></g>' +
+      '<g class="' + on(1) + '"><line x1="330" y1="120" x2="800" y2="120" stroke="#1E5A47" stroke-width="6" marker-end="url(#m)"/><text x="400" y="100" font-size="26" font-weight="700" fill="#1E5A47">Deliberate strategy</text></g>' +
+      '<g class="' + on(2) + '"><line x1="330" y1="120" x2="520" y2="30" stroke="#9AA0A8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#m)"/><text x="530" y="36" font-size="24" fill="#5A6270">Unrealised strategy</text></g>' +
+      '<g class="' + on(3) + '"><line x1="440" y1="320" x2="600" y2="128" stroke="#E39B2D" stroke-width="5" marker-end="url(#m)"/><line x1="560" y1="330" x2="700" y2="128" stroke="#E39B2D" stroke-width="5" marker-end="url(#m)"/><text x="250" y="300" font-size="26" font-weight="700" fill="#8a5a12">Emergent strategy</text></g>' +
+      '<g class="' + on(4) + '"><text x="700" y="175" font-size="26" font-weight="700">Realised strategy</text></g>' +
+      '<g class="' + on(5) + '"><text x="610" y="260" font-size="26" font-weight="700" fill="#9B2C2C">D3, D4</text></g></svg>';
+  }
+  function circleSvg() {
+    var st = [['Vision and mission', 'minute 3 to 11', 450, 50], ['Delegate: implementation through others', 'minute 16 to 26', 790, 190], ['Evaluate: evaluation and control', 'minute 26 to 33', 450, 335], ['Reformulate', 'minute 33 to 37, then back to implementation, 40 to 46', 110, 190]];
+    var s = '<svg viewBox="0 0 900 380" style="width:100%;max-width:1100px" role="img" aria-label="The strategic management process is a loop">' +
+      '<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E5A47"/></marker></defs>' +
+      '<ellipse cx="450" cy="190" rx="300" ry="140" fill="none" stroke="#1E5A47" stroke-width="4" stroke-dasharray="14 10"/>' +
+      '<path d="M600 68 A300 140 0 0 1 740 160" fill="none" stroke="#1E5A47" stroke-width="5" marker-end="url(#c)"/>' +
+      '<path d="M740 225 A300 140 0 0 1 610 315" fill="none" stroke="#1E5A47" stroke-width="5" marker-end="url(#c)"/>' +
+      '<path d="M300 315 A300 140 0 0 1 160 225" fill="none" stroke="#1E5A47" stroke-width="5" marker-end="url(#c)"/>' +
+      '<path d="M160 160 Q450 230 720 200" fill="none" stroke="#E39B2D" stroke-width="4" marker-end="url(#c)"/>' +
+      '<text x="450" y="185" text-anchor="middle" font-size="24" font-weight="700">The strategic management process is a loop.</text>';
+    st.forEach(function (x) {
+      s += '<text x="' + x[2] + '" y="' + x[3] + '" text-anchor="middle" font-size="22" font-weight="700">' + x[0] + '</text><text x="' + x[2] + '" y="' + (x[3] + 26) + '" text-anchor="middle" font-size="18" fill="#5A6270">' + x[1] + '</text>';
+    });
+    return s + '</svg>';
+  }
+
+  var S = [
+    { id: 'P-1', render: function () {
+      return '<h1 style="font-size:3em;margin-top:8vh">The Stranger Test.</h1><p style="font-size:1.5em">Varnoli Dairy Group, Pune (invented).</p>' +
+        '<div class="packbar noprint" style="margin-top:6vh"><button type="button" id="loadPack">' + (PACK ? 'Load a different Class pack' : 'Load Class pack') + '</button>' +
+        '<span>' + (PACK ? 'Class pack loaded: ' + PACK.items.length + ' items, D1 to D12. Kept in this tab only.' : 'No Class pack loaded yet.') + '</span></div>' +
+        (packMsg ? '<p class="err">' + esc(packMsg) + '</p>' : '') + (PACK ? '' : '<div style="margin-top:1em">' + NOPACK.replace('<div class="row noprint"><button type="button" class="loadPack">Load Class pack</button></div>', '') + '</div>');
+    } },
+    { id: 'P-2', render: function () {
+      return '<h1>Varnoli Dairy Group</h1><p class="note">Invented company. All figures are illustrative.</p><div class="tbl"><table style="font-size:.85em">' +
+        '<tr><th>Business</th><th>Revenue FY2026</th></tr><tr><td>Varnoli Milk: 70,000 small farmers, about 7 lakh litres a day, 2,000 village agents</td><td>Rs 1,650 crore</td></tr>' +
+        '<tr><td>Varnoli Agri Inputs: cattle feed, mineral mix, vet services</td><td>Rs 370 crore</td></tr><tr><td>Varnoli Cold Chain: 400 refrigerated trucks, 12 depots</td><td>Rs 80 crore from outside customers</td></tr></table></div>' +
+        '<p>Group revenue Rs 2,100 crore. EBITDA Rs 200 crore (9.5%). Net debt Rs 420 crore, 2.1 times EBITDA. Cash Rs 110 crore.</p>' +
+        '<p>Farmers paid about Rs 41 a litre, every 10 days. 55 paise of each consumer rupee reaches them. 9% of farmers left last year.</p>' +
+        '<p>Owners: founder’s family 64%, PE fund 20% (wants an IPO in 2029, net debt below 2 times EBITDA), others 16%.</p>';
+    } },
+    { id: 'P-3', t: 480, render: function () {
+      return '<h1>Boardroom</h1>' + T() + '<ul class="list"><li>Vision: at most 20 words.</li><li>Mission: at most 40 words.</li><li><b>M4 “We will not” is required.</b></li><li>Mention no decision you have heard about.</li></ul>' +
+        '<p class="prompt' + (timer.left <= 240 ? '' : ' hidden') + '" id="p3">Would your ‘We will not’ line ever cost you money?</p>';
+    } },
+    { id: 'P-4', render: function () { return '<h1>Pass map: one along</h1><p><b>Face down. Do not turn it over.</b></p>' + ringSvg(1) + '<p class="note">' + passList(1) + '</p>' + ringCtl(); } },
+    { id: 'P-5', t: 300, render: function () {
+      return '<h1>Sealed calls 1</h1>' + T() + '<p>You are the board. Split the reading: three people D1 to D3, two people D4 to D6. One-line summary each.</p><p><b>At least two Go, two No-Go. Sign the flap.</b></p>';
+    } },
+    { id: 'P-6', t: 600, render: function () {
+      return '<h1>Field 1</h1>' + T() + '<p>Ninety seconds per item. You have already read them.</p>' + dButtons(['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) + DESKS + HANDLING;
+    } },
+    { id: 'P-7', t: 420, render: function () {
+      return '<h1>Reunion 1</h1>' + T() + '<ol class="list"><li>Open your envelope.</li><li>Enter it in Author mode on the team phone.</li><li>Read the readout together.</li><li>Write fidelity on the card’s corner.</li><li>Circle the line that failed most.</li></ol>';
+    } },
+    { id: 'P-8', t: 240, render: function () {
+      return '<h1>Rewrite</h1>' + T() + '<ul class="list"><li>Fix the principle, not only the last failure.</li><li>Who comes first when they clash?</li><li>Does your vision say what you will be, and by when?</li></ul>';
+    } },
+    { id: 'P-9', render: function () { return '<h1>Pass map: two along</h1><p><b>Face down. Do not turn it over.</b></p>' + ringSvg(2) + '<p class="note">' + passList(2) + '</p>' + ringCtl(); } },
+    { id: 'P-10', t: 180, render: function () {
+      return '<h1>Sealed calls 2</h1>' + T() + '<p>Split the reading.</p><p><b>At least one Go, one No-Go.</b></p>';
+    } },
+    { id: 'P-11', t: 360, render: function () {
+      var ids = ext ? ['D7', 'D8', 'D9', 'D10', 'D11', 'D12'] : ['D7', 'D8', 'D9', 'D10'];
+      return '<h1>Field 2</h1>' + T() + '<p><b>One Board Slot.</b></p>' + dButtons(ids) + DESKS +
+        (PACK ? '<p class="noprint" style="font-size:.7em"><label><input type="checkbox" id="extd"' + (ext ? ' checked' : '') + '> Extended, 90-minute version: add the reserve items D11 and D12</label></p>' : '');
+    } },
+    { id: 'P-12', t: 120, render: function () {
+      return '<h1>Retest reunion</h1>' + T() + '<p>Count fidelity by hand: slip against Manager Sheet. Write __/' + (ext ? 6 : 4) + ' on Card 2. Tape both cards under your score. Phone keepers finish the phone at the wall.</p>' +
+        '<div class="cols"><div>0 to 1</div><div>2</div><div>3</div><div>4</div><div>Void</div></div>';
+    } },
+    { id: 'P-13', render: function () {
+      return '<h1>The Mission Wall</h1><p style="font-size:1.3em">Read the underlined words in the 4 column. Then the 0 to 1 column. What is different?</p>' +
+        (KEY ? '<div class="keybox"><b>Model answer.</b> In the high column the underlines sit on nouns, numbers, orders and refusals: “every 10 days”, “farmers first, consumers next, profit third”, “only where our farmers gain”, “We will not”. In the low column managers ticked Card silent, or underlined a broad line like “farmers first” and still went the other way. Almost nobody underlined an adjective.</div>' : '');
+    } },
+    { id: 'P-14', steps: 6, render: function () {
+      return '<h1>Intended and emergent strategy</h1>' + mintzSvg(step) + '<p class="src">After Mintzberg and Waters, “Of strategies, deliberate and emergent”, Strategic Management Journal, 1985.</p>';
+    } },
+    { id: 'P-15', render: function () {
+      var cols = ['Scope', 'Money', 'Horizon', 'Can it be undone?', 'Reputation at stake', 'Who decides'];
+      var rows = ['D1', 'D5', 'D6'];
+      var h = '<h1>Levels of strategic decision</h1><div class="tbl"><table class="lv"><tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+      rows.forEach(function (r) {
+        var lab = PACK && PACK.levels && PACK.levels.labels ? PACK.levels.labels[r] : r;
+        h += '<tr><th>' + esc(lab) + '</th>' + cols.map(function (c, j) {
+          var on = filled[r + j], val = PACK && PACK.levels ? PACK.levels.cells[r][j] : '';
+          return '<td data-cell="' + r + j + '" class="' + (on ? '' : 'empty') + '">' + (on ? esc(val) : '') + '</td>';
+        }).join('') + '</tr>';
+      });
+      h += '</table></div><p class="note">Tap a cell to fill it with the model entry.</p>' + (PACK ? '' : NOPACK);
+      return h;
+    } },
+    { id: 'P-16', steps: 5, render: function () {
+      return '<h1>Maggi, 2015</h1><ol class="list">' + V.maggi.slice(0, step).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol><p class="src">' + esc(V.maggiSource) + '</p>';
+    } },
+    { id: 'P-17', steps: 1, render: function () {
+      return '<h1>Policy and its cost</h1><div class="panels"><div class="panel"><h2>Jayen Mehta, then COO of GCMMF (Amul), 2022</h2><p>' + esc(V.amul) + '</p><p class="src">' + esc(V.amulSource) + '</p></div>' +
+        '<div class="panel' + (step >= 1 ? '' : ' hidden') + '"><h2>Ratan Tata, November 2010</h2><p style="font-size:.85em">' + esc(V.tata) + '</p><p class="src">' + esc(V.tataSource) + '</p></div></div>';
+    } },
+    { id: 'P-18', render: function () { return '<h1>The process</h1>' + circleSvg(); } },
+    { id: 'P-19', render: function () { return '<p class="close">A mission is tested only when someone who did not write it uses it on a decision you did not foresee.</p>'; } }
+  ];
+  var filled = {};
+  var cur = 0;
+  try { var sv = parseInt(localStorage.getItem(SKEY), 10); if (sv >= 0 && sv < S.length) cur = sv; } catch (e) {}
+
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function T() { return '<span class="timer' + (timer.left <= 30 ? ' low' : '') + (timer.running ? '' : ' paused') + '" id="tm" role="timer">' + fmt(timer.left) + '</span>'; }
+  function setScreen(i, keepStep) {
+    cur = Math.max(0, Math.min(S.length - 1, i));
+    if (!keepStep) step = 0;
+    timer.running = false; timer.total = S[cur].t || 0; timer.left = timer.total;
+    try { localStorage.setItem(SKEY, String(cur)); } catch (e) {}
+    closeItem(); draw(); stage.scrollTop = 0;
+  }
+  function draw() {
+    var s = S[cur];
+    stage.innerHTML = s.render();
+    document.getElementById('pos').textContent = s.id + ' of 19';
+    document.getElementById('tctrl').classList.toggle('hidden', !s.t);
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+    var kb = document.getElementById('bKey'); kb.textContent = 'Key: ' + (KEY ? 'on' : 'off'); kb.classList.toggle('hidden', !KEY);
+  }
+  function tickDraw() {
+    var el = document.getElementById('tm'); if (!el) return;
+    el.textContent = fmt(timer.left);
+    el.className = 'timer' + (timer.left <= 30 ? ' low' : '') + (timer.running ? '' : ' paused');
+    var p3 = document.getElementById('p3'); if (p3) p3.classList.toggle('hidden', timer.left > 240);
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+  }
+  setInterval(function () {
+    if (!timer.running) return;
+    var now = Date.now(); timer.left -= (now - timer.last) / 1000; timer.last = now;
+    if (timer.left <= 0) { timer.left = 0; timer.running = false; }
+    tickDraw();
+  }, 250);
+  function toggleTimer() { if (!S[cur].t) return; if (!timer.running && timer.left <= 0) return; timer.running = !timer.running; timer.last = Date.now(); tickDraw(); }
+  function plus() { if (!S[cur].t) return; timer.left += 60; tickDraw(); }
+  function next() {
+    if (!over.classList.contains('hidden')) { closeItem(); return; }
+    var s = S[cur]; if (s.steps && step < s.steps) { step++; draw(); return; }
+    if (cur < S.length - 1) setScreen(cur + 1);
+  }
+  function back() {
+    if (!over.classList.contains('hidden')) { closeItem(); return; }
+    var s = S[cur]; if (s.steps && step > 0) { step--; draw(); return; }
+    if (cur > 0) setScreen(cur - 1);
+  }
+  var openId = null;
+  function toggleKey() { KEY = !KEY; draw(); if (openId && !over.classList.contains('hidden')) openItem(openId); }
+
+  function loadFile(f) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var p = JSON.parse(r.result);
+        if (!p || p.format !== 'stranger-test-class-pack' || !Array.isArray(p.items)) throw new Error('This is not a Stranger Test Class pack.');
+        var need = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10'];
+        need.forEach(function (id) { if (!p.items.some(function (x) { return x.id === id && Array.isArray(x.card); })) throw new Error('The Class pack is missing ' + id + '.'); });
+        PACK = p; packMsg = '';
+      } catch (e) { packMsg = 'Could not read that file. ' + (e.message || ''); }
+      draw();
+      if (packMsg && cur !== 0) { var w = document.createElement('p'); w.className = 'err'; w.textContent = packMsg; stage.insertBefore(w, stage.firstChild); }
+    };
+    r.onerror = function () { packMsg = 'Could not read that file.'; draw(); };
+    r.readAsText(f);
+  }
+  fileIn.addEventListener('change', function () { if (fileIn.files && fileIn.files[0]) loadFile(fileIn.files[0]); fileIn.value = ''; });
+
+  stage.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.id === 'loadPack' || (t.closest && t.closest('.loadPack'))) { fileIn.click(); return; }
+    var d = t.closest('[data-d]'); if (d) { openItem(d.getAttribute('data-d')); return; }
+    var rg = t.closest('[data-ring]'); if (rg) { ring = Math.max(4, Math.min(15, ring + parseInt(rg.getAttribute('data-ring'), 10))); draw(); return; }
+    var c = t.closest('[data-cell]'); if (c && PACK) { var k = c.getAttribute('data-cell'); filled[k] = !filled[k]; draw(); return; }
+  });
+  stage.addEventListener('change', function (e) { if (e.target.id === 'extd') { ext = e.target.checked; draw(); } });
+  over.addEventListener('click', closeItem);
+  document.getElementById('bNext').onclick = next;
+  document.getElementById('bBack').onclick = back;
+  document.getElementById('bTime').onclick = toggleTimer;
+  document.getElementById('bPlus').onclick = plus;
+  document.getElementById('bReset').onclick = function () { timer.running = false; timer.left = timer.total; tickDraw(); };
+  document.getElementById('bKey').onclick = toggleKey;
+  document.getElementById('bFull').onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'n' || k === 'N' || k === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (k === 'b' || k === 'B' || k === 'ArrowLeft') { e.preventDefault(); back(); }
+    else if (k === ' ') { e.preventDefault(); toggleTimer(); }
+    else if (k === '+' || k === '=') { e.preventDefault(); plus(); }
+    else if (k === 'k' || k === 'K') { e.preventDefault(); toggleKey(); }
+    else if (k === 'Escape') { closeItem(); }
+  });
+  setScreen(cur);
+})();
+</script>
+</body>
+</html>

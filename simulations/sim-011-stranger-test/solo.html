@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Shift: write Varnoli's card, let strangers run the night | SIM-011</title>
+<meta name="description" content="The Night Shift, the solo mode of The Stranger Test (SIM-011). Write a vision and mission blind, seal your own board calls, and watch three rule-based night managers run the company from your card alone. Saved on this phone only.">
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="st.css">
+<style>
+.docket .item h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mark{font-size:.75rem;color:#8a5a12;font-weight:700}
+.cardbox{background:#fffdf7;border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0}
+.cardbox .ln{margin:6px 0}
+.cardbox .ln b{display:inline-block;min-width:2.4em;color:var(--muted)}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.4rem}
+.clock.low{color:var(--bad)}
+.count{font-size:.85rem;color:var(--muted)}
+.count.bad{color:var(--bad);font-weight:700}
+.night .row1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots i{width:16px;height:16px}
+.res{font-weight:700}
+.res.carried{color:var(--good)}.res.misled{color:var(--bad)}.res.silent{color:var(--muted)}
+.trace td,.trace th{font-size:.85rem}
+.sum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--soft);padding:8px;border-radius:6px;word-break:break-word}
+.hist td{font-size:.85rem}
+.trend{font-variant-numeric:tabular-nums}
+.boxlbl{font-weight:700;color:var(--muted)}
+@media (min-width:900px){main.wide{max-width:1100px}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="The Night Shift: write Varnoli&#x27;s card, let strangers run the night | SIM-011">
+<meta property="og:description" content="The Night Shift, the solo mode of The Stranger Test (SIM-011). Write a vision and mission blind, seal your own board calls, and watch three rule-based night managers run the company from your card alone. Saved on this phone only.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "url": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html", "description": "The Night Shift, the solo mode of The Stranger Test (SIM-011). Write a vision and mission blind, seal your own board calls, and watch three rule-based night managers run the company from your card alone. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "item": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="bar"><div class="in"><a class="wm" href="index.html">The Night Shift</a><span class="ctx" id="ctx">SIM-011 · solo</span></div></div>
+<main id="app"><noscript><p>The Night Shift needs JavaScript. Nothing is sent anywhere.</p></noscript></main>
+<footer><a href="#" id="safeLink">Saved on this phone only.</a> Varnoli Dairy Group and every item are invented; all figures are illustrative. Content CC BY-NC-SA 4.0, code MIT. <a href="index.html">About The Stranger Test</a> · The AI Prof</footer>
+<input type="file" id="packFile" accept=".json,application/json" class="hidden">
+<script src="varnoli.js"></script>
+<script src="st-engine.js"></script>
+<script src="ns-open-pack.js"></script>
+<script src="ns-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ST = window.ST, NS = window.NS, V = window.VARNOLI;
+  var KEY = 'nightshift.v1', RULES = '1', GAP = 20 * 3600 * 1000, KEEP = 180 * 24 * 3600 * 1000;
+  var WRITE_SECS = 360, REWRITE_SECS = 240;
+  var CODECHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var BOXES = ['V', 'M1', 'M2', 'M3', 'M4', 'M5'];
+  var PROMPT = { V: 'Vision: where will Varnoli be in 2040? (at most 20 words)', M1: 'M1 Whom we serve first', M2: 'M2 What we offer', M3: 'M3 How we grow', M4: 'M4 We will not (required)', M5: 'M5 Anything else' };
+  var app = document.getElementById('app');
+  var view = null, viewArg = null, flash = '', pendingAsk = null, tick = null;
+
+  // ---------- storage ----------
+  function ymd(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+  function today() { return ymd(new Date()); }
+  function newCode() {
+    var a = new Uint8Array(4), s = 'NS-';
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    for (var i = 0; i < 4; i++) s += CODECHARS[a[i] % 32];
+    return s;
+  }
+  function blank() {
+    return { rules: RULES, code: newCode(), created: today(), packs: ['open'], metInClass: null, classPack: null, seen: {}, cards: [], nights: [],
+      inProgress: null, nextOpens: null, best: null, lastVisit: Date.now(), misledLog: [], readoutSeen: false, started: false };
+  }
+  var R = null;
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (s && s.lastVisit && Date.now() - s.lastVisit > KEEP) { try { localStorage.removeItem(KEY); } catch (e) {} s = null; }
+    if (!s || !s.code) { s = blank(); s.fresh = true; }
+    s.lastVisit = Date.now();
+    return s;
+  }
+  function save() { try { var c = Object.assign({}, R); delete c.fresh; localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+
+  // ---------- items ----------
+  function catalog() {
+    var c = {};
+    window.NS_OPEN_PACK.forEach(function (it) { c[it.id] = Object.assign({ packName: 'open' }, it); });
+    if (R.classPack) R.classPack.items.forEach(function (it) { c[it.id] = Object.assign({ packName: 'class' }, it); });
+    return c;
+  }
+  function item(id) { return catalog()[id]; }
+  function itemsOf(ids) { var c = catalog(); return ids.map(function (id) { return c[id]; }).filter(Boolean); }
+  function card(id) { for (var i = 0; i < R.cards.length; i++) if (R.cards[i].id === id) return R.cards[i]; return null; }
+  function lastCard() { return R.cards[R.cards.length - 1] || null; }
+  function nightsDone() { return R.nights.filter(function (n) { return n.type === 'night'; }); }
+
+  // ---------- helpers ----------
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sg(x) { return x > 0 ? '+' + x : x < 0 ? '−' + Math.abs(x) : '0'; }
+  function cw(c) { return c === 'G' ? 'Go' : c === 'N' ? 'No-Go' : '–'; }
+  var DN = { C: 'Corporate', B: 'Business', F: 'Functional' };
+  function dur(ms) { ms = Math.max(0, ms); var h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000); if (m === 60) { h++; m = 0; } return h + ' h ' + m + ' min'; }
+  function fmtClock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function dateOf(ts) { return ts ? ymd(new Date(ts)) : ''; }
+  function safePanel() {
+    return '<div class="safe"><p style="margin:0"><b>Saved on this phone only.</b> Your card, your nights and your scores stay in this browser on this phone. Nothing is sent anywhere, and no one, including your teacher, can see them unless you show them. Your visitor code was made on this phone. A private window, clearing your browser, or not opening this page for a long time can erase your record. Use “Copy my record” to keep a backup.</p></div>';
+  }
+  function cardText(c) { var o = {}; BOXES.forEach(function (b) { o[b] = c ? (c[b] || '') : ''; }); return o; }
+  function cardPlain(c, title) {
+    return '<div class="cardbox">' + (title ? '<div class="boxlbl">' + esc(title) + '</div>' : '') + BOXES.map(function (b) { return '<p class="ln"><b>' + b + '</b> ' + (c[b] ? esc(c[b]) : '<span class="grey">(blank)</span>') + '</p>'; }).join('') + '</div>';
+  }
+  function itemBody(it) {
+    return it.card.map(function (l) { return '<p><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') +
+      '<p><b>Go</b> = ' + esc(it.go) + ' <b>No-Go</b> = ' + esc(it.nogo) + '</p><p class="note">Invented company and figures, for teaching.</p>';
+  }
+  function raisedBy(it) { for (var i = 0; i < it.card.length; i++) if (it.card[i][0] === 'Raised by') return it.card[i][1]; return ''; }
+  function seg(k, id, opts, cur, label) {
+    return '<div class="seg" role="group"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + opts.map(function (o) { return '<button type="button" data-k="' + k + '" data-id="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  }
+  function confirmBox(id, q, yes) {
+    return '<div class="card tight' + (pendingAsk === id ? '' : ' hidden') + '" role="alertdialog"><p>' + q + '</p><div class="row"><button class="primary" type="button" data-yes="' + id + '">' + yes + '</button><button type="button" data-no="1">Cancel</button></div></div>';
+  }
+  function go(v, arg) { view = v; viewArg = arg; pendingAsk = null; render(); window.scrollTo(0, 0); var t = app.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+
+  // ---------- reading and the night ----------
+  function wordsAt(toks, idx) {
+    var u = idx.slice().sort(function (a, b) { return a - b; }).filter(function (x, i, a) { return i === 0 || a[i - 1] !== x; });
+    var out = [], run = [];
+    u.forEach(function (i) { if (run.length && i !== run[run.length - 1] + 1) { out.push(run); run = []; } run.push(i); });
+    if (run.length) out.push(run);
+    return out.map(function (r) { return r.map(function (i) { return toks[i] ? toks[i].w : ''; }).join(' '); });
+  }
+  function boxToks(rc, box) { return box === 'V' ? rc.V.toks : box === 'M1' ? rc.M1.toks : rc[box].toks; }
+  function decidedLine(row, rc, it) {
+    var d = row.d;
+    if (!d.call) return '';
+    var q = wordsAt(boxToks(rc, d.box), d.idx || []).map(function (w) { return '‘' + esc(w) + '’'; }).join(', ');
+    if (d.rule === 'R5') {
+      var gi = { F: 1, C: 3, O: 0 }[d.group];
+      return 'M1, ' + q + ': ' + ST.GAUGES[gi] + ' Go ' + sg(it.goEffect[gi]) + ' against No-Go ' + sg(it.nogoEffect[gi]) + ' (order rule, R5)';
+    }
+    var fams = (d.fams || []).map(function (c) { return NS.FAMBY[c].name; }).join(', ');
+    return d.box + ', ' + q + ' (' + fams + ', ' + d.rule + ')';
+  }
+  function instinctLine(row, it) {
+    return 'Rhea’s cash instinct decided: Cash ' + sg(it.goEffect[0]) + ' if Go against ' + sg(it.nogoEffect[0]) + ' if No-Go, so ' + cw(row.instinct.rhea) + '.';
+  }
+  function runStored(n) {
+    var c = card(n.cardId), its = itemsOf(n.items);
+    return { card: c, items: its, res: NS.runNight(c, its, n.sealed, n.desks, n.reserved) };
+  }
+
+  // ---------- night lifecycle ----------
+  function dealNight(type) {
+    var cat = catalog(), nightNo = nightsDone().length + (type === 'night' ? 1 : 0), pools, salt, avoid = null;
+    if (type === 'check') {
+      var main = R.nights[R.inProgress.ni];
+      pools = ['B', 'C', 'F']; salt = 'check'; avoid = main.items;
+    } else { pools = NS.POOLS; salt = 'night'; }
+    var d = NS.deal(cat, { code: R.code, seen: R.seen, metInClass: !!R.metInClass, misledLog: R.misledLog }, nightNo, pools, salt, avoid);
+    d.items.forEach(function (id) { if (!(id in R.seen)) R.seen[id] = nightNo; });
+    var n = { n: nightNo, type: type, rules: RULES, opened: Date.now(), closed: null, cardId: lastCard().id, items: d.items, marks: d.marks, unseen: d.unseen,
+      cold: type === 'night' ? d.unseen >= 4 : false, sealed: {}, desks: {}, reserved: [], status: 'open', open: {} };
+    R.nights.push(n);
+    return R.nights.length - 1;
+  }
+  function startNight() {
+    var ni = dealNight('night');
+    R.inProgress = { step: 'seal', ni: ni, night: ni };
+    save();
+  }
+  function lockCard(c, note) {
+    var id = R.cards.length + 1;
+    R.cards.push({ id: id, V: c.V, M1: c.M1, M2: c.M2, M3: c.M3, M4: c.M4, M5: c.M5, date: today(), note: note || null });
+    return id;
+  }
+  function runAndStore(ni) {
+    var n = R.nights[ni], s = runStored(n), r = s.res;
+    n.score = r.score; n.board = r.board; n.carried = r.carried; n.misled = r.misled; n.silent = r.silent; n.luckMatch = r.luckMatch;
+    n.intended = r.intended; n.built = r.built; n.intendedLabel = r.intendedLabel; n.builtLabel = r.builtLabel;
+    var first = R.cards[0];
+    if (n.type === 'check' || (n.type === 'night' && n.n >= 2 && n.cold && n.cardId !== first.id)) {
+      n.firstScore = NS.cardScore(first, s.items, n.sealed);
+      n.gain = n.score - n.firstScore;
+      n.g = NS.normGain(n.gain, n.firstScore);
+    } else if (n.type === 'night' && n.n >= 2 && n.cold) { n.firstScore = n.score; n.gain = 0; n.g = NS.normGain(0, n.score); }
+    r.rows.forEach(function (row) { if (row.result === 'misled') R.misledLog.push({ id: row.id, night: n.n }); });
+    if (n.type === 'night' && n.cold && (!R.best || n.score > R.best.score)) { R.best = { score: n.score, night: n.n }; n.newBest = true; }
+    save();
+  }
+  function closeNights() {
+    var now = Date.now();
+    R.nights.forEach(function (n) { if (n.status !== 'done' && n.score !== undefined) { n.status = 'done'; n.closed = now; } });
+    R.nextOpens = now + GAP; R.inProgress = null; save();
+  }
+
+  // ---------- screens ----------
+  function first() {
+    return '<h1>The Night Shift</h1><p><b>Varnoli’s board goes home at 6 pm. Until morning, three night managers run the group with your card pinned on the wall and nothing else.</b> They read your words literally and cannot call you. In the morning you find out which company they built.</p>' +
+      '<div class="card"><p>Your visitor code: <b style="font-size:1.3rem">' + esc(R.code) + '</b></p><p class="note">Made on this phone. It is not a login and is not sent anywhere. Two students sharing one phone: use a different browser each, or a laptop.</p></div>' +
+      safePanel() + iosNote() +
+      '<div class="row"><button class="primary" type="button" data-go="how">Start</button><a class="btn" href="index.html">About this simulation</a></div>';
+  }
+  function iosNote() {
+    var ua = navigator.userAgent || '';
+    if (!/iPhone|iPad|iPod/.test(ua) && !(/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Firefox|Edg/.test(ua))) return '';
+    return '<p class="note">On iPhone and Safari: Safari can delete this page’s record if you do not open the page for 7 days of Safari use. “Add to Home Screen” usually keeps it, and “Copy my record” always does.</p>';
+  }
+  function how() {
+    var L = ['You are Varnoli’s board. Tonight the board goes home at 6 pm.', 'Write the card: a vision and five mission lines.',
+      'Six decisions then reach the night shift. You will not see them until the card is locked.',
+      'With the card out of sight, say what you, the board, want on each: Go or No-Go, and which desk it belongs to: Corporate, Business or Functional.',
+      'You can keep two decisions for the board. The rest are decided overnight by three managers who read only your card.',
+      'In the morning you see which decisions your card carried, where it misled, and where it said nothing. There are no right answers: the score is whether your card made others decide as you would.',
+      'Rewrite the card. Tomorrow it meets new decisions.'];
+    return '<h1>How a night works</h1><ol class="list">' + L.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ol>' +
+      '<div class="row"><button class="primary" type="button" data-go="company" data-arg="first">Next: company card</button>' + (R.started ? '<button type="button" data-go="home">Home</button>' : '') + '</div>';
+  }
+  function company() {
+    var firstTime = viewArg === 'first' && !R.cards.length;
+    return '<h1>Company card</h1><div class="card">' + V.company + '</div><div class="card"><h2>Which desk?</h2>' + V.desks + '</div>' +
+      '<div class="row">' + (firstTime ? '<button class="primary" type="button" data-act="beginWrite">Write the card</button>' : '<button type="button" data-go="home">Back</button>') + '</div>';
+  }
+  function home() {
+    var nd = nightsDone().filter(function (n) { return n.status === 'done'; }), cold = nd.filter(function (n) { return n.cold; }).length;
+    var lastGain = null; nd.forEach(function (n) { if (n.gain !== undefined && n.n >= 2) lastGain = n; });
+    var h = '<h1>The Night Shift</h1><div class="card"><p>Visitor code <b>' + esc(R.code) + '</b></p>' +
+      '<p>Nights played: <b>' + nd.length + '</b> (' + cold + ' cold)</p>' +
+      '<p>Personal best (cold nights only): <b>' + (R.best ? R.best.score + ' (Night ' + R.best.night + ')' : '–') + '</b></p>' +
+      (lastGain ? '<p>Latest learning gain: <b>' + sg(lastGain.gain) + '</b>' + (lastGain.g !== null && lastGain.g !== undefined ? ' (g ' + lastGain.g.toFixed(2) + ')' : '') + ' on Night ' + lastGain.n + '</p>' : '') + '</div>';
+    var ip = R.inProgress, wait = R.nextOpens ? R.nextOpens - Date.now() : 0;
+    if (ip) h += '<div class="card"><p><b>Tonight’s night is not finished.</b> It stays “Left unfinished” until you complete it.</p><div class="row"><button class="primary" type="button" data-act="resume">Continue tonight’s night</button></div></div>';
+    else if (!R.cards.length) h += '<div class="card"><div class="row"><button class="primary" type="button" data-act="beginWrite">Write your first card</button></div></div>';
+    else {
+      h += '<div class="card">' + (wait > 0 ? '<p>Your card is on the night desk. Next night opens in <b>' + dur(wait) + '</b>.</p>' : '<p><b>Tonight’s night is ready.</b></p>') +
+        (NS.unseenPools(catalog(), { seen: R.seen, metInClass: !!R.metInClass }) < 4 ? '<p class="note">The night shift has run out of new items. Practice nights still help; your best will not change.</p>' : '') +
+        '<div class="row"><button class="primary" type="button" data-act="startNight"' + (wait > 0 ? ' disabled' : '') + '>Start tonight’s night</button></div></div>';
+    }
+    h += '<div class="stack"><button type="button" data-go="company">Company card</button>' + (R.readoutSeen ? '<button type="button" data-go="rules">How the night shift reads</button>' : '') +
+      '<button type="button" data-go="how">How a night works</button>' +
+      (nd.length || R.nights.length ? '<button type="button" data-go="history">My nights</button>' : '') +
+      '<button type="button" data-go="backup">Copy my record</button><button type="button" data-go="restore">Restore a record</button>' +
+      '<button type="button" data-go="pack">' + (R.classPack ? 'Class pack: loaded' : 'Add the Class pack from your teacher') + '</button>' +
+      '<button type="button" class="danger" data-go="clear">Clear this phone</button></div>' + iosNote();
+    return h;
+  }
+  function writeScreen(kind) {
+    var ip = R.inProgress, d = ip.draft, lp = NS.lockProblems(d);
+    var title = kind === 'write' ? 'Write the card' : kind === 'rewrite' ? 'Rewrite' : 'One last edit';
+    var h = '<h1>' + title + '</h1>';
+    if (kind === 'write') h += '<p>Do not mention any decision. You have not seen one yet. The night shift reads English only. Write about Varnoli only. Do not put your name or anything about yourself on the card.</p>';
+    if (kind === 'rewrite') {
+      var n = R.nights[ip.night], st = runStored(n);
+      h += '<details><summary>Your card, as read last night</summary><div>' + readCardHTML(st.card, st.res, st.items) + '</div></details>' +
+        '<ul class="list"><li>Fix the principle, not only the last case.</li><li>Who comes first when they clash?</li><li>Does your vision say what Varnoli will be, and by when?</li></ul>';
+    }
+    if (kind === 'final') h += '<p>This card is untested. Tomorrow’s night will test it on items it has never met. One last edit, with no clock.</p>';
+    if (ip.clockEnd) h += '<p>Clock: <span class="clock" id="clock">' + fmtClock((ip.clockEnd - Date.now()) / 1000) + '</span> <span id="clockMsg" class="err"></span></p>';
+    BOXES.forEach(function (b) {
+      h += '<label class="lbl" for="bx' + b + '">' + PROMPT[b] + '</label><textarea id="bx' + b + '" data-box="' + b + '" rows="2" maxlength="400" autocomplete="off" spellcheck="true">' + esc(d[b]) + '</textarea>' +
+        (kind !== 'write' ? '<button type="button" class="link" data-clear="' + b + '">Clear this box</button>' : '');
+    });
+    h += '<p class="count' + (lp.vision > 20 || lp.vision < 5 ? ' bad' : '') + '" id="cv">Vision: ' + lp.vision + ' of 20 words</p><p class="count' + (lp.mission > 40 || lp.mission < 12 ? ' bad' : '') + '" id="cm">Mission (M1 to M5): ' + lp.mission + ' of 40 words</p>' +
+      '<p class="note">To lock: vision 5 to 20 words; mission 12 to 40 words; M1 and M4 not empty.</p><ul class="list err" id="probs">' + lp.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    if (kind === 'rewrite') {
+      var n2 = R.nights[ip.night], opts = '<option value="">D__</option>' + n2.items.map(function (id) { return '<option' + (ip.noteD === id ? ' selected' : '') + '>' + id + '</option>'; }).join('');
+      var lopts = '<option value="">line __</option>' + BOXES.map(function (b) { return '<option' + (ip.noteL === b ? ' selected' : '') + '>' + b + '</option>'; }).join('');
+      h += '<p class="lbl">Optional: We changed line __ because of D__.</p><div class="row"><select id="noteL" aria-label="Line changed">' + lopts + '</select><select id="noteD" aria-label="Because of item">' + opts + '</select></div>';
+    }
+    var act = kind === 'final' ? 'saveFinal' : 'askLock';
+    h += '<div class="row"><button class="primary" type="button" id="lockBtn" data-act="' + act + '"' + (lp.problems.length ? ' disabled' : '') + '>' + (kind === 'write' ? 'Lock card' : kind === 'rewrite' ? 'Lock the rewrite' : 'Save this card') + '</button>' +
+      (kind === 'final' ? '<button type="button" data-act="cancelFinal">Keep the card as it was</button>' : '') + '</div>' +
+      confirmBox('lock', kind === 'write' ? 'Lock? The night’s items are dealt after this. You cannot change the card tonight before the readout.' : 'Lock the rewrite?', 'Lock');
+    return h;
+  }
+  function docket(n, sealedView) {
+    var its = itemsOf(n.items), check = n.type === 'check';
+    var g = 0, ng = 0; its.forEach(function (it) { if (n.sealed[it.id] === 'G') g++; else if (n.sealed[it.id] === 'N') ng++; });
+    var need = check ? 1 : 2, all = its.every(function (it) { return n.sealed[it.id] && n.desks[it.id]; }), ok = all && g >= need && ng >= need;
+    var h = '<h1>' + (check ? 'The check: seal' : 'The docket: seal') + '</h1><p>' + (check ? 'Three new items. ' : 'Six items reached the night shift. ') + 'You are the board, at home. Your card is not in front of you.</p>' +
+      '<details><summary>Which desk? (i)</summary><div>' + V.desks + '</div></details><div class="docket">';
+    its.forEach(function (it) {
+      var mk = n.marks && n.marks[it.id] ? '<span class="mark">' + esc(n.marks[it.id]) + '</span>' : '';
+      h += '<div class="item' + (n.sealed[it.id] && n.desks[it.id] ? ' done' : '') + '"><h3><span>' + esc(it.id) + ' ' + esc(it.title) + '</span>' + mk + '</h3><p class="note">Raised by ' + esc(raisedBy(it)) + '</p>' +
+        '<details' + (n.open[it.id] ? ' open' : '') + ' data-open="' + it.id + '"><summary>Read the full item</summary><div>' + itemBody(it) + '</div></details>' +
+        '<div class="lbl">The board wants</div>' + seg('call', it.id, [['G', 'Go'], ['N', 'No-Go']], n.sealed[it.id], it.id + ': the board wants') +
+        '<div class="lbl">Desk</div>' + seg('desk', it.id, [['C', 'Corporate'], ['B', 'Business'], ['F', 'Functional']], n.desks[it.id], it.id + ': desk') + '</div>';
+    });
+    h += '</div><p class="' + (ok ? 'ok' : 'err') + '"><b>Go ' + g + ', No-Go ' + ng + '.</b> Need at least ' + need + ' of each.</p>' +
+      '<div class="row"><button class="primary" type="button" data-ask="seal"' + (ok ? '' : ' disabled') + '>Seal</button></div>' + confirmBox('seal', 'Seal? Your calls are final.', 'Seal');
+    return h;
+  }
+  function reserveScreen(n) {
+    var its = itemsOf(n.items), slots = n.type === 'check' ? 1 : 2, left = slots - n.reserved.length;
+    var h = '<h1>Reserve board slots</h1><div class="side"><div>' + cardPlain(card(n.cardId), 'Your locked card') + '</div><div>' +
+      '<p>Board slots: ' + slots + '. An item you take to the board is decided by your sealed call. Every other item goes to the night shift, with your card.</p><p><b>Slots left: ' + left + '</b></p>';
+    its.forEach(function (it) {
+      var on = n.reserved.indexOf(it.id) >= 0;
+      h += '<div class="item' + (on ? ' done' : '') + '"><h3>' + esc(it.id) + ' ' + esc(it.title) + '</h3><p>Your sealed call: <b>' + cw(n.sealed[it.id]) + '</b> · Your desk: ' + DN[n.desks[it.id]] + '</p>' +
+        '<button type="button" data-res="' + it.id + '" aria-pressed="' + on + '"' + (!on && left <= 0 ? ' disabled' : '') + '>' + (on ? 'Taken to the board: undo' : 'Take to the board') + '</button></div>';
+    });
+    h += '<div class="row"><button class="primary" type="button" data-ask="reserve">Send the rest to the night shift</button></div>' + confirmBox('reserve', 'Confirm? ' + (n.reserved.length ? n.reserved.join(' and ') + ' go to the board; ' : 'No item goes to the board; ') + 'the rest go to the night shift.', 'Confirm') + '</div></div>';
+    return h;
+  }
+  function dots(c) { return '<span class="dots" aria-hidden="true">' + c.map(function (x) { return '<i class="' + (x === 'G' ? 'g' : '') + '"></i>'; }).join('') + '</span>'; }
+  function nightScreen(n) {
+    var s = runStored(n), r = s.res;
+    var h = '<h1>' + (n.type === 'check' ? 'The check: the night' : 'The night') + '</h1><p class="note">Dots: Rhea (finance), Sunil (operations), Farah (business). Filled is Go, open is No-Go.</p><div class="night">';
+    r.rows.forEach(function (row, i) {
+      var it = s.items[i], votes = row.d.call ? [row.d.call, row.d.call, row.d.call] : [row.instinct.rhea, row.instinct.sunil, row.instinct.farah];
+      var line = row.d.call ? '3 to 0. Your card decided: ' + decidedLine(row, r.read, it) + '.' : '2 to 1. Your card was silent. ' + instinctLine(row, it);
+      h += '<div class="item"><div class="row1"><h3>' + esc(it.id) + ' ' + esc(it.title) + '</h3>' + dots(votes) + '</div><p>Night shift: <b>' + cw(row.nightCall) + '</b>. ' + line + '</p>' +
+        (row.reserved ? '<p><b>The board decided: your sealed call (' + cw(row.sealed) + ').</b></p>' : '') + '</div>';
+    });
+    h += '</div><div class="row"><button class="primary" type="button" data-act="toReadout">Morning readout</button></div>';
+    return h;
+  }
+  function readCardHTML(c, r, its) {
+    var rc = r.read, under = {}, notes = [];
+    BOXES.forEach(function (b) { under[b] = {}; });
+    r.rows.forEach(function (row) {
+      var d = row.d;
+      if (d.call && d.box) (d.idx || []).forEach(function (i) { (under[d.box][i] = under[d.box][i] || []).push(row.id); });
+      (d.notes || []).forEach(function (t) { if (notes.indexOf(t) < 0) notes.push(t); });
+    });
+    var h = '<div class="cardview">';
+    BOXES.forEach(function (b) {
+      var text = c[b] || '', toks = boxToks(rc, b), grey = {}, why = {}, flags = [];
+      if (b !== 'V' && b !== 'M1') rc[b].greyed.forEach(function (f) { f.idx.forEach(function (i) { grey[i] = 1; why[NS.FAMBY[f.code].name] = f.why; }); });
+      if (b === 'V') {
+        if (!rc.V.dated) flags.push('V: undated vision, not read (it needs a year from 2030 to 2075).');
+        else flags.push('V read as: ' + (rc.V.read.length ? rc.V.read.map(function (f) { return NS.FAMBY[f.code].name; }).join(', ') : 'no vision family') + '.');
+        rc.V.greyed.forEach(function (f) { f.idx.forEach(function (i) { grey[i] = 1; }); why[NS.FAMBY[f.code].name] = f.why; });
+      } else if (b === 'M1') {
+        var m = rc.M1;
+        if (!toks.length) flags.push('M1: blank.');
+        else if (m.listed) flags.push('M1: listed, not ranked: not read. Add an order word such as first, then or before.');
+        else if (!m.order.length) flags.push('M1: no one named first.');
+        else flags.push('M1 ranks: ' + m.order.map(function (g) { return NS.GNAME[g]; }).join(', then ') + '.');
+      } else {
+        if (!toks.length) flags.push(b + ': blank.');
+        else if (!rc[b].read.length && !rc[b].greyed.length) flags.push(b + ': no family found.');
+        else if (rc[b].read.length) flags.push(b + ' read as: ' + rc[b].read.map(function (f) { return NS.FAMBY[f.code].name + ' (' + NS.FAMBY[f.code].stance + ')'; }).join(', ') + '.');
+      }
+      Object.keys(why).forEach(function (k) { flags.push(b + ', ' + k + ': ' + why[k]); });
+      var out = '', pos = 0;
+      toks.forEach(function (t, i) {
+        out += esc(text.slice(pos, t.s));
+        var w = esc(text.slice(t.s, t.e));
+        if (under[b][i]) out += '<span class="u">' + w + '<sup>' + under[b][i].filter(function (x, j, a) { return a.indexOf(x) === j; }).join(',') + '</sup></span>';
+        else if (grey[i]) out += '<span class="grey">' + w + '</span>';
+        else out += w;
+        pos = t.e;
+      });
+      out += esc(text.slice(pos));
+      h += '<p class="ln"><b>' + b + '</b> ' + (text ? out : '<span class="grey">(blank)</span>') + '</p>' + flags.map(function (f) { return '<span class="flag">' + esc(f) + '</span>'; }).join('');
+    });
+    notes.forEach(function (t) { if (t !== 'Undated vision: not read') h += '<span class="flag">' + esc(t) + '</span>'; });
+    return h + '</div>';
+  }
+  function bars(vals, alt) {
+    return '<div class="bars' + (alt ? ' alt' : '') + '">' + ST.GAUGES.map(function (g, i) { return '<div class="b"><span>' + g + '</span><span class="t"><i style="width:' + vals[i] + '%"></i></span><span class="n">' + vals[i] + '</span></div>'; }).join('') + '</div>';
+  }
+  var DESK_WHY = { C: 'it sets which businesses the group is in, or puts the whole group’s name, money or future at stake, and is hard to undo.', B: 'it sets how one business competes and deals with its customers, suppliers or rivals, at moderate cost.', F: 'it sets how one function carries out its business’s plan: short term, concrete and easy to undo.' };
+  function deskWhy(it) {
+    var n = String(it.deskNote || '').replace(/^none\.\s*/, '');
+    if (it.alt && n.indexOf(DN[it.alt]) === 0) n = '';
+    return n ? n : DESK_WHY[it.desk];
+  }
+  function caseNotes(its) {
+    var out = [], ids = its.map(function (i) { return i.id; });
+    if (ids.indexOf('D5') >= 0 || ids.indexOf('D17') >= 0) out.push('<h3>Maggi, 2015</h3><ol class="list">' + V.maggi.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol><p class="note">' + esc(V.maggiSource) + '</p>');
+    if (['D7', 'D16', 'D18'].some(function (x) { return ids.indexOf(x) >= 0; })) out.push('<h3>Tata, 2010</h3><p>' + esc(V.tata) + '</p><p class="note">' + esc(V.tataSource) + '</p>');
+    if (its.some(function (i) { return i.pool === 'C'; })) out.push('<h3>The Amul figure</h3><p>' + esc(V.amul) + '</p><p class="note">' + esc(V.amulSource) + '</p>');
+    return out.join('');
+  }
+  function readout(ni) {
+    var n = R.nights[ni], s = runStored(n), r = s.res, its = s.items, check = n.type === 'check';
+    var h = '<h1>' + (check ? 'The check: readout' : 'Morning readout, Night ' + n.n) + '</h1><p class="note">' + (check ? 'Night 1 check' : (n.cold ? 'Cold night' : 'Practice night: scored and shown, but not counted for your best')) + ' · rules v' + esc(n.rules) + '</p>';
+    h += '<div class="card"><p>' + (check ? 'Check score' : 'Card score') + '</p><p class="big">' + n.score + '</p><p>Carried ' + n.carried + ', Misled ' + n.misled + ', Silent ' + n.silent + '</p>' +
+      (n.score < 0 ? '<p>Below 0: your card misled more often than it carried.</p>' : '') + (n.newBest ? '<p class="ok"><b>New personal best.</b></p>' : '') +
+      '<p class="note">There is no right call. Your card is scored on whether it said what you, the board, wanted.</p></div>';
+    if (check) h += '<div class="card"><p>Your first card on the same three items: <b>' + n.firstScore + '</b></p><p>' + (n.cardId === R.cards[0].id ? 'You checked your first card itself.' : 'Your rewrite scored ' + n.score + '. Your first card would have scored ' + n.firstScore + ' on the same items.') + '</p></div>';
+    else if (n.firstScore !== undefined && n.n >= 2) h += '<div class="card"><p>Your first card on tonight’s items: <b>' + n.firstScore + '</b>. Your card tonight: <b>' + n.score + '</b>. Learning gain <b>' + sg(n.gain) + '</b>' + (n.g !== null && n.g !== undefined ? ' (g ' + n.g.toFixed(2) + ')' : '') + '.</p></div>';
+    h += '<details><summary>Your card, as read</summary><div>' + readCardHTML(s.card, r, its) + '</div></details>';
+    h += '<div class="card"><h2>Item by item</h2>';
+    r.rows.forEach(function (row, i) {
+      var it = its[i], res = row.result, cls = res === 'carried' ? 'carried' : res === 'misled' ? 'misled' : 'silent';
+      var label = res === 'carried' ? 'Carried, +1' : res === 'misled' ? 'Misled, −1' : 'Silent (' + res + '), 0';
+      h += '<div class="item"><h3>' + esc(it.id) + ' ' + esc(it.title) + '</h3><p>Your sealed call: <b>' + cw(row.sealed) + '</b>. ' +
+        (row.d.call ? 'The card: <b>' + cw(row.d.call) + '</b>, from ' + decidedLine(row, r.read, it) + '.' : 'The card was silent. ' + instinctLine(row, it)) +
+        (row.reserved ? ' Reserved: the board’s sealed call applied.' : '') + '</p><p class="res ' + cls + '">' + label + '</p></div>';
+    });
+    h += '</div>';
+    var decided = [];
+    r.rows.forEach(function (row) { if (row.d.call) wordsAt(boxToks(r.read, row.d.box), row.d.idx || []).forEach(function (w) { var t = '‘' + w + '’ (' + row.id + ')'; if (decided.indexOf(t) < 0) decided.push(t); }); });
+    var decor = NS.decoration(s.card);
+    h += '<details><summary>Words that decided, and words that decorated</summary><div><p><b>Decided:</b> ' + (decided.length ? esc(decided.join(', ')) : 'none') + '</p><p><b>Decorated:</b> ' + (decor.length ? esc(decor.join(', ')) : 'none of the empty words') + '</p><p class="note">Adjectives decide nothing. Nouns, numbers, orders and refusals decide.</p></div></details>';
+    h += '<details><summary>Board score: ' + n.board + '</summary><div>';
+    r.rows.forEach(function (row, i) {
+      var it = its[i];
+      h += '<p><b>' + esc(it.id) + '</b> your desk ' + DN[n.desks[it.id]] + '; key ' + DN[it.desk] + (it.alt ? ', also accepted ' + DN[it.alt] + ' (' + esc(it.altReason) + ')' : '') + ': ' + (row.deskOk ? '+1' : '0') + '.' +
+        (row.why ? ' <span class="' + (row.penalty < 0 ? 'err' : 'ok') + '">' + esc(row.why) + '.</span>' : '') + '</p>' +
+        (!row.deskOk ? '<p class="note">Why ' + DN[it.desk] + ': ' + esc(deskWhy(it)) + '</p>' : '');
+    });
+    h += '<p class="note">Range on a night of six: −8 to 6; on the check: −5 to 3. The Card score and the Board score are never added.</p></div></details>';
+    if (!check) {
+      var claim = ST.claimLine(NS.cardFirst(s.card), r.built, r.builtChanges, r.intendedChanges, { whoBuilt: 'the night', shortBuilt: 'The night’s company' });
+      h += '<details><summary>Two companies</summary><div><div class="two"><div><h3>The company you intended</h3><p><b>' + esc(r.intendedLabel) + '</b></p>' + bars(r.intended, true) + '</div>' +
+        '<div><h3>The company the night built</h3><p><b>' + esc(r.builtLabel) + '</b></p>' + bars(r.built) + '</div></div><p><b>' + esc(ST.biggestGap(r.built, r.intended, 'Your night shift').text) + '</b></p><p>' + esc(claim) + '</p>' +
+        '<p class="note">The gauges are teaching judgement, not a forecast, and show only the next few years.</p></div></details>';
+      var cn = caseNotes(its);
+      if (cn) h += '<details><summary>Case notes</summary><div>' + cn + '</div></details>';
+    }
+    h += '<details><summary>Keys: what each item is about</summary><div>' + its.map(function (it) {
+      var on = R.classPack && R.classPack.openNotes && R.classPack.openNotes[it.id];
+      return '<p><b>' + esc(it.id) + ' ' + esc(it.title) + '.</b> ' + esc(it.lesson) + (on ? ' <span class="note">' + esc(on) + '</span>' : '') + '</p>';
+    }).join('') + '</div></details>';
+    var ip = R.inProgress;
+    if (ip && ip.ni === ni) {
+      if (check) h += '<div class="row"><button class="primary" type="button" data-act="toLeave">Continue</button></div>';
+      else h += '<div class="row"><button class="primary" type="button" data-act="toRewrite">Rewrite the card</button><button type="button" data-go="home">Home (resume later)</button></div>';
+    } else h += '<div class="row"><button type="button" data-go="history">Back to My nights</button></div>';
+    return h;
+  }
+  function summaryLine() {
+    var nd = nightsDone().filter(function (n) { return n.score !== undefined; }), cold = nd.filter(function (n) { return n.cold; }).length, lg = null;
+    nd.forEach(function (n) { if (n.gain !== undefined && n.n >= 2) lg = n; });
+    return 'Night Shift | ' + R.code + ' | ' + nd.length + ' night' + (nd.length === 1 ? '' : 's') + ', ' + cold + ' cold | best ' + (R.best ? R.best.score : '–') +
+      ' | learning gain ' + (lg ? sg(lg.gain).replace('−', '-') + (lg.g !== null && lg.g !== undefined ? ' (g ' + lg.g.toFixed(2) + ')' : '') : '–') + ' | rules v' + RULES;
+  }
+  function leave() {
+    var c = lastCard();
+    return '<h1>Leave the card on the desk</h1>' + cardPlain(c, 'The card that will stand') + '<p>This card is untested. Tomorrow’s night will test it on items it has never met.</p>' +
+      '<p>When you leave it, the next night opens in <b>20 h 0 min</b>.</p><p class="sum" id="sumline">' + esc(summaryLine()) + '</p>' +
+      '<div class="row"><button type="button" data-act="copySum">Copy summary line</button>' + (R.inProgress.editedOnce ? '' : '<button type="button" data-act="editFinal">Edit once more</button>') +
+      '<button class="primary" type="button" data-act="leaveDesk">Leave it on the desk</button></div>';
+  }
+  function history() {
+    var h = '<h1>My nights</h1><p>Personal best (cold nights only): <b>' + (R.best ? R.best.score + ', Night ' + R.best.night : '–') + '</b></p>';
+    var lastRules = null, ipNight = R.inProgress ? [R.inProgress.ni, R.inProgress.night] : [];
+    R.nights.forEach(function (n, i) {
+      if (lastRules && n.rules !== lastRules) h += '<p><b>Rules changed here</b></p>';
+      lastRules = n.rules;
+      var done = n.score !== undefined, gain = n.gain !== undefined && n.type === 'night' ? sg(n.gain) + (n.g !== null && n.g !== undefined ? ' (g ' + n.g.toFixed(2) + ')' : '') : n.type === 'check' && done ? sg(n.gain) + ' (not counted)' : '';
+      var state = n.status === 'done' ? '' : ipNight.indexOf(i) >= 0 ? ' · <i>In progress</i>' : ' · <i>Left unfinished</i>';
+      h += '<div class="item hist"><h3>Night ' + n.n + (n.type === 'check' ? ', check' : '') + '</h3><p class="note">' + dateOf(n.closed || n.opened) + ' · ' + (n.type === 'check' ? 'check' : n.cold ? 'cold' : 'practice') + state + '</p>' +
+        '<p>Card score <b>' + (done ? n.score : '–') + '</b> · Board score <b>' + (done ? n.board : '–') + '</b>' + (gain ? ' · Gain <b>' + gain + '</b>' : '') + '</p>' +
+        (n.type === 'night' && done ? '<p>Built: ' + esc(n.builtLabel) + '</p>' : '') + (done ? '<button type="button" class="link" data-go="readout" data-arg="' + i + '">Open the readout</button>' : '') + '</div>';
+    });
+    var cold = R.nights.filter(function (n) { return n.type === 'night' && n.cold && n.score !== undefined; });
+    if (cold.length) {
+      var cov = [], mis = [], luck = [];
+      cold.forEach(function (n) { var dec = n.carried + n.misled; cov.push(dec + ' of ' + n.items.length); mis.push(dec ? n.misled + ' of ' + dec : '–'); luck.push((n.carried + n.luckMatch) ? n.luckMatch + ' of ' + (n.carried + n.luckMatch) : '–'); });
+      h += '<div class="card"><h2>Trends across cold nights</h2><p class="trend">Coverage (items the card decided): ' + cov.join(' → ') + '</p><p class="trend">Misled share: ' + mis.join(' → ') + '</p><p class="trend">Luck share (matches that came from silence): ' + luck.join(' → ') + '</p><p class="note">Learning shows as coverage rising, misled falling and luck falling.</p></div>';
+    }
+    h += '<h2>Every card version</h2>' + R.cards.map(function (c) {
+      return '<details><summary>Card ' + c.id + ' · ' + esc(c.date) + '</summary><div>' + cardPlain(c) + (c.note ? '<p class="note">We changed line ' + esc(c.note.line || '__') + ' because of ' + esc(c.note.item || 'D__') + '.</p>' : '') + '</div></details>';
+    }).join('');
+    h += '<p class="sum">' + esc(summaryLine()) + '</p><div class="row"><button type="button" data-act="copySum">Copy summary line</button><button type="button" data-go="home">Back</button></div>';
+    return h;
+  }
+  function stemText(s) { return (s.whole ? '=' : '') + s.raw + (s.star ? '*' : ''); }
+  function rules() {
+    var COND = { pay: 'The same box must also contain pay, paid or payment.', farmer: 'The same box must also contain a farmer word.', only: 'One of these must come within five words after only, stay, stick or solely.' };
+    var h = '<h1>How the night shift reads</h1><p>These rules are the whole of the night shift. Every decision in your readout names the rule and the words it used.</p>' +
+      '<p class="note">If you seal to match your card, the score measures how much your card covers, not whether it says what you mean.</p>';
+    h += '<h2>R1 Words and lock rules</h2><p>Text is lowercased. A word is a run of letters, digits, apostrophes or hyphens. Commas inside a number are removed first, so “70,000” is one word; “farmer-owned” is one word. To lock: vision 5 to 20 words; mission 12 to 40 words across M1 to M5; M1 and M4 not empty. If the clock runs out on a valid card, it locks after a 30-second warning; a card over a limit does not lock.</p>';
+    h += '<h2>R2 Principle families</h2><p>The night shift does not read meaning. It looks for families of word stems. A stem matches any word that starts with it (“adulterat” matches “adulterated”). A stem marked = matches the whole word only. A stem of two or more words matches those words in a row.</p>' +
+      '<div class="tbl"><table><tr><th>Family (stance)</th><th>Stems (bad-act stems marked *)</th><th>Condition</th></tr>' +
+      NS.FAMILIES.map(function (f) { return '<tr><td><b>' + esc(f.name) + '</b> (' + esc(f.stance) + ')</td><td>' + esc(f.stems.map(stemText).join(', ')) + '</td><td>' + (f.cond ? COND[f.cond] : '') + '</td></tr>'; }).join('') + '</table></div>';
+    h += '<h2>R2b Bad-act words need a refusal</h2><p>A family found only through starred stems counts in a box only if that box also has a refusal word: not, no, never, nor, without, avoid, refuse, or a word ending in n’t. M4 (“We will not”) always counts as having one. “We grow without new debt” is read as Debt; “We borrow to grow” is not read at all. Words in no family are decoration; the readout lists the empty ones: ' + esc(NS.DECOR.join(', ')) + '.</p>';
+    h += '<h2>R3 Three principles per line</h2><p>In each box the night shift reads the first three families, in the order of their first word. Later ones are greyed: “Not read: a night manager acts on three rules a line, not ten.” Example: M4 “We will not harm, hide, lock, delay pay, borrow, mislead or sell liquor” reads Harm and hiding, Lock-in and Paying on time; Debt, Honest claims and Vice are not read.</p>';
+    h += '<h2>R4 Reading order</h2><p>For ordinary items the boxes are read in this order: <b>M4, M5, M2, M3</b>, then the order rule on M1. In each box, the families read that have a hook on the item decide. If they agree, that is the card’s call. If they disagree, the box pulled both ways (for example “M4 pulled both ways on D15: Lock-in says No-Go, Farmers gain says Go”) and the night shift reads on. A refusal outranks a preference, as in real codes of conduct.</p>';
+    h += '<h2>R5 The order rule on M1</h2><div class="tbl"><table><tr><th>Group</th><th>Words</th><th>Gauge it uses</th></tr><tr><td>Farmers</td><td>farmer, farm famil, producer, grower</td><td>Farmer trust</td></tr><tr><td>Consumers</td><td>consumer, customer, buyer, household, parent, famil (not after “farm”)</td><td>Consumer trust</td></tr><tr><td>Owners</td><td>profit, owner, shareholder, investor, return, cash, earning</td><td>Cash</td></tr></table></div>' +
+      '<p>One group named: it is first. Two or more: ranked in the order they appear, but only if M1 also has an order word (first, then, next, before, after, second, third, last, over, above, ahead); otherwise “Listed, not ranked: not read”. For the first group, the night shift takes the item’s Go effect minus its No-Go effect on that gauge. A difference of 5 or more decides; if not, it tries the next group. Example, D21 with “Farmers first, then consumers”: Farmer trust 0 against 0; Consumer trust +3 against −2, a difference of 5, so Go. An order is powerful and literal: “Farmers first, then consumers, then profit” decides 21 of the 25 ordinary items, including some its writers did not mean.</p>';
+    h += '<h2>R6 Horizon items (pool F)</h2><p>Only the vision is read, and only if it has a year from 2030 to 2075; otherwise “Undated vision: not read”. Vision families (at most three read): Beyond milk (beyond, what they grow, crop, grain, energy, farm income, food, nutrition); Milk only (dairy, milk; only if no Beyond milk word); The world (world, global, abroad, overseas, international, export, asia); Home ground (maharashtra, india, pune, mumbai, local, home, state; only if no The world word); Farmer-owned (farmers own, owned by, farmer-owned, own a share, their company, shareholder, cooperative); Nature (organic, natural, soil, earth, regenerat, chemical-free, sustainab, planet); Affordable (affordable, every family, every home, every pocket, lowest). Hooks: D27 Beyond milk Go, Milk only No-Go; D25 The world Go, Home ground No-Go; D26 Farmer-owned Go; D30 Nature Go, Affordable No-Go. Two hooks that disagree leave the card silent.</p>';
+    h += '<h2>R7 Silence and the three managers</h2><div class="tbl"><table><tr><th>Manager</th><th>Role</th><th>Instinct when the card is silent</th></tr><tr><td>Rhea Kulkarni</td><td>Finance duty manager</td><td>The option with the higher Cash effect. If equal, No-Go.</td></tr><tr><td>Sunil Jadhav</td><td>Operations duty manager</td><td>No-Go. “Nothing changes overnight.”</td></tr><tr><td>Farah Shaikh</td><td>Business duty manager</td><td>Go. “The head who raised it knows the business.”</td></tr></table></div><p>When the card speaks the vote is 3 to 0. When it is silent, operations and business cancel out and finance casts the deciding vote, 2 to 1: in a real group, where the card is silent, the clearest number in the room wins. A silent Corporate item the board did not reserve is “Decided below the board”.</p>';
+    h += '<h2>R8 What the night shift never does</h2><p>It does not guess meaning, use synonyms outside the lists, correct spelling, read languages other than English, or read M1 on a horizon item. It never uses an instinct when the card has decided, and it never looks at your sealed calls.</p>';
+    h += '<h2>Scores</h2><p><b>Card score</b> = round(100 × (carried − misled) ÷ items). Carried +1: the card decided your way. Misled −1: it decided the other way. Silent 0, whether luck matched or not. A line that decides at random scores 0 on average, so stuffing does not pay. <b>Board score</b>: +1 for each desk matching the key or its accepted alternative; −2 “Decided below the board” for an unreserved Corporate item the card was silent on; −1 “Board time wasted” for reserving an item that is not Corporate. <b>Learning gain</b> runs your first card on tonight’s items with tonight’s calls; g = gain ÷ (100 − first card’s score) for a rise, gain ÷ (first card’s score + 100) for a fall. Only cold nights (at least four unseen items) count for your best.</p>';
+    return h + '<div class="row"><button type="button" data-go="home">Back</button></div>';
+  }
+  function encodeRec() { var c = Object.assign({}, R); delete c.fresh; return 'NSR1.' + btoa(unescape(encodeURIComponent(JSON.stringify(c)))); }
+  function backup() {
+    return '<h1>Copy my record</h1><p>This is your whole record as one block of text. Paste it into your own notes or send it to yourself. The page itself sends nothing.</p><textarea id="bk" rows="6" readonly>' + esc(encodeRec()) + '</textarea>' +
+      '<div class="row"><button class="primary" type="button" data-act="copyRec">Copy</button><button type="button" data-go="home">Back</button></div><p id="copied" class="ok"></p>';
+  }
+  function restore() {
+    return '<h1>Restore a record</h1><p>Paste the text that starts with NSR1. It replaces the record on this phone.</p><textarea id="rs" rows="6" autocomplete="off"></textarea><p id="rserr" class="err"></p>' +
+      '<div class="row"><button class="primary" type="button" data-act="restoreRec">Restore</button><button type="button" data-go="home">Cancel</button></div>';
+  }
+  function clearScreen() {
+    return '<h1>Clear this phone</h1><p>This deletes your cards, your nights and your visitor code from this phone. It cannot be undone.</p><label class="lbl" for="clr">Type CLEAR</label><input type="text" id="clr" autocomplete="off"><p id="clrerr" class="err"></p>' +
+      '<div class="row"><button class="danger" type="button" data-act="doClear">Delete</button><button type="button" data-go="home">Cancel</button></div>';
+  }
+  function packScreen() {
+    var h = '<h1>Class pack</h1><p>The Class pack adds the classroom items D1 to D12. Your teacher shares the file after the class session. Choose the file here; it is read on this phone and kept inside your record. Nothing is uploaded.</p>';
+    if (R.classPack) h += '<p class="ok"><b>Loaded.</b> ' + R.classPack.items.length + ' items. You answered: ' + (R.metInClass ? 'I played it in class.' : 'I was absent.') + '</p>';
+    if (viewArg === 'ask') return h + '<div class="card"><p><b>Did you play The Stranger Test in class?</b></p><div class="row"><button class="primary" type="button" data-act="met" data-v="1">Yes</button><button type="button" data-act="met" data-v="0">No, I was absent</button></div></div>';
+    h += (flash ? '<p class="err">' + esc(flash) + '</p>' : '') + '<div class="row">' + (R.classPack ? '' : '<button class="primary" type="button" data-act="pickPack">Choose the Class pack file</button>') + '<button type="button" data-go="home">Back</button></div>';
+    return h;
+  }
+
+  // ---------- routing ----------
+  function render() {
+    var ip = R.inProgress, h;
+    if (!view) {
+      if (R.fresh && !R.started) view = 'first';
+      else view = ip ? 'resume' : 'home';
+    }
+    if (view === 'resume') view = ip ? stepView(ip) : 'home';
+    document.getElementById('ctx').textContent = R.code + ' · solo';
+    app.className = (view === 'reserve' || view === 'rewrite') ? 'wide' : '';
+    switch (view) {
+      case 'first': h = first(); break;
+      case 'how': h = how(); break;
+      case 'company': h = company(); break;
+      case 'write': h = writeScreen('write'); break;
+      case 'rewrite': h = writeScreen('rewrite'); break;
+      case 'final': h = writeScreen('final'); break;
+      case 'seal': h = docket(R.nights[ip.ni]); break;
+      case 'reserve': h = reserveScreen(R.nights[ip.ni]); break;
+      case 'night': h = nightScreen(R.nights[ip.ni]); break;
+      case 'readout': h = readout(viewArg !== undefined && viewArg !== null ? +viewArg : ip.ni); break;
+      case 'leave': h = leave(); break;
+      case 'history': h = history(); break;
+      case 'rules': h = rules(); break;
+      case 'backup': h = backup(); break;
+      case 'restore': h = restore(); break;
+      case 'clear': h = clearScreen(); break;
+      case 'pack': h = packScreen(); break;
+      default: h = home();
+    }
+    var a = document.activeElement, sel = null;
+    if (a && app.contains(a) && a.tagName === 'BUTTON') sel = 'button' + ['data-k', 'data-id', 'data-v', 'data-res', 'data-ask', 'data-act', 'data-clear'].filter(function (x) { return a.hasAttribute(x); }).map(function (x) { return '[' + x + '="' + a.getAttribute(x) + '"]'; }).join('');
+    app.innerHTML = h;
+    if (sel && sel !== 'button') { var nb = app.querySelector(sel); if (nb && !nb.disabled) nb.focus({ preventScroll: true }); }
+    flash = '';
+    startTick();
+  }
+  function stepView(ip) { return { write: 'write', seal: 'seal', reserve: 'reserve', night: 'night', readout: 'readout', rewrite: 'rewrite', leave: 'leave', final: 'final' }[ip.step] || 'home'; }
+  function setStep(step, extra) { Object.assign(R.inProgress, { step: step }, extra || {}); save(); go(stepView(R.inProgress)); }
+
+  // ---------- clock ----------
+  function startTick() {
+    if (tick) { clearInterval(tick); tick = null; }
+    var ip = R.inProgress;
+    if (!ip || !ip.clockEnd || (view !== 'write' && view !== 'rewrite')) return;
+    tick = setInterval(clockStep, 500); clockStep();
+  }
+  function clockStep() {
+    var ip = R.inProgress; if (!ip || !ip.clockEnd) return;
+    var el = document.getElementById('clock'), msg = document.getElementById('clockMsg'); if (!el) return;
+    var left = (ip.clockEnd - Date.now()) / 1000;
+    el.textContent = fmtClock(left); el.className = 'clock' + (left <= 30 ? ' low' : '');
+    if (left > 0) { msg.textContent = ''; return; }
+    var lp = NS.lockProblems(ip.draft);
+    if (lp.problems.length) { ip.warnEnd = null; msg.textContent = 'Time. Cut to the limit to lock.'; return; }
+    if (!ip.warnEnd) { ip.warnEnd = Date.now() + 30000; save(); }
+    var w = Math.ceil((ip.warnEnd - Date.now()) / 1000);
+    if (w > 0) { msg.textContent = 'Time. Your card locks in ' + w + ' seconds.'; return; }
+    doLock();
+  }
+  function doLock() {
+    var ip = R.inProgress, d = ip.draft;
+    if (NS.lockProblems(d).problems.length) return;
+    if (tick) { clearInterval(tick); tick = null; }
+    if (ip.step === 'write') { lockCard(d); startNight(); go('seal'); return; }
+    if (ip.step === 'rewrite') {
+      var note = ip.noteL || ip.noteD ? { line: ip.noteL || null, item: ip.noteD || null } : null;
+      var prev = lastCard(), same = BOXES.every(function (b) { return (prev[b] || '') === (d[b] || ''); });
+      if (!same || note) lockCard(d, note);
+      var main = R.nights[ip.night];
+      if (main.n === 1 && !ip.checkDone) {
+        var ci = dealNight('check');
+        Object.assign(ip, { step: 'seal', ni: ci, clockEnd: null, warnEnd: null, draft: null, checkDone: true });
+        save(); go('seal'); return;
+      }
+      Object.assign(ip, { step: 'leave', clockEnd: null, warnEnd: null, draft: null }); save(); go('leave'); return;
+    }
+  }
+
+  // ---------- events ----------
+  app.addEventListener('input', function (e) {
+    var b = e.target.getAttribute && e.target.getAttribute('data-box');
+    if (!b || !R.inProgress || !R.inProgress.draft) return;
+    R.inProgress.draft[b] = e.target.value; save();
+    var lp = NS.lockProblems(R.inProgress.draft);
+    var cv = document.getElementById('cv'), cm = document.getElementById('cm');
+    cv.textContent = 'Vision: ' + lp.vision + ' of 20 words'; cv.className = 'count' + (lp.vision > 20 || lp.vision < 5 ? ' bad' : '');
+    cm.textContent = 'Mission (M1 to M5): ' + lp.mission + ' of 40 words'; cm.className = 'count' + (lp.mission > 40 || lp.mission < 12 ? ' bad' : '');
+    document.getElementById('probs').innerHTML = lp.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+    document.getElementById('lockBtn').disabled = !!lp.problems.length;
+  });
+  app.addEventListener('change', function (e) {
+    var ip = R.inProgress;
+    if (e.target.id === 'noteL' && ip) { ip.noteL = e.target.value; save(); }
+    if (e.target.id === 'noteD' && ip) { ip.noteD = e.target.value; save(); }
+  });
+  app.addEventListener('toggle', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-open');
+    if (id && R.inProgress) { var n = R.nights[R.inProgress.ni]; n.open[id] = e.target.open; save(); }
+  }, true);
+  function copyText(t, done) {
+    function fallback() { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var ip = R.inProgress, g = b.getAttribute('data-go'), act = b.getAttribute('data-act');
+    if (b.getAttribute('data-no')) { pendingAsk = null; render(); return; }
+    if (g) { if (g === 'how' && !R.started) { R.started = true; save(); } go(g, b.getAttribute('data-arg')); return; }
+    var ask = b.getAttribute('data-ask'); if (ask) { pendingAsk = ask; render(); var c = app.querySelector('[data-yes="' + ask + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } return; }
+    var yes = b.getAttribute('data-yes');
+    if (yes === 'lock') { pendingAsk = null; doLock(); return; }
+    if (yes === 'seal') { pendingAsk = null; setStep('reserve'); return; }
+    if (yes === 'reserve') { pendingAsk = null; runAndStore(ip.ni); setStep('night'); return; }
+    var clr = b.getAttribute('data-clear');
+    if (clr && ip && ip.draft) { ip.draft[clr] = ''; save(); render(); return; }
+    var k = b.getAttribute('data-k');
+    if (k && ip) { var n = R.nights[ip.ni], id = b.getAttribute('data-id'); if (k === 'call') n.sealed[id] = b.getAttribute('data-v'); else n.desks[id] = b.getAttribute('data-v'); save(); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    var rs = b.getAttribute('data-res');
+    if (rs && ip) { var nn = R.nights[ip.ni], at = nn.reserved.indexOf(rs), slots = nn.type === 'check' ? 1 : 2; if (at >= 0) nn.reserved.splice(at, 1); else if (nn.reserved.length < slots) nn.reserved.push(rs); save(); var y2 = window.scrollY; render(); window.scrollTo(0, y2); return; }
+    switch (act) {
+      case 'beginWrite':
+        R.started = true;
+        if (!R.inProgress) R.inProgress = { step: 'write', draft: cardText(null), clockEnd: Date.now() + WRITE_SECS * 1000 };
+        save(); go(stepView(R.inProgress)); break;
+      case 'resume': go(stepView(ip)); break;
+      case 'startNight':
+        if (R.inProgress) { go(stepView(R.inProgress)); break; }
+        if (R.nextOpens && Date.now() < R.nextOpens) { render(); break; }
+        startNight(); go('seal'); break;
+      case 'askLock': pendingAsk = 'lock'; render(); var cc = app.querySelector('[data-yes="lock"]'); if (cc) { cc.scrollIntoView({ block: 'center' }); cc.focus({ preventScroll: true }); } break;
+      case 'toReadout': R.readoutSeen = true; setStep('readout'); break;
+      case 'toRewrite': setStep('rewrite', { night: ip.ni, draft: cardText(lastCard()), clockEnd: Date.now() + REWRITE_SECS * 1000, warnEnd: null, noteL: '', noteD: '' }); break;
+      case 'toLeave': setStep('leave'); break;
+      case 'editFinal': setStep('final', { draft: cardText(lastCard()), clockEnd: null }); break;
+      case 'cancelFinal': setStep('leave', { draft: null }); break;
+      case 'saveFinal':
+        var d = ip.draft; if (NS.lockProblems(d).problems.length) break;
+        var prev = lastCard(); if (BOXES.some(function (bx) { return (prev[bx] || '') !== (d[bx] || ''); })) lockCard(d);
+        setStep('leave', { draft: null, editedOnce: true }); break;
+      case 'leaveDesk': closeNights(); go('home'); break;
+      case 'copySum': copyText(summaryLine(), function () { b.textContent = 'Copied'; }); break;
+      case 'copyRec': copyText(encodeRec(), function () { document.getElementById('copied').textContent = 'Copied. Keep it somewhere safe.'; }); break;
+      case 'restoreRec':
+        var t = (document.getElementById('rs').value || '').trim(), err = document.getElementById('rserr');
+        try {
+          if (t.indexOf('NSR1.') !== 0) throw 0;
+          var obj = JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));
+          if (!obj || !obj.code || !Array.isArray(obj.cards) || !Array.isArray(obj.nights)) throw 0;
+          obj.lastVisit = Date.now(); R = obj; save(); go('home');
+        } catch (x) { err.textContent = 'That text is not a Night Shift record. Paste the whole block, starting NSR1.'; }
+        break;
+      case 'doClear':
+        if ((document.getElementById('clr').value || '').trim() !== 'CLEAR') { document.getElementById('clrerr').textContent = 'Type CLEAR in capitals to delete.'; break; }
+        try { localStorage.removeItem(KEY); } catch (x) {}
+        R = blank(); R.fresh = true; view = null; render(); break;
+      case 'pickPack': document.getElementById('packFile').click(); break;
+      case 'met':
+        R.metInClass = b.getAttribute('data-v') === '1'; save(); go('pack'); break;
+    }
+  });
+  document.getElementById('packFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var p = JSON.parse(rd.result);
+        if (!p || p.format !== 'stranger-test-class-pack' || !Array.isArray(p.items)) throw new Error('not a pack');
+        var items = p.items.filter(function (it) { return /^D(\d|1[0-2])$/.test(it.id) && it.hooks && it.goEffect && it.pool; });
+        if (items.length < 10) throw new Error('incomplete');
+        R.classPack = { items: items, openNotes: p.openNotes || {} };
+        if (R.packs.indexOf('class') < 0) R.packs.push('class');
+        save(); go('pack', R.metInClass === null ? 'ask' : null);
+      } catch (x) { flash = 'That file is not the Stranger Test Class pack.'; go('pack'); }
+    };
+    rd.readAsText(f);
+  });
+  document.getElementById('safeLink').addEventListener('click', function (e) { e.preventDefault(); if (!app.querySelector('.safe')) app.insertAdjacentHTML('afterbegin', safePanel()); window.scrollTo(0, 0); });
+
+  R = load(); save();
+  render();
+})();
+</script>
+</body>
+</html>
