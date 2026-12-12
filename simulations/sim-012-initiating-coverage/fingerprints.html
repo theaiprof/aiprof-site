@@ -45,7 +45,7 @@
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + (o >= 0 ? '+' : '-') + p(o / 60) + ':' + p(o % 60);
   }
   function dateOf(iso) { return iso ? String(iso).slice(0, 10) : ''; }
-  function num(v) { return v < 0 ? '−' + String(-v) : String(v); }
+  function num(v, dec) { var t = dec ? Math.abs(v).toFixed(dec) : String(Math.abs(v)); return v < 0 ? '−' + t : t; }
   function inr(n) { var s = String(Math.abs(n)), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return (n < 0 ? '−' : '') + rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }
   function showBanner(t) { banner.textContent = t; banner.classList.toggle('hidden', !t); }
 
@@ -93,8 +93,9 @@
       h += '<p class="lbl">Accuracy by desk, last 3 files</p><div class="bars">' + DESKS.map(function (d) {
         var v = rec.accuracy[d[0]] || 0; return '<div class="b"><span>' + d[2] + '</span><span class="t"><i style="width:' + v + '%"></i></span><span class="n">' + v + '%</span></div>';
       }).join('') + '</div>';
-      var low = DESKS.slice().sort(function (a, b) { return (rec.accuracy[a[0]] || 0) - (rec.accuracy[b[0]] || 0); })[0];
-      h += '<p class="note">Lowest: ' + low[2] + '. Read its reason lines in your last proof.</p>';
+      var acc = function (d) { return rec.accuracy[d[0]] || 0; }, min = Math.min.apply(null, DESKS.map(acc));
+      var low = DESKS.filter(function (d) { return acc(d) === min; }).map(function (d) { return d[2]; });
+      h += '<p class="note">' + (low.length === DESKS.length ? 'All four desks are level.' : 'Lowest: ' + (low.length > 1 ? low.slice(0, -1).join(', ') + ' and ' + low[low.length - 1] : low[0]) + '. Read ' + (low.length > 1 ? 'their' : 'its') + ' reason lines in your last proof.') + '</p>';
     }
     h += '<p class="note">Visitor code ' + esc(rec.code) + '</p></div>';
     h += '<div class="stack">' + (open ? '<button type="button" class="primary" data-go="resume">Resume file ' + open.fileNo + '</button>' : '<button type="button" class="primary" data-go="deal">Deal a new file</button>') +
@@ -129,7 +130,7 @@
         var v = f.vals[p][ri], mine = ans[i] && ans[i].row === r.id, cls = 'cell';
         if (proof) { var key = FP.creditedTells(f, p).indexOf(r.id) >= 0; if (key) cls += ' key'; if (mine && !key) cls += ' mine'; }
         else if (mine) cls += ' ring';
-        h += '<td class="' + cls + '"' + (proof ? '' : ' data-c="' + i + '" data-r="' + r.id + '" role="button" tabindex="0" aria-pressed="' + mine + '" aria-label="Column ' + FP.COLS[i] + ', ' + esc(r.label) + ', ' + v + '"') + '>' + num(v) + '</td>';
+        h += '<td class="' + cls + '"' + (proof ? '' : ' data-c="' + i + '" data-r="' + r.id + '" role="button" tabindex="0" aria-pressed="' + mine + '" aria-label="Column ' + FP.COLS[i] + ', ' + esc(r.label) + ', ' + num(v, r.dec) + '"') + '>' + num(v, r.dec) + '</td>';
       });
       h += '</tr>';
     });
@@ -314,7 +315,19 @@
   }
   function setAns(fn) {
     var a = openAttempt(); if (!a) return;
-    fn(a.answers); save(); var y = window.scrollY; render(); if (window.scrollTo) window.scrollTo(0, y);
+    fn(a.answers); save();
+    // Keep the reader's place: page scroll, each table's sideways scroll, and the control in focus.
+    var y = window.scrollY, xs = [].map.call(app.querySelectorAll('.tbl'), function (el) { return el.scrollLeft; });
+    var f = document.activeElement, sel = null;
+    if (f && f !== document.body && app.contains(f)) {
+      sel = [].filter.call(f.attributes, function (at) { return /^data-/.test(at.name); })
+        .map(function (at) { return '[' + at.name + '="' + String(at.value).replace(/["\\]/g, '\\$&') + '"]'; }).join('');
+      sel = sel ? f.tagName.toLowerCase() + sel : null;
+    }
+    render();
+    [].forEach.call(app.querySelectorAll('.tbl'), function (el, i) { if (xs[i]) el.scrollLeft = xs[i]; });
+    if (sel) { var n = app.querySelector(sel); if (n && n.focus) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } } }
+    if (window.scrollTo) window.scrollTo(0, y);
   }
   function d2set(e, k, v) { setAns(function (A) { var x = A.d2.filter(function (y) { return y && y.event === e; })[0]; if (!x) { x = { event: e }; A.d2.push(x); } x[k] = v; }); }
 

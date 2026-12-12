@@ -84,7 +84,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
     'Load the private facilitator file on P-0 (it is read on this laptop only; nothing is uploaded), or read this key from the printed Key Booklet.' +
     '<div class="row noprint"><button type="button" class="loadPack">Load facilitator file</button></div></div>';
   function need() { return !PACK ? NOFILE : ''; }
-  function T() { return '<span class="timer' + (timer.left <= 30 ? ' low' : '') + (timer.running ? '' : ' paused') + '" id="tm" role="timer">' + fmtT(timer.left) + '</span>'; }
+  function T() { return '<span class="timer' + (timer.left <= 30 && timer.total > 30 ? ' low' : timer.left <= 5 ? ' low' : '') + (timer.running ? '' : ' paused') + '" id="tm" role="timer">' + fmtT(timer.left) + '</span>'; }
   function fmtT(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function D() { return PACK ? PACK.debrief || {} : {}; }
   function revealCount(p) {

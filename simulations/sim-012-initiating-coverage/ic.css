@@ -57,6 +57,7 @@ textarea{min-height:64px;resize:vertical}
 details{border:1px solid var(--rule);border-radius:8px;background:#fff;margin:10px 0}
 details>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style-position:inside;min-height:44px}
 details>div{padding:0 14px 12px}
+details.prices>.tbl{padding:0 0 4px}
 .u{text-decoration:underline;text-decoration-color:var(--ledger);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
 .u sup{color:var(--ledger);font-size:.68em;margin-left:1px}
 .grey{color:var(--grey);font-style:italic}
@@ -99,6 +100,10 @@ th{background:var(--soft)}
 .adder .bad{border-color:var(--bad);color:var(--bad);background:#fff4f4}
 /* Fingerprints */
 .fp td.cell,.fp tr.tap td{cursor:pointer}
+.fp td[role="button"],.fp tr[role="button"] td{height:44px;vertical-align:middle}
+.fp td[role="button"]{min-width:3.6em}
+.fp [role="button"]:focus-visible{outline:3px solid var(--marigold);outline-offset:-3px}
+.fp tr[role="button"]:focus-visible td{background:#fff4dc}
 .fp td.cell{text-align:right;font-variant-numeric:tabular-nums;min-width:3.2em}
 .fp td.cell.ring{outline:3px solid var(--marigold);outline-offset:-3px;font-weight:800;background:#fff4dc}
 .fp tr.tap.ring td{background:#fff4dc;font-weight:700}
@@ -112,7 +117,7 @@ th{background:var(--soft)}
 .fp th.sticky,.fp td.sticky{position:sticky;left:0;background:var(--soft);z-index:1;max-width:9.5em}
 .fp .wide{min-width:520px}
 .dtabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
-.dtabs button{flex:1 1 0;min-width:70px;min-height:44px;padding:0 6px;font-size:.9rem}
+.dtabs button{flex:1 1 0;min-width:60px;min-height:44px;padding:0 6px;font-size:.9rem}
 .dtabs button[aria-selected="true"]{background:var(--ledger);color:#fff}
 .dtabs .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--marigold);margin-left:5px}
 .colcard{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fff}

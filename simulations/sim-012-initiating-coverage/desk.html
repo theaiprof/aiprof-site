@@ -99,8 +99,14 @@
       h += '<p><b>Write your Moat Claim on the Call Sheet now.</b> Attack only after the coin flip.</p><p>Has the coin flip been projected?</p>' +
         '<div class="row"><button type="button" class="primary" data-go="flipYes">Yes, it is on the screen</button></div>';
     } else {
-      h += '<p>Which rival does your desk play? Read it from the projector.</p><div class="stack">' +
-        ['S', 'T'].map(function (k) { return '<button type="button" class="primary" data-rival="' + k + '">We are attacking as ' + IC.RIVALS[k].name.split(' ')[0] + '</button>'; }).join('') + '</div>';
+      if (a.rival) {
+        h += '<p>Your desk is attacking as <b>' + esc(rv().name) + '</b>. The boxes you acquired are kept.</p><div class="stack">' +
+          '<button type="button" class="primary" data-go="attack">Back to the attack</button>' +
+          '<button type="button" class="link" data-rival="' + other(a.rival) + '">Switch to ' + IC.RIVALS[other(a.rival)].name.split(' ')[0] + ' (clears the boxes acquired)</button></div>';
+      } else {
+        h += '<p>Which rival does your desk play? Read it from the projector.</p><div class="stack">' +
+          ['S', 'T'].map(function (k) { return '<button type="button" class="primary" data-rival="' + k + '">We are attacking as ' + IC.RIVALS[k].name.split(' ')[0] + '</button>'; }).join('') + '</div>';
+      }
     }
     return h + '</div>';
   }
@@ -126,6 +132,8 @@
         return '<button type="button" data-box="' + b + '" aria-pressed="' + on + '"' + (own ? ' class="owned"' : '') + '>' + b + '<small>' + (own ? 'already yours' : on ? 'acquired' : '') + '</small></button>';
       }).join('') + '</div>';
     h += '<p class="err" id="why" role="alert">' + esc(msg) + '</p>';
+    h += '<details class="prices"><summary>' + esc(R.name) + ': price list</summary><div class="tbl"><table class="terms">' +
+      R.boxes.map(function (b) { return '<tr><td>' + b + '</td><td>' + esc(IC.terms(R, b)) + '</td></tr>'; }).join('') + '</table></div></details>';
     h += '<h2>Defender’s strands</h2><p class="note">Enter each strand you see on the defender’s strip (up to 7): tap its two boxes.</p>';
     if (a.strands.length < 7) {
       h += '<div class="pick" role="group" aria-label="Pick two boxes">' + IC.BOXES.map(function (b) { return '<button type="button" data-pick="' + b + '" aria-pressed="' + (pickA === b) + '">' + b + '</button>'; }).join('') + '</div>' +
@@ -136,7 +144,7 @@
       return '<select data-claim="' + i + '" aria-label="Claim box ' + (i + 1) + '"><option value="">B__</option>' + IC.BOXES.map(function (b) { return '<option' + (a.claim[i] === b ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select>';
     }).join('<span>to</span>') + '</div>';
     h += '<p class="note">Cut only strands this page shows as CUT, about 2 cm from one end, never through the flag. The defender may watch every tap.</p>' +
-      '<div class="stack"><button type="button" class="primary" data-go="lock">Lock attack</button><button type="button" class="link" data-go="card">See both price lists</button></div>';
+      '<div class="stack"><button type="button" class="primary" data-go="lock">Lock attack</button><button type="button" class="link" data-go="card">Compare both price lists</button></div>';
     return h;
   }
 
@@ -209,13 +217,14 @@
       if (g === 'clearYes') { try { localStorage.removeItem(KEY); } catch (x) {} st = { desk: null, attack: null }; view = 'home'; readHash(); render(); return; }
       if (g === 'flipYes') { st.attack.flip = true; save(); render(); return; }
       if (g === 'card') { go('card'); return; }
+      if (g === 'attack') { go('attack'); return; }
       if (g === 'lock') { st.attack.locked = true; save(); go('check'); return; }
       if (g === 'unlock') { st.attack.locked = false; save(); go('attack'); return; }
       if (g === 'show') { var c = document.getElementById('showcard'); if (c && c.scrollIntoView) c.scrollIntoView(); if (c && c.requestFullscreen) { try { c.requestFullscreen(); } catch (x) {} } return; }
       if (g === 'saclear') { adderVals = {}; render(); return; }
     }
     var tb = t.getAttribute('data-tab'); if (tb) { tab = tb; render(); return; }
-    var r = t.getAttribute('data-rival'); if (r) { st.attack.rival = r; st.attack.boxes = []; save(); go('attack'); return; }
+    var r = t.getAttribute('data-rival'); if (r) { if (st.attack.rival !== r) { st.attack.rival = r; st.attack.boxes = []; } save(); go('attack'); return; }
     var b = t.getAttribute('data-box');
     if (b) {
       var R = rv(), set = IC.withOwned(R, st.attack.boxes), res;
