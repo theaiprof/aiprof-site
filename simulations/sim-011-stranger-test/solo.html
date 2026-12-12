@@ -46,7 +46,7 @@
 </head>
 <body>
 <div class="bar"><div class="in"><a class="wm" href="index.html">The Night Shift</a><span class="ctx" id="ctx">SIM-011 · solo</span></div></div>
-<main id="app" aria-live="polite"><noscript><p>The Night Shift needs JavaScript. Nothing is sent anywhere.</p></noscript></main>
+<main id="app"><noscript><p>The Night Shift needs JavaScript. Nothing is sent anywhere.</p></noscript></main>
 <footer><a href="#" id="safeLink">Saved on this phone only.</a> Varnoli Dairy Group and every item are invented; all figures are illustrative. Content CC BY-NC-SA 4.0, code MIT. <a href="index.html">About The Stranger Test</a> · The AI Prof</footer>
 <input type="file" id="packFile" accept=".json,application/json" class="hidden">
 <script src="varnoli.js"></script>
@@ -66,7 +66,8 @@
   var view = null, viewArg = null, flash = '', pendingAsk = null, tick = null;
 
   // ---------- storage ----------
-  function today() { return new Date().toISOString().slice(0, 10); }
+  function ymd(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+  function today() { return ymd(new Date()); }
   function newCode() {
     var a = new Uint8Array(4), s = 'NS-';
     (window.crypto || window.msCrypto).getRandomValues(a);
@@ -108,7 +109,7 @@
   var DN = { C: 'Corporate', B: 'Business', F: 'Functional' };
   function dur(ms) { ms = Math.max(0, ms); var h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000); if (m === 60) { h++; m = 0; } return h + ' h ' + m + ' min'; }
   function fmtClock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  function dateOf(ts) { return ts ? new Date(ts).toISOString().slice(0, 10) : ''; }
+  function dateOf(ts) { return ts ? ymd(new Date(ts)) : ''; }
   function safePanel() {
     return '<div class="safe"><p style="margin:0"><b>Saved on this phone only.</b> Your card, your nights and your scores stay in this browser on this phone. Nothing is sent anywhere, and no one, including your teacher, can see them unless you show them. Your visitor code was made on this phone. A private window, clearing your browser, or not opening this page for a long time can erase your record. Use “Copy my record” to keep a backup.</p></div>';
   }
@@ -121,13 +122,13 @@
       '<p><b>Go</b> = ' + esc(it.go) + ' <b>No-Go</b> = ' + esc(it.nogo) + '</p><p class="note">Invented company and figures, for teaching.</p>';
   }
   function raisedBy(it) { for (var i = 0; i < it.card.length; i++) if (it.card[i][0] === 'Raised by') return it.card[i][1]; return ''; }
-  function seg(k, id, opts, cur) {
-    return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" data-k="' + k + '" data-id="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  function seg(k, id, opts, cur, label) {
+    return '<div class="seg" role="group"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + opts.map(function (o) { return '<button type="button" data-k="' + k + '" data-id="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
   }
   function confirmBox(id, q, yes) {
     return '<div class="card tight' + (pendingAsk === id ? '' : ' hidden') + '" role="alertdialog"><p>' + q + '</p><div class="row"><button class="primary" type="button" data-yes="' + id + '">' + yes + '</button><button type="button" data-no="1">Cancel</button></div></div>';
   }
-  function go(v, arg) { view = v; viewArg = arg; pendingAsk = null; render(); window.scrollTo(0, 0); }
+  function go(v, arg) { view = v; viewArg = arg; pendingAsk = null; render(); window.scrollTo(0, 0); var t = app.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
 
   // ---------- reading and the night ----------
   function wordsAt(toks, idx) {
@@ -290,8 +291,8 @@
       var mk = n.marks && n.marks[it.id] ? '<span class="mark">' + esc(n.marks[it.id]) + '</span>' : '';
       h += '<div class="item' + (n.sealed[it.id] && n.desks[it.id] ? ' done' : '') + '"><h3><span>' + esc(it.id) + ' ' + esc(it.title) + '</span>' + mk + '</h3><p class="note">Raised by ' + esc(raisedBy(it)) + '</p>' +
         '<details' + (n.open[it.id] ? ' open' : '') + ' data-open="' + it.id + '"><summary>Read the full item</summary><div>' + itemBody(it) + '</div></details>' +
-        '<div class="lbl">The board wants</div>' + seg('call', it.id, [['G', 'Go'], ['N', 'No-Go']], n.sealed[it.id]) +
-        '<div class="lbl">Desk</div>' + seg('desk', it.id, [['C', 'Corporate'], ['B', 'Business'], ['F', 'Functional']], n.desks[it.id]) + '</div>';
+        '<div class="lbl">The board wants</div>' + seg('call', it.id, [['G', 'Go'], ['N', 'No-Go']], n.sealed[it.id], it.id + ': the board wants') +
+        '<div class="lbl">Desk</div>' + seg('desk', it.id, [['C', 'Corporate'], ['B', 'Business'], ['F', 'Functional']], n.desks[it.id], it.id + ': desk') + '</div>';
     });
     h += '</div><p class="' + (ok ? 'ok' : 'err') + '"><b>Go ' + g + ', No-Go ' + ng + '.</b> Need at least ' + need + ' of each.</p>' +
       '<div class="row"><button class="primary" type="button" data-ask="seal"' + (ok ? '' : ' disabled') + '>Seal</button></div>' + confirmBox('seal', 'Seal? Your calls are final.', 'Seal');
@@ -362,11 +363,17 @@
       out += esc(text.slice(pos));
       h += '<p class="ln"><b>' + b + '</b> ' + (text ? out : '<span class="grey">(blank)</span>') + '</p>' + flags.map(function (f) { return '<span class="flag">' + esc(f) + '</span>'; }).join('');
     });
-    notes.forEach(function (t) { h += '<span class="flag">' + esc(t) + '</span>'; });
+    notes.forEach(function (t) { if (t !== 'Undated vision: not read') h += '<span class="flag">' + esc(t) + '</span>'; });
     return h + '</div>';
   }
   function bars(vals, alt) {
     return '<div class="bars' + (alt ? ' alt' : '') + '">' + ST.GAUGES.map(function (g, i) { return '<div class="b"><span>' + g + '</span><span class="t"><i style="width:' + vals[i] + '%"></i></span><span class="n">' + vals[i] + '</span></div>'; }).join('') + '</div>';
+  }
+  var DESK_WHY = { C: 'it sets which businesses the group is in, or puts the whole group’s name, money or future at stake, and is hard to undo.', B: 'it sets how one business competes and deals with its customers, suppliers or rivals, at moderate cost.', F: 'it sets how one function carries out its business’s plan: short term, concrete and easy to undo.' };
+  function deskWhy(it) {
+    var n = String(it.deskNote || '').replace(/^none\.\s*/, '');
+    if (it.alt && n.indexOf(DN[it.alt]) === 0) n = '';
+    return n ? n : DESK_WHY[it.desk];
   }
   function caseNotes(its) {
     var out = [], ids = its.map(function (i) { return i.id; });
@@ -401,7 +408,8 @@
     r.rows.forEach(function (row, i) {
       var it = its[i];
       h += '<p><b>' + esc(it.id) + '</b> your desk ' + DN[n.desks[it.id]] + '; key ' + DN[it.desk] + (it.alt ? ', also accepted ' + DN[it.alt] + ' (' + esc(it.altReason) + ')' : '') + ': ' + (row.deskOk ? '+1' : '0') + '.' +
-        (row.why ? ' <span class="' + (row.penalty < 0 ? 'err' : 'ok') + '">' + esc(row.why) + '.</span>' : '') + '</p>';
+        (row.why ? ' <span class="' + (row.penalty < 0 ? 'err' : 'ok') + '">' + esc(row.why) + '.</span>' : '') + '</p>' +
+        (!row.deskOk ? '<p class="note">Why ' + DN[it.desk] + ': ' + esc(deskWhy(it)) + '</p>' : '');
     });
     h += '<p class="note">Range on a night of six: −8 to 6; on the check: −5 to 3. The Card score and the Board score are never added.</p></div></details>';
     if (!check) {
@@ -424,7 +432,7 @@
     return h;
   }
   function summaryLine() {
-    var nd = nightsDone().filter(function (n) { return n.status === 'done'; }), cold = nd.filter(function (n) { return n.cold; }).length, lg = null;
+    var nd = nightsDone().filter(function (n) { return n.score !== undefined; }), cold = nd.filter(function (n) { return n.cold; }).length, lg = null;
     nd.forEach(function (n) { if (n.gain !== undefined && n.n >= 2) lg = n; });
     return 'Night Shift | ' + R.code + ' | ' + nd.length + ' night' + (nd.length === 1 ? '' : 's') + ', ' + cold + ' cold | best ' + (R.best ? R.best.score : '–') +
       ' | learning gain ' + (lg ? sg(lg.gain).replace('−', '-') + (lg.g !== null && lg.g !== undefined ? ' (g ' + lg.g.toFixed(2) + ')' : '') : '–') + ' | rules v' + RULES;
@@ -438,17 +446,16 @@
   }
   function history() {
     var h = '<h1>My nights</h1><p>Personal best (cold nights only): <b>' + (R.best ? R.best.score + ', Night ' + R.best.night : '–') + '</b></p>';
-    h += '<div class="tbl"><table class="hist"><tr><th>Night</th><th>Date</th><th>Type</th><th>Card</th><th>Board</th><th>Gain</th><th>Built company</th><th></th></tr>';
-    var lastRules = null;
+    var lastRules = null, ipNight = R.inProgress ? [R.inProgress.ni, R.inProgress.night] : [];
     R.nights.forEach(function (n, i) {
-      if (lastRules && n.rules !== lastRules) h += '<tr><td colspan="8"><b>Rules changed here</b></td></tr>';
+      if (lastRules && n.rules !== lastRules) h += '<p><b>Rules changed here</b></p>';
       lastRules = n.rules;
-      var done = n.score !== undefined;
-      h += '<tr><td>' + n.n + (n.type === 'check' ? ', check' : '') + '</td><td>' + dateOf(n.closed || n.opened) + '</td><td>' + (n.type === 'check' ? 'check' : n.cold ? 'cold' : 'practice') + (n.status !== 'done' ? '<br><i>Left unfinished</i>' : '') + '</td>' +
-        '<td>' + (done ? n.score : '–') + '</td><td>' + (done ? n.board : '–') + '</td><td>' + (n.gain !== undefined && n.type === 'night' ? sg(n.gain) + (n.g !== null && n.g !== undefined ? ' (g ' + n.g.toFixed(2) + ')' : '') : n.type === 'check' && done ? sg(n.gain) + ' (not counted)' : '') + '</td>' +
-        '<td>' + (n.type === 'night' && done ? esc(n.builtLabel) : '') + '</td><td>' + (done ? '<button type="button" class="link" data-go="readout" data-arg="' + i + '">Readout</button>' : '') + '</td></tr>';
+      var done = n.score !== undefined, gain = n.gain !== undefined && n.type === 'night' ? sg(n.gain) + (n.g !== null && n.g !== undefined ? ' (g ' + n.g.toFixed(2) + ')' : '') : n.type === 'check' && done ? sg(n.gain) + ' (not counted)' : '';
+      var state = n.status === 'done' ? '' : ipNight.indexOf(i) >= 0 ? ' · <i>In progress</i>' : ' · <i>Left unfinished</i>';
+      h += '<div class="item hist"><h3>Night ' + n.n + (n.type === 'check' ? ', check' : '') + '</h3><p class="note">' + dateOf(n.closed || n.opened) + ' · ' + (n.type === 'check' ? 'check' : n.cold ? 'cold' : 'practice') + state + '</p>' +
+        '<p>Card score <b>' + (done ? n.score : '–') + '</b> · Board score <b>' + (done ? n.board : '–') + '</b>' + (gain ? ' · Gain <b>' + gain + '</b>' : '') + '</p>' +
+        (n.type === 'night' && done ? '<p>Built: ' + esc(n.builtLabel) + '</p>' : '') + (done ? '<button type="button" class="link" data-go="readout" data-arg="' + i + '">Open the readout</button>' : '') + '</div>';
     });
-    h += '</table></div>';
     var cold = R.nights.filter(function (n) { return n.type === 'night' && n.cold && n.score !== undefined; });
     if (cold.length) {
       var cov = [], mis = [], luck = [];
@@ -532,7 +539,10 @@
       case 'pack': h = packScreen(); break;
       default: h = home();
     }
+    var a = document.activeElement, sel = null;
+    if (a && app.contains(a) && a.tagName === 'BUTTON') sel = 'button' + ['data-k', 'data-id', 'data-v', 'data-res', 'data-ask', 'data-act', 'data-clear'].filter(function (x) { return a.hasAttribute(x); }).map(function (x) { return '[' + x + '="' + a.getAttribute(x) + '"]'; }).join('');
     app.innerHTML = h;
+    if (sel && sel !== 'button') { var nb = app.querySelector(sel); if (nb && !nb.disabled) nb.focus({ preventScroll: true }); }
     flash = '';
     startTick();
   }
@@ -608,7 +618,7 @@
     var ip = R.inProgress, g = b.getAttribute('data-go'), act = b.getAttribute('data-act');
     if (b.getAttribute('data-no')) { pendingAsk = null; render(); return; }
     if (g) { if (g === 'how' && !R.started) { R.started = true; save(); } go(g, b.getAttribute('data-arg')); return; }
-    var ask = b.getAttribute('data-ask'); if (ask) { pendingAsk = ask; render(); var c = app.querySelector('[data-yes="' + ask + '"]'); if (c) c.scrollIntoView({ block: 'center' }); return; }
+    var ask = b.getAttribute('data-ask'); if (ask) { pendingAsk = ask; render(); var c = app.querySelector('[data-yes="' + ask + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } return; }
     var yes = b.getAttribute('data-yes');
     if (yes === 'lock') { pendingAsk = null; doLock(); return; }
     if (yes === 'seal') { pendingAsk = null; setStep('reserve'); return; }
@@ -629,7 +639,7 @@
         if (R.inProgress) { go(stepView(R.inProgress)); break; }
         if (R.nextOpens && Date.now() < R.nextOpens) { render(); break; }
         startNight(); go('seal'); break;
-      case 'askLock': pendingAsk = 'lock'; render(); var cc = app.querySelector('[data-yes="lock"]'); if (cc) cc.scrollIntoView({ block: 'center' }); break;
+      case 'askLock': pendingAsk = 'lock'; render(); var cc = app.querySelector('[data-yes="lock"]'); if (cc) { cc.scrollIntoView({ block: 'center' }); cc.focus({ preventScroll: true }); } break;
       case 'toReadout': R.readoutSeen = true; setStep('readout'); break;
       case 'toRewrite': setStep('rewrite', { night: ip.ni, draft: cardText(lastCard()), clockEnd: Date.now() + REWRITE_SECS * 1000, warnEnd: null, noteL: '', noteD: '' }); break;
       case 'toLeave': setStep('leave'); break;
@@ -676,7 +686,7 @@
     };
     rd.readAsText(f);
   });
-  document.getElementById('safeLink').addEventListener('click', function (e) { e.preventDefault(); app.insertAdjacentHTML('afterbegin', safePanel()); window.scrollTo(0, 0); });
+  document.getElementById('safeLink').addEventListener('click', function (e) { e.preventDefault(); if (!app.querySelector('.safe')) app.insertAdjacentHTML('afterbegin', safePanel()); window.scrollTo(0, 0); });
 
   R = load(); save();
   render();

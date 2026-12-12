@@ -84,8 +84,9 @@ svg .lab.on{opacity:1}
   function item(id) { if (!PACK) return null; for (var i = 0; i < PACK.items.length; i++) if (PACK.items[i].id === id) return PACK.items[i]; return null; }
 
   var NOPACK = '<div class="missing"><b>No Class pack loaded.</b> This page holds no dilemma text and no keys. ' +
-    'Load the Class pack file (stranger-test-class-pack.json) with the button on the first screen; it is read on this laptop only and nothing is uploaded. ' +
-    'Teachers get the Class pack from the site owner; see the facilitator guide. Without it, read the dilemmas from the printed Field Packs.</div>';
+    'Load the Class pack file (stranger-test-class-pack.json); it is read on this laptop only and nothing is uploaded. A reload of this page forgets it, so load it again here. ' +
+    'Teachers get the Class pack from the site owner; see the facilitator guide. Without it, read the dilemmas from the printed Field Packs.' +
+    '<div class="row noprint"><button type="button" class="loadPack">Load Class pack</button></div></div>';
 
   function ringSvg(k) {
     var n = ring, R = 150, c = 200, pts = [], s = '';
@@ -119,6 +120,7 @@ svg .lab.on{opacity:1}
   function deskName(d) { return { C: 'Corporate', B: 'Business', F: 'Functional' }[d] || d; }
   function openItem(id) {
     var it = item(id); if (!it) return;
+    openId = id;
     var h = '<h1>' + esc(it.id) + ' ' + esc(it.title) + '</h1>' + it.card.map(function (l) { return '<p class="ln"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') +
       '<p class="ln"><b>Go</b> = ' + esc(it.go) + ' <b>No-Go</b> = ' + esc(it.nogo) + '</p>';
     if (KEY) h += '<div class="k">' + it.keyLines.map(function (l) { return '<p class="ln">' + esc(l) + '</p>'; }).join('') + '</div>';
@@ -165,7 +167,7 @@ svg .lab.on{opacity:1}
       return '<h1 style="font-size:3em;margin-top:8vh">The Stranger Test.</h1><p style="font-size:1.5em">Varnoli Dairy Group, Pune (invented).</p>' +
         '<div class="packbar noprint" style="margin-top:6vh"><button type="button" id="loadPack">' + (PACK ? 'Load a different Class pack' : 'Load Class pack') + '</button>' +
         '<span>' + (PACK ? 'Class pack loaded: ' + PACK.items.length + ' items, D1 to D12. Kept in this tab only.' : 'No Class pack loaded yet.') + '</span></div>' +
-        (packMsg ? '<p class="err">' + esc(packMsg) + '</p>' : '') + (PACK ? '' : '<div style="margin-top:1em">' + NOPACK + '</div>');
+        (packMsg ? '<p class="err">' + esc(packMsg) + '</p>' : '') + (PACK ? '' : '<div style="margin-top:1em">' + NOPACK.replace('<div class="row noprint"><button type="button" class="loadPack">Load Class pack</button></div>', '') + '</div>');
     } },
     { id: 'P-2', render: function () {
       return '<h1>Varnoli Dairy Group</h1><p class="note">Invented company. All figures are illustrative.</p><div class="tbl"><table style="font-size:.85em">' +
@@ -202,7 +204,7 @@ svg .lab.on{opacity:1}
         (PACK ? '<p class="noprint" style="font-size:.7em"><label><input type="checkbox" id="extd"' + (ext ? ' checked' : '') + '> Extended, 90-minute version: add the reserve items D11 and D12</label></p>' : '');
     } },
     { id: 'P-12', t: 120, render: function () {
-      return '<h1>Retest reunion</h1>' + T() + '<p>Count fidelity by hand: slip against Manager Sheet. Write __/4 on Card 2. Tape both cards under your score. Phone keepers finish the phone at the wall.</p>' +
+      return '<h1>Retest reunion</h1>' + T() + '<p>Count fidelity by hand: slip against Manager Sheet. Write __/' + (ext ? 6 : 4) + ' on Card 2. Tape both cards under your score. Phone keepers finish the phone at the wall.</p>' +
         '<div class="cols"><div>0 to 1</div><div>2</div><div>3</div><div>4</div><div>Void</div></div>';
     } },
     { id: 'P-13', render: function () {
@@ -282,7 +284,8 @@ svg .lab.on{opacity:1}
     var s = S[cur]; if (s.steps && step > 0) { step--; draw(); return; }
     if (cur > 0) setScreen(cur - 1);
   }
-  function toggleKey() { KEY = !KEY; draw(); }
+  var openId = null;
+  function toggleKey() { KEY = !KEY; draw(); if (openId && !over.classList.contains('hidden')) openItem(openId); }
 
   function loadFile(f) {
     var r = new FileReader();
@@ -295,6 +298,7 @@ svg .lab.on{opacity:1}
         PACK = p; packMsg = '';
       } catch (e) { packMsg = 'Could not read that file. ' + (e.message || ''); }
       draw();
+      if (packMsg && cur !== 0) { var w = document.createElement('p'); w.className = 'err'; w.textContent = packMsg; stage.insertBefore(w, stage.firstChild); }
     };
     r.onerror = function () { packMsg = 'Could not read that file.'; draw(); };
     r.readAsText(f);
@@ -303,7 +307,7 @@ svg .lab.on{opacity:1}
 
   stage.addEventListener('click', function (e) {
     var t = e.target;
-    if (t.id === 'loadPack') { fileIn.click(); return; }
+    if (t.id === 'loadPack' || (t.closest && t.closest('.loadPack'))) { fileIn.click(); return; }
     var d = t.closest('[data-d]'); if (d) { openItem(d.getAttribute('data-d')); return; }
     var rg = t.closest('[data-ring]'); if (rg) { ring = Math.max(4, Math.min(15, ring + parseInt(rg.getAttribute('data-ring'), 10))); draw(); return; }
     var c = t.closest('[data-cell]'); if (c && PACK) { var k = c.getAttribute('data-cell'); filled[k] = !filled[k]; draw(); return; }

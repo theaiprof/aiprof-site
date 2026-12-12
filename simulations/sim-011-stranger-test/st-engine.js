@@ -139,7 +139,7 @@
       builtChanges: built, intendedChanges: intended, built: bg, intended: ig,
       builtLabel: archetype(built), intendedLabel: archetype(intended),
       gap: biggestGap(bg, ig), claim: claimLine(a.first, bg, built, intended),
-      board: slots.length ? 'Your board decided ' + list(slots) + ' through Board Slots.' : 'No item went to a Board Slot. Your managers decided everything.'
+      board: slots.length ? 'Your board decided ' + list(slots) + (slots.length === 1 ? ' through a Board Slot.' : ' through Board Slots.') : 'No item went to a Board Slot. Your managers decided everything.'
     };
     if (round === 2 && ids.indexOf('D10') >= 0) {
       var l = a.line.D10, mt = a.sealed.D10 === a.mcall.D10;
