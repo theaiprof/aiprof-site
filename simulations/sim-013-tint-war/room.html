@@ -170,9 +170,10 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
     var mover = TW.MOVER ? TW.MOVER[q] : (q % 2 ? 'C' : 'L');
     return { id: 'P-4', sub: 'Q' + q, t: t, render: function () {
       return '<h1>Quarter ' + q + '. ' + FIRM[mover] + ' moves.</h1>' + T() +
-        '<ol class="list steps3"><li><b>0:00</b> ' + FIRM[mover] + ': preview, choose a card and its segment, place it face up, enter it; shield the phone and lock the reply you expect.</li>' +
-        '<li><b>' + fmtT(mk[0]) + '</b> ' + FIRM[mover === 'L' ? 'C' : 'L'] + ': read the card, preview replies, choose, place, enter.</li>' +
-        '<li><b>' + fmtT(mk[1]) + '</b> Read the result. Recorders: log every card, the prediction and why.</li></ol>' +
+        '<p class="note">Clock times below are what the timer shows (time left).</p>' +
+        '<ol class="list steps3"><li><b>' + fmtT(t) + '</b> ' + FIRM[mover] + ': preview, choose a card and its segment, place it face up, enter it; shield the phone and lock the reply you expect.</li>' +
+        '<li><b>' + fmtT(t - mk[0]) + '</b> ' + FIRM[mover === 'L' ? 'C' : 'L'] + ': read the card, preview replies, choose, place, enter.</li>' +
+        '<li><b>' + fmtT(t - mk[1]) + '</b> Read the result. Recorders: log every card, the prediction and why.</li></ol>' +
         '<p class="marks">A team not ready at its mark plays <b>Hold</b>: the facilitator taps "Time is up" on the phone.</p>' +
         (q === 4 ? '<p class="note">Board Room moves and the sale land this quarter. Watch the one-off costs.</p>' : '');
     } };

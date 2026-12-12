@@ -225,7 +225,8 @@
         h += '<div class="stack"><button type="button" class="primary" data-go="chooseCard">Choose this card</button></div>';
       }
     }
-    h += '<div class="row"><button type="button" class="link" data-go="timeMover">Time is up: play Hold for ' + FN[mover] + ' (facilitator)</button></div>';
+    if (st.ui.confirm === 'timeMover') h += '<div class="card tight"><p><b>Facilitator: time is up for ' + FN[mover] + '?</b> ' + FN[mover] + ' plays Hold this quarter, with no prediction. This cannot be undone.</p><div class="row"><button type="button" class="danger" data-go="timeMover">Play Hold</button><button type="button" data-go="cancel">Keep playing</button></div></div>';
+    else h += '<div class="row"><button type="button" class="link" data-go="askTimeMover">Time is up: play Hold for ' + FN[mover] + ' (facilitator)</button></div>';
     return h;
   }
   function predictView(r) {
@@ -263,9 +264,11 @@
         else h += '<div class="stack"><button type="button" class="primary" data-go="askReply">Confirm reply</button></div>';
       }
     }
-    h += '<div class="row"><button type="button" class="link" data-go="timeReplier">Time is up: play Hold for ' + FN[rep] + ' (facilitator)</button>';
+    if (st.ui.confirm === 'timeReplier') h += '<div class="card tight"><p><b>Facilitator: time is up for ' + FN[rep] + '?</b> ' + FN[rep] + ' plays Hold and the quarter plays now. This cannot be undone.</p><div class="row"><button type="button" class="danger" data-go="timeReplier">Play Hold</button><button type="button" data-go="cancel">Keep playing</button></div></div>';
+    if (st.ui.confirm === 'seen') h += '<div class="card tight"><p><b>Facilitator only: did ' + FN[rep] + ' see ' + FN[mover] + '’s prediction?</b> If you mark it Seen, ' + FN[mover] + ' cannot be Prepared this quarter. The quarter still plays.</p><div class="row"><button type="button" class="danger" data-go="markSeen">Yes, mark Seen</button><button type="button" data-go="cancel">Not seen</button></div></div>';
+    h += '<div class="row"><button type="button" class="link" data-go="askTimeReplier">Time is up: play Hold for ' + FN[rep] + ' (facilitator)</button>';
     if (!st.ui.undoUsed) h += '<button type="button" class="link" data-go="undoMover">Undo mover’s card</button>';
-    h += '<button type="button" class="link lp" id="seen" data-hold="seen">' + (e.seen ? 'Seen: Prepared chance voided' : 'Seen (facilitator: hold 2 s)') + '<span class="fill"></span></button></div>';
+    h += '<button type="button" class="link lp" id="seen" data-hold="seen">' + (e.seen ? 'Seen: ' + FN[mover] + ' cannot be Prepared this quarter' : 'Seen (facilitator: hold 2 s)') + '<span class="fill"></span></button></div>';
     return h;
   }
   function resultView(r) {
@@ -274,7 +277,7 @@
     var h = strip(r) + '<h1>Quarter ' + q + ' result</h1>';
     if (row.mover && (row.m !== 'HD' || row.r !== 'HD' || isExchangeQ(q))) {
       h += '<div class="card tight"><p>' + tag(row.mover) + ' ' + cardLabel(row.m, row.mseg) + '</p><p>' + tag(TW.other(row.mover)) + ' ' + cardLabel(row.r, row.rseg) + '</p>';
-      if (isExchangeQ(q)) h += '<p><b>Prepared: ' + (row.prepared ? 'yes' : 'no') + '</b>. ' + (row.seen || row.pred == null ? 'No prediction counted (Seen, or time ran out).' : FN[row.mover] + ' predicted ' + esc(cardName(row.pred)) + '.') + '</p>';
+      if (isExchangeQ(q)) h += '<p><b>Prepared: ' + (row.prepared ? 'yes' : 'no') + '</b>. ' + (row.seen && row.pred != null ? FN[row.mover] + ' predicted ' + esc(cardName(row.pred)) + ', but the facilitator marked the prediction Seen, so it does not count.' : row.seen || row.pred == null ? 'No prediction counted (marked Seen, or time ran out).' : FN[row.mover] + ' predicted ' + esc(cardName(row.pred)) + '.') + '</p>';
       h += '</div>';
     }
     h += resultTable(row) + '<details><summary>Counters per segment</summary><div>' + countersTable(row) + '</div></details>';
@@ -324,7 +327,7 @@
     var b = r.board;
     if (!au) au = { phase: 'ready', start: r.sale.R, price: r.sale.R, held: { L: false, C: false }, inAt: {}, lifted: {}, elig: { L: !b.renewL, C: !b.renewC }, result: null };
     var h = '<h1>Auction</h1><p class="note">Phone flat. Fingers on your pad. The price rises Rs 5 crore every 0.8 seconds. Lift your finger and you are out. Last finger wins and pays the price at which the other lifted, or the reserve. If nobody stays, Lohvarta buys.</p>';
-    h += '<p class="price lp" id="price" data-hold="override" aria-live="polite">Rs ' + n0(au.price) + '<span class="fill"></span></p><p class="note" id="phase" style="text-align:center">Touch and hold your pad.</p>';
+    h += '<p class="price lp" id="price" data-hold="override" aria-live="polite">Rs ' + n0(au.price) + '<span class="fill"></span></p><p class="note" id="phase" style="text-align:center">Touch and hold your pad. When every bidder is touching, a 3-second count starts; if not, it starts by itself after ' + Math.round(WAIT_MS / 1000) + ' seconds.</p>';
     h += '<div class="pads" id="pads">' + ['L', 'C'].map(function (f) {
       return au.elig[f] ? '<div class="pad ' + f + '" id="pad' + f + '" data-pad="' + f + '" role="button" aria-label="' + FN[f] + ' pad">' + FN[f] + ' pad<br><span class="small" id="st' + f + '">not touched</span></div>'
         : '<div class="pad none" aria-label="' + FN[f] + ': no bid">' + FN[f] + '<br><span class="small">Board: no bid</span></div>';
@@ -349,7 +352,10 @@
     ctx.textContent = 'Market ' + st.g.letter + ' · census';
     var w = st.g.sale.winner;
     var h = '<h1>Dealer Census</h1><p>' + tag(w) + ' bought Orunil for Rs ' + n0(st.g.sale.price) + ' crore.</p>';
-    h += '<div class="card"><p><b>Type the figure on your Dealer Census card.</b></p><input id="census" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Census figure, of every 100 counters"><div class="stack"><button type="button" class="primary" data-go="census">OK</button></div>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') + '</div>';
+    h += '<div class="card"><p><b>Type the figure on your Dealer Census card.</b></p><p class="note">The census card, not your due-diligence card: the census is the true figure. Your rival checks it.</p><input id="census" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Census figure, of every 100 counters"' + (st.ui.censusV != null ? ' value="' + st.ui.censusV + '"' : '') + '>';
+    if (st.ui.confirm === 'census') h += '<div class="card tight"><p><b>' + st.ui.censusV + ' of every 100 Orunil counters stay. Is that the figure on the Dealer Census card?</b> It cannot be changed later.</p><div class="row"><button type="button" class="primary" data-go="censusYes">Yes, ' + st.ui.censusV + '</button><button type="button" data-go="cancel">Change it</button></div></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="census">OK</button></div>';
+    h += (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') + '</div>';
     return h;
   }
   function censusShownView(r) {
@@ -534,7 +540,7 @@
     });
   }
   function held(what) {
-    if (what === 'seen') { st.ui.ex.seen = true; save(); render(); bindHolds(); return; }
+    if (what === 'seen') { if (!st.ui.ex.seen) st.ui.confirm = 'seen'; save(); render(); bindHolds(); return; }
     if (what === 'override') {
       var o = document.getElementById('ovr'), r = R(), b = r.board;
       o.innerHTML = '<div class="card"><h3>Paddle auction result</h3><p class="lbl">Winner</p><select id="ow">' + (b.renewL ? '' : '<option value="L">Ilavanti</option>') + (b.renewC ? '' : '<option value="C">Vaikhari</option>') + '<option value="O">Lohvarta Steel (nobody stayed)</option></select>' +
@@ -580,11 +586,14 @@
       case 'toReplier': ui.ex.stage = 'reply'; break;
       case 'undoMover': ui.undoUsed = true; ui.ex.stage = 'mover'; ui.ex.mc = null; ui.ex.ms = null; ui.ex.pred = null; ui.ex.rc = null; ui.ex.rs = null; ui.ex.seen = false; ui.confirm = null; break;
       case 'askReply': ui.confirm = 'reply'; break;
+      case 'askTimeMover': ui.confirm = 'timeMover'; break;
+      case 'askTimeReplier': ui.confirm = 'timeReplier'; break;
+      case 'markSeen': ui.ex.seen = true; ui.confirm = null; break;
       case 'timeMover': ui.ex.mc = 'HD'; ui.ex.ms = null; ui.ex.pred = null; ui.ex.seen = true; ui.ex.stage = 'reply'; ui.undoUsed = true; ui.confirm = null; break;
       case 'timeReplier': ui.ex.rc = 'HD'; ui.ex.rs = null; return act('confirmReply');
       case 'confirmReply': {
         r = R(); var e = ui.ex, needS = TW.needsSeg(e.rc, e.mc, e.ms);
-        st.g.ex.push({ mover: r.need.mover, mc: e.mc, ms: e.ms || null, pred: e.seen ? null : e.pred, seen: !!e.seen, rc: e.rc, rs: needS ? e.rs : null });
+        st.g.ex.push({ mover: r.need.mover, mc: e.mc, ms: e.ms || null, pred: e.pred || null, seen: !!e.seen, rc: e.rc, rs: needS ? e.rs : null });
         ui.result = r.need.q; ui.ex = null; ui.confirm = null; ui.undoUsed = false;
         break;
       }
@@ -605,8 +614,9 @@
       case 'census': {
         var v = document.getElementById('census').value, c = Number(v);
         if (v === '' || !(c >= 0 && c <= 100) || Math.round(c) !== c) { msg = 'Type a whole number from 0 to 100, as printed on the card.'; break; }
-        st.g.sale.census = c; break;
+        ui.censusV = c; ui.confirm = 'census'; break;
       }
+      case 'censusYes': st.g.sale.census = ui.censusV; ui.censusV = null; ui.confirm = null; break;
       case 'censusShown': ui.censusShown = true; break;
       case 'corpStart': ui.corpStage = 'commit'; break;
       case 'askCorp': ui.confirm = 'corp'; break;
