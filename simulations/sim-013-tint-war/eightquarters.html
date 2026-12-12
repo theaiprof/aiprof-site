@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Quarters: draw what a strategic move does over time — SIM-013 solo</title>
+<meta name="description" content="Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="tw.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Eight Quarters: draw what a strategic move does over time — SIM-013 solo">
+<meta property="og:description" content="Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Eight Quarters: draw what a strategic move does over time", "url": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html", "description": "Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Eight Quarters: draw what a strategic move does over time", "item": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="banner" class="banner hidden" role="status"></div>
+<div class="bar"><div class="in"><a class="wm" href="index.html">Eight Quarters</a><span class="ctx" id="ctx">Solo · Tint War</span></div></div>
+<main id="app"><noscript><p>This page needs JavaScript. Everything stays on your phone.</p></noscript></main>
+<footer>Every business, move and figure in Eight Quarters is invented and illustrative; no real company figures are used. The true lines are in this page by design: the solo shares nothing with the classroom game's cards, countries or key. <a href="index.html">About Tint War</a>. Saved on this phone only. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="eq-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var EQ = window.EQ, app = document.getElementById('app'), ctx = document.getElementById('ctx'), banner = document.getElementById('banner');
+  var KEY = 'eightq.v1';
+  var PANEL = '<div class="safe"><b>Saved on this phone only.</b> Your sheets and your Shape book stay in this browser on this phone. Nothing is sent anywhere, and no one, including your teacher, can see them unless you show them. Your visitor code was made on this phone. A private window, clearing your browser, or not opening this page for a long time can erase your record. Use Backup to keep a copy.</div>';
+  var params = new URLSearchParams(location.search), TEST = params.has('test');
+  var rec = null, storeOK = true, view = 'home', msg = '', restoreCand = null, fresh = false, typed = false, histN = null, shapeKey = null, lastResult = null;
+  var sel = 1, drag = null, holdT = null;
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(v) { var t = Math.abs(v).toFixed(1); return v < 0 && t !== '0.0' ? '−' + t : t; }
+  function sgn(v) { return (v > 0 ? '+' : '') + num(v); }
+  function showBanner(t) { banner.textContent = t; banner.classList.toggle('hidden', !t); }
+
+  // ---------- storage ----------
+  function save() {
+    if (TEST || !storeOK) return true;
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); return true; }
+    catch (e) { msg = 'Could not save on this phone. Copy your record now.'; view = 'backup'; return false; }
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { storeOK = false; }
+    if (raw) {
+      var r = null; try { r = EQ.validate(JSON.parse(raw)); } catch (e) { r = { ok: false }; }
+      if (r.ok) { rec = r.rec; return; }
+      try { localStorage.setItem(KEY + '.unreadable', raw); } catch (e) {}
+    }
+    rec = EQ.emptyRecord(EQ.newCode()); fresh = true;
+    if (!TEST && storeOK) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(rec));
+        if (localStorage.getItem(KEY) !== JSON.stringify(rec)) throw new Error('readback');
+      } catch (e) { storeOK = false; }
+    }
+  }
+  function cur() { var o = rec.open; return o ? EQ.item(rec.code, o.n, o.slot) : null; }
+  function shapeName(k) {
+    var p = k.split('-');
+    if (EQ.COUNTRY[p[0]]) return EQ.COUNTRY[p[0]] + ' by ' + EQ.MODE[p[1]];
+    return EQ.TEXT[p[0]].v[p[1]].shape;
+  }
+  function famLabel(x) { return x.fam === 'F6' ? 'F6 ' + EQ.COUNTRY[x.country] + ' ' + x['var'] : x.fam + ' ' + x['var']; }
+
+  // ---------- the chart ----------
+  var W = 340, H = 300, PL = 38, PR = 8, PT = 14, PB = 26, PW = W - PL - PR, PH = H - PT - PB, CW = PW / 9;
+  function cx(i) { return PL + (i + 0.5) * CW; }
+  function cy(it, v) { return PT + (it.hi - v) / it.span * PH; }
+  function path(it, q0, pts) { return [q0].concat(pts).map(function (v, i) { return cx(i).toFixed(1) + ',' + cy(it, v).toFixed(1); }).join(' '); }
+  function tick(it) {
+    var st = it.span <= 6 ? 1 : it.span <= 16 ? 4 : it.span <= 20 ? 5 : 10, out = [];
+    for (var v = Math.ceil(it.lo / st) * st; v <= it.hi + 1e-9; v += st) out.push(v);
+    return out;
+  }
+  function chartSVG(it, drawn, o) {
+    o = o || {};
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="' + (o.live ? 'group' : 'img') + '" aria-label="' + esc(it.fig + ', ' + it.unit + ', Q0 to Q8' + (o.live ? '. Each quarter is a slider.' : '')) + '">';
+    tick(it).forEach(function (v) {
+      s += '<line class="grid" x1="' + PL + '" x2="' + (W - PR) + '" y1="' + cy(it, v) + '" y2="' + cy(it, v) + '"/><text x="' + (PL - 4) + '" y="' + (cy(it, v) + 4) + '" text-anchor="end">' + esc(v < 0 ? '−' + (-v) : v) + '</text>';
+    });
+    s += '<line class="q0line" x1="' + PL + '" x2="' + (W - PR) + '" y1="' + cy(it, it.q0) + '" y2="' + cy(it, it.q0) + '"/>';
+    for (var i = 0; i < 9; i++) s += '<text x="' + cx(i) + '" y="' + (H - 8) + '" text-anchor="middle">Q' + i + '</text>';
+    if (o.live) for (var q = 1; q <= 8; q++) {
+      s += '<rect class="colhit" data-q="' + q + '" x="' + (PL + q * CW) + '" y="' + PT + '" width="' + CW + '" height="' + PH + '" role="slider" tabindex="' + (q === sel ? 0 : -1) + '" aria-label="Quarter ' + q + '" aria-valuemin="' + it.lo + '" aria-valuemax="' + it.hi + '" aria-valuenow="' + drawn[q - 1] + '" aria-valuetext="Quarter ' + q + ': ' + num(drawn[q - 1]) + ' ' + esc(it.unit) + '"/>';
+    }
+    s += '<g class="dyn">' + dyn(it, drawn, o) + '</g></svg>';
+    return s;
+  }
+  function dyn(it, drawn, o) {
+    var s = '';
+    if (o.live) s += '<rect class="colsel" x="' + (PL + sel * CW) + '" y="' + PT + '" width="' + CW + '" height="' + PH + '" pointer-events="none"/>';
+    s += '<polyline class="mine" points="' + path(it, it.q0, drawn) + '" pointer-events="none"/>';
+    if (o.truth) {
+      s += '<polyline class="truth" points="' + path(it, it.q0, it.truth) + '" pointer-events="none"/>';
+      it.truth.forEach(function (v, i) { s += '<circle class="tdot" cx="' + cx(i + 1) + '" cy="' + cy(it, v) + '" r="3" pointer-events="none"/>'; });
+    }
+    s += '<circle class="dot set" cx="' + cx(0) + '" cy="' + cy(it, it.q0) + '" r="5" pointer-events="none"/>';
+    var moved = o.moved || [];
+    drawn.forEach(function (v, i) {
+      s += '<circle class="dot' + (moved[i] || !o.live ? ' set' : '') + (o.live && sel === i + 1 ? ' sel' : '') + '" cx="' + cx(i + 1) + '" cy="' + cy(it, v) + '" r="' + (o.live ? 6 : 4) + '" pointer-events="none"/>';
+    });
+    if (o.rings) {
+      if (o.rings.tq <= 8) s += '<circle class="ring truth" cx="' + cx(o.rings.tq) + '" cy="' + cy(it, it.truth[o.rings.tq - 1]) + '" r="11" pointer-events="none"/>';
+      if (o.rings.dq <= 8) s += '<circle class="ring mine" cx="' + cx(o.rings.dq) + '" cy="' + cy(it, drawn[o.rings.dq - 1]) + '" r="15" pointer-events="none"/>';
+    }
+    return s;
+  }
+  function legend(withTruth) {
+    return '<p class="legend"><span class="sw"></span>Your line' + (withTruth ? ' &nbsp; <span class="sw t"></span>What happened (dashed)' : '') + '</p>';
+  }
+  function silhouette(k) {
+    var p = k.split('-'), it, L;
+    if (EQ.COUNTRY[p[0]]) { L = EQ.trueLine('F6', p[1], 1, p[0]); it = { lo: EQ.AXIS.F6[0], hi: EQ.AXIS.F6[1] }; }
+    else { L = EQ.trueLine(p[0], p[1], 1); var ax = EQ.axis(p[0], p[1]); it = { lo: ax[0], hi: ax[1] }; }
+    var pts = [L.q0].concat(L.t).map(function (v, i) { return (2 + i * 4.5).toFixed(1) + ',' + (38 - (v - it.lo) / (it.hi - it.lo) * 36).toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><polyline points="' + pts + '"/></svg>';
+  }
+
+  // ---------- S-1 Home and first open ----------
+  function firstOpen() {
+    ctx.textContent = 'Solo · first open';
+    return '<h1>Eight Quarters</h1><p><b>Every strategic move has a shape in time.</b> A matched price cut drops profit at once. A new plant saves nothing for two quarters, then saves every quarter. A turnaround dips before it climbs. Can you draw them?</p>' +
+      '<p>A sheet has four short cases. For each, draw what happens to one figure over the next eight quarters, pick the reason, and see what happened. About 12 minutes the first time.</p>' + PANEL +
+      '<div class="row"><button type="button" class="primary" data-go="start">Start</button></div>';
+  }
+  function home() {
+    ctx.textContent = rec.code + ' · home';
+    var n = Object.keys(rec.shapes).length, last = rec.sheets[rec.sheets.length - 1], o = rec.open;
+    var h = '<h1>Eight Quarters</h1><p class="note">Visitor code ' + esc(rec.code) + '</p>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '');
+    h += '<div class="row"><button type="button" class="primary" data-go="' + (o ? 'resume' : 'deal') + '">' + (o ? 'Resume sheet ' + o.n + ' (case ' + (o.slot + 1) + ' of 4)' : 'Start sheet ' + rec.next) + '</button></div>';
+    h += '<h2>Shape book</h2><p><b>Shapes you can draw: ' + n + ' of 30</b></p><div class="book">' + EQ.SHAPES.map(function (k) {
+      var e = rec.shapes[k];
+      return e ? '<button type="button" class="cell earned" data-shape="' + k + '" title="' + esc(shapeName(k)) + '" aria-label="' + esc(shapeName(k)) + ', earned on sheet ' + e.n + '">' + silhouette(k) + '</button>'
+        : '<div class="cell" aria-label="Not yet drawn"></div>';
+    }).join('') + '</div><p class="note">A shape enters the book the first time you draw it well: level 4 or 5 and the telling quarter right. Tap an earned shape to see the drawing that earned it.</p>';
+    h += '<p>Sheets done: <b>' + rec.sheets.length + '</b>' + (last ? '. Last sheet: ' + last.total + ' of 40, hope gap ' + sgn(last.hope) + '. ' + esc(EQ.hopeLine(last.hope)) : '') + '</p>';
+    h += PANEL + '<div class="row"><button type="button" data-go="history">History</button><button type="button" data-go="backup">Backup</button><button type="button" data-go="about">About</button><button type="button" class="link" data-go="clear">Clear this phone</button></div>';
+    return h;
+  }
+
+  // ---------- S-2 Case ----------
+  function caseCard(it, full) {
+    var h = '<div class="card"><p class="lbl">' + esc(it.topic) + (it.repeat ? ' · Seen before (new numbers)' : '') + '</p><h2>' + esc(it.biz) + '</h2><p>' + esc(it.caseText) + '</p>';
+    if (full && it.caseLines.length) h += '<ul class="list">' + it.caseLines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    h += '<p><b>The move:</b> ' + esc(it.move) + '</p><p><b>Draw:</b> ' + esc(it.fig) + ', ' + esc(it.unit) + ', for Quarters 1 to 8. Today (Q0): <b>' + num(it.q0) + '</b>. Chart range ' + num(it.lo) + ' to ' + num(it.hi) + '.</p></div>';
+    return h;
+  }
+  function caseView() {
+    var o = rec.open, it = cur();
+    ctx.textContent = 'Sheet ' + o.n + ' · case ' + (o.slot + 1) + ' of 4';
+    return '<h1>Case ' + (o.slot + 1) + ' of 4</h1>' + caseCard(it, true) + '<div class="row"><button type="button" class="primary" data-go="draw">Draw</button><button type="button" class="link" data-go="home">Home</button></div>';
+  }
+
+  // ---------- S-3 Draw ----------
+  function setCount(o) { return o.moved.filter(Boolean).length; }
+  function drawView() {
+    var o = rec.open, it = cur(), n = setCount(o);
+    ctx.textContent = 'Sheet ' + o.n + ' · case ' + (o.slot + 1) + ' · draw';
+    var h = '<h1>' + esc(it.fig) + '</h1><p class="note">' + esc(it.biz) + ': ' + esc(it.move) + ' ' + esc(it.unit) + '; today ' + num(it.q0) + '.</p>';
+    if (!typed) {
+      h += '<div class="chartwrap" id="cw">' + chartSVG(it, o.drawn, { live: true, moved: o.moved }) + '</div>' + legend(false) +
+        (window.innerWidth < 400 ? '<p class="note">Turn the phone sideways for a wider chart.</p>' : '') +
+        '<p class="note">Touch or sweep across the columns to set each quarter. Or select a quarter and use the steppers.</p>' +
+        '<div class="steppers"><button type="button" data-go="prevq" aria-label="Previous quarter">&lsaquo;</button><span class="q" id="qv" aria-live="polite">Q' + sel + ': ' + num(o.drawn[sel - 1]) + '</span>' +
+        '<button type="button" class="step" data-step="1" aria-label="Up">&#9650;</button><button type="button" class="step" data-step="-1" aria-label="Down">&#9660;</button><button type="button" data-go="nextq" aria-label="Next quarter">&rsaquo;</button></div>';
+    } else {
+      h += '<p>Range ' + num(it.lo) + ' to ' + num(it.hi) + ' ' + esc(it.unit) + '. Today (Q0) ' + num(it.q0) + '.</p><div class="typed">' + o.drawn.map(function (v, i) {
+        return '<div><label for="tv' + i + '">Q' + (i + 1) + '</label><input type="text" inputmode="decimal" id="tv' + i + '" data-tv="' + i + '" value="' + (o.moved[i] ? num(v).replace('−', '-') : '') + '" placeholder="' + num(it.q0).replace('−', '-') + '"><span class="clamped" id="tc' + i + '"></span></div>';
+      }).join('') + '</div>';
+    }
+    h += '<p><b id="cnt">dots set: ' + n + ' of 8</b></p><div class="row"><button type="button" class="primary" data-go="drawn" id="dd"' + (n < 8 ? ' disabled' : '') + '>Draw done</button>' +
+      '<button type="button" class="link" data-go="typed">' + (typed ? 'Back to the chart' : 'Type values') + '</button><button type="button" class="link" data-go="case">Read the case</button></div>';
+    return h;
+  }
+  function refreshChart() {
+    var o = rec.open, it = cur(), cw = document.getElementById('cw');
+    if (!cw) return;
+    var g = cw.querySelector('.dyn'); if (g) g.innerHTML = dyn(it, o.drawn, { live: true, moved: o.moved });
+    [].forEach.call(cw.querySelectorAll('.colhit'), function (r) {
+      var q = +r.getAttribute('data-q');
+      r.setAttribute('aria-valuenow', o.drawn[q - 1]); r.setAttribute('aria-valuetext', 'Quarter ' + q + ': ' + num(o.drawn[q - 1]) + ' ' + it.unit);
+      r.setAttribute('tabindex', q === sel ? '0' : '-1');
+    });
+    var qv = document.getElementById('qv'); if (qv) qv.textContent = 'Q' + sel + ': ' + num(o.drawn[sel - 1]);
+    var n = setCount(o), c = document.getElementById('cnt'), dd = document.getElementById('dd');
+    if (c) c.textContent = 'dots set: ' + n + ' of 8'; if (dd) dd.disabled = n < 8;
+  }
+  function setQ(q, v) {
+    var o = rec.open, it = cur();
+    o.drawn[q - 1] = EQ.snap(it, v); o.moved[q - 1] = true;
+  }
+  function stepSel(dir, frac) {
+    var o = rec.open, it = cur();
+    setQ(sel, o.drawn[sel - 1] + dir * (frac || 0.02) * it.span); save(); refreshChart();
+  }
+  function pointAt(ev) {
+    var svg = document.querySelector('#cw svg'); if (!svg) return null;
+    var r = svg.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    var sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height, it = cur();
+    var q = Math.floor((sx - PL) / CW);
+    if (q < 1 || q > 8) return null;
+    return { q: q, v: it.hi - (sy - PT) / PH * it.span };
+  }
+
+  // ---------- S-4 Why ----------
+  function whyView() {
+    var o = rec.open, it = cur();
+    ctx.textContent = 'Sheet ' + o.n + ' · case ' + (o.slot + 1) + ' · why';
+    return '<h1>Why will it go that way?</h1><p class="note">' + esc(it.biz) + ': ' + esc(it.move) + '</p><p>Pick the line that best explains the shape.</p><div class="whys">' +
+      it.whyLines.map(function (l, i) { return '<button type="button" data-why="' + i + '" aria-pressed="' + (o.why === i) + '">' + esc(l) + '</button>'; }).join('') + '</div>' +
+      '<p class="note">After Reveal there is no going back.</p><div class="row"><button type="button" class="primary" data-go="reveal"' + (o.why == null ? ' disabled' : '') + '>Reveal</button><button type="button" class="link" data-go="draw">Back to the chart</button></div>';
+  }
+
+  // ---------- S-5 Reveal ----------
+  function revealBlock(it, x) {
+    var sc = EQ.score(it, x.drawn, x.why), P = sc.parts;
+    var h = '<div class="chartwrap">' + chartSVG(it, x.drawn, { truth: true, rings: { tq: sc.tq, dq: sc.dq } }) + '</div>' + legend(true);
+    h += '<p class="note">Rings mark ' + esc(EQ.TELL_WORD[it.ext]) + ': yours ' + (sc.dq <= 8 ? 'Q' + sc.dq : 'never') + ', what happened ' + (sc.tq <= 8 ? 'Q' + sc.tq : 'never') + '.</p>';
+    h += '<p class="small">What happened: ' + it.truth.map(function (v, i) { return 'Q' + (i + 1) + ' ' + num(v); }).join(', ') + '.</p>';
+    h += '<div class="card"><p><b>' + esc(it.shape) + '.</b> ' + esc(it.note) + '</p>' + (P.why ? '' : '<p class="small">The right reason: ' + esc(it.whyLines[it.whyRight]) + '</p>') + '</div>';
+    h += '<div class="parts"><div>Level<b>' + P.level + '/5</b></div><div>First<b>' + P.first + '/1</b></div><div>Telling<b>' + P.tell + '/1</b></div><div>End<b>' + P.end + '/1</b></div><div>Why<b>' + P.why + '/2</b></div></div>';
+    h += '<p><b>' + sc.total + ' of 10.</b> Hope gap ' + sgn(sc.hope) + ' (positive means your line was rosier than what happened' + (it.lowerBetter ? '; for a cost, lower is rosier' : '') + ').' + (sc.earns ? ' This drawing earns the shape.' : '') + '</p>';
+    return h;
+  }
+  function revealView() {
+    var o = rec.open, it = cur(), x = o.items[o.slot];
+    ctx.textContent = 'Sheet ' + o.n + ' · case ' + (o.slot + 1) + ' · reveal';
+    return '<h1>' + esc(it.biz) + '</h1>' + revealBlock(it, x) + '<div class="row"><button type="button" class="primary" data-go="nextItem">' + (o.slot < 3 ? 'Next case' : 'Sheet result') + '</button></div>';
+  }
+
+  // ---------- S-6 Sheet result ----------
+  function resultView() {
+    var r = lastResult; if (!r) { view = 'home'; return home(); }
+    var s = r.sheet, its = EQ.sheet(rec.code, s.n);
+    ctx.textContent = 'Sheet ' + s.n + ' · result';
+    var h = '<h1>Sheet ' + s.n + ': ' + s.total + ' of 40</h1><div class="tbl"><table><tr><th>Case</th><th>Score</th><th>Hope gap</th></tr>' +
+      s.items.map(function (x, i) { return '<tr><td>' + esc(its[i].biz) + ' (' + esc(its[i].shape) + ')' + (s.repeat[i] ? ' · seen before' : '') + '</td><td>' + x.total + ' of 10</td><td>' + sgn(x.hope) + '</td></tr>'; }).join('') + '</table></div>';
+    h += '<p>Hope gap for the sheet ' + sgn(s.hope) + '. ' + esc(EQ.hopeLine(s.hope)) + '</p>';
+    h += r.added.length ? r.added.map(function (k) { return '<p class="ok"><b>New shape: ' + esc(shapeName(k)) + '</b></p>'; }).join('') : '<p class="note">No new shape on this sheet.</p>';
+    h += '<p>Shapes you can draw: <b>' + Object.keys(rec.shapes).length + ' of 30</b>.</p><div class="row"><button type="button" class="primary" data-go="deal">Next sheet</button><button type="button" data-go="home">Home</button></div>';
+    return h;
+  }
+
+  // ---------- S-7 History ----------
+  function historyView() {
+    ctx.textContent = rec.code + ' · history';
+    if (!rec.sheets.length) return '<h1>History</h1><p>No sheets yet.</p><div class="row"><button type="button" data-go="home">Home</button></div>';
+    var last = rec.sheets[rec.sheets.length - 1];
+    return '<h1>History</h1><p>' + esc(EQ.hopeLine(last.hope)) + '</p><div class="tbl"><table><tr><th>Sheet</th><th>Date</th><th>Items</th><th>Total</th><th>Hope gap</th></tr>' +
+      rec.sheets.slice().reverse().map(function (s) {
+        return '<tr><td><button type="button" class="link" data-sheet="' + s.n + '">Sheet ' + s.n + '</button></td><td>' + esc(s.date) + '</td><td>' + s.items.map(famLabel).join(', ') + '</td><td>' + s.total + '</td><td>' + sgn(s.hope) + '</td></tr>';
+      }).join('') + '</table></div><div class="row"><button type="button" data-go="home">Home</button></div>';
+  }
+  function sheetView() {
+    var s = rec.sheets.filter(function (x) { return x.n === histN; })[0]; if (!s) return historyView();
+    var its = EQ.sheet(rec.code, s.n);
+    ctx.textContent = 'Sheet ' + s.n + ' · read only';
+    return '<h1>Sheet ' + s.n + ': ' + s.total + ' of 40</h1><p class="note">' + esc(s.date) + '. Read only.</p>' + s.items.map(function (x, i) {
+      return '<h2>' + (i + 1) + '. ' + esc(its[i].biz) + '</h2><p class="note">' + esc(its[i].move) + '</p>' + revealBlock(its[i], x);
+    }).join('') + '<div class="row"><button type="button" data-go="history">Back</button></div>';
+  }
+  function shapeView() {
+    var e = rec.shapes[shapeKey]; if (!e) return home();
+    var s = rec.sheets.filter(function (x) { return x.n === e.n; })[0], it = EQ.item(rec.code, e.n, e.slot);
+    ctx.textContent = 'Shape book · ' + shapeName(shapeKey);
+    return '<h1>' + esc(shapeName(shapeKey)) + '</h1><p class="note">Earned on sheet ' + e.n + ', case ' + (e.slot + 1) + '.</p>' + caseCard(it, false) + revealBlock(it, s.items[e.slot]) +
+      '<div class="row"><button type="button" data-go="home">Home</button></div>';
+  }
+
+  // ---------- S-8 Backup, S-9 About, Clear ----------
+  function backupView() {
+    ctx.textContent = rec.code + ' · backup';
+    var h = '<h1>Backup</h1>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '');
+    h += '<div class="card"><h2>Copy my record</h2><p class="note">One block that holds your visitor code, every sheet and your Shape book. Keep it in your notes or send it to yourself.</p><textarea id="bk" readonly rows="4" aria-label="Backup block">' + esc(EQ.backupLine(rec)) + '</textarea>' +
+      '<div class="row"><button type="button" class="primary" data-go="copy">Copy</button><button type="button" data-go="download">Save as file</button></div><p class="ok small" id="copied" aria-live="polite"></p></div>';
+    h += '<div class="card" id="restoreCard"><h2>Import a record</h2><p class="note">Paste a backup block (it starts EQR1:) or the contents of a saved file.</p><textarea id="rs" rows="4" aria-label="Paste a backup"></textarea>';
+    if (restoreCand) h += '<p><b>This will replace ' + rec.sheets.length + ' sheets with ' + restoreCand.sheets.length + ' sheets</b> (visitor code ' + esc(restoreCand.code) + ', ' + Object.keys(restoreCand.shapes).length + ' shapes).</p><div class="row"><button type="button" class="danger" data-go="restoreYes">Import</button><button type="button" data-go="restoreNo">Cancel</button></div>';
+    else h += '<div class="row"><button type="button" data-go="restoreCheck">Check the block</button></div>';
+    h += '<p class="err" id="rserr" role="alert"></p></div><div class="row"><button type="button" class="link" data-go="home">Home</button></div>';
+    return h;
+  }
+  function aboutView() {
+    ctx.textContent = 'About';
+    return '<h1>About Eight Quarters</h1>' + PANEL + '<p>Everything stays on this phone. Nothing is sent anywhere. Clearing the browser’s data deletes your record; use Backup first.</p>' +
+      '<h2>What you practise</h2><ul class="list"><li>Defensive moves: matching a price cut, signalling, raising barriers.</li><li>Offensive moves: frontal, flank, bypass, guerrilla and pre-emptive attacks.</li><li>Generic strategies and being stuck in the middle.</li><li>Vertical integration: a plant of your own.</li><li>Growth strategies: concentrated growth, related and unrelated diversification.</li><li>International entry: distance (CAGE) and the entry mode.</li><li>Retrenchment and turnaround.</li><li>Introduction to M&amp;A: synergy, the integration dip, overpaying.</li></ul>' +
+      '<h2>Sources of the ideas</h2><ul class="list"><li>Porter, generic strategies and “stuck in the middle” (Competitive Strategy; Competitive Advantage).</li><li>Offensive and defensive moves as taught in Pearce and Robinson; Kazmi and Kazmi; Thompson and Strickland.</li><li>Ghemawat, “Distance Still Matters”, Harvard Business Review, September 2001: the CAGE framework.</li><li>The winner’s curse in common-value auctions.</li></ul>' +
+      '<p class="note">No real company figures are used. Every business, move and number is invented to show a shape. The scoring: level (how close your eight dots were, 0 to 5), first quarter direction, the telling quarter within one quarter, the end direction, and the reason (2 points): 10 a case, 40 a sheet. The hope gap is shown, not scored.</p>' +
+      '<div class="row"><button type="button" data-go="home">Back</button></div>';
+  }
+  function clearView() {
+    ctx.textContent = rec.code + ' · clear';
+    return '<h1>Clear this phone</h1><div class="card"><p>This deletes your sheets, Shape book and visitor code from this phone. It cannot be undone. Use Backup first if you may want them later.</p><label class="lbl" for="cl">Type CLEAR</label><input type="text" id="cl" autocomplete="off" autocapitalize="characters">' +
+      '<div class="row"><button type="button" class="danger" data-go="clearYes" id="clb" disabled>Delete</button><button type="button" data-go="home">Cancel</button></div></div>';
+  }
+
+  function render() {
+    var o = rec.open, h;
+    if (view === 'sheet' && !o) view = 'home';
+    if (view === 'sheet') view = o.stage;
+    h = view === 'first' ? firstOpen() : view === 'case' ? caseView() : view === 'draw' ? drawView() : view === 'why' ? whyView() : view === 'reveal' ? revealView() :
+      view === 'result' ? resultView() : view === 'history' ? historyView() : view === 'hsheet' ? sheetView() : view === 'shape' ? shapeView() :
+      view === 'backup' ? backupView() : view === 'about' ? aboutView() : view === 'clear' ? clearView() : home();
+    app.innerHTML = h;
+    showBanner(TEST ? 'TEST · ' + rec.code + ' · nothing is saved' : !storeOK ? 'This browser will not keep your record. You can play, but nothing is saved.' : '');
+  }
+  function go(v) { view = v; render(); if (window.scrollTo) window.scrollTo(0, 0); }
+  function stage(st) { rec.open.stage = st; save(); go(st); }
+
+  function deal() {
+    if (!rec.open) { rec.open = EQ.newOpen(rec); typed = false; sel = 1; }
+    lastResult = null; save(); go(rec.open.stage);
+  }
+  function act(t) {
+    var g = t.getAttribute('data-go');
+    if (g) {
+      if (g === 'start') { save(); go('home'); return; }
+      if (g === 'deal' || g === 'resume') { deal(); return; }
+      if (g === 'home' || g === 'history' || g === 'about' || g === 'clear') { msg = ''; restoreCand = null; go(g); return; }
+      if (g === 'backup') { restoreCand = null; go('backup'); return; }
+      if (g === 'case') { stage('case'); return; }
+      if (g === 'draw') { sel = sel || 1; stage('draw'); return; }
+      if (g === 'typed') { typed = !typed; render(); return; }
+      if (g === 'prevq') { sel = Math.max(1, sel - 1); refreshChart(); return; }
+      if (g === 'nextq') { sel = Math.min(8, sel + 1); refreshChart(); return; }
+      if (g === 'drawn') { if (setCount(rec.open) < 8) return; stage('why'); return; }
+      if (g === 'reveal') {
+        var o = rec.open, it = cur(); if (o.why == null || o.items.length !== o.slot) { if (o.items.length > o.slot) stage('reveal'); return; }
+        o.items.push(EQ.itemRecord(it, o.drawn, o.why)); stage('reveal'); return;
+      }
+      if (g === 'nextItem') {
+        var op = rec.open;
+        if (op.slot < 3) {
+          op.slot++; var ni = cur();
+          op.drawn = EQ.blank(ni); op.moved = [false, false, false, false, false, false, false, false]; op.why = null; sel = 1; typed = false;
+          stage('case'); return;
+        }
+        lastResult = EQ.finishSheet(rec); save(); go('result'); return;
+      }
+      if (g === 'copy') {
+        var ta = document.getElementById('bk'), done = function () { var c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); });
+        else { ta.select(); try { if (document.execCommand && document.execCommand('copy')) done(); } catch (e) {} }
+        return;
+      }
+      if (g === 'download') {
+        try {
+          var blob = new Blob([EQ.backupLine(rec) + '\n'], { type: 'text/plain' }), u = URL.createObjectURL(blob), l = document.createElement('a');
+          l.href = u; l.download = 'eight-quarters-' + rec.code + '.txt'; document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+        } catch (e) { var c = document.getElementById('copied'); if (c) c.textContent = 'This browser cannot save files. Use Copy instead.'; }
+        return;
+      }
+      if (g === 'restoreCheck') {
+        var keep = document.getElementById('rs').value, r = EQ.readBackup(keep);
+        if (!r.ok) { document.getElementById('rserr').textContent = r.msg; return; }
+        restoreCand = r.rec; render(); document.getElementById('rs').value = keep; return;
+      }
+      if (g === 'restoreNo') { restoreCand = null; render(); return; }
+      if (g === 'restoreYes') { rec = restoreCand; restoreCand = null; msg = ''; lastResult = null; if (save()) go('home'); else render(); return; }
+      if (g === 'clearYes') {
+        if ((document.getElementById('cl').value || '').trim() !== 'CLEAR') return;
+        if (!TEST) { try { localStorage.removeItem(KEY); } catch (e) {} }
+        rec = EQ.emptyRecord(EQ.newCode()); lastResult = null; if (!TEST && storeOK) save(); go('first'); return;
+      }
+    }
+    if (t.hasAttribute('data-why')) { rec.open.why = +t.getAttribute('data-why'); save(); render(); return; }
+    if (t.hasAttribute('data-sheet')) { histN = +t.getAttribute('data-sheet'); go('hsheet'); return; }
+    if (t.hasAttribute('data-shape')) { shapeKey = t.getAttribute('data-shape'); go('shape'); return; }
+    if (t.hasAttribute('data-step')) { stepSel(+t.getAttribute('data-step')); return; }
+  }
+  app.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t || t.disabled) return;
+    if (t.hasAttribute('data-step') && ev.detail > 0) return; // pointer presses step on pointerdown
+    act(t);
+  });
+  // Steppers: a press steps once; holding repeats every 150 ms.
+  function stopHold() { if (holdT) { clearTimeout(holdT); clearInterval(holdT); holdT = null; } }
+  app.addEventListener('pointerdown', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-step]');
+    if (b) {
+      ev.preventDefault(); var d = +b.getAttribute('data-step'); stepSel(d); stopHold();
+      holdT = setTimeout(function () { holdT = setInterval(function () { stepSel(d); }, 150); }, 400);
+      return;
+    }
+    var svg = ev.target.closest && ev.target.closest('#cw svg');
+    if (svg && rec.open && rec.open.stage === 'draw') {
+      var p = pointAt(ev); drag = { id: ev.pointerId };
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
+      if (p) { sel = p.q; setQ(p.q, p.v); refreshChart(); }
+    }
+  });
+  app.addEventListener('pointermove', function (ev) {
+    if (!drag) return;
+    var p = pointAt(ev); if (p) { sel = p.q; setQ(p.q, p.v); refreshChart(); }
+  });
+  function endDrag() { if (drag) { drag = null; save(); } stopHold(); }
+  app.addEventListener('pointerup', endDrag);
+  app.addEventListener('pointercancel', endDrag);
+  app.addEventListener('pointerleave', function (ev) { if (ev.target.closest && ev.target.closest('button[data-step]')) stopHold(); }, true);
+  app.addEventListener('keydown', function (ev) {
+    if (!rec.open || rec.open.stage !== 'draw' || typed) return;
+    if (!(ev.target.closest && ev.target.closest('#cw'))) return;
+    var k = ev.key;
+    if (k === 'ArrowUp') stepSel(1); else if (k === 'ArrowDown') stepSel(-1);
+    else if (k === 'PageUp') stepSel(1, 0.10); else if (k === 'PageDown') stepSel(-1, 0.10);
+    else if (k === 'ArrowLeft') { sel = Math.max(1, sel - 1); refreshChart(); }
+    else if (k === 'ArrowRight') { sel = Math.min(8, sel + 1); refreshChart(); }
+    else return;
+    ev.preventDefault();
+    var f = document.querySelector('#cw .colhit[data-q="' + sel + '"]'); if (f && f.focus) f.focus();
+  });
+  app.addEventListener('focusin', function (ev) {
+    var r = ev.target; if (r.classList && r.classList.contains('colhit')) { var q = +r.getAttribute('data-q'); if (q !== sel) { sel = q; refreshChart(); } }
+  });
+  app.addEventListener('change', function (ev) {
+    var t = ev.target; if (!t.hasAttribute('data-tv')) return;
+    var i = +t.getAttribute('data-tv'), it = cur(), raw = String(t.value).replace('−', '-').replace(',', '.').trim(), note = document.getElementById('tc' + i);
+    if (raw === '') return;
+    var v = parseFloat(raw);
+    if (!isFinite(v)) { note.textContent = 'Type a number.'; return; }
+    var s = EQ.snap(it, v);
+    note.textContent = (v < it.lo || v > it.hi) ? 'Outside the range: set to ' + num(s) + '.' : '';
+    setQ(i + 1, v); t.value = num(s).replace('−', '-'); save();
+    var n = setCount(rec.open); document.getElementById('cnt').textContent = 'dots set: ' + n + ' of 8'; document.getElementById('dd').disabled = n < 8;
+  });
+  app.addEventListener('input', function (ev) { if (ev.target.id === 'cl') document.getElementById('clb').disabled = ev.target.value.trim() !== 'CLEAR'; });
+
+  load();
+  if (TEST) {
+    var tc = (params.get('test') || '').toUpperCase();
+    rec = EQ.emptyRecord(/^EQ-[23456789A-HJ-NP-Z]{6}$/.test(tc) ? tc : rec.code);
+    var tn = parseInt(params.get('n'), 10); if (tn > 1) rec.next = tn;
+    view = 'home'; render();
+  } else {
+    view = fresh ? 'first' : 'home';
+    render();
+  }
+})();
+</script>
+</body>
+</html>
