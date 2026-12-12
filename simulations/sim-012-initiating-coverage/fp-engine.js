@@ -176,8 +176,16 @@
     POOL_ORDER.forEach(function (p) { o[p] = shuffle(POOLS[p].slice(), r); });
     return o;
   }
-  // A used-up pool is reshuffled for its next cycle.
-  function cycleOrder(code, pool, cycle) { return shuffle(POOLS[pool].slice(), mulberry32(fnv1a(code + ':' + pool + ':' + cycle))); }
+  // A used-up pool is reshuffled for its next cycle. The first file of the new cycle never repeats
+  // an item from the last file of the cycle before: those items move just past the first file's share.
+  function cycleOrder(code, pool, cycle, first) {
+    var ord = shuffle(POOLS[pool].slice(), mulberry32(fnv1a(code + ':' + pool + ':' + cycle)));
+    if (cycle < 2) return ord;
+    var prev = cycle === 2 ? (first && first[pool]) || firstOrder(code)[pool] : cycleOrder(code, pool, cycle - 1, first);
+    var n = PER_FILE[pool], last = prev.slice(-n);
+    var keep = ord.filter(function (x) { return last.indexOf(x) < 0; }), moved = ord.filter(function (x) { return last.indexOf(x) >= 0; });
+    return keep.slice(0, n).concat(moved, keep.slice(n));
+  }
   function fileSeed(code, fileNo, cycle) { return fnv1a(code + ':' + fileNo + ':' + cycle); }
 
   // Which items the next file takes, given how many files were dealt before it.
@@ -186,7 +194,7 @@
     var used = rec.attempts.length, out = { cycles: {}, order: {} };
     POOL_ORDER.forEach(function (p) {
       var n = PER_FILE[p], perCycle = POOLS[p].length / n, cyc = Math.floor(used / perCycle) + 1, idx = (used % perCycle) * n;
-      var ord = cyc === 1 ? rec.order[p] : cycleOrder(rec.code, p, cyc);
+      var ord = cyc === 1 ? rec.order[p] : cycleOrder(rec.code, p, cyc, rec.order);
       out.cycles[p] = cyc; out.order[p] = ord;
       out[p] = ord.slice(idx, idx + n);
     });
