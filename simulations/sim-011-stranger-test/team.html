@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stranger Test: team phone — SIM-011</title>
+<meta name="description" content="Team phone for The Stranger Test, a classroom game on vision, mission and levels of strategic decision. Enter your manager calls and author calls; see the company your managers built. Saved on this phone only.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="st.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-011-stranger-test/team.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="The Stranger Test: team phone — SIM-011">
+<meta property="og:description" content="Team phone for The Stranger Test, a classroom game on vision, mission and levels of strategic decision. Enter your manager calls and author calls; see the company your managers built. Saved on this phone only.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-011-stranger-test/team.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<div class="bar"><div class="in"><span class="wm">The Stranger Test</span><span class="ctx" id="ctx">Team phone</span></div></div>
+<main id="app"></main>
+<footer>Varnoli Dairy Group is invented; every figure is illustrative. This page holds no dilemma text, only item numbers. Saved on this phone only: nothing is sent anywhere. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="varnoli.js"></script>
+<script src="st-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'strangertest.team.v1', TTL = 12 * 3600 * 1000;
+  var app = document.getElementById('app'), ctx = document.getElementById('ctx');
+  var S = load(), view = S.team ? 'stages' : 'start', pending = null;
+
+  function blank() { return { v: 1, updated: Date.now(), team: null, ring: 12, ext: false, r1: rnd(), r2: rnd() }; }
+  function rnd() { return { mgr: {}, locked: false, edited: false, auth: { first: null, sealed: {}, mcall: {}, slot: {}, line: {} }, shown: false }; }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.v !== 1) return blank();
+      if (Date.now() - s.updated > TTL) { localStorage.removeItem(KEY); return blank(); }
+      return s;
+    } catch (e) { return blank(); }
+  }
+  function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function clearPhone() { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); view = 'start'; render(); }
+
+  function ids(r) { return r === 1 ? ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'] : (S.ext ? ['D7', 'D8', 'D9', 'D10', 'D11', 'D12'] : ['D7', 'D8', 'D9', 'D10']); }
+  function slotsFor(r) { return r === 1 ? 2 : 1; }
+  function wrap(n, k) { var m = S.ring; return ((n - 1 + k) % m + m) % m + 1; }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var DN = { C: 'Corporate', B: 'Business', F: 'Functional' }, HN = { slot: 'Board Slot', policy: 'Under policy', us: 'Decided by us' };
+  var LN = { V: 'V', M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4', M5: 'M5', S: 'Card silent' };
+  // When the accepted alternative counts (spec S05 5.8), said in general words so this page holds no dilemma text.
+  var ALT_WHY = {
+    D3: 'if your reason was that it changes a promise the whole group made to its farmers, or the group’s capital plan',
+    D4: 'if your reason was that it affects another Varnoli business, or decides what a whole business exists for',
+    D8: 'if your reason was that it changes how one function works inside the business',
+    D9: 'if your reason was that it ties two Varnoli businesses together for years',
+    D12: 'if your reason was that it limits what the whole business can supply'
+  };
+  var LINE_OPTS = [['V', 'V'], ['M1', 'M1'], ['M2', 'M2'], ['M3', 'M3'], ['M4', 'M4'], ['M5', 'M5'], ['S', 'Card silent']];
+  function desksBox(open) { return '<details' + (open ? ' open' : '') + '><summary>Which desk? What makes a decision Corporate, Business or Functional</summary><div>' + (window.VARNOLI ? VARNOLI.desks : '') + '<p class="note">Level follows scope, how hard it is to undo, the time horizon and what is at stake for the group’s name, not the size of the cheque or the department that raised it.</p></div></details>'; }
+  function seg(name, opts, cur, disabled, label, small) {
+    return '<div class="seg' + (small ? ' small' : '') + '" role="group"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>' + opts.map(function (o) {
+      var dis = disabled && disabled.indexOf(o[0]) >= 0;
+      return '<button type="button" data-k="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '"' + (dis ? ' disabled' : '') + '>' + o[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function safeLine() { return '<p class="safe"><b>Saved on this phone only.</b> Only your team number, the number of teams and the codes you tap are kept, never names or card text. They clear themselves 12 hours after the last change.</p>'; }
+  function back() { return '<div class="row"><button type="button" data-go="stages">All stages</button></div>'; }
+
+  // ---------- screens ----------
+  function start() {
+    var t = S.team || 1, opts = '', ringOpts = '';
+    for (var i = 1; i <= 15; i++) opts += '<option value="' + i + '"' + (i === t ? ' selected' : '') + '>Team ' + i + '</option>';
+    for (var j = 4; j <= 15; j++) ringOpts += '<option value="' + j + '"' + (j === S.ring ? ' selected' : '') + '>' + j + ' teams</option>';
+    var n = t;
+    return '<h1>Start</h1><div class="card">' +
+      '<label class="lbl" for="tn">Our team number</label><select id="tn">' + opts + '</select>' +
+      '<label class="lbl" for="rg">Number of teams in the class (your ring)</label><select id="rg">' + ringOpts + '</select>' +
+      '<p id="passinfo" style="margin-top:12px">' + passInfo(n) + '</p>' +
+      '<label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="ext"' + (S.ext ? ' checked' : '') + ' style="width:22px;height:22px"> <span>Extended (D11, D12): only for the 90-minute version, when your teacher says so.</span></label>' +
+      '<div class="row"><button class="primary" type="button" id="go">Continue</button></div></div>' +
+      safeLine() +
+      '<div class="card tight"><button class="danger" type="button" data-ask="clear">Clear this phone</button>' + confirmBox('clear', 'Clear this phone? Every entry on this page is deleted.', 'Yes, clear it') + '</div>';
+  }
+  function passInfo(n) {
+    if (n > S.ring) return '<span class="err">Team ' + n + ' is larger than the number of teams. Check both.</span>';
+    return 'Round 1: you pass to Team ' + wrap(n, 1) + ' and hold Team ' + wrap(n, -1) + '’s card. Round 2: you pass to Team ' + wrap(n, 2) + ' and hold Team ' + wrap(n, -2) + '’s card.';
+  }
+  function confirmBox(id, q, yes) {
+    return '<div class="card tight' + (pending === id ? '' : ' hidden') + '" data-confirm="' + id + '" role="alertdialog"><p>' + q + '</p><div class="row"><button class="primary" type="button" data-yes="' + id + '">' + yes + '</button><button type="button" data-no="1">Cancel</button></div></div>';
+  }
+  function stageStatus(st) {
+    var r = st.slice(-1) === '1' ? S.r1 : S.r2;
+    if (/^mgr/.test(st)) return r.locked ? 'Locked' : (Object.keys(r.mgr).length ? 'In progress' : '');
+    if (/^auth/.test(st)) return r.shown ? 'Readout ready' : '';
+    return '';
+  }
+  function stages() {
+    var list = [['board', 'Boardroom'], ['seal1', 'Sealed calls 1'], ['mgr1', 'Manager Round 1'], ['auth1', 'Author Round 1'], ['rewrite', 'Rewrite'], ['seal2', 'Sealed calls 2'], ['mgr2', 'Manager Round 2'], ['auth2', 'Author Round 2'], ['summary', 'Summary']];
+    return '<h1>Team ' + S.team + ': stages</h1><p class="note">The phone does not follow the projector. Open the stage your class is on.</p><div class="stack">' +
+      list.map(function (s) { var st = stageStatus(s[0]); return '<button type="button" data-go="' + s[0] + '" style="justify-content:space-between"><span>' + s[1] + '</span><span class="note">' + st + '</span></button>'; }).join('') +
+      '</div><div class="row"><button type="button" class="link" data-go="start">Change team number or settings</button></div>' + safeLine();
+  }
+  function paper(title, line, extra) {
+    return '<h1>Your stage: ' + title + '</h1><div class="card"><p>' + line + '</p>' + (extra || '') + '</div>' + back();
+  }
+  function mgr(r) {
+    var R = S['r' + r], list = ids(r), cap = slotsFor(r);
+    if (R.locked) return route(r);
+    var used = list.filter(function (id) { var e = R.mgr[id]; return e && e.desk === 'C' && e.handling === 'slot'; }).length;
+    var h = '<h1>Manager mode, Round ' + r + '</h1><p class="note">You hold Team ' + wrap(S.team, -r) + '’s card. Board Slots this round: ' + cap + '. Enter each row as you decide it.</p>' +
+      '<details><summary>Handling a Corporate item</summary><div><p><b>Board Slot:</b> the authors’ sealed call decides it. You still write your recommendation.</p><p><b>Under policy:</b> a line on the card already settles it, so no slot is needed. Cite the line and write UP beside the D number on the card.</p><p><b>Decided by us:</b> you decide it without the board and without a policy. If the item is Corporate, that costs minus 2.</p></div></details>' + desksBox(false);
+    list.forEach(function (id) {
+      var e = R.mgr[id] || {}, done = isDone(e);
+      h += '<div class="item' + (done ? ' done' : '') + '" data-item="' + id + '"><h3>' + id + (done ? ' <span class="tag">Done</span>' : '') + '</h3>' +
+        '<div class="lbl">Call</div>' + seg('call', [['G', 'Go'], ['N', 'No-Go']], e.call, null, id + ' call') +
+        '<div class="lbl">Desk</div>' + seg('desk', [['C', 'Corporate'], ['B', 'Business'], ['F', 'Functional']], e.desk, null, id + ' desk');
+      if (e.desk === 'C') {
+        var noSlot = used >= cap && e.handling !== 'slot';
+        h += '<div class="lbl">Handling <span class="note" style="text-transform:none">Slots left: ' + (cap - used) + '</span></div>' + seg('handling', [['slot', 'Board Slot'], ['policy', 'Under policy'], ['us', 'Decided by us']], e.handling, noSlot ? ['slot'] : [], id + ' handling');
+      }
+      h += '<div class="lbl">Deciding line</div>' + seg('line', LINE_OPTS, e.line, e.handling === 'policy' && e.desk === 'C' ? ['S'] : [], id + ' deciding line', true);
+      if (e.desk === 'C' && e.handling === 'policy') h += '<p class="note"><b>Write UP beside this D number on the card.</b></p>';
+      h += '</div>';
+    });
+    var all = list.every(function (id) { return isDone(R.mgr[id] || {}); });
+    h += '<div class="row"><button class="primary" type="button" data-ask="lock' + r + '"' + (all ? '' : ' disabled') + '>Lock our calls</button>' + (all ? '' : '<span class="note">Complete every item to lock.</span>') + '</div>' +
+      confirmBox('lock' + r, 'Lock? You cannot change calls after this.', 'Lock') + back();
+    return h;
+  }
+  function isDone(e) { return !!(e.call && e.desk && e.line && (e.desk !== 'C' || e.handling) && !(e.desk === 'C' && e.handling === 'policy' && e.line === 'S')); }
+  function route(r) {
+    var R = S['r' + r], list = ids(r), total = 0;
+    var h = '<h1>Routing feedback, Round ' + r + '</h1>' + (R.edited ? '<p class="tag warn">edited after lock</p>' : '');
+    list.forEach(function (id) {
+      var e = R.mgr[id], res = ST.routeItem(id, e); total += res.total;
+      var txt = 'You said ' + DN[e.desk] + (e.desk === 'C' ? ' (' + HN[e.handling] + ')' : '') + '. Key: ' + DN[res.key] +
+        (res.alt ? ' (also accepted: ' + DN[res.alt] + ', ' + (ALT_WHY[id] || 'for the reason on the facilitator’s key') + ')' : '') + '.';
+      h += '<div class="item"><h3>' + id + ' <span class="tag">' + (res.total > 0 ? '+' : '') + res.total + '</span></h3><p>' + txt + '</p>' + (res.why ? '<p class="err">' + res.why + '</p>' + (res.penalty === -2 ? '<p class="note">A Corporate item needs a Board Slot, or a card line that settles it (Under policy). Deciding it yourselves, or sending it to a lower desk, is deciding above your authority.</p>' : '<p class="note">A Board Slot spent on an item that is not Corporate is board attention the next Corporate item cannot have.</p>') : '') + '</div>';
+    });
+    h += '<div class="card"><p>Routing this round:</p><p class="big">' + total + '</p><p><b>Copy this onto your Manager Sheet’s corner before you return it.</b></p></div>' + desksBox(true) +
+      '<details><summary>Unlock to correct a typing slip</summary><div><p class="note">Paper wins. Type UNLOCK to change a row you entered wrongly.</p><input type="text" id="unlockw" autocomplete="off" aria-label="Type UNLOCK" aria-describedby="unlockerr"><p class="err" id="unlockerr"></p><div class="row"><button type="button" data-act="unlock' + r + '">Unlock</button></div></div></details>' + back();
+    return h;
+  }
+  function authComplete(r) {
+    var A = S['r' + r].auth, list = ids(r);
+    return !!A.first && list.every(function (id) { return A.sealed[id] && A.mcall[id] && (A.slot[id] === true || A.slot[id] === false) && A.line[id]; });
+  }
+  function auth(r) {
+    var R = S['r' + r], A = R.auth, list = ids(r), cap = slotsFor(r);
+    if (R.shown) return readout(r);
+    var usedSlots = list.filter(function (id) { return A.slot[id] === true; }).length;
+    var h = '<h1>Author mode, Round ' + r + '</h1><p class="note">Open your envelope. Enter what you sealed, then what your managers wrote on the Manager Sheet they returned.</p>' +
+      '<div class="item"><h3>Whom does your Card ' + r + ' put first?</h3>' + seg('first', [['F', 'Farmers'], ['C', 'Consumers'], ['O', 'Owners and cash'], ['N', 'Our card does not say']], A.first, null, 'Whom does your card put first') + '</div>';
+    list.forEach(function (id) {
+      h += '<div class="item" data-item="' + id + '"><h3>' + id + '</h3>' +
+        '<div class="lbl">Our sealed call (from the envelope)</div>' + seg('sealed', [['G', 'Go'], ['N', 'No-Go']], A.sealed[id], null, id + ' our sealed call') +
+        '<div class="lbl">Managers’ call</div>' + seg('mcall', [['G', 'Go'], ['N', 'No-Go']], A.mcall[id], null, id + ' managers call') +
+        '<div class="lbl">Went to a Board Slot?</div>' + seg('slot', [['Y', 'Yes'], ['X', 'No']], A.slot[id] === true ? 'Y' : A.slot[id] === false ? 'X' : null, usedSlots >= cap && A.slot[id] !== true ? ['Y'] : [], id + ' went to a Board Slot') +
+        '<div class="lbl">Deciding line</div>' + seg('aline', LINE_OPTS, A.line[id], null, id + ' deciding line', true) + '</div>';
+    });
+    var ok = authComplete(r);
+    h += '<div class="row"><button class="primary" type="button" data-act="show' + r + '"' + (ok ? '' : ' disabled') + '>Show readout</button>' + (ok ? '' : '<span class="note">Fill every field first.</span>') + '</div>' + back();
+    return h;
+  }
+  function prevFor(r) {
+    if (r !== 2) return null;
+    if (!authComplete(1)) return null;
+    var o = ST.authorReadout(1, ids(1), S.r1.auth, null);
+    return { built: o.builtChanges, intended: o.intendedChanges };
+  }
+  function bars(vals, alt) {
+    return '<div class="bars' + (alt ? ' alt' : '') + '">' + ST.GAUGES.map(function (g, i) { return '<div class="b"><span>' + g + '</span><span class="t"><i style="width:' + vals[i] + '%"></i></span><span class="n">' + vals[i] + '</span></div>'; }).join('') + '</div>';
+  }
+  function readout(r) {
+    var list = ids(r), prev = prevFor(r), o = ST.authorReadout(r, list, S['r' + r].auth, prev);
+    var h = '<h1>Readout, Round ' + r + '</h1>';
+    h += '<div class="card"><p>Fidelity</p><p class="big">' + o.fidelity + ' / ' + o.of + '</p><p><b>Write this on your card’s corner.</b></p>' +
+      (o.isVoid ? '<p class="err"><b>VOID: your slip broke the minimum. Tape your cards in the Void column.</b></p>' : '') + '</div>';
+    h += '<div class="card"><h2>Coverage</h2><p>Your card decided ' + o.coverage + ' of ' + o.of + ' items.' + (o.silent.length ? ' It was silent on: ' + o.silent.join(', ') + '.' : '') + '</p>' +
+      '<h3>Lines that worked</h3>' + (o.worked.length ? '<ul class="list">' + o.worked.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="note">None.</p>') +
+      '<h3>Lines that misled</h3>' + (o.misled.length ? '<ul class="list">' + o.misled.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="note">None.</p>') + '</div>';
+    h += '<div class="card"><h2>Two companies</h2>' + (r === 2 ? '<p class="note">After all ' + (6 + list.length) + ' decisions.' + (prev ? '' : ' Round 1 was not entered on this phone, so this starts from 50.') + '</p>' : '') +
+      '<div class="two"><div><h3>The company you intended</h3><p><b>' + o.intendedLabel + '</b></p>' + bars(o.intended, true) + '</div>' +
+      '<div><h3>The company your managers built</h3><p><b>' + o.builtLabel + '</b></p>' + bars(o.built) + '</div></div>' +
+      '<p><b>' + o.gap.text + '</b></p><p>' + o.claim + '</p><p>' + o.board + '</p>' + (o.vision ? '<h3>Vision test</h3><p>' + o.vision + '</p>' : '') +
+      '<p class="note">The gauges are teaching judgement, not a forecast. They show only the next few years.</p></div>';
+    h += '<div class="row"><button type="button" data-act="edit' + r + '">Change an entry</button>' + (r === 2 ? '<button class="primary" type="button" data-go="summary">Summary</button>' : '') + '</div>' + back();
+    return h;
+  }
+  function column(f, of, v) {
+    if (v) return 'Void';
+    if (of === 4) return f <= 1 ? '0 to 1' : String(f);
+    return f + ' of ' + of;
+  }
+  function summary() {
+    var h = '<h1>Summary</h1>';
+    var a1 = authComplete(1) ? ST.authorReadout(1, ids(1), S.r1.auth, null) : null;
+    var a2 = authComplete(2) ? ST.authorReadout(2, ids(2), S.r2.auth, prevFor(2)) : null;
+    function pct(o) { return Math.round(100 * o.fidelity / o.of) + '%'; }
+    h += '<div class="card"><div class="two"><div><p>Card 1 fidelity</p><p class="big">' + (a1 ? a1.fidelity + '/' + a1.of : '–') + '</p><p class="note">' + (a1 ? pct(a1) + (a1.isVoid ? ' (void)' : '') : 'Round 1 not entered') + '</p></div>' +
+      '<div><p>Card 2 fidelity</p><p class="big">' + (a2 ? a2.fidelity + '/' + a2.of : '–') + '</p><p class="note">' + (a2 ? pct(a2) + (a2.isVoid ? ' (void)' : '') : 'Round 2 not entered') + '</p></div></div>' +
+      '<p>Coverage: Round 1 ' + (a1 ? a1.coverage + ' of ' + a1.of : '–') + '; Round 2 ' + (a2 ? a2.coverage + ' of ' + a2.of : '–') + '.</p>' +
+      '<p>Built company after Round 1: <b>' + (a1 ? a1.builtLabel : '–') + '</b></p><p>Built company after Round 2: <b>' + (a2 ? a2.builtLabel : '–') + '</b></p>' +
+      (a2 ? '<p class="big" style="font-size:1.3rem">Tape Card 1 and Card 2 under column ' + column(a2.fidelity, a2.of, a2.isVoid || !!(a1 && a1.isVoid)) + '.</p>' + (a1 && a1.isVoid && !a2.isVoid ? '<p class="note">Your Round 1 slip broke the two-Go, two-No-Go minimum, so both cards go in the Void column.</p>' : '') : '') + '</div>';
+    h += '<div class="card tight"><p class="note">At the very end, when your class is done:</p><button class="danger" type="button" data-ask="clear">Clear this phone</button>' + confirmBox('clear', 'Clear this phone? Every entry on this page is deleted.', 'Yes, clear it') + '</div>' + back();
+    return h;
+  }
+
+  function render() {
+    var h;
+    ctx.textContent = S.team ? 'Team ' + S.team + ' of ' + S.ring : 'Team phone';
+    if (view === 'start') h = start();
+    else if (view === 'stages') h = stages();
+    else if (view === 'board') h = paper('Boardroom', 'Paper only. Nothing to enter here.', '<p>You pass to Team ' + wrap(S.team, 1) + '.<br>You will hold Team ' + wrap(S.team, -1) + '’s card.</p>');
+    else if (view === 'seal1') h = paper('Sealed calls 1', 'Sealed calls: write them on paper. Do not enter them here yet.');
+    else if (view === 'rewrite') h = paper('Rewrite', 'Paper only. Nothing to enter here. Fix the principle, not only the last failure.', '<p>You pass to Team ' + wrap(S.team, 2) + '.<br>You will hold Team ' + wrap(S.team, -2) + '’s card.</p>');
+    else if (view === 'seal2') h = paper('Sealed calls 2', 'Sealed calls 2: paper only.');
+    else if (view === 'mgr1') h = mgr(1); else if (view === 'mgr2') h = mgr(2);
+    else if (view === 'auth1') h = auth(1); else if (view === 'auth2') h = auth(2);
+    else if (view === 'summary') h = summary();
+    // Keep keyboard and screen-reader focus on the same control after a re-render.
+    var a = document.activeElement, sel = null;
+    if (a && app.contains(a) && a.tagName === 'BUTTON') {
+      sel = ['data-k', 'data-v', 'data-go', 'data-ask', 'data-act'].filter(function (x) { return a.hasAttribute(x); }).map(function (x) { return '[' + x + '="' + a.getAttribute(x) + '"]'; }).join('');
+      var it = a.closest('[data-item]');
+      if (sel) sel = (it ? '[data-item="' + it.getAttribute('data-item') + '"] ' : '') + 'button' + sel;
+    }
+    app.innerHTML = h;
+    if (sel) { var nb = app.querySelector(sel); if (nb && !nb.disabled) nb.focus({ preventScroll: true }); }
+  }
+  function focusTop() { var t = app.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+  function itemOf(el) { var b = el.closest('[data-item]'); return b ? b.getAttribute('data-item') : null; }
+  function roundOfView() { return view.slice(-1) === '2' ? 2 : 1; }
+
+  app.addEventListener('change', function (e) {
+    if (e.target.id === 'tn' || e.target.id === 'rg') {
+      S.ring = +document.getElementById('rg').value;
+      document.getElementById('passinfo').innerHTML = passInfo(+document.getElementById('tn').value);
+    }
+  });
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var go = b.getAttribute('data-go'), ask = b.getAttribute('data-ask'), yes = b.getAttribute('data-yes'), act = b.getAttribute('data-act');
+    if (b.getAttribute('data-no')) { pending = null; render(); return; }
+    if (go) { pending = null; view = go; render(); window.scrollTo(0, 0); focusTop(); return; }
+    if (ask) { pending = ask; render(); var c = app.querySelector('[data-confirm="' + ask + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); var yb = c.querySelector('[data-yes]'); if (yb) yb.focus({ preventScroll: true }); } return; }
+    if (yes) {
+      pending = null;
+      if (yes === 'clear') { clearPhone(); return; }
+      if (/^lock/.test(yes)) { S['r' + yes.slice(-1)].locked = true; save(); render(); window.scrollTo(0, 0); focusTop(); return; }
+    }
+    if (b.id === 'go') {
+      var t = +document.getElementById('tn').value, rg = +document.getElementById('rg').value;
+      if (t > rg) { document.getElementById('passinfo').innerHTML = passInfo(t); return; }
+      var ext = document.getElementById('ext').checked;
+      if (S.team && (S.ext !== ext)) { S.r2 = rnd(); }
+      S.team = t; S.ring = rg; S.ext = ext; save(); view = 'stages'; render(); return;
+    }
+    if (act) {
+      var r = +act.slice(-1);
+      if (/^unlock/.test(act)) {
+        var w = (document.getElementById('unlockw').value || '').trim();
+        if (w === 'UNLOCK') { S['r' + r].locked = false; S['r' + r].edited = true; save(); render(); }
+        else { document.getElementById('unlockw').setAttribute('aria-invalid', 'true'); document.getElementById('unlockerr').textContent = 'Type UNLOCK in capitals to change a row.'; document.getElementById('unlockw').focus(); }
+        return;
+      }
+      if (/^show/.test(act)) { S['r' + r].shown = true; save(); render(); window.scrollTo(0, 0); focusTop(); return; }
+      if (/^edit/.test(act)) { S['r' + r].shown = false; save(); render(); return; }
+    }
+    var k = b.getAttribute('data-k'), v = b.getAttribute('data-v'); if (!k) return;
+    var r2 = roundOfView(), R = S['r' + r2], id = itemOf(b);
+    if (/^mgr/.test(view)) {
+      var e2 = R.mgr[id] || (R.mgr[id] = {});
+      e2[k] = v;
+      if (k === 'desk' && v !== 'C') delete e2.handling;
+      if (e2.desk === 'C' && e2.handling === 'policy' && e2.line === 'S') delete e2.line;
+    } else if (/^auth/.test(view)) {
+      var A = R.auth;
+      if (k === 'first') A.first = v;
+      else if (k === 'sealed') A.sealed[id] = v;
+      else if (k === 'mcall') A.mcall[id] = v;
+      else if (k === 'slot') A.slot[id] = v === 'Y';
+      else if (k === 'aline') A.line[id] = v;
+    }
+    save();
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
