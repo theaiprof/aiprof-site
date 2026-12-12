@@ -170,7 +170,6 @@
     var h = '<h1>' + esc(it.fig) + '</h1><p class="note">' + esc(it.biz) + ': ' + esc(it.move) + ' ' + esc(it.unit) + '; today ' + num(it.q0) + '.</p>';
     if (!typed) {
       h += '<div class="chartwrap" id="cw">' + chartSVG(it, o.drawn, { live: true, moved: o.moved }) + '</div>' + legend(false) +
-        (window.innerWidth < 400 ? '<p class="note">Turn the phone sideways for a wider chart.</p>' : '') +
         '<p class="note">Touch or sweep across the columns to set each quarter. Or select a quarter and use the steppers.</p>' +
         '<div class="steppers"><button type="button" data-go="prevq" aria-label="Previous quarter">&lsaquo;</button><span class="q" id="qv" aria-live="polite">Q' + sel + ': ' + num(o.drawn[sel - 1]) + '</span>' +
         '<button type="button" class="step" data-step="1" aria-label="Up">&#9650;</button><button type="button" class="step" data-step="-1" aria-label="Down">&#9660;</button><button type="button" data-go="nextq" aria-label="Next quarter">&rsaquo;</button></div>';
@@ -228,7 +227,7 @@
     var h = '<div class="chartwrap">' + chartSVG(it, x.drawn, { truth: true, rings: { tq: sc.tq, dq: sc.dq } }) + '</div>' + legend(true);
     h += '<p class="note">Rings mark ' + esc(EQ.TELL_WORD[it.ext]) + ': yours ' + (sc.dq <= 8 ? 'Q' + sc.dq : 'never') + ', what happened ' + (sc.tq <= 8 ? 'Q' + sc.tq : 'never') + '.</p>';
     h += '<p class="small">What happened: ' + it.truth.map(function (v, i) { return 'Q' + (i + 1) + ' ' + num(v); }).join(', ') + '.</p>';
-    h += '<div class="card"><p><b>' + esc(it.shape) + '.</b> ' + esc(it.note) + '</p>' + (P.why ? '' : '<p class="small">The right reason: ' + esc(it.whyLines[it.whyRight]) + '</p>') + '</div>';
+    h += '<div class="card"><p><b>' + esc(it.shape.charAt(0).toUpperCase() + it.shape.slice(1)) + '.</b> ' + esc(it.note) + '</p>' + (P.why ? '' : '<p class="small">The right reason: ' + esc(it.whyLines[it.whyRight]) + '</p>') + '</div>';
     h += '<div class="parts"><div>Level<b>' + P.level + '/5</b></div><div>First<b>' + P.first + '/1</b></div><div>Telling<b>' + P.tell + '/1</b></div><div>End<b>' + P.end + '/1</b></div><div>Why<b>' + P.why + '/2</b></div></div>';
     h += '<p><b>' + sc.total + ' of 10.</b> Hope gap ' + sgn(sc.hope) + ' (positive means your line was rosier than what happened' + (it.lowerBetter ? '; for a cost, lower is rosier' : '') + ').' + (sc.earns ? ' This drawing earns the shape.' : '') + '</p>';
     return h;
