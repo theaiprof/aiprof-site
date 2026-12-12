@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tint War market phone — SIM-013</title>
+<meta name="description" content="The market phone for Tint War, the classroom paint war: Grounds, open move and reply with a hidden prediction, the Sale of Orunil by clock auction, the Board Room and the payoff pair against peace. Holds no game secrets; nothing is sent anywhere.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="tw.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-013-tint-war/market.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Tint War market phone — SIM-013">
+<meta property="og:description" content="The market phone for Tint War, the classroom paint war: Grounds, open move and reply with a hidden prediction, the Sale of Orunil by clock auction, the Board Room and the payoff pair against peace. Holds no game secrets; nothing is sent anywhere.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-013-tint-war/market.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<div id="banner" class="banner hidden" role="status"></div>
+<div class="bar"><div class="in"><a class="wm" href="index.html">Tint War</a><span class="ctx" id="ctx">Market phone</span></div></div>
+<main id="app"><noscript><p>This page needs JavaScript. It works offline once loaded and sends nothing anywhere.</p></noscript></main>
+<footer>Ilavanti Paints, Vaikhari Paints, Orunil Coatings, Lohvarta Steel and every figure on this phone are invented and illustrative. The phone holds the engine only: the dealer retention and the Country Desk figures arrive on paper and on the projector. Nothing leaves this phone. <a href="index.html">About Tint War</a>. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="tw-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TW = window.TW, app = document.getElementById('app'), ctx = document.getElementById('ctx'), banner = document.getElementById('banner');
+  var KEY = 'tintwar.market';
+  var params = new URLSearchParams(location.search), FAST = params.has('fast');
+  var STEP_MS = FAST ? 40 : 800, SEC_MS = FAST ? 50 : 1000, WAIT_MS = FAST ? 500 : 10000, HOLD_MS = FAST ? 200 : 2000;
+  var FN = { L: 'Ilavanti', C: 'Vaikhari', K: 'Orunil', O: 'Lohvarta Steel' };
+  var SEGN = TW.SEGNAME;
+  var CARD_TEXT = {
+    FPC: ['Name one segment. Cut your list price there by 10% for the rest of the game.', 'Prepared: 12%.', 'Cost: none now; you earn less on every litre you sell there.'],
+    FL: ['Name one segment. Sign up 10,000 more dealer counters there.', 'Prepared: 13,000.', 'Cost: Rs 40 crore one-off.'],
+    GU: ['Name one segment. “Extra paint free” for this quarter only: your price there is 9% lower this quarter. 3,000 more counters there for good.', 'Prepared: 11% and 4,000.', 'Cost: the lower price this quarter.'],
+    BY: ['Sell premium paint with a painting crew, booked direct by homeowners. 8,000 more effective counters in premium.', 'Prepared: 10,000.', 'Cost: Rs 15 crore every quarter from now on.'],
+    PP: ['Build a large new plant before demand arrives. From next quarter your unit cost is Rs 12 a litre lower in every segment.', 'Prepared: Rs 15.', 'Cost: Rs 120 crore one-off.'],
+    RT: ['Reply only. If the rival cut a price this quarter, match its cut in the same segment; a match to a one-quarter scheme lasts one quarter. If the rival cut nothing, cut your own price 10% in the segment you name.', '', 'Cost: margin on every litre you sell there.'],
+    DS: ['Ilavanti only, reply only. Name one segment. Your counters there count 15% more.', '', 'Cost: Rs 20 crore one-off and Rs 12 crore every quarter after.'],
+    FB: ['Ilavanti only. Name economy or distemper. A cheaper second brand at 82% of the base price, 85% of your unit cost, stocked by 40% of your counters there, appeal 0.85.', '', 'Cost: Rs 20 crore one-off and Rs 10 crore every quarter after.'],
+    LD: ['Ilavanti only. A loyalty rebate to dealers who drop the rival: the rival loses 15% of its counters in every segment.', 'Prepared: 18%.', 'Cost: a rebate of 3% of your revenue, every quarter from now on.'],
+    SG: ['Name one segment and say out loud: “We will match any price cut in [segment].” Honoured later: 10% more counters there. Broken: 10% fewer counters everywhere.', '', 'Cost: none, unless you break it.'],
+    HD: ['Do nothing this quarter.', '', 'Cost: none.']
+  };
+  var CORP_TEXT = {
+    G1: 'All your counters × 1.10 now. Rs 80 crore one-off.',
+    G2: 'From Quarter 5, extra profit each quarter = 0.2 × (premium + economy counters, in thousands, now). Rs 40 crore one-off.',
+    G3: 'Unit cost Rs 10 a litre lower in every segment from Quarter 6. Rs 150 crore one-off.',
+    G4: 'Rs 18 crore profit a quarter from Quarter 6. Rs 100 crore one-off. In Quarter 4 your counters work at 95%.',
+    G5: 'Rs 10 crore profit a quarter from Quarter 5. Rs 100 crore one-off. Counters at 90% in Quarters 4 and 5. You can no longer be Prepared.',
+    G6: 'Choose country, mode and range; they lock now. Flow from the Country Desk table, from Quarter 6. Setup cost by mode in Quarter 4.',
+    G7: 'Fixed costs Rs 8 crore a quarter lower from Quarter 4.',
+    R1: 'Only if your board ordered renewal. Fixed costs Rs 30 crore a quarter lower; economy and distemper counters × 0.8.',
+    R2: 'Only if your board ordered renewal. Everything in R1, plus a new Ground from Quarter 5. Rs 40 crore one-off.'
+  };
+  var CORP_LONG = { G1: 'Concentrated growth', G2: 'Product development', G3: 'Backward integration', G4: 'Related diversification', G5: 'Unrelated diversification', G6: 'International entry', G7: 'Stability', R1: 'Retrenchment', R2: 'Turnaround' };
+  var COUNTRY = { NEP: 'Nepal', UAE: 'UAE', UK: 'UK' }, MODE = { SUB: 'Own subsidiary', JV: 'Joint venture', LIC: 'Licence', FRA: 'Franchise' }, RANGE = { STD: 'Standard', ADP: 'Adapted' };
+  var SCOPE = { B: 'Broad', FP: 'Focus-Premium', FV: 'Focus-Value' };
+
+  var st = null, storeOK = true, msg = '', au = null;
+
+  // ---------- helpers ----------
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n1(v) { if (v == null) return '–'; var t = Math.abs(v).toFixed(1); t = t.replace(/\B(?=(\d{3})+(?!\d))/, ','); return (v < 0 ? '−' : '') + t; }
+  function n0(v) { if (v == null) return '–'; var t = String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (v < 0 ? '−' : '') + t; }
+  function cardName(c) { return TW.CARDS[c] ? TW.CARDS[c].name : c; }
+  function cardLabel(c, s) { return esc(cardName(c)) + ' (' + c + ')' + (s ? '<span class="segtag ' + s + '">' + SEGN[s] + '</span>' : ''); }
+  function tag(f) { return '<span class="firmtag ' + f + '">' + FN[f] + '</span>'; }
+  function showBanner(t) { banner.textContent = t; banner.classList.toggle('hidden', !t); }
+  function teamsFor(letter) { var i = TW.LETTERS.indexOf(letter); return { L: 2 * i + 1, C: 2 * i + 2 }; }
+
+  // ---------- storage ----------
+  function save() {
+    if (!storeOK || !st) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, g: st.g, teams: st.teams, ui: st.ui })); }
+    catch (e) { storeOK = false; showBanner('This browser will not keep the market. Copy the market code after every quarter.'); }
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { storeOK = false; showBanner('This browser will not keep the market. Copy the market code after every quarter.'); }
+    if (!raw) return;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.v === 1 && o.g && o.ui) { TW.replay(o.g); st = o; }
+    } catch (e) { st = null; }
+  }
+  function freshUI() { return { started: true, peaceSeen: false, ex: null, result: null, boardSeen: false, saleSeen: false, hammer: null, censusShown: false, corp: {}, corpStage: 'menu', confirm: null, undoUsed: false }; }
+
+  // ---------- derived ----------
+  function R() { return TW.replay(st.g); }
+  function code() { return TW.encode(st.g); }
+  function codeBox() {
+    var c = code();
+    return c ? '<div class="card tight"><p class="lbl">Market code</p><p class="code" id="mcode">' + esc(TW.groups(c)) + '</p><p class="note">Copy it onto the Quarter Log. Any phone can restore this market from it.</p></div>' : '';
+  }
+  function strip(r) {
+    if (!r.state || !r.peace) return '';
+    var s = r.state, n = Math.min(s.q, 3), b = TW.boardOf(s, r.peace, n);
+    var sumL = 0, sumC = 0; s.log.forEach(function (l) { sumL += l.profit.L; sumC += l.profit.C; });
+    function bar(v, line) { var p = Math.max(0, Math.min(100, 100 * v / line)); return '<span class="t"><i class="' + (v > line ? 'over' : '') + '" style="width:' + p.toFixed(0) + '%"></i></span>'; }
+    var h = '<div class="strip" aria-label="Running totals">';
+    h += '<div class="ln"><span>Quarter</span><span>' + s.q + ' of 8 played</span><span></span></div>';
+    h += '<div class="ln"><span class="">Ilavanti</span>' + bar(Math.max(0, b.short), TW.LINE_L) + '<span>short of plan <b>' + n1(Math.max(0, b.short)) + '</b> / ' + TW.LINE_L + '</span></div>';
+    h += '<div class="ln"><span>Vaikhari</span>' + bar(b.lossC, TW.LINE_C) + '<span>losses <b>' + n1(b.lossC) + '</b> / ' + TW.LINE_C + '</span></div>';
+    h += '<div class="ln"><span>Profit so far</span><span>Ilavanti <b>' + n1(TW.pyRound(sumL, 1)) + '</b> · Vaikhari <b>' + n1(TW.pyRound(sumC, 1)) + '</b></span><span></span></div>';
+    if (s.q > 3) h += '<div class="ln"><span></span><span>Board lines measured on Quarters 1 to 3.</span><span></span></div>';
+    return h + '</div>';
+  }
+  function resultTable(row, own) {
+    var fs = own ? [own] : ['L', 'C', 'K'];
+    var h = '<div class="tbl"><table><tr><th>Firm</th><th class="num">Profit, Rs crore</th><th class="num">Sales, m litres</th><th class="num">Share %</th></tr>';
+    fs.forEach(function (f) {
+      var vol = 0; Object.keys(row.vol[f]).forEach(function (k) { vol += row.vol[f][k]; });
+      h += '<tr><td>' + tag(f) + '</td><td class="num">' + n1(row.profit[f]) + '</td><td class="num">' + vol.toFixed(1) + '</td><td class="num">' + row.share[f].toFixed(1) + '</td></tr>';
+    });
+    return h + '</table></div>';
+  }
+  function countersTable(row) {
+    var h = '<div class="tbl"><table><tr><th>Counters, thousands</th><th class="num">Premium</th><th class="num">Economy</th><th class="num">Distemper</th></tr>';
+    ['L', 'C', 'K'].forEach(function (f) { var r = row.reach[f]; h += '<tr><td>' + tag(f) + '</td><td class="num">' + r.P.toFixed(1) + '</td><td class="num">' + r.E.toFixed(1) + '</td><td class="num">' + r.T.toFixed(1) + '</td></tr>'; });
+    return h + '</table></div>';
+  }
+
+  // ---------- M-1 Start ----------
+  function startView() {
+    ctx.textContent = 'Market phone · start';
+    var letters = TW.LETTERS.split('').slice(0, 16);
+    var cur = (st && st.g && st.g.letter) || 'A', t = teamsFor(cur);
+    var h = '<h1>Tint War: market phone</h1><p>One phone per market, on the Ilavanti team’s side. It holds the engine and no secrets. It keeps the market if you reload.</p>';
+    h += '<div class="card"><h2>New market</h2><p class="lbl">Market</p><select id="letter" aria-label="Market letter">' + letters.map(function (l) { return '<option' + (l === cur ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>';
+    h += '<div class="two"><div><p class="lbl">Ilavanti team number</p><input id="tL" type="number" inputmode="numeric" min="1" max="99" value="' + t.L + '"></div><div><p class="lbl">Vaikhari team number</p><input id="tC" type="number" inputmode="numeric" min="1" max="99" value="' + t.C + '"></div></div>';
+    h += '<p class="lbl">Setting (facilitator)</p><select id="setting" aria-label="Setting">' + TW.SETTINGS.map(function (s) { return '<option value="' + s + '"' + (s === 'full' ? ' selected' : '') + '>' + esc(TW.SETTING_NAME[s]) + '</option>'; }).join('') + '</select>';
+    h += '<label class="row small"><input type="checkbox" id="pg" style="width:auto"> PG options: no Sale table before the hammer; previews show your own firm only</label>';
+    h += '<div class="stack"><button type="button" class="primary" data-go="start">Start the market</button></div></div>';
+    h += '<div class="card"><h2>Restore a market</h2><p class="note">Type the market code from the Quarter Log or the other phone.</p><input id="rcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Market code">';
+    h += '<p class="lbl">Change the setting on restore (optional)</p><select id="rsetting" aria-label="Setting on restore"><option value="">Keep the code’s setting</option>' + TW.SETTINGS.map(function (s) { return '<option value="' + s + '">' + esc(TW.SETTING_NAME[s]) + '</option>'; }).join('') + '</select>';
+    h += '<div class="stack"><button type="button" data-go="restore">Restore</button></div>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') + '</div>';
+    return h;
+  }
+
+  // ---------- M-2 Ground ----------
+  function groundRow(f, k) {
+    var d = 6 - k, her = f === 'L' ? 0.2 : 0;
+    var pr = TW.SEG.map(function (x) { return Math.round(TW.pyRound(TW.P0[x] * TW.PF[k], 2) * 10); });
+    var C0 = { P: 26, E: 16, T: 13 };
+    var uc = TW.SEG.map(function (x) { return Math.round((C0[x] - TW.CC[k] + 0.3 * d) * 10); });
+    var ap = (1 + her + TW.QD[d]).toFixed(2), ae = (1 + 0.4 * (her + TW.QD[d])).toFixed(2);
+    return '<div class="tbl"><table><tr><th>Notch ' + k + '</th><th>Premium</th><th>Economy</th><th>Distemper</th></tr>' +
+      '<tr><td>List price, Rs a litre</td><td class="num">' + pr[0] + '</td><td class="num">' + pr[1] + '</td><td class="num">' + pr[2] + '</td></tr>' +
+      '<tr><td>Unit cost, Rs a litre</td><td class="num">' + uc[0] + '</td><td class="num">' + uc[1] + '</td><td class="num">' + uc[2] + '</td></tr>' +
+      '<tr><td>Appeal (' + FN[f] + ')</td><td class="num">' + ap + '</td><td class="num">' + ae + '</td><td class="num">1.00</td></tr></table></div>' +
+      '<p class="note">' + (6 - k) + ' distinction blocks, ' + k + ' cost blocks.</p>';
+  }
+  function groundView(f) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · Ground';
+    var dr = st.ui.ground || (st.ui.ground = { f: f, k: 3, sc: 'B' });
+    if (dr.f !== f) { st.ui.ground = dr = { f: f, k: 3, sc: 'B' }; }
+    var h = '<h1>' + tag(f) + ' sets its Ground</h1>';
+    if (f === 'L') h += '<p>Leader first, in the open. 0 = all distinction, 6 = all cost.</p>';
+    else h += '<div class="card tight"><p class="lbl">Ilavanti’s Ground</p><p><b>Notch ' + st.g.grounds.L.k + ', ' + SCOPE[st.g.grounds.L.sc] + '</b></p></div><p>Vaikhari chooses knowing Ilavanti’s Ground.</p>';
+    h += '<div class="card"><p class="lbl">Notch (cost blocks)</p><div class="notchrow" role="group" aria-label="Notch">' + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<button type="button" data-notch="' + k + '" aria-pressed="' + (dr.k === k) + '">' + k + '</button>'; }).join('') + '</div>';
+    h += groundRow(f, dr.k);
+    h += '<p class="lbl">Scope</p><div class="seg">' + ['B', 'FP', 'FV'].map(function (s) { return '<button type="button" data-scope="' + s + '" aria-pressed="' + (dr.sc === s) + '">' + SCOPE[s] + '</button>'; }).join('') + '</div>';
+    h += '<p class="note">Focus-Premium: premium counters × 1.3, others × 0.4. Focus-Value: premium × 0.4, others × 1.3.</p>';
+    if (st.ui.confirm === 'ground') h += '<div class="card tight"><p><b>Lock this Ground? It holds all game.</b></p><div class="row"><button type="button" class="primary" data-go="lockGround">Lock it</button><button type="button" data-go="cancel">Not yet</button></div></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="askGround">Confirm Ground</button></div>';
+    return h + '</div>';
+  }
+
+  // ---------- M-3 Peace preview ----------
+  function peaceView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · peace';
+    var row = r.peace.state.log[0];
+    var h = '<h1>If nobody moves</h1><p>Quarter 1 for all three firms if both firms hold.</p>' + resultTable(row);
+    h += '<div class="card tight"><p class="lbl">Ilavanti: Plan Q1 to Q3</p><p class="big">' + n1(r.peace.planL) + '</p><p class="note">Ilavanti’s board orders renewal if its profit in Quarters 1 to 3 falls short of this by more than Rs 200 crore. Vaikhari’s group orders renewal if its losses in Quarters 1 to 3 add up to more than Rs 250 crore.</p></div>';
+    h += '<div class="stack"><button type="button" class="primary" data-go="peaceSeen">To Quarter 1</button></div>';
+    return h;
+  }
+
+  // ---------- M-4 to M-7 Exchange ----------
+  function prevPanel(r, mc, ms, mover, asReplier) {
+    var e = st.ui.ex, rep = TW.other(mover), opts = TW.legal(st.g, rep, false);
+    var pc = e.pv && opts.indexOf(e.pv) >= 0 ? e.pv : opts[0];
+    var needS = TW.needsSeg(pc, mc, ms), segs = TW.segsFor(pc);
+    var ps = needS ? (e.pvs && segs.indexOf(e.pvs) >= 0 ? e.pvs : segs[0]) : null;
+    if (asReplier) { pc = e.rc || pc; ps = TW.needsSeg(pc, mc, ms) ? (e.rs || TW.segsFor(pc)[0]) : null; }
+    var h = '<div class="card"><h3>Preview this quarter</h3>';
+    if (!asReplier) {
+      h += '<p class="lbl">If ' + FN[rep] + ' replies</p><div class="pick" role="group" aria-label="Preview reply">' + opts.map(function (c) { return '<button type="button" data-pv="' + c + '" aria-pressed="' + (c === pc) + '">' + c + '</button>'; }).join('') + '</div>';
+      if (needS) h += '<div class="pick" role="group" aria-label="Preview reply segment">' + segs.map(function (x) { return '<button type="button" data-pvs="' + x + '" aria-pressed="' + (x === ps) + '">' + SEGN[x] + '</button>'; }).join('') + '</div>';
+    }
+    var row = TW.preview(st.g, mc, ms, pc, ps, false);
+    var own = st.g.pg ? (asReplier ? rep : mover) : null;
+    h += '<p class="note">' + cardLabel(mc, ms) + ' against ' + cardLabel(pc, ps) + (asReplier ? ' (assuming the mover is not Prepared)' : '') + '</p>' + resultTable(row, own);
+    if (!asReplier && TW.CARDS[mc].prep) {
+      var rowP = TW.preview(st.g, mc, ms, pc, ps, true);
+      h += '<p class="note">If you predict this reply and are Prepared: ' + FN[mover] + ' profit ' + n1(rowP.profit[mover]) + '.</p>';
+    }
+    return h + '<p class="note">This quarter only. The phone never previews later quarters.</p></div>';
+  }
+  function moverView(r) {
+    var q = r.need.q, mover = r.need.mover, e = st.ui.ex;
+    ctx.textContent = 'Market ' + st.g.letter + ' · Quarter ' + q;
+    var used = TW.usedCards(st.g, mover), leg = TW.legal(st.g, mover, true);
+    var h = strip(r) + '<h1>Quarter ' + q + ': ' + tag(mover) + ' moves</h1><p>Choose a card. Preview any reply. Then predict the reply, hidden.</p>';
+    h += '<div class="cards" role="group" aria-label="Your cards">' + TW.deck(mover).map(function (c) {
+      var ok = leg.indexOf(c) >= 0, why = !ok ? (used[c] ? 'used' : 'reply only') : TW.CARDS[c].type;
+      return '<button type="button" data-card="' + c + '" aria-pressed="' + (e.mc === c) + '"' + (ok ? '' : ' disabled') + '>' + esc(cardName(c)) + ' <small>' + c + ' · ' + why + '</small></button>';
+    }).join('') + '</div>';
+    if (e.mc) {
+      var C = TW.CARDS[e.mc], T = CARD_TEXT[e.mc];
+      h += '<div class="cardface"><div class="nm">' + esc(C.name) + ' (' + e.mc + ')</div><p class="small">' + esc(T[0]) + '</p>' + (T[1] ? '<p class="small"><b>' + esc(T[1]) + '</b></p>' : '') + '<p class="note">' + esc(T[2]) + '</p>';
+      if (C.seg) h += '<p class="lbl">Segment</p><div class="seg">' + TW.segsFor(e.mc).map(function (x) { return '<button type="button" data-ms="' + x + '" aria-pressed="' + (e.ms === x) + '">' + SEGN[x] + '</button>'; }).join('') + '</div>';
+      h += '</div>';
+      if (!C.seg || e.ms) {
+        h += prevPanel(r, e.mc, e.ms, mover, false);
+        h += '<div class="stack"><button type="button" class="primary" data-go="chooseCard">Choose this card</button></div>';
+      }
+    }
+    if (st.ui.confirm === 'timeMover') h += '<div class="card tight"><p><b>Facilitator: time is up for ' + FN[mover] + '?</b> ' + FN[mover] + ' plays Hold this quarter, with no prediction. This cannot be undone.</p><div class="row"><button type="button" class="danger" data-go="timeMover">Play Hold</button><button type="button" data-go="cancel">Keep playing</button></div></div>';
+    else h += '<div class="row"><button type="button" class="link" data-go="askTimeMover">Time is up: play Hold for ' + FN[mover] + ' (facilitator)</button></div>';
+    return h;
+  }
+  function predictView(r) {
+    var mover = r.need.mover, rep = TW.other(mover), e = st.ui.ex, opts = TW.legal(st.g, rep, false);
+    ctx.textContent = 'Market ' + st.g.letter + ' · Quarter ' + r.need.q;
+    var h = '<div class="shield"><h1 style="color:#fff">Shield the screen</h1><p>' + FN[mover] + ': which reply do you expect from ' + FN[rep] + '?</p>';
+    if (e.stage === 'locked') {
+      h += '<p class="showbig"><b>Prediction locked.</b></p><p>Hand the phone to ' + FN[rep] + '.</p></div>';
+      h += '<div class="stack"><button type="button" class="primary" data-go="toReplier">' + FN[rep] + ': show our turn</button></div>';
+      return h;
+    }
+    h += '<div class="cards" role="group" aria-label="Predicted reply">' + opts.map(function (c) { return '<button type="button" data-pred="' + c + '" aria-pressed="' + (e.pred === c) + '">' + esc(cardName(c)) + ' <small>' + c + '</small></button>'; }).join('') + '</div>';
+    h += '<p class="note">The card is what counts for Prepared; the segment does not.</p></div>';
+    h += '<div class="stack"><button type="button" class="primary" data-go="lockPred"' + (e.pred ? '' : ' disabled') + '>Lock prediction</button><button type="button" class="link" data-go="backToCard">Back to the card</button></div>';
+    return h;
+  }
+  function replierView(r) {
+    var mover = r.need.mover, rep = TW.other(mover), e = st.ui.ex, opts = TW.legal(st.g, rep, false);
+    ctx.textContent = 'Market ' + st.g.letter + ' · Quarter ' + r.need.q;
+    var h = strip(r) + '<h1>' + tag(rep) + ' replies</h1>';
+    h += '<div class="cardface"><p class="lbl">' + FN[mover] + ' played</p><div class="nm">' + cardLabel(e.mc, e.ms) + '</div><p class="small">' + esc(CARD_TEXT[e.mc][0]) + '</p></div>';
+    h += '<div class="cards" role="group" aria-label="Your reply">' + TW.deck(rep).map(function (c) {
+      var ok = opts.indexOf(c) >= 0, used = TW.usedCards(st.g, rep);
+      return '<button type="button" data-rc="' + c + '" aria-pressed="' + (e.rc === c) + '"' + (ok ? '' : ' disabled') + '>' + esc(cardName(c)) + ' <small>' + c + ' · ' + (ok ? TW.CARDS[c].type : (used[c] ? 'used' : 'mover only')) + '</small></button>';
+    }).join('') + '</div>';
+    if (e.rc) {
+      var T = CARD_TEXT[e.rc], needS = TW.needsSeg(e.rc, e.mc, e.ms);
+      h += '<div class="cardface"><div class="nm">' + esc(cardName(e.rc)) + ' (' + e.rc + ')</div><p class="small">' + esc(T[0]) + '</p><p class="note">' + esc(T[2]) + '</p>';
+      if (e.rc === 'RT' && !needS) h += '<p class="small"><b>Matches the cut in ' + SEGN[e.ms] + '.</b></p>';
+      if (needS) h += '<p class="lbl">Segment</p><div class="seg">' + TW.segsFor(e.rc).map(function (x) { return '<button type="button" data-rs="' + x + '" aria-pressed="' + (e.rs === x) + '">' + SEGN[x] + '</button>'; }).join('') + '</div>';
+      h += '</div>';
+      if (!needS || e.rs) {
+        h += prevPanel(r, e.mc, e.ms, mover, true);
+        if (st.ui.confirm === 'reply') h += '<div class="card tight"><p><b>Confirm ' + esc(cardName(e.rc)) + '? The quarter then plays.</b></p><div class="row"><button type="button" class="primary" data-go="confirmReply">Confirm reply</button><button type="button" data-go="cancel">Not yet</button></div></div>';
+        else h += '<div class="stack"><button type="button" class="primary" data-go="askReply">Confirm reply</button></div>';
+      }
+    }
+    if (st.ui.confirm === 'timeReplier') h += '<div class="card tight"><p><b>Facilitator: time is up for ' + FN[rep] + '?</b> ' + FN[rep] + ' plays Hold and the quarter plays now. This cannot be undone.</p><div class="row"><button type="button" class="danger" data-go="timeReplier">Play Hold</button><button type="button" data-go="cancel">Keep playing</button></div></div>';
+    if (st.ui.confirm === 'seen') h += '<div class="card tight"><p><b>Facilitator only: did ' + FN[rep] + ' see ' + FN[mover] + '’s prediction?</b> If you mark it Seen, ' + FN[mover] + ' cannot be Prepared this quarter. The quarter still plays.</p><div class="row"><button type="button" class="danger" data-go="markSeen">Yes, mark Seen</button><button type="button" data-go="cancel">Not seen</button></div></div>';
+    h += '<div class="row"><button type="button" class="link" data-go="askTimeReplier">Time is up: play Hold for ' + FN[rep] + ' (facilitator)</button>';
+    if (!st.ui.undoUsed) h += '<button type="button" class="link" data-go="undoMover">Undo mover’s card</button>';
+    h += '<button type="button" class="link lp" id="seen" data-hold="seen">' + (e.seen ? 'Seen: ' + FN[mover] + ' cannot be Prepared this quarter' : 'Seen (facilitator: hold 2 s)') + '<span class="fill"></span></button></div>';
+    return h;
+  }
+  function resultView(r) {
+    var q = st.ui.result, row = r.state.log[q - 1];
+    ctx.textContent = 'Market ' + st.g.letter + ' · Quarter ' + q + ' result';
+    var h = strip(r) + '<h1>Quarter ' + q + ' result</h1>';
+    if (row.mover && (row.m !== 'HD' || row.r !== 'HD' || isExchangeQ(q))) {
+      h += '<div class="card tight"><p>' + tag(row.mover) + ' ' + cardLabel(row.m, row.mseg) + '</p><p>' + tag(TW.other(row.mover)) + ' ' + cardLabel(row.r, row.rseg) + '</p>';
+      if (isExchangeQ(q)) h += '<p><b>Prepared: ' + (row.prepared ? 'yes' : 'no') + '</b>. ' + (row.seen && row.pred != null ? FN[row.mover] + ' predicted ' + esc(cardName(row.pred)) + ', but the facilitator marked the prediction Seen, so it does not count.' : row.seen || row.pred == null ? 'No prediction counted (marked Seen, or time ran out).' : FN[row.mover] + ' predicted ' + esc(cardName(row.pred)) + '.') + '</p>';
+      h += '</div>';
+    }
+    h += resultTable(row) + '<details><summary>Counters per segment</summary><div>' + countersTable(row) + '</div></details>';
+    h += codeBox();
+    h += '<div class="stack"><button type="button" class="primary" data-go="nextQ">Next</button></div>';
+    return h;
+  }
+  function isExchangeQ(q) { return TW.plan(st.g.setting).ex.indexOf(q) >= 0; }
+
+  // ---------- M-8 to M-12 the Sale ----------
+  function boardLine(b, f) {
+    if (f === 'L') return (b.renewL ? '<b>Board: renewal ordered.</b> ' : '<b>Board: carry on.</b> ') + 'Shortfall ' + n1(b.short) + ' against a line of ' + TW.LINE_L + '.';
+    return (b.renewC ? '<b>Board: renewal ordered.</b> ' : '<b>Board: carry on.</b> ') + 'Losses ' + n1(b.lossC) + ' against a line of ' + TW.LINE_C + '.';
+  }
+  function boardView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · board result';
+    var b = r.board;
+    var h = strip(r) + '<h1>Board result</h1><p>The phone has applied both public board lines to Quarters 1 to 3.</p>';
+    h += '<div class="card"><p>' + tag('L') + ' ' + boardLine(b, 'L') + '</p><p class="note">Plan Q1 to Q3 ' + n1(b.planL) + ', actual ' + n1(b.actL) + '.</p><p>' + tag('C') + ' ' + boardLine(b, 'C') + '</p>';
+    h += '<p class="note">A firm under renewal orders cannot bid for Orunil and has a short Board Room menu.</p></div>';
+    h += '<div class="stack"><button type="button" class="primary" data-go="boardSeen">To the Sale of Orunil</button></div>';
+    return h;
+  }
+  function saleTableHTML(t) {
+    var h = '<div class="tbl"><table><tr><th>Rs crore</th><th class="num">Ilavanti</th><th class="num">Vaikhari</th></tr>';
+    TW.RET_POINTS.forEach(function (p) { var k = Math.round(p * 100); h += '<tr><td>If we buy, ' + k + ' of every 100 counters stay</td><td class="num">' + n0(t.buy.L[k]) + '</td><td class="num">' + n0(t.buy.C[k]) + '</td></tr>'; });
+    h += '<tr><td>If they buy (the rival, at 70): what we lose</td><td class="num">' + n0(t.D.L) + '</td><td class="num">' + n0(t.D.C) + '</td></tr>';
+    h += '<tr><td>If Lohvarta buys: what we lose</td><td class="num">' + n0(t.O.L) + '</td><td class="num">' + n0(t.O.C) + '</td></tr></table></div>';
+    return h + '<p class="note">Value of Orunil to each firm, Quarters 4 to 8 plus the terminal value, before the price paid. Walk-away = “If we buy” at your card’s figure + “If they buy”.</p>';
+  }
+  function saleView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · the Sale';
+    var t = r.sale;
+    var h = strip(r) + '<h1>The Sale of Orunil</h1>';
+    h += '<div class="card"><div class="two"><div><p class="lbl">Orunil Quarter 3 profit</p><p class="big">' + n1(t.kq3) + '</p></div><div><p class="lbl">Lohvarta’s reserve bid</p><p class="big">' + n0(t.R) + '</p><p class="note">1.25 × standalone value S = ' + n0(t.S) + ' (8 × Quarter 3 profit).</p></div></div></div>';
+    if (st.g.pg) {
+      h += '<div class="card"><h3>Orunil so far</h3><div class="tbl"><table><tr><th>Quarter</th><th class="num">Profit</th><th class="num">Counters P / E / T</th></tr>' + r.q3.log.map(function (l) { return '<tr><td>Q' + l.q + '</td><td class="num">' + n1(l.profit.K) + '</td><td class="num">' + l.reach.K.P.toFixed(1) + ' / ' + l.reach.K.E.toFixed(1) + ' / ' + l.reach.K.T.toFixed(1) + '</td></tr>'; }).join('') + '</table></div><p class="note">PG setting: estimate Orunil’s value yourselves. The Sale table appears after the hammer.</p></div>';
+    } else h += '<div class="card"><h3>Sale table</h3>' + saleTableHTML(t) + '</div>';
+    var b = r.board;
+    if (b.renewL || b.renewC) h += '<p class="note">' + (b.renewL ? 'Ilavanti' : 'Vaikhari') + (b.renewL && b.renewC ? ' and Vaikhari are' : ' is') + ' under renewal orders: no bid.</p>';
+    if (r.need.kind === 'saleAuto') h += '<div class="card tight"><p><b>Both boards ordered renewal. Nobody may bid: Lohvarta Steel buys Orunil.</b></p></div><div class="stack"><button type="button" class="primary" data-go="lohvarta">Next</button></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="toAuction">To the auction</button></div>';
+    return h;
+  }
+  function auctionView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · auction';
+    var b = r.board;
+    if (!au) au = { phase: 'ready', start: r.sale.R, price: r.sale.R, held: { L: false, C: false }, inAt: {}, lifted: {}, elig: { L: !b.renewL, C: !b.renewC }, result: null };
+    var h = '<h1>Auction</h1><p class="note">Phone flat. Fingers on your pad. The price rises Rs 5 crore every 0.8 seconds. Lift your finger and you are out. Last finger wins and pays the price at which the other lifted, or the reserve. If nobody stays, Lohvarta buys.</p>';
+    h += '<p class="price lp" id="price" data-hold="override" aria-live="polite">Rs ' + n0(au.price) + '<span class="fill"></span></p><p class="note" id="phase" style="text-align:center">Touch and hold your pad. When every bidder is touching, a 3-second count starts; if not, it starts by itself after ' + Math.round(WAIT_MS / 1000) + ' seconds.</p>';
+    h += '<div class="pads" id="pads">' + ['L', 'C'].map(function (f) {
+      return au.elig[f] ? '<div class="pad ' + f + '" id="pad' + f + '" data-pad="' + f + '" role="button" aria-label="' + FN[f] + ' pad">' + FN[f] + ' pad<br><span class="small" id="st' + f + '">not touched</span></div>'
+        : '<div class="pad none" aria-label="' + FN[f] + ': no bid">' + FN[f] + '<br><span class="small">Board: no bid</span></div>';
+    }).join('') + '</div>';
+    h += '<div id="ovr"></div><p class="note">Facilitator: hold the price for 2 s to type a paddle auction’s result.</p>';
+    return h;
+  }
+  function hammerView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · hammer';
+    var hm = st.ui.hammer, h = '<h1>Hammer</h1>';
+    if (hm.tie != null) {
+      h += '<div class="card"><p class="showbig"><b>Tie. Re-run from Rs ' + n0(hm.tie) + ' crore.</b></p></div><div class="stack"><button type="button" class="primary" data-go="rerun">Re-run</button></div>';
+      return h;
+    }
+    if (hm.winner === 'O') h += '<div class="card"><p class="showbig"><b>Lohvarta Steel buys Orunil.</b></p><p>At its reserve, Rs ' + n0(r.sale.R) + ' crore.</p></div>';
+    else h += '<div class="card"><p class="showbig">' + tag(hm.winner) + ' <b>buys Orunil for Rs ' + n0(hm.price) + ' crore.</b></p><p class="note">The price is paid in Quarter 4.</p></div>';
+    if (st.g.pg) h += '<div class="card"><h3>Sale table (after the hammer)</h3>' + saleTableHTML(r.sale) + '</div>';
+    h += '<div class="stack"><button type="button" class="primary" data-go="commitSale">Next</button><button type="button" class="link" data-go="rerunAuction">Run the auction again (facilitator)</button></div>';
+    return h;
+  }
+  function censusView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · census';
+    var w = st.g.sale.winner;
+    var h = '<h1>Dealer Census</h1><p>' + tag(w) + ' bought Orunil for Rs ' + n0(st.g.sale.price) + ' crore.</p>';
+    h += '<div class="card"><p><b>Type the figure on your Dealer Census card.</b></p><p class="note">The census card, not your due-diligence card: the census is the true figure. Your rival checks it.</p><input id="census" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Census figure, of every 100 counters"' + (st.ui.censusV != null ? ' value="' + st.ui.censusV + '"' : '') + '>';
+    if (st.ui.confirm === 'census') h += '<div class="card tight"><p><b>' + st.ui.censusV + ' of every 100 Orunil counters stay. Is that the figure on the Dealer Census card?</b> It cannot be changed later.</p><div class="row"><button type="button" class="primary" data-go="censusYes">Yes, ' + st.ui.censusV + '</button><button type="button" data-go="cancel">Change it</button></div></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="census">OK</button></div>';
+    h += (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') + '</div>';
+    return h;
+  }
+  function censusShownView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · census';
+    var sale = st.g.sale, h = '<h1>After the sale</h1>';
+    if (sale.winner === 'O') h += '<div class="card"><p><b>Lohvarta Steel buys Orunil.</b> Orunil turns aggressive: its economy and distemper prices fall 10%, its counters rise 30%.</p></div>';
+    else {
+      var k = r.q3.F.K.reach, c = sale.census / 100;
+      h += '<div class="card"><p>' + tag(sale.winner) + ' keeps <b>' + sale.census + '</b> of every 100 Orunil counters.</p><div class="tbl"><table><tr><th>Counters gained, thousands</th><th class="num">Premium</th><th class="num">Economy</th><th class="num">Distemper</th></tr><tr><td>From Orunil</td><td class="num">' + (k.P * c).toFixed(1) + '</td><td class="num">' + (k.E * c).toFixed(1) + '</td><td class="num">' + (k.T * c).toFixed(1) + '</td></tr></table></div><p class="note">Fixed costs rise Rs 15 crore a quarter. Valuation slip line 6: the Sale table value at this retention + line 3. Orunil leaves the market.</p></div>';
+    }
+    h += codeBox() + '<div class="stack"><button type="button" class="primary" data-go="censusShown">' + (TW.plan(st.g.setting).board ? 'To the Board Room' : 'Next') + '</button></div>';
+    return h;
+  }
+
+  // ---------- M-13 Board Room ----------
+  function corpView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · Board Room';
+    var b = r.board, ui = st.ui, h = strip(r) + '<h1>Board Room</h1>';
+    if (ui.corpStage === 'menu') {
+      h += '<p>Read the menu. Fill your CAGE card. Write your memo before you tap a move.</p><div class="tbl"><table><tr><th>Code</th><th>Move</th><th>What happens</th></tr>' + TW.CORPS.map(function (c) { return '<tr><td>' + c + '</td><td>' + esc(CORP_LONG[c]) + '</td><td class="small">' + esc(CORP_TEXT[c]) + '</td></tr>'; }).join('') + '</table></div>';
+      h += '<div class="card tight"><p>' + tag('L') + ' ' + boardLine(b, 'L') + '</p><p>' + tag('C') + ' ' + boardLine(b, 'C') + '</p></div>';
+      h += '<div class="stack"><button type="button" class="primary" data-go="corpStart">Commit moves (from 32:00)</button></div>';
+      return h;
+    }
+    var f = !st.g.corp || !st.g.corp.L ? 'L' : 'C';
+    var renew = f === 'L' ? b.renewL : b.renewC, allowed = TW.allowedCorp(f, renew);
+    var d = ui.corp[f] || (ui.corp[f] = { code: null, opt: {} });
+    h += '<h2>' + tag(f) + ' commits one move</h2>' + (renew ? '<p class="note">Your board ordered renewal: only ' + allowed.join(', ') + '.</p>' : '');
+    h += '<div class="cards" role="group" aria-label="Corporate move">' + TW.CORPS.map(function (c) { var ok = allowed.indexOf(c) >= 0; return '<button type="button" data-corp="' + c + '" aria-pressed="' + (d.code === c) + '"' + (ok ? '' : ' disabled') + '>' + c + ' ' + esc(CORP_LONG[c]) + '<small>' + (ok ? '' : 'not open to you') + '</small></button>'; }).join('') + '</div>';
+    var ready = !!d.code;
+    if (d.code) {
+      h += '<div class="cardface"><div class="nm">' + d.code + ' ' + esc(CORP_LONG[d.code]) + '</div><p class="small">' + esc(CORP_TEXT[d.code]) + '</p>';
+      if (d.code === 'G6') {
+        h += '<p class="lbl">Country</p><div class="seg">' + TW.COUNTRIES.map(function (c) { return '<button type="button" data-o="c" data-v="' + c + '" aria-pressed="' + (d.opt.c === c) + '">' + COUNTRY[c] + '</button>'; }).join('') + '</div>';
+        h += '<p class="lbl">Mode</p><div class="seg">' + TW.MODES.map(function (c) { return '<button type="button" data-o="mode" data-v="' + c + '" aria-pressed="' + (d.opt.mode === c) + '">' + MODE[c] + '</button>'; }).join('') + '</div>';
+        h += '<p class="lbl">Range</p><div class="seg">' + TW.RANGES.map(function (c) { return '<button type="button" data-o="rng" data-v="' + c + '" aria-pressed="' + (d.opt.rng === c) + '">' + RANGE[c] + '</button>'; }).join('') + '</div>';
+        h += '<p class="note">Setup: own subsidiary Rs 100 crore, joint venture 40, licence 0, franchise 20, in Quarter 4. The flow is typed from the Country Desk table after Quarter 4.</p>';
+        ready = !!(d.opt.c && d.opt.mode && d.opt.rng);
+      }
+      if (d.code === 'R2') {
+        h += '<p class="lbl">New notch from Quarter 5</p><div class="notchrow">' + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<button type="button" data-o="k" data-v="' + k + '" aria-pressed="' + (d.opt.k === k) + '">' + k + '</button>'; }).join('') + '</div>';
+        h += '<p class="lbl">New scope</p><div class="seg">' + ['B', 'FP', 'FV'].map(function (s) { return '<button type="button" data-o="sc" data-v="' + s + '" aria-pressed="' + (d.opt.sc === s) + '">' + SCOPE[s] + '</button>'; }).join('') + '</div>';
+        h += '<p class="note">Moving to a focus scope multiplies the counters you focus on by 1.2 and the others by 0.5.</p>';
+        ready = d.opt.k != null && !!d.opt.sc;
+      }
+      h += '</div>';
+    }
+    if (ui.confirm === 'corp') h += '<div class="card tight"><p><b>Is your memo written?</b> The move locks now.</p><div class="row"><button type="button" class="primary" data-go="commitCorp">Yes, lock the move</button><button type="button" data-go="cancel">Not yet</button></div></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="askCorp"' + (ready ? '' : ' disabled') + '>Confirm move</button></div>';
+    h += '<div class="card tight"><p class="note">Facilitator: when Exchange 4 starts, a firm that has not committed gets G7 Stability (a Vaikhari team under renewal, which has no G7, gets R1).</p><button type="button" class="link" data-go="corpDefault">Exchange 4 is starting: apply the default</button></div>';
+    return h;
+  }
+  function flowView(r) {
+    var f = r.need.f, c = st.g.corp[f].opt;
+    ctx.textContent = 'Market ' + st.g.letter + ' · Country Desk';
+    var h = strip(r) + '<h1>Country Desk</h1><p>' + tag(f) + ' type the flow on your row of the projected table.</p>';
+    h += '<div class="card"><p class="showbig"><b>' + COUNTRY[c.c] + ' · ' + MODE[c.mode] + ' · ' + RANGE[c.rng] + '</b></p><p class="note">Rivals: check this row against the Board Room box on the mat.</p>';
+    h += '<p class="lbl">Flow per quarter from Quarter 6, Rs crore</p><input id="flow" type="number" inputmode="decimal" min="0" max="100" step="0.1" aria-label="Flow per quarter, Rs crore"><div class="stack"><button type="button" class="primary" data-go="flow">OK</button></div>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') + '</div>';
+    return h;
+  }
+
+  // ---------- M-14 End ----------
+  function endView(r) {
+    ctx.textContent = 'Market ' + st.g.letter + ' · end';
+    var s = r.state, e = r.end, b = r.board, h = '<h1>Eight quarters played</h1>';
+    h += '<div class="two">' + ['L', 'C'].map(function (f) {
+      var preds = 0, prep = 0; s.log.forEach(function (l) { if (isExchangeQ(l.q) && l.mover === f) { if (!l.seen && l.pred != null) preds++; if (l.prepared) prep++; } });
+      var cp = st.g.corp && st.g.corp[f], cpt = cp ? cp.code + ' ' + CORP_LONG[cp.code] + (cp.code === 'G6' ? ' (' + COUNTRY[cp.opt.c] + ', ' + MODE[cp.opt.mode] + ', ' + RANGE[cp.opt.rng] + ')' : cp.code === 'R2' ? ' (notch ' + cp.opt.k + ', ' + SCOPE[cp.opt.sc] + ')' : '') : 'none (setting)';
+      return '<div class="card"><h2>' + tag(f) + ' Team ' + esc(st.teams[f]) + '</h2>' +
+        '<p class="lbl">Value</p><p class="big">' + n1(e.value[f]) + '</p>' +
+        '<p>Peace value <b>' + n1(e.peace[f]) + '</b> · change <b>' + n1(e.change[f]) + '</b></p>' +
+        '<p class="small">8-quarter profit ' + n1(s.cum[f]) + ' · Quarter 8 profit ' + n1(s.log[7].profit[f]) + ' · international flow ' + n1(s.intl[f] || 0) + '</p>' +
+        '<p class="small">Predictions made ' + preds + ' · Prepared ' + prep + '</p>' +
+        '<p class="small">' + boardLine(b, f) + '</p><p class="small">Board Room: ' + esc(cpt) + '</p></div>';
+    }).join('') + '</div>';
+    h += '<div class="card"><div class="two"><div><p class="lbl">Market pool</p><p class="big">' + n1(e.pool) + '</p></div><div><p class="lbl">Peace pool</p><p class="big">' + n1(e.peacePool) + '</p><p>Change <b>' + n1(e.poolChange) + '</b></p></div></div>';
+    var sale = st.g.sale;
+    h += '<p class="small">Sale: ' + (sale.winner === 'O' ? 'Lohvarta Steel bought Orunil at its reserve.' : FN[sale.winner] + ' bought Orunil for Rs ' + n0(sale.price) + ' crore; ' + sale.census + ' of every 100 counters stayed.') + '</p></div>';
+    h += '<details><summary>Show quarter table</summary><div><div class="tbl"><table><tr><th>Q</th><th>Cards</th><th class="num">Ilavanti profit</th><th class="num">share</th><th class="num">Vaikhari profit</th><th class="num">share</th></tr>' + s.log.map(function (l) {
+      var cards = isExchangeQ(l.q) ? (l.mover + ' ' + l.m + (l.mseg ? '/' + l.mseg : '') + ', ' + TW.other(l.mover) + ' ' + l.r + (l.rseg ? '/' + l.rseg : '') + (l.prepared ? ', Prepared' : '')) : 'both hold';
+      return '<tr><td>' + l.q + '</td><td class="small">' + esc(cards) + '</td><td class="num">' + n1(l.profit.L) + '</td><td class="num">' + l.share.L.toFixed(1) + '</td><td class="num">' + n1(l.profit.C) + '</td><td class="num">' + l.share.C.toFixed(1) + '</td></tr>';
+    }).join('') + '</table></div></div></details>';
+    h += '<details><summary>Show market code</summary><div>' + codeBox() + '</div></details>';
+    h += '<div class="stack"><button type="button" class="link danger" data-go="askNew">Start a new market on this phone</button></div>';
+    if (st.ui.confirm === 'new') h += '<div class="card tight"><p><b>Clear this market from the phone?</b> Copy the market code first.</p><div class="row"><button type="button" class="danger" data-go="newMarket">Clear it</button><button type="button" data-go="cancel">Keep it</button></div></div>';
+    return h;
+  }
+
+  // ---------- router ----------
+  function render() {
+    if (au && au.timer) { clearInterval(au.timer); au.timer = null; }
+    if (au && au.wait) { clearTimeout(au.wait); au.wait = null; }
+    var h;
+    if (!st || !st.ui || !st.ui.started) { h = startView(); app.innerHTML = h; return; }
+    var r = R(), n = r.need, ui = st.ui;
+    if (ui.result) h = resultView(r);
+    else if (n.kind === 'ground') h = groundView(n.f);
+    else if (!ui.peaceSeen) h = peaceView(r);
+    else if (st.g.sale && !ui.censusShown && n.kind !== 'census') h = censusShownView(r);
+    else if (n.kind === 'exchange') {
+      if (!ui.ex || ui.ex.q !== n.q) ui.ex = { q: n.q, stage: 'mover', mc: null, ms: null, pred: null, seen: false, rc: null, rs: null };
+      h = ui.ex.stage === 'mover' ? moverView(r) : (ui.ex.stage === 'predict' || ui.ex.stage === 'locked') ? predictView(r) : replierView(r);
+    }
+    else if (n.kind === 'sale' || n.kind === 'saleAuto') {
+      if (!ui.boardSeen) h = boardView(r);
+      else if (ui.hammer) h = hammerView(r);
+      else if (ui.saleSeen && n.kind === 'sale') { app.innerHTML = auctionView(r) + strip(r); save(); bindAuction(r); return; }
+      else h = saleView(r);
+    }
+    else if (n.kind === 'census') h = censusView(r);
+    else if (n.kind === 'corp') h = corpView(r);
+    else if (n.kind === 'flow') h = flowView(r);
+    else if (n.kind === 'end') h = endView(r);
+    app.innerHTML = h;
+    save();
+  }
+
+  // ---------- the auction ----------
+  function bindAuction(r) {
+    var pads = {}, phaseEl = document.getElementById('phase'), priceEl = document.getElementById('price');
+    ['L', 'C'].forEach(function (f) {
+      var el = document.getElementById('pad' + f); if (!el) return; pads[f] = el;
+      var ptrs = {};
+      function down(e) { e.preventDefault && e.preventDefault(); ptrs[e.pointerId || 1] = true; try { el.setPointerCapture && el.setPointerCapture(e.pointerId); } catch (x) {} setHeld(f, true); }
+      function up(e) { delete ptrs[e.pointerId || 1]; if (!Object.keys(ptrs).length) setHeld(f, false); }
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    function show() {
+      priceEl.firstChild.nodeValue = 'Rs ' + n0(au.price);
+      ['L', 'C'].forEach(function (f) {
+        var el = pads[f]; if (!el) return;
+        var out = au.phase === 'run' && !au.inAt[f];
+        el.classList.toggle('on', au.held[f] && !out); el.classList.toggle('out', out || (au.phase === 'run' && au.lifted[f] != null));
+        var s = document.getElementById('st' + f);
+        s.textContent = au.phase === 'run' ? (au.lifted[f] != null || !au.inAt[f] ? 'out' : 'in') : au.held[f] ? 'touching' : 'not touched';
+      });
+    }
+    function setHeld(f, v) {
+      if (au.phase === 'done') return;
+      au.held[f] = v;
+      if (au.phase === 'run' && !v && au.inAt[f] && au.lifted[f] == null) au.lifted[f] = au.price;
+      if (au.phase === 'ready') { var need = ['L', 'C'].filter(function (x) { return au.elig[x]; }); if (need.every(function (x) { return au.held[x]; })) countdown(); }
+      show();
+    }
+    function countdown() {
+      if (au.phase !== 'ready') return;
+      au.phase = 'count'; clearTimeout(au.wait);
+      var n = 3; phaseEl.textContent = String(n);
+      au.cd = setInterval(function () { n--; if (n > 0) phaseEl.textContent = String(n); else { clearInterval(au.cd); go(); } }, SEC_MS);
+    }
+    function finish(res) { au.phase = 'done'; clearInterval(au.timer); clearInterval(au.cd); clearTimeout(au.wait); au.result = res; st.ui.hammer = res; render(); }
+    function go() {
+      ['L', 'C'].forEach(function (f) { au.inAt[f] = au.elig[f] && au.held[f]; });
+      var ins = ['L', 'C'].filter(function (f) { return au.inAt[f]; });
+      if (!ins.length) return finish({ winner: 'O', price: 0 });
+      if (ins.length === 1) return finish({ winner: ins[0], price: au.start });
+      au.phase = 'run'; phaseEl.textContent = 'Go. Keep your finger down to stay in.'; show();
+      au.timer = setInterval(function () {
+        var lL = au.lifted.L != null, lC = au.lifted.C != null;
+        if (lL && lC) return finish({ tie: au.price });
+        if (lL) return finish({ winner: 'C', price: au.lifted.L });
+        if (lC) return finish({ winner: 'L', price: au.lifted.C });
+        au.price += 5; show();
+      }, STEP_MS);
+    }
+    au.wait = setTimeout(function () { if (au.phase === 'ready') countdown(); }, WAIT_MS);
+    bindHolds();
+    show();
+  }
+
+  // ---------- long presses ----------
+  function bindHolds() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hold]'), function (el) {
+      if (el._hb) return; el._hb = true;
+      var t = null, fill = el.querySelector('.fill'), start = 0, raf = null;
+      function cancel() { clearTimeout(t); t = null; if (fill) fill.style.width = '0'; }
+      el.addEventListener('pointerdown', function () { start = Date.now(); if (fill) fill.style.width = '100%'; if (fill) fill.style.transition = 'width ' + HOLD_MS + 'ms linear'; t = setTimeout(function () { t = null; if (fill) { fill.style.transition = 'none'; fill.style.width = '0'; } held(el.getAttribute('data-hold')); }, HOLD_MS); });
+      el.addEventListener('pointerup', cancel); el.addEventListener('pointerleave', cancel); el.addEventListener('pointercancel', cancel);
+      el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+  }
+  function held(what) {
+    if (what === 'seen') { if (!st.ui.ex.seen) st.ui.confirm = 'seen'; save(); render(); bindHolds(); return; }
+    if (what === 'override') {
+      var o = document.getElementById('ovr'), r = R(), b = r.board;
+      o.innerHTML = '<div class="card"><h3>Paddle auction result</h3><p class="lbl">Winner</p><select id="ow">' + (b.renewL ? '' : '<option value="L">Ilavanti</option>') + (b.renewC ? '' : '<option value="C">Vaikhari</option>') + '<option value="O">Lohvarta Steel (nobody stayed)</option></select>' +
+        '<p class="lbl">Price, Rs crore (at least the reserve, ' + n0(r.sale.R) + ', in steps of 5)</p><input id="op" type="number" inputmode="numeric" step="5" min="' + r.sale.R + '" value="' + r.sale.R + '"><div class="row"><button type="button" class="primary" data-go="override">Set result</button></div><p class="err" id="oerr"></p></div>';
+    }
+  }
+
+  // ---------- actions ----------
+  function act(go, el) {
+    var ui = st && st.ui, r;
+    msg = '';
+    switch (go) {
+      case 'start': {
+        var letter = document.getElementById('letter').value, setting = document.getElementById('setting').value;
+        st = { g: { letter: letter, setting: setting, pg: document.getElementById('pg').checked, grounds: {}, ex: [] }, teams: { L: document.getElementById('tL').value || teamsFor(letter).L, C: document.getElementById('tC').value || teamsFor(letter).C }, ui: freshUI() };
+        break;
+      }
+      case 'restore': {
+        var d = TW.decode(document.getElementById('rcode').value);
+        if (!d.ok) { msg = d.msg; break; }
+        var g = d.g, ns = document.getElementById('rsetting').value;
+        if (ns) {
+          var p = TW.plan(ns), old = TW.plan(g.setting);
+          var fit = g.ex.length <= p.ex.length && p.ex.slice(0, g.ex.length).join() === old.ex.slice(0, g.ex.length).join() && (p.board || !g.corp);
+          if (!fit) { msg = 'That setting does not fit the quarters already played. Restore without changing it.'; break; }
+          g.setting = ns;
+        }
+        st = { g: g, teams: teamsFor(g.letter), ui: freshUI() };
+        var rr = TW.replay(g);
+        st.ui.peaceSeen = g.ex.length > 0;
+        if (g.sale) { st.ui.boardSeen = st.ui.saleSeen = true; st.ui.censusShown = rr.need.kind !== 'census'; }
+        if (g.corp) st.ui.corpStage = 'commit';
+        if (g.ex.length && (rr.need.kind === 'exchange' || rr.need.kind === 'sale' || rr.need.kind === 'saleAuto') && !g.sale) st.ui.result = rr.state.q;
+        break;
+      }
+      case 'cancel': ui.confirm = null; break;
+      case 'askGround': ui.confirm = 'ground'; break;
+      case 'lockGround': { var gr = ui.ground; st.g.grounds[gr.f] = { k: gr.k, sc: gr.sc }; ui.ground = null; ui.confirm = null; break; }
+      case 'peaceSeen': ui.peaceSeen = true; break;
+      case 'chooseCard': ui.ex.stage = 'predict'; break;
+      case 'backToCard': ui.ex.stage = 'mover'; ui.ex.pred = null; break;
+      case 'lockPred': if (ui.ex.pred) ui.ex.stage = 'locked'; break;
+      case 'toReplier': ui.ex.stage = 'reply'; break;
+      case 'undoMover': ui.undoUsed = true; ui.ex.stage = 'mover'; ui.ex.mc = null; ui.ex.ms = null; ui.ex.pred = null; ui.ex.rc = null; ui.ex.rs = null; ui.ex.seen = false; ui.confirm = null; break;
+      case 'askReply': ui.confirm = 'reply'; break;
+      case 'askTimeMover': ui.confirm = 'timeMover'; break;
+      case 'askTimeReplier': ui.confirm = 'timeReplier'; break;
+      case 'markSeen': ui.ex.seen = true; ui.confirm = null; break;
+      case 'timeMover': ui.ex.mc = 'HD'; ui.ex.ms = null; ui.ex.pred = null; ui.ex.seen = true; ui.ex.stage = 'reply'; ui.undoUsed = true; ui.confirm = null; break;
+      case 'timeReplier': ui.ex.rc = 'HD'; ui.ex.rs = null; return act('confirmReply');
+      case 'confirmReply': {
+        r = R(); var e = ui.ex, needS = TW.needsSeg(e.rc, e.mc, e.ms);
+        st.g.ex.push({ mover: r.need.mover, mc: e.mc, ms: e.ms || null, pred: e.pred || null, seen: !!e.seen, rc: e.rc, rs: needS ? e.rs : null });
+        ui.result = r.need.q; ui.ex = null; ui.confirm = null; ui.undoUsed = false;
+        break;
+      }
+      case 'nextQ': ui.result = null; break;
+      case 'boardSeen': ui.boardSeen = true; break;
+      case 'toAuction': ui.saleSeen = true; au = null; break;
+      case 'lohvarta': st.g.sale = { winner: 'O', price: 0, census: null }; break;
+      case 'rerun': { var from = ui.hammer.tie; ui.hammer = null; r = R(); au = null; render(); au.start = au.price = from; render(); return; }
+      case 'rerunAuction': ui.hammer = null; au = null; break;
+      case 'override': {
+        r = R(); var w = document.getElementById('ow').value, pr = Number(document.getElementById('op').value);
+        if (w !== 'O' && (!(pr >= r.sale.R) || pr % 5 !== 0)) { document.getElementById('oerr').textContent = 'The price must be at least the reserve and a multiple of 5.'; return; }
+        if (au) { au.phase = 'done'; clearInterval(au.timer); clearInterval(au.cd); clearTimeout(au.wait); }
+        ui.hammer = w === 'O' ? { winner: 'O', price: 0 } : { winner: w, price: pr };
+        break;
+      }
+      case 'commitSale': { var hm = ui.hammer; st.g.sale = { winner: hm.winner, price: hm.winner === 'O' ? 0 : hm.price, census: null }; ui.hammer = null; au = null; break; }
+      case 'census': {
+        var v = document.getElementById('census').value, c = Number(v);
+        if (v === '' || !(c >= 0 && c <= 100) || Math.round(c) !== c) { msg = 'Type a whole number from 0 to 100, as printed on the card.'; break; }
+        ui.censusV = c; ui.confirm = 'census'; break;
+      }
+      case 'censusYes': st.g.sale.census = ui.censusV; ui.censusV = null; ui.confirm = null; break;
+      case 'censusShown': ui.censusShown = true; break;
+      case 'corpStart': ui.corpStage = 'commit'; break;
+      case 'askCorp': ui.confirm = 'corp'; break;
+      case 'commitCorp': {
+        var f = !st.g.corp || !st.g.corp.L ? 'L' : 'C', dd = ui.corp[f];
+        var opt = dd.code === 'G6' ? { c: dd.opt.c, mode: dd.opt.mode, rng: dd.opt.rng } : dd.code === 'R2' ? { k: dd.opt.k, sc: dd.opt.sc } : null;
+        st.g.corp = st.g.corp || {}; st.g.corp[f] = { code: dd.code, opt: opt }; ui.confirm = null;
+        if (!st.g.corp.C) { /* Vaikhari next */ }
+        break;
+      }
+      case 'corpDefault': {
+        r = R(); st.g.corp = st.g.corp || {};
+        if (!st.g.corp.L) st.g.corp.L = { code: 'G7', opt: null };
+        if (!st.g.corp.C) st.g.corp.C = { code: r.board.renewC ? 'R1' : 'G7', opt: null };
+        ui.confirm = null; break;
+      }
+      case 'flow': {
+        r = R(); var fv = document.getElementById('flow').value, fl = Number(fv);
+        if (fv === '' || !(fl >= 0 && fl <= 100)) { msg = 'Type the flow from the table, from 0 to 100, with at most one decimal.'; break; }
+        st.g.flow = st.g.flow || {}; st.g.flow[r.need.f] = Math.round(fl * 10) / 10; break;
+      }
+      case 'askNew': ui.confirm = 'new'; break;
+      case 'newMarket': try { localStorage.removeItem(KEY); } catch (x) {} st = null; au = null; break;
+    }
+    render();
+    if (st && st.ui && st.ui.started) bindHolds();
+    if (window.scrollTo && go !== 'cancel') { try { window.scrollTo(0, 0); } catch (x) {} }
+  }
+
+  app.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t || t.disabled) return;
+    var ui = st && st.ui, e = ui && ui.ex;
+    if (t.hasAttribute('data-go')) return act(t.getAttribute('data-go'), t);
+    if (t.hasAttribute('data-hold')) return;
+    if (t.hasAttribute('data-notch')) { ui.ground.k = +t.getAttribute('data-notch'); ui.confirm = null; }
+    else if (t.hasAttribute('data-scope')) { ui.ground.sc = t.getAttribute('data-scope'); ui.confirm = null; }
+    else if (t.hasAttribute('data-card')) { var c = t.getAttribute('data-card'); if (e.mc !== c) { e.mc = c; e.ms = null; e.pv = null; e.pvs = null; } }
+    else if (t.hasAttribute('data-ms')) e.ms = t.getAttribute('data-ms');
+    else if (t.hasAttribute('data-pv')) { e.pv = t.getAttribute('data-pv'); e.pvs = null; }
+    else if (t.hasAttribute('data-pvs')) e.pvs = t.getAttribute('data-pvs');
+    else if (t.hasAttribute('data-pred')) e.pred = t.getAttribute('data-pred');
+    else if (t.hasAttribute('data-rc')) { var rc = t.getAttribute('data-rc'); if (e.rc !== rc) { e.rc = rc; e.rs = null; } ui.confirm = null; }
+    else if (t.hasAttribute('data-rs')) { e.rs = t.getAttribute('data-rs'); ui.confirm = null; }
+    else if (t.hasAttribute('data-corp')) { var f = !st.g.corp || !st.g.corp.L ? 'L' : 'C'; ui.corp[f] = { code: t.getAttribute('data-corp'), opt: {} }; ui.confirm = null; }
+    else if (t.hasAttribute('data-o')) { var f2 = !st.g.corp || !st.g.corp.L ? 'L' : 'C', k = t.getAttribute('data-o'), v = t.getAttribute('data-v'); ui.corp[f2].opt[k] = k === 'k' ? +v : v; ui.confirm = null; }
+    else return;
+    render(); bindHolds();
+  });
+  app.addEventListener('change', function (ev) {
+    if (ev.target.id === 'letter') { var t = teamsFor(ev.target.value); document.getElementById('tL').value = t.L; document.getElementById('tC').value = t.C; }
+  });
+
+  load();
+  render();
+  if (st && st.ui && st.ui.started) bindHolds();
+})();
+</script>
+</body>
+</html>
