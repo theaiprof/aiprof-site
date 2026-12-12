@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initiating Coverage: projector</title>
+<meta name="description" content="Initiating Coverage: projector">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ic.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;font-size:clamp(17px,1.9vw,30px);background:var(--paper)}
+#stage{flex:1;overflow:auto;padding:2.5vh 4vw 1vh;max-width:1500px;width:100%;margin:0 auto}
+#stage h1{font-size:2.1em;margin-bottom:.4em}
+#stage h2{font-size:1.35em}
+#stage p,#stage li{max-width:62em}
+.timer{display:block;font-size:max(15vh,3.2em);line-height:1;margin:.1em 0 .2em;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.timer.paused{color:var(--muted)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 2vw;background:var(--ledger);color:#fff;font-size:15px}
+.ctrl button{min-height:42px;background:transparent;color:#fff;border-color:#9cc3b4}
+.ctrl .pos{color:#d7e6df}
+.ctrl .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.missing{border:2px solid var(--marigold);background:#fff;border-radius:8px;padding:.6em .9em;font-size:.85em}
+.keyrow td,.keyrow th{font-size:.78em}
+.rungs p{margin:.2em 0;font-size:.85em}
+.forces{font-size:.9em}
+.flips p{margin:.2em 0;font-size:.8em}
+.ringline{font-size:.8em;line-height:1.8}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:.6em}
+.faces div{border:3px solid var(--ink);border-radius:10px;min-height:7em;padding:.5em;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fff}
+.faces div.down{background:var(--ledger);color:#fff}
+.faces b{font-size:1.8em}
+.faces small{font-size:.55em;color:var(--muted)}
+.close{font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:2.2em;line-height:1.3;margin-top:12vh;max-width:24em}
+.src{font-size:.6em;color:var(--muted)}
+.setup label{display:block;font-size:.75em;font-weight:700;margin-top:.6em}
+.setup input{max-width:12em;font-size:.9em}
+.lines li{margin:.35em 0}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.dim{opacity:.18}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-012-initiating-coverage/room.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Initiating Coverage: projector">
+<meta property="og:description" content="Initiating Coverage: projector">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-012-initiating-coverage/room.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Initiating Coverage: projector", "url": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/room.html", "description": "Initiating Coverage: projector", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Initiating Coverage: projector", "item": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/room.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="stage" aria-live="polite"></div>
+<div class="ctrl">
+  <div class="grp"><button type="button" id="bBack" title="Back (B or left arrow)">Back</button><button type="button" id="bNext" title="Next (N or right arrow)">Next</button><button type="button" id="bRev" title="Reveal next line (R)">Reveal</button><span class="pos" id="pos"></span></div>
+  <div class="grp" id="tctrl"><button type="button" id="bTime" title="Start or pause (space)">Start</button><button type="button" id="bPlus" title="Add one minute (+)">+1 min</button><button type="button" id="bReset">Reset</button></div>
+  <div class="grp"><button type="button" id="bFull">Full screen</button></div>
+</div>
+<input type="file" id="file" accept=".json,application/json" class="hidden">
+<script src="cb-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var IC = window.IC;
+  var stage = document.getElementById('stage'), fileIn = document.getElementById('file');
+  var SKEY = 'aiprof.sim012.room';
+  var NEED = ['unmask', 'ladderKey', 'growthRank', 'bindKey', 'traps', 'tapeKey', 'strandKey', 'survival', 'clusterKey', 'twistLines', 'twistKey', 'debrief'];
+  var PACK = null, packMsg = '', missing = [], desks = 12, seed = todaySeed(), flipped = false, step = 0, cur = 0, resumeAt = null;
+  var meet = { i: 0, list: null };
+  var timer = { total: 0, left: 0, running: false, last: 0 };
+  try { var sv = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); if (sv) { if (sv.seed) seed = String(sv.seed); if (sv.screen > 0) resumeAt = sv.screen; } } catch (e) {}
+
+  function todaySeed() { var d = new Date(); return '' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function persist() { try { sessionStorage.setItem(SKEY, JSON.stringify({ screen: cur, seed: seed })); } catch (e) {} }
+  var NOFILE = '<div class="missing"><b>Facilitator file not loaded.</b> This page holds no keys, no dossier text, no prices and no reveal content. ' +
+    'Load the private facilitator file on P-0 (it is read on this laptop only; nothing is uploaded), or read this key from the printed Key Booklet.' +
+    '<div class="row noprint"><button type="button" class="loadPack">Load facilitator file</button></div></div>';
+  function need() { return !PACK ? NOFILE : ''; }
+  function T() { return '<span class="timer' + (timer.left <= 30 ? ' low' : '') + (timer.running ? '' : ' paused') + '" id="tm" role="timer">' + fmtT(timer.left) + '</span>'; }
+  function fmtT(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function D() { return PACK ? PACK.debrief || {} : {}; }
+  function revealCount(p) {
+    return p.unmask.length + Object.keys(p.ladderKey.rungs || {}).length + p.bindKey.length + p.tapeKey.length + p.survival.length +
+      (p.clusterKey.rows || []).length + (p.twistLines.lines || []).length + 1;
+  }
+
+  // ---------- shared drawings ----------
+  var RUNGS = ['Returns far above the cost of capital, for most firms, for many years.', 'Returns well above the cost of capital.',
+    'Returns around the cost of capital: good years and bad years.', 'Returns below the cost of capital for most firms; a few do well.', 'Losses for most firms; firms exit.'];
+  var FORCES = ['Entry barriers', 'Buyer power', 'Supplier power', 'Substitutes', 'Rivalry'];
+  function rungList() { return '<div class="rungs">' + RUNGS.map(function (r, i) { return '<p><b>Rung ' + (i + 1) + '</b> ' + r + '</p>'; }).join('') + '<p class="note">One industry per rung. “Cost of capital” = the return investors could earn elsewhere at similar risk.</p></div>'; }
+  function ringLine() {
+    if (desks === 3 || desks === 5) return '<p class="err">With ' + desks + ' desks no clash-free audit ring exists. Regroup into ' + (desks === 3 ? 4 : 6) + ' desks (change the count on P-0).</p>';
+    var r = IC.ring(desks); if (!r) return '';
+    var a = []; for (var i = 1; i <= desks; i++) a.push(i + ' → ' + r.audits[i]);
+    return '<p class="ringline"><b>Audit ring (desk number plus ' + r.step + '):</b> ' + a.join(' &nbsp; ') + '</p>';
+  }
+  function ladderChart(n) {
+    if (!PACK) return NOFILE;
+    var L = PACK.ladderKey.rungs, G = PACK.growthRank, letters = Object.keys(L);
+    var byRung = letters.slice().sort(function (a, b) { return L[a] - L[b]; }), byGrowth = letters.slice().sort(function (a, b) { return G[a] - G[b]; });
+    var s = '<svg viewBox="0 0 900 430" style="width:100%;max-width:1000px" role="img" aria-label="Profit rung beside growth rank">' +
+      '<text x="170" y="34" text-anchor="middle" font-size="26" font-weight="700">Profit rung</text><text x="730" y="34" text-anchor="middle" font-size="26" font-weight="700">Growth rank in the pack</text>';
+    var y = function (i) { return 90 + i * 70; };
+    byRung.forEach(function (d, i) { s += '<text x="170" y="' + (y(i) + 10) + '" text-anchor="middle" font-size="30" font-weight="700">' + (i + 1) + '  ' + d + '</text>'; });
+    byGrowth.forEach(function (d, i) { s += '<text x="730" y="' + (y(i) + 10) + '" text-anchor="middle" font-size="30" font-weight="700">' + (i + 1) + '  ' + d + '</text>'; });
+    byGrowth.forEach(function (d, i) {
+      if (i >= n) return;
+      var j = byRung.indexOf(d);
+      s += '<line x1="245" y1="' + y(j) + '" x2="655" y2="' + y(i) + '" stroke="' + (G[d] === 1 ? '#9B2C2C' : '#1E5A47') + '" stroke-width="5"/>';
+    });
+    s += '</svg><p class="note">' + esc(PACK.ladderKey.swap || '') + '. Scoring: ' + esc(PACK.ladderKey.rule || '') + '</p>';
+    return s;
+  }
+  // The value chain as a network. Box positions are Porter's generic layout; labels come from the file.
+  var POS = { B1: [130, 90], B2: [340, 90], B4: [550, 90], TD: [760, 90], B3: [90, 330], B5: [270, 330], B6: [450, 330], B7: [630, 330], B8: [810, 330] };
+  function network(opts) {
+    opts = opts || {};
+    var lab = (D().boxes) || {}, s = '<svg viewBox="0 0 900 420" style="width:100%;max-width:1100px" role="img" aria-label="Value chain boxes and keyed strands">';
+    s += '<text x="20" y="30" font-size="20" fill="#5A6270">Support activities</text><text x="20" y="410" font-size="20" fill="#5A6270">Primary activities</text>';
+    (PACK ? PACK.strandKey : []).forEach(function (k) {
+      var a = POS[k.a], b = POS[k.b]; if (!a || !b) return;
+      var col = '#1E5A47', dash = '', cls = '';
+      if (opts.cutBy) {
+        var sv = surv(k.k);
+        if (opts.cutBy >= 1 && sv && !sv.S) { col = '#E39B2D'; dash = '12 9'; cls = 'dim'; }
+        if (opts.cutBy >= 2 && sv && !sv.T) { cls = 'dim'; if (sv.S) { col = '#9B2C2C'; dash = '4 6'; } }
+      }
+      if (opts.knock && opts.knock.indexOf(k.k) >= 0) cls = 'dim';
+      if (opts.broken === k.k) { col = '#9B2C2C'; dash = '3 10'; }
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - (a[1] === b[1] ? 40 : 0);
+      s += '<g class="' + cls + '"><path d="M' + a[0] + ' ' + a[1] + ' Q' + mx + ' ' + my + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="' + col + '" stroke-width="6"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>' +
+        '<text x="' + mx + '" y="' + (my - 6) + '" font-size="18" font-weight="700" text-anchor="middle" fill="' + col + '">' + esc(k.k) + '</text></g>';
+    });
+    Object.keys(POS).forEach(function (b) {
+      var p = POS[b], td = b === 'TD';
+      s += '<rect x="' + (p[0] - 70) + '" y="' + (p[1] - 38) + '" width="140" height="76" rx="8" fill="#fff" stroke="#17202A" stroke-width="2"' + (td ? ' stroke-dasharray="6 6"' : '') + '/>' +
+        '<text x="' + p[0] + '" y="' + (p[1] - 6) + '" text-anchor="middle" font-size="22" font-weight="700">' + (td ? 'Technology' : b) + '</text>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + 20) + '" text-anchor="middle" font-size="15" fill="#5A6270">' + esc(td ? '(empty box)' : (lab[b] || '')) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function surv(k) { if (!PACK) return null; for (var i = 0; i < PACK.survival.length; i++) if (PACK.survival[i].k === k) return PACK.survival[i]; return null; }
+  function valueChain() {
+    var sup = ['Firm infrastructure', 'Human resource management', 'Technology development', 'Procurement'], pri = ['Inbound logistics', 'Operations', 'Outbound logistics', 'Marketing and sales', 'Service'];
+    var s = '<svg viewBox="0 0 900 330" style="width:100%;max-width:1000px" role="img" aria-label="Porter value chain: support activities above primary activities, margin on the right">';
+    sup.forEach(function (t, i) { s += '<rect x="20" y="' + (20 + i * 42) + '" width="720" height="38" fill="#EDE9DF" stroke="#17202A"/><text x="380" y="' + (45 + i * 42) + '" text-anchor="middle" font-size="20">' + t + '</text>'; });
+    pri.forEach(function (t, i) { s += '<rect x="' + (20 + i * 144) + '" y="200" width="144" height="110" fill="#fff" stroke="#17202A"/><text x="' + (92 + i * 144) + '" y="260" text-anchor="middle" font-size="17">' + t + '</text>'; });
+    s += '<path d="M740 20 L880 165 L740 310 Z" fill="#E39B2D" stroke="#17202A"/><text x="790" y="172" font-size="22" font-weight="700">Margin</text></svg>';
+    return s;
+  }
+  function diamond(labels) {
+    labels = labels || {};
+    var s = '<svg viewBox="0 0 900 470" style="width:100%;max-width:1000px" role="img" aria-label="Porter’s Diamond: four corners, government and chance outside">' +
+      '<defs><marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A6270"/></marker></defs>' +
+      '<polygon points="450,60 720,235 450,410 180,235" fill="none" stroke="#1E5A47" stroke-width="4"/>' +
+      '<line x1="450" y1="60" x2="450" y2="410" stroke="#1E5A47" stroke-width="2"/><line x1="180" y1="235" x2="720" y2="235" stroke="#1E5A47" stroke-width="2"/>';
+    var C = [['strategy', 'Firm strategy, structure and rivalry', 450, 40], ['factor', 'Factor conditions', 150, 225], ['demand', 'Demand conditions', 750, 225], ['related', 'Related and supporting industries', 450, 445]];
+    C.forEach(function (c) {
+      s += '<text x="' + c[2] + '" y="' + c[3] + '" text-anchor="middle" font-size="22" font-weight="700">' + c[1] + '</text>';
+      if (labels[c[0]]) s += '<text x="' + c[2] + '" y="' + (c[3] + (c[0] === 'related' ? -30 : 28)) + '" text-anchor="middle" font-size="17" fill="#8a5a12">' + esc(labels[c[0]]) + '</text>';
+    });
+    s += '<text x="60" y="80" font-size="20" font-style="italic">Government</text><line x1="150" y1="90" x2="280" y2="170" stroke="#5A6270" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>' +
+      '<text x="760" y="80" font-size="20" font-style="italic">Chance</text><line x1="790" y1="90" x2="640" y2="170" stroke="#5A6270" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>';
+    if (labels.government) s += '<text x="20" y="115" font-size="15" fill="#8a5a12">' + esc(labels.government) + '</text>';
+    if (labels.chance) s += '<text x="880" y="115" text-anchor="end" font-size="15" fill="#8a5a12">' + esc(labels.chance) + '</text>';
+    return s + '</svg>';
+  }
+  function flipList() {
+    var a = IC.duel(desks, seed);
+    return '<div class="flips">' + a.map(function (x) { return '<p>Desk ' + x.att + ' attacks Desk ' + x.def + ' as <b>' + IC.RIVALS[x.rival].short + '</b></p>'; }).join('') + '</div>';
+  }
+  function keyTable(head, rows, n) {
+    return '<div class="tbl"><table class="keyrow"><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r, i) { return '<tr' + (i < n ? '' : ' style="visibility:hidden"') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+
+  // ---------- screens ----------
+  var S = [
+    { id: 'P-0', render: function () {
+      var h = '<h1>Setup</h1><div class="setup"><div class="row"><button type="button" class="primary loadPack">' + (PACK ? 'Load a different facilitator file' : 'Load facilitator file') + '</button></div>';
+      if (PACK) h += '<p class="ok"><b>File loaded: ' + esc(PACK.label || 'key set') + ', ' + revealCount(PACK) + ' reveal items.</b> Kept in this tab only; a reload forgets it.</p>';
+      else if (missing.length) h += '<p class="err">Missing keys: ' + esc(missing.join(', ')) + '</p>';
+      if (packMsg) h += '<p class="err">' + esc(packMsg) + '</p>';
+      if (PACK && resumeAt) h += '<div class="row"><button type="button" id="resume" class="primary">Resume at P-' + resumeAt + '</button></div>';
+      h += '<label for="desks">Number of desks (3 to 24)</label><input type="number" id="desks" min="3" max="24" value="' + desks + '">' +
+        '<label for="seed">Seed for the coin flip</label><input type="text" id="seed" value="' + esc(seed) + '"></div>' + ringLine() +
+        '<p class="note">Not for students. Controls: N or right arrow next, B or left arrow back, R reveal the next line, space start or pause the timer, + add a minute.</p>' + (PACK ? '' : NOFILE.replace(/<div class="row noprint">.*<\/div><\/div>$/, '</div>'));
+      return h;
+    } },
+    { id: 'P-1', render: function () { return '<h1 style="font-size:3em;margin-top:8vh">Initiating Coverage.</h1><p style="font-size:1.5em">Your desk is about to publish.</p>'; } },
+    { id: 'P-2', render: function () {
+      return '<h1>Your desk</h1><ul class="list" style="font-size:.85em">' +
+        '<li><b>Head of Research (1).</b> Covers industry P. Signs every section of the Call Sheet in blue. Nothing in blue changes after the signature. Speaks for the desk at the morning meeting. Speaks last in every desk decision.</li>' +
+        '<li><b>Sector analysts (4).</b> One each for Q, R, S and T. Reads only that dossier in Round 1, then briefs the desk in 45 seconds: rung, force, line.</li>' +
+        '<li><b>Compliance Officer (one analyst doubles).</b> Walks to the audit desk (your desk number plus two, in a ring; never your table partner) at each audit and marks its Call Sheet there in red pen, against the key on the projector. Writes points in the margin, initials each section, walks home. Sheets never leave their own table. Holds the scissors in Round 5.</li>' +
+        '<li><b>Phone keeper (any member).</b> Opens desk.html from the tent card. Scans the Chequebook QR in Round 5.</li>' +
+        '<li><b>Runner (any member).</b> Collects tape cards, the Chequebook card, the cluster card and the twist card from the front.</li></ul>' +
+        '<p class="note">Desks of 4: the Head covers P and T. Desks of 6: the sixth member is a full-time Compliance Officer and covers no dossier.</p>';
+    } },
+    { id: 'P-3', t: 240, render: function () {
+      return '<h1>Read</h1>' + T() + rungList() + '<p class="forces"><b>Forces:</b> ' + FORCES.join(' · ') + '</p><p>Read your own dossier. Mark one line that sets profit and one that only looks important.</p>';
+    } },
+    { id: 'P-4', t: 240, render: function () { return '<h1>Briefings</h1>' + T() + '<p style="font-size:1.3em">45 seconds each: rung, force, line.</p><p style="font-size:1.3em">Order <b>P, Q, R, S, T</b>. Head last.</p>'; } },
+    { id: 'P-5', t: 240, render: function () { return '<h1>Ladder</h1>' + T() + rungList() + '<p><b>One industry per rung. Head signs in blue.</b></p>'; } },
+    { id: 'P-6', steps: function () { return PACK ? PACK.unmask.length : 0; }, render: function () {
+      var h = '<h1>Unmask</h1>' + ringLine();
+      if (!PACK) return h + NOFILE;
+      h += '<div class="faces">' + PACK.unmask.map(function (u, i) {
+        return i < step ? '<div><b>' + esc(u.d) + '</b>' + esc(u.industry) + '<small>' + esc(u.label) + '</small></div>' : '<div class="down"><b>' + esc(u.d) + '</b></div>';
+      }).join('') + '</div>';
+      return h;
+    } },
+    { id: 'P-7', steps: function () { return PACK ? Object.keys(PACK.ladderKey.rungs).length : 0; }, render: function () { return '<h1>Ladder key</h1>' + ladderChart(step); } },
+    { id: 'P-8', steps: function () { return PACK ? PACK.bindKey.length : 0; }, render: function () {
+      if (!PACK) return '<h1>Binding-force key</h1>' + NOFILE;
+      return '<h1>Binding-force key</h1>' + keyTable(['Dossier', 'Accepted (force, line) pairs: +2', 'Trap lines: minus 1', 'Model reason'],
+        PACK.bindKey.map(function (r) { return [r.d, r.pairs, (PACK.traps[r.d] || []).join(', '), r.reason]; }), step) +
+        (step >= PACK.bindKey.length && PACK.bindNote ? '<p class="note">' + esc(PACK.bindNote) + '</p>' : '');
+    } },
+    { id: 'P-9', t: 300, render: function () {
+      return '<h1>Macro Tape</h1>' + T() + '<p class="forces"><b>P</b> Political (a new rule) · <b>E</b> Economic (prices, incomes, taxes) · <b>S</b> Social (habits) · <b>T</b> Technological (a new way to do it) · <b>En</b> Environmental · <b>L</b> Legal (a law or court)</p>' +
+        '<p class="forces"><b>Force moved:</b> ' + FORCES.join(' · ') + ' · <b>No force: size only</b></p><p class="forces"><b>Rung goes:</b> Up · Down · Unchanged</p><p>Careful: not every headline moves a force.</p>';
+    } },
+    { id: 'P-10', steps: function () { return PACK ? PACK.tapeKey.length : 0; }, render: function () {
+      if (!PACK) return '<h1>Tape key</h1>' + NOFILE;
+      return '<h1>Tape key</h1>' + keyTable(['Card', 'PESTEL (+1)', 'Force moved (+2)', 'Direction (+1)', 'Model reason'],
+        PACK.tapeKey.map(function (r) { return [r.card + ' · ' + r.industry, r.pestel, r.force, r.direction, r.reason]; }), step);
+    } },
+    { id: 'P-11', render: function () {
+      var p = D().puzzle;
+      if (!p) return '<h1>The puzzle</h1>' + NOFILE;
+      return '<h1>The puzzle</h1><div class="two"><div class="card"><p style="font-size:1.6em">' + esc(p.left) + '</p></div><div class="card"><p style="font-size:1.6em"><b>' + esc(p.right) + '</b></p></div></div><p class="src">' + esc(p.source) + '</p>';
+    } },
+    { id: 'P-12', t: 480, render: function () {
+      return '<h1>The strip</h1>' + T() + valueChain() + '<ul class="list"><li>Up to 7 strands.</li><li>A strand joins two boxes where one fact depends on the other.</li><li>Every strand needs a <b>because</b> flag.</li></ul>';
+    } },
+    { id: 'P-13', t: 120, render: function () {
+      return '<h1>Moat Claim</h1>' + T() + '<ol class="list"><li>Before the coin flip, write your MOAT CLAIM: one strand on your own strip. Head signs.</li><li>The coin flip decides which rival attacks you. You attack your pair desk as the other rival.</li>' +
+        '<li>Attackers tap boxes on the phone (or tick them on the paper slip). Cut only strands the phone shows as CUT, about 2 cm from one end, never through the flag. The defender may watch every tap.</li>' +
+        '<li>Scores: defender +4 if the claim survives; +2 more if it would also survive the other rival. Attacker +1 per keyed strand cut (at most 4); +2 if the defender’s claim is cut.</li></ol>' +
+        '<p class="prompt" style="background:#fff4dc;border-left:6px solid var(--marigold);padding:.4em .7em;font-weight:700">Write one strand. Sign. You do not yet know who attacks.</p>';
+    } },
+    { id: 'P-14', t: 240, steps: function () { return 1; }, render: function () {
+      var h = '<h1>Coin flip</h1>';
+      if (desks === 3 || desks === 5) return h + ringLine();
+      if (step < 1) return h + '<p>' + desks + ' desks. Seed ' + esc(seed) + '.</p><div class="row noprint"><button type="button" class="primary" id="flip" style="font-size:1.2em;min-height:2.4em">Flip</button></div>';
+      return h + flipList() + T();
+    } },
+    { id: 'P-15', steps: function () { return PACK ? 1 : 0; }, render: function () {
+      if (!PACK) return '<h1>Strand key</h1>' + NOFILE;
+      var h = '<h1>Strand key</h1><div class="tbl"><table class="keyrow"><tr><th>Strand</th><th>Boxes</th><th>Model “because” flag</th><th>Also accepted</th>' + (step ? '<th>Survives Saptarishi?</th><th>Survives Tarangini?</th>' : '') + '</tr>';
+      PACK.strandKey.forEach(function (k) {
+        var sv = surv(k.k) || {};
+        h += '<tr><td>' + esc(k.k) + '</td><td>' + esc(k.a + ' to ' + k.b) + '</td><td>' + esc(k.flag) + '</td><td>' + esc(k.also) + '</td>' +
+          (step ? '<td>' + (sv.S ? '<b>Yes</b>' : 'No' + (sv.sCost ? ' (' + esc(sv.sCost) + ')' : '')) + '</td><td>' + (sv.T ? '<b>Yes</b>' : 'No') + '</td>' : '') + '</tr>';
+      });
+      return h + '</table></div>' + (step ? '<p><b>Look at the last column.</b></p>' : '');
+    } },
+    { id: 'P-16', t: 180, render: function () {
+      return '<h1>Relocation memo</h1>' + T() + diamond() + '<p class="note"><b>RELOCATION MEMO.</b> A company you cover makes its product in this cluster. It plans to move its factory 300 km away, to a town with no firms in this trade, to cut rent and wages by about 20%. Which corner of Porter\u2019s Diamond does the company lose FIRST? Which SECOND? (Government and chance are outside influences, not corners.)</p>';
+    } },
+    { id: 'P-17', steps: function () { return PACK ? (PACK.clusterKey.rows || []).length : 0; }, render: function () {
+      if (!PACK) return '<h1>Cluster keys</h1>' + NOFILE;
+      var rows = PACK.clusterKey.rows;
+      return '<h1>Cluster keys</h1>' + keyTable(['Card', 'First corner (+2)', 'Accepted second corners (+2)', 'Model reason'], rows.map(function (r) { return [r.card, r.first, r.second, r.reason]; }), step) +
+        (step >= rows.length ? '<p class="note">' + esc(PACK.clusterKey.reversal) + '</p>' : '');
+    } },
+    { id: 'P-18', t: 120, steps: function () { return PACK ? PACK.twistLines.lines.length + 1 : 0; }, render: function () {
+      if (!PACK) return '<h1>The last card</h1>' + NOFILE;
+      var tw = PACK.twistLines, n = tw.lines.length;
+      var h = '<h1>' + esc(tw.title || 'The last card') + '</h1><ul class="list lines">' + tw.lines.slice(0, step).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+      if (step > n) h += '<div class="card"><p><b>' + esc(tw.desk) + '</b></p><ol class="list">' + tw.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' + T();
+      return h;
+    } },
+    { id: 'P-19', steps: function () { return PACK ? 2 : 0; }, render: function () {
+      if (!PACK) return '<h1>Last card key</h1>' + NOFILE;
+      var k = PACK.twistKey;
+      if (step < 1) return '<h1>Last card key</h1><p class="note">Press Next for the key.</p>';
+      return '<h1>' + esc(k.strand + ': ' + k.boxes + '. Verdict: ' + k.verdict + '.') + '</h1><p>' + esc(k.reason) + '</p>' +
+        (step >= 2 ? network({ broken: k.strand, knock: k.knock }) + '<p class="note">' + esc(k.knockNote) + '</p>' : '');
+    } },
+    { id: 'P-20', t: 20, render: function () {
+      var list = meet.list || null, n = list ? list.length : desks, who = list ? list[meet.i] : meet.i + 1;
+      var prompt = D().morningPrompt || 'Our rating is ___; the binding force is ___; what breaks the advantage is ___.';
+      return '<h1>Morning meeting</h1><p style="font-size:1.25em">' + esc(prompt) + '</p>' + T() +
+        '<p style="font-size:1.4em"><b>Desk ' + who + '</b> (' + (meet.i + 1) + ' of ' + n + ')</p><p class="note">Space restarts the 20 seconds and moves to the next desk.</p>' +
+        (desks > 16 ? '<div class="row noprint"><button type="button" id="draw8">' + (list ? 'Drawn: ' + list.join(', ') : 'Draw 8') + '</button></div>' : '');
+    } },
+    { id: 'P-21', steps: function () { return D().step1 ? 1 : 0; }, render: function () {
+      var s = D().step1; if (!s) return '<h1>Growth is not profit.</h1>' + NOFILE;
+      return '<h1>' + esc(s.title) + '</h1>' + ladderChart(99) + '<p><b>' + esc(s.q) + '</b></p>' + (step ? '<div class="card"><p>' + esc(s.answer) + '</p></div>' : '');
+    } },
+    { id: 'P-22', steps: function () { return D().step2 ? D().step2.arrows.length : 0; }, render: function () {
+      var s = D().step2; if (!s) return '<h1>Macro to force to profit.</h1>' + NOFILE;
+      var h = '<h1>' + esc(s.title) + '</h1><svg viewBox="0 0 900 380" style="width:100%;max-width:1100px" role="img" aria-label="Macro events, forces and profit">' +
+        '<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17202A"/></marker></defs>' +
+        '<text x="110" y="30" text-anchor="middle" font-size="22" font-weight="700">PESTEL</text><text x="450" y="30" text-anchor="middle" font-size="22" font-weight="700">Five forces</text>' +
+        '<text x="790" y="30" text-anchor="middle" font-size="22" font-weight="700">Industry profit</text><text x="790" y="350" text-anchor="middle" font-size="20" fill="#5A6270">Market size</text>';
+      s.arrows.forEach(function (a, i) {
+        var y = 80 + i * 70, on = i < step;
+        h += '<text x="10" y="' + (y + 6) + '" font-size="17"' + (on ? '' : ' class="dim"') + '>' + esc(a.left) + '</text>';
+        if (!on) return;
+        if (a.bypass) h += '<path d="M220 ' + y + ' Q500 ' + (y + 160) + ' 700 335" fill="none" stroke="#E39B2D" stroke-width="4" marker-end="url(#am)"/><text x="470" y="' + (y + 70) + '" font-size="16" fill="#8a5a12" text-anchor="middle">' + esc(a.right) + '</text>';
+        else h += '<line x1="220" y1="' + y + '" x2="330" y2="' + y + '" stroke="#17202A" stroke-width="3" marker-end="url(#am)"/><text x="450" y="' + (y + 6) + '" font-size="17" text-anchor="middle">' + esc(a.mid) + '</text>' +
+          '<line x1="575" y1="' + y + '" x2="690" y2="' + y + '" stroke="#17202A" stroke-width="3" marker-end="url(#am)"/><text x="700" y="' + (y + 6) + '" font-size="17">' + esc(a.right) + '</text>';
+      });
+      return h + '</svg>';
+    } },
+    { id: 'P-23', steps: function () { return PACK ? 2 : 0; }, render: function () {
+      var s = D().step3; if (!PACK || !s) return '<h1>The links, priced.</h1>' + NOFILE;
+      return '<h1>' + esc(s.title) + '</h1>' + network({ cutBy: step }) +
+        '<p class="note">' + (step === 0 ? esc(s.lead) : step === 1 ? esc(s.afterS) : esc(s.afterT)) + '</p>';
+    } },
+    { id: 'P-24', steps: function () { return D().step4 ? D().step4.lines.length : 0; }, render: function () {
+      var s = D().step4; if (!s) return '<h1>A competence rests on a premise.</h1>' + NOFILE;
+      var h = '<h1>' + esc(s.title) + '</h1><ul class="list lines">' + s.lines.slice(0, step).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+      if (step >= (s.fractureAt || 99)) h += network({ broken: PACK.twistKey.strand, knock: PACK.twistKey.knock });
+      return h;
+    } },
+    { id: 'P-25', steps: function () { return D().step5 ? D().step5.labels.length : 0; }, render: function () {
+      var s = D().step5; if (!s) return '<h1>Location is part of the system.</h1>' + diamond() + NOFILE;
+      var lab = {}; s.labels.slice(0, step).forEach(function (l) { lab[l.at] = l.text; });
+      return '<h1>' + esc(s.title) + '</h1>' + diamond(lab) + (s.source ? '<p class="src">' + esc(s.source) + '</p>' : '');
+    } },
+    { id: 'P-26', render: function () { return '<p class="close">An industry tells you what profit is possible. An activity system tells you who gets it. A premise tells you how long.</p>'; } }
+  ];
+  function stepsOf(s) { return typeof s.steps === 'function' ? s.steps() : (s.steps || 0); }
+
+  function setScreen(i) {
+    cur = Math.max(0, Math.min(S.length - 1, i)); step = 0;
+    timer.running = false; timer.total = S[cur].t || 0; timer.left = timer.total;
+    if (S[cur].id === 'P-20') meet.i = 0;
+    persist(); draw(); stage.scrollTop = 0;
+  }
+  function draw() {
+    var s = S[cur];
+    stage.innerHTML = s.render();
+    document.getElementById('pos').textContent = s.id + ' of P-26';
+    var showT = !!s.t && !(s.id === 'P-14' && step < 1) && !(s.id === 'P-18' && step <= stepsOf(s) - 1);
+    document.getElementById('tctrl').classList.toggle('hidden', !showT);
+    document.getElementById('bRev').classList.toggle('hidden', step >= stepsOf(s));
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+  }
+  function tickDraw() {
+    var el = document.getElementById('tm'); if (!el) return;
+    el.textContent = fmtT(timer.left);
+    el.className = 'timer' + (timer.left <= 30 && timer.total > 30 ? ' low' : timer.left <= 5 ? ' low' : '') + (timer.running ? '' : ' paused');
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+  }
+  setInterval(function () {
+    if (!timer.running) return;
+    var now = Date.now(); timer.left -= (now - timer.last) / 1000; timer.last = now;
+    if (timer.left <= 0) { timer.left = 0; timer.running = false; }
+    tickDraw();
+  }, 250);
+  function toggleTimer() {
+    var s = S[cur];
+    if (s.id === 'P-20') {
+      var n = meet.list ? meet.list.length : desks;
+      if (timer.running || timer.left < timer.total) meet.i = Math.min(n - 1, meet.i + 1);
+      timer.left = 20; timer.running = true; timer.last = Date.now(); draw(); return;
+    }
+    if (!s.t) return; if (!timer.running && timer.left <= 0) return;
+    timer.running = !timer.running; timer.last = Date.now(); tickDraw();
+  }
+  function plus() { if (!S[cur].t) return; timer.left += 60; tickDraw(); }
+  function reveal() { var s = S[cur]; if (step < stepsOf(s)) { step++; if (s.id === 'P-14') flipped = true; draw(); return true; } return false; }
+  function next() { if (!reveal()) { if (cur < S.length - 1) setScreen(cur + 1); } }
+  function back() { if (step > 0) { step--; draw(); return; } if (cur > 0) setScreen(cur - 1); }
+
+  function loadFile(f) {
+    var r = new FileReader();
+    r.onload = function () {
+      var p = null; missing = []; packMsg = '';
+      try { p = JSON.parse(r.result); } catch (e) { packMsg = 'Could not read that file: it is not a JSON file.'; }
+      if (p) {
+        if (p.format !== 'initiating-coverage-facilitator-pack') packMsg = 'This is not an Initiating Coverage facilitator file.';
+        else {
+          missing = NEED.filter(function (k) { return !(k in p); });
+          if (!missing.length) {
+            try { revealCount(p); PACK = p; } catch (e) { packMsg = 'The facilitator file is incomplete.'; }
+          }
+        }
+      }
+      if (cur !== 0) setScreen(0); else draw();
+    };
+    r.onerror = function () { packMsg = 'Could not read that file.'; draw(); };
+    r.readAsText(f);
+  }
+  fileIn.addEventListener('change', function () { if (fileIn.files && fileIn.files[0]) loadFile(fileIn.files[0]); fileIn.value = ''; });
+  stage.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('.loadPack')) { fileIn.click(); return; }
+    if (t.id === 'resume') { var n = resumeAt; resumeAt = null; setScreen(n); return; }
+    if (t.id === 'flip') { reveal(); return; }
+    if (t.id === 'draw8') { meet.list = IC.draw(desks, 8, seed); meet.i = 0; draw(); return; }
+  });
+  stage.addEventListener('change', function (e) {
+    if (e.target.id === 'desks') { var v = parseInt(e.target.value, 10); if (v >= 3 && v <= 24) desks = v; meet.list = null; draw(); }
+    if (e.target.id === 'seed') { seed = e.target.value.trim() || todaySeed(); meet.list = null; persist(); draw(); }
+  });
+  document.getElementById('bNext').onclick = next;
+  document.getElementById('bBack').onclick = back;
+  document.getElementById('bRev').onclick = reveal;
+  document.getElementById('bTime').onclick = toggleTimer;
+  document.getElementById('bPlus').onclick = plus;
+  document.getElementById('bReset').onclick = function () { timer.running = false; timer.left = timer.total; tickDraw(); };
+  document.getElementById('bFull').onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'n' || k === 'N' || k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+    else if (k === 'b' || k === 'B' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); back(); }
+    else if (k === 'r' || k === 'R') { e.preventDefault(); reveal(); }
+    else if (k === ' ') { e.preventDefault(); toggleTimer(); }
+    else if (k === '+' || k === '=') { e.preventDefault(); plus(); }
+  });
+  setScreen(0);
+})();
+</script>
+</body>
+</html>
