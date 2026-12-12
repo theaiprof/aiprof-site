@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fingerprints: read the force in the numbers — SIM-012 solo</title>
+<meta name="description" content="Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter's Diamond. Saved on this phone only.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ic.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Fingerprints: read the force in the numbers — SIM-012 solo">
+<meta property="og:description" content="Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter&#x27;s Diamond. Saved on this phone only.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Fingerprints: read the force in the numbers", "url": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html", "description": "Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter's Diamond. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Fingerprints: read the force in the numbers", "item": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="banner" class="banner hidden" role="status"></div>
+<div class="bar"><div class="in"><a class="wm" href="index.html">Fingerprints</a><span class="ctx" id="ctx">Solo · Initiating Coverage</span></div></div>
+<main id="app"><noscript><p>This page needs JavaScript. Everything stays on your phone.</p></noscript></main>
+<footer>Figures in the tables are illustrative; event facts are real and dated. Keys are in this page by design: the solo shares nothing with the classroom game's key. <a href="fingerprints-sources.html">Sources and reasons for the solo</a> · <a href="index.html">About Initiating Coverage</a>. Saved on this phone only. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="fp-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var FP = window.FP, app = document.getElementById('app'), ctx = document.getElementById('ctx'), banner = document.getElementById('banner');
+  var KEY = 'aiprof.sim012.fingerprints.v1', PAGE_V = 1;
+  var PANEL = '<div class="safe"><b>Saved on this phone only.</b> Your files and scores stay in this browser on this phone. Nothing is sent anywhere, and no one, including your teacher, can see them unless you show them. Your visitor code was made on this phone. A private window, clearing your browser, or not opening this page for a long time can erase your record. Use “Copy my record” to keep a backup.</div>';
+  var DESKS = [['d1', 'Desk 1', 'Lineup'], ['d2', 'Desk 2', 'Shift'], ['d3', 'Desk 3', 'Gap'], ['d4', 'Desk 4', 'Place']];
+
+  var params = new URLSearchParams(location.search), TEST = params.has('test');
+  var rec = null, storeOK = true, view = 'home', tab = 'd1', proofNo = null, confirmBox = null, msg = '', restoreCand = null, fresh = false;
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function isoNow() {
+    var d = new Date(), o = -d.getTimezoneOffset(), p = function (n) { return ('0' + Math.floor(Math.abs(n))).slice(-2); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + (o >= 0 ? '+' : '-') + p(o / 60) + ':' + p(o % 60);
+  }
+  function dateOf(iso) { return iso ? String(iso).slice(0, 10) : ''; }
+  function num(v) { return v < 0 ? '−' + String(-v) : String(v); }
+  function inr(n) { var s = String(Math.abs(n)), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return (n < 0 ? '−' : '') + rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }
+  function showBanner(t) { banner.textContent = t; banner.classList.toggle('hidden', !t); }
+
+  // ---------- storage ----------
+  function save() {
+    if (TEST || !storeOK) return true;
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); return true; }
+    catch (e) { msg = 'Could not save on this phone. Copy your record now.'; view = 'backup'; return false; }
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { storeOK = false; }
+    if (raw) {
+      var r = null; try { r = FP.validate(JSON.parse(raw), PAGE_V); } catch (e) { r = { ok: false, msg: '' }; }
+      if (r.ok) { rec = r.rec; return; }
+      if (/newer page/.test(r.msg || '')) { msg = r.msg; storeOK = false; }
+    }
+    rec = FP.emptyRecord(FP.newCode(), isoNow()); fresh = true;
+    if (!TEST && storeOK) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(rec));
+        if (localStorage.getItem(KEY) !== JSON.stringify(rec)) throw new Error('readback');
+      } catch (e) { storeOK = false; }
+    }
+  }
+  function openAttempt() { for (var i = 0; i < rec.attempts.length; i++) if (rec.attempts[i].status === 'open') return rec.attempts[i]; return null; }
+  function fileOf(a) { return FP.attemptFile(a); }
+
+  // ---------- FP-0 / FP-1 ----------
+  function firstOpen() {
+    ctx.textContent = 'Solo · first open';
+    return '<h1>Fingerprints</h1><p><b>Every force leaves a fingerprint in the accounts.</b> A senior analyst can tell a sugar mill from a paint company with the names covered. Can you?</p>' +
+      '<div class="card"><p>A file is four short desks of unlabelled numbers. In each, tap the one cell that gives the answer away and name its cause. About 15 minutes. Change anything until you sign.</p>' +
+      '<p class="lbl">Your visitor code</p><p class="big" style="font-size:2rem">' + esc(rec.code) + '</p></div>' + PANEL +
+      '<div class="stack"><button type="button" class="primary" data-go="start">Start</button></div>';
+  }
+  function home() {
+    ctx.textContent = rec.code;
+    var signed = rec.attempts.filter(function (a) { return a.status === 'signed'; }).length, open = openAttempt();
+    var h = '<h1>Fingerprints</h1>';
+    if (rec.attempts.length >= 6 && !rec.metAllNoted) { h += '<p class="card tight"><b>You have met every case. From now on files mix them again, with new numbers.</b></p>'; rec.metAllNoted = true; save(); }
+    h += '<div class="card"><div class="two"><div><p class="lbl">Track record (mean of last 3 files)</p><p class="big">' + (rec.trackRecord == null ? '<span class="note" style="font-size:1rem">after your first file</span>' : rec.trackRecord.toFixed(1) + '<span class="note" style="font-size:1rem"> / 50</span>') + '</p></div>' +
+      '<div><p class="lbl">Personal best</p><p class="big">' + (rec.best == null ? '<span class="note" style="font-size:1rem">none yet</span>' : rec.best) + '</p><p class="note">Files signed: ' + signed + '</p></div></div>';
+    if (rec.trackRecord != null) {
+      h += '<p class="lbl">Accuracy by desk, last 3 files</p><div class="bars">' + DESKS.map(function (d) {
+        var v = rec.accuracy[d[0]] || 0; return '<div class="b"><span>' + d[2] + '</span><span class="t"><i style="width:' + v + '%"></i></span><span class="n">' + v + '%</span></div>';
+      }).join('') + '</div>';
+      var low = DESKS.slice().sort(function (a, b) { return (rec.accuracy[a[0]] || 0) - (rec.accuracy[b[0]] || 0); })[0];
+      h += '<p class="note">Lowest: ' + low[2] + '. Read its reason lines in your last proof.</p>';
+    }
+    h += '<p class="note">Visitor code ' + esc(rec.code) + '</p></div>';
+    h += '<div class="stack">' + (open ? '<button type="button" class="primary" data-go="resume">Resume file ' + open.fileNo + '</button>' : '<button type="button" class="primary" data-go="deal">Deal a new file</button>') +
+      '<button type="button" data-go="files">My files</button><button type="button" data-go="backup">Copy my record</button><button type="button" data-go="restore">Restore a record</button>' +
+      '<button type="button" class="link danger" data-go="clear">Clear this phone</button></div>';
+    h += '<p class="safe" style="margin-top:16px">Saved on this phone only.</p>';
+    return h;
+  }
+
+  // ---------- desks ----------
+  function tabs(a, f) {
+    var c = FP.complete(f, a.answers);
+    return '<div class="dtabs" role="tablist">' + DESKS.map(function (d) {
+      return '<button type="button" role="tab" data-tab="' + d[0] + '" aria-selected="' + (tab === d[0]) + '">' + d[2] + (c[d[0]] ? '<span class="dot" aria-label="complete"></span>' : '') + '</button>';
+    }).join('') + '<button type="button" role="tab" data-tab="sign" aria-selected="' + (tab === 'sign') + '">Sign</button></div>';
+  }
+  function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (cur === v ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+  function seg(attr, list, cur, small) {
+    return '<div class="seg' + (small ? ' small' : '') + '">' + list.map(function (x) {
+      var v = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x;
+      return '<button type="button" ' + attr + ' data-v="' + esc(v) + '" aria-pressed="' + (cur === v) + '">' + esc(l) + '</button>';
+    }).join('') + '</div>';
+  }
+  function desk1(a, f, proof) {
+    var ans = a.answers.d1, sc = proof ? FP.scoreFile(f, a.answers).detail.d1 : null;
+    var h = '<h2>Desk 1 · Lineup</h2>';
+    if (!proof) h += '<p>Five companies from five industries. Their names are covered. Each column is one typical firm. Figures are illustrative.</p><p class="note">For each column: (1) pick the industry from the list, (2) tap the ONE cell that gives it away, (3) say which force put that number there.</p>';
+    h += '<div class="tbl fp"><table><tr><th class="sticky">Row</th>' + f.colOrder.map(function (p, i) { return '<th>' + FP.COLS[i] + (proof ? '<br><span class="small">' + esc(FP.PROFILES[p].name) + '</span>' : '') + '</th>'; }).join('') + '</tr>';
+    FP.ROWS1.forEach(function (r, ri) {
+      h += '<tr><td class="sticky">' + r.id + ' ' + esc(r.label) + '</td>';
+      f.colOrder.forEach(function (p, i) {
+        var v = f.vals[p][ri], mine = ans[i] && ans[i].row === r.id, cls = 'cell';
+        if (proof) { var key = FP.creditedTells(f, p).indexOf(r.id) >= 0; if (key) cls += ' key'; if (mine && !key) cls += ' mine'; }
+        else if (mine) cls += ' ring';
+        h += '<td class="' + cls + '"' + (proof ? '' : ' data-c="' + i + '" data-r="' + r.id + '" role="button" tabindex="0" aria-pressed="' + mine + '" aria-label="Column ' + FP.COLS[i] + ', ' + esc(r.label) + ', ' + v + '"') + '>' + num(v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</table></div>';
+    if (proof) h += '<p class="note">Green ring: a keyed tell, credited in this lineup. Grey dashes: your tap, where it differs.</p>';
+    f.colOrder.forEach(function (p, i) {
+      var x = ans[i] || {};
+      h += '<div class="colcard"><h3>Column ' + FP.COLS[i] + (proof ? ': ' + esc(FP.PROFILES[p].name) + ' <span class="scorepill">' + sc.cols[i].points + ' / 5</span>' : '') + '</h3>';
+      if (proof) {
+        h += '<p class="small">You said ' + esc(x.named ? FP.PROFILES[x.named].name : 'nothing') + ' (' + (sc.cols[i].industry ? '2' : '0') + '), tapped ' + esc(x.row || 'no cell') + ' (' + (sc.cols[i].tell ? '2' : '0') + '), force ' + esc(x.force || 'none') + ' (' + (sc.cols[i].force ? '1' : '0') + ').</p>' +
+          '<p class="small">Keyed tells: ' + Object.keys(FP.PROFILES[p].tells).map(function (row) { var t = FP.PROFILES[p].tells[row]; return row + ' ' + t[0] + ', ' + t[1]; }).join('; or ') + '.</p><p class="reason">' + esc(FP.PROFILES[p].reason) + '</p>';
+      } else {
+        h += '<label class="lbl" for="ind' + i + '">Industry</label><select id="ind' + i + '" data-ind="' + i + '"><option value="">Pick the industry</option>' + f.names.map(function (n) { return opt(n, FP.PROFILES[n].name, x.named); }).join('') + '</select>' +
+          '<p class="small">Cell: ' + (x.row ? '<b>' + x.row + '</b>' : '<span class="muted">tap one in column ' + FP.COLS[i] + '</span>') + '</p>' +
+          '<label class="lbl" for="frc' + i + '">Force</label><select id="frc' + i + '" data-frc="' + i + '"><option value="">Which force?</option>' + FP.FORCES1.map(function (n) { return opt(n, n, x.force); }).join('') + '</select>';
+      }
+      h += '</div>';
+    });
+    return h;
+  }
+  function d2ans(a, e) { var x = a.answers.d2.filter(function (y) { return y && y.event === e; })[0]; return x || {}; }
+  function desk2(a, f, proof) {
+    var h = '<h2>Desk 2 · Shift</h2>';
+    if (!proof) h += '<p>A real event, dated. Below it, a typical firm’s numbers the year before and the year after. Event facts are real; the numbers are illustrative.</p><p class="note">(1) Tap the row that shows the force at work: the number that moved because rivals, buyers, suppliers, entrants or substitutes changed. A profit row (gross margin, ROCE) is the result, not the force, and earns less. (2) Name the force. (3) Name the PESTEL letter, or “Industry event” if it came from inside the industry.</p>';
+    f.eventIds.forEach(function (e, n) {
+      var E = FP.EVENTS[e], x = d2ans(a, e), sc = proof ? FP.scoreEvent(e, x) : null;
+      h += '<div class="card tight"><h3 style="margin-top:0">Event ' + (n + 1) + (proof ? ' <span class="scorepill">' + sc.points + ' / 5</span>' : '') + '</h3><p>“' + esc(E.text) + '”</p>' +
+        '<div class="tbl fp"><table><tr><th>Row</th><th>Year before</th><th>Year after</th></tr>';
+      f.d2RowOrder[e].forEach(function (rid) {
+        var r = E.rows.filter(function (y) { return y[0] === rid; })[0], mine = x.row === rid, cls = 'tap';
+        if (proof) { cls = rid === E.keyRow ? 'keyrow' : E.accRow.indexOf(rid) >= 0 ? '' : ''; if (mine && rid !== E.keyRow) cls += ' minerow'; }
+        else if (mine) cls += ' ring';
+        h += '<tr class="' + cls + '"' + (proof ? '' : ' data-e="' + e + '" data-row="' + rid + '" role="button" tabindex="0" aria-pressed="' + mine + '"') + '><td>' + esc(r[1]) + (proof && E.accRow.indexOf(rid) >= 0 ? ' <span class="tag">accepted for 1</span>' : '') + '</td><td class="cell">' + num(r[2]) + '</td><td class="cell">' + num(r[3]) + '</td></tr>';
+      });
+      h += '</table></div>';
+      if (proof) {
+        h += '<p class="small">You: ' + esc(x.row ? E.rows.filter(function (y) { return y[0] === x.row; })[0][1] : 'no row') + ' (' + sc.row + '), ' + esc(x.force || 'no force') + ' (' + sc.force + '), ' + esc(x.pestel || 'no letter') + ' (' + sc.pestel + ').</p>' +
+          '<p class="small">Key: ' + esc(E.keyText) + '. Accepted for 1: ' + esc(E.accRow.map(function (rid) { return E.rows.filter(function (y) { return y[0] === rid; })[0][1]; }).concat(E.accForce).join(', ')) + '.</p><p class="reason">' + esc(E.reason) + '</p>';
+      } else {
+        h += '<p class="lbl">Force</p>' + seg('data-f2="' + e + '"', FP.FORCES2, x.force) + '<p class="lbl">PESTEL</p>' + seg('data-p2="' + e + '"', FP.PESTEL, x.pestel, true);
+      }
+      h += '</div>';
+    });
+    return h;
+  }
+  function desk3(a, f, proof) {
+    var P = FP.PAIRS[f.pairId], x = a.answers.d3 || {}, sc = proof ? FP.scoreFile(f, a.answers).detail.d3 : null;
+    var sx = f.strongLabel === 'X', col = function (pair) { return sx ? pair : [pair[1], pair[0]]; };
+    var h = '<h2>Desk 3 · Gap' + (proof ? ' <span class="scorepill">' + sc.total + ' / 10</span>' : '') + '</h2>';
+    if (!proof) h += '<p>Two firms in the same industry, names withheld. Cost per unit, by activity in Porter’s value chain, and the price each gets. Figures are illustrative.</p><p class="note">(1) Tap the ONE activity that explains why the stronger firm earns more. (2) Pick the fact that explains it. (3) Is the source a Resource, a Capability, a Core competence, or Luck? (4) Will the gap still be there in three years?</p>';
+    h += '<p><b>' + esc(P.industry) + '</b>, ' + esc(P.unit) + '</p><div class="tbl fp"><table><tr><th>Activity</th><th>Firm X</th><th>Firm Y</th></tr>';
+    var pr = col(f.gap.price), mg = col(f.gap.margin);
+    h += '<tr class="grey"><td>Price</td><td class="cell">' + inr(pr[0]) + '</td><td class="cell">' + inr(pr[1]) + '</td></tr>';
+    FP.ROWS3.forEach(function (r, i) {
+      var v = col(f.gap.rows[i]), mine = x.row === r, cls = 'tap';
+      if (proof) { cls = r === P.keyRow ? 'keyrow' : ''; if (mine && r !== P.keyRow) cls += ' minerow'; }
+      else if (mine) cls += ' ring';
+      h += '<tr class="' + cls + '"' + (proof ? '' : ' data-g="' + esc(r) + '" role="button" tabindex="0" aria-pressed="' + mine + '"') + '><td>' + esc(FP.ROWS3_LABEL[r]) + (proof && P.accRow.indexOf(r) >= 0 ? ' <span class="tag">accepted for 1</span>' : '') + '</td><td class="cell">' + inr(v[0]) + '</td><td class="cell">' + inr(v[1]) + '</td></tr>';
+    });
+    h += '<tr class="grey"><td>Margin per unit</td><td class="cell">' + inr(mg[0]) + '</td><td class="cell">' + inr(mg[1]) + '</td></tr></table></div>';
+    h += '<p class="lbl">The fact that explains it</p>';
+    f.factOrder.forEach(function (fi) {
+      var t = P.facts[fi].replace(/The stronger firm/g, 'Firm ' + f.strongLabel), on = x.fact === fi;
+      if (proof) h += '<p class="fact"' + (fi === 0 ? ' style="border:2px solid var(--good)"' : on ? ' style="border:2px dashed var(--grey)"' : '') + '>' + esc(t) + (fi === 0 ? ' <span class="tag">key</span>' : '') + (on ? ' <span class="tag warn">your pick</span>' : '') + '</p>';
+      else h += '<button type="button" class="fact" data-fact="' + fi + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
+    });
+    if (proof) {
+      h += '<p class="small">You: ' + esc(x.row || 'no row') + ' (' + sc.row + '), fact (' + sc.fact + '), ' + esc(x.source || 'no source') + ' (' + sc.source + '), still there: ' + (x.lasts === true ? 'Yes' : x.lasts === false ? 'No' : 'no answer') + ' (' + sc.lasts + ').</p>' +
+        '<p class="small">Key: ' + esc(P.keyRow) + '; ' + esc(P.source) + '; still there in 3 years: ' + (P.lasts ? 'Yes' : 'No') + '. The stronger firm was ' + f.strongLabel + '.</p><p class="reason">' + esc(P.reason) + '</p>';
+    } else {
+      h += '<p class="lbl">Source</p>' + seg('data-src', FP.SOURCES, x.source) + '<p class="lbl">Still there in three years?</p>' + seg('data-lasts', [['yes', 'Yes'], ['no', 'No']], x.lasts === true ? 'yes' : x.lasts === false ? 'no' : '');
+    }
+    return h;
+  }
+  function desk4(a, f, proof) {
+    var C = FP.CASES[f.caseId], x = a.answers.d4 || {}, sc = proof ? FP.scoreFile(f, a.answers).detail.d4 : null;
+    var h = '<h2>Desk 4 · Place' + (proof ? ' <span class="scorepill">' + sc.total + ' / 5</span>' : '') + '</h2>';
+    if (!proof) h += '<p>A firm inside a cluster and a similar firm on its own, elsewhere. The cluster firm pays more rent and higher wages, yet does better on the last row. Figures are illustrative.</p><p class="note">(1) Tap the ONE row that best explains why. (2) Name the corner of Porter’s Diamond.</p>';
+    h += '<p><b>' + esc(C.industry) + '</b></p><div class="tbl fp"><table><tr><th>Row</th><th>Cluster firm</th><th>Isolated firm</th></tr>';
+    f.d4RowOrder.forEach(function (rid) {
+      var i = +rid.slice(1) - 1, v = f.place[i], mine = x.row === rid, cls = 'tap';
+      if (proof) { cls = rid === C.keyRow ? 'keyrow' : ''; if (mine && rid !== C.keyRow) cls += ' minerow'; }
+      else if (mine) cls += ' ring';
+      h += '<tr class="' + cls + '"' + (proof ? '' : ' data-pl="' + rid + '" role="button" tabindex="0" aria-pressed="' + mine + '"') + '><td>' + esc(FP.ROWS4[i].label) + (proof && rid === C.accRow ? ' <span class="tag">accepted for 1</span>' : '') + '</td><td class="cell">' + inr(v[0]) + '</td><td class="cell">' + inr(v[1]) + '</td></tr>';
+    });
+    h += '<tr class="out"><td>Outcome: ' + esc(C.outcome[0]) + '</td><td class="cell">' + inr(C.outcome[1]) + '</td><td class="cell">' + inr(C.outcome[2]) + '</td></tr></table></div>';
+    if (proof) {
+      h += '<p class="small">You: ' + esc(x.row ? FP.ROWS4[+x.row.slice(1) - 1].label : 'no row') + ' (' + sc.row + '), ' + esc(x.corner || 'no corner') + ' (' + sc.corner + ').</p>' +
+        '<p class="small">Key: ' + esc(FP.ROWS4[+C.keyRow.slice(1) - 1].label) + '; ' + esc(C.corner) + '.</p><p class="reason">' + esc(C.reason) + '</p>';
+    } else h += '<p class="lbl">Corner of the Diamond</p>' + seg('data-cor', FP.CORNERS, x.corner);
+    return h;
+  }
+  function summary(a, f) {
+    var A = a.answers, c = FP.complete(f, A), h = '<h2>Sign the file</h2><div class="card tight">';
+    h += '<p><b>Lineup</b> ' + (c.d1 ? '' : '<span class="tag warn">not finished</span>') + '</p><ul class="list small">' + f.colOrder.map(function (p, i) { var x = A.d1[i] || {}; return '<li>' + FP.COLS[i] + ': ' + esc(x.named ? FP.PROFILES[x.named].name : '__') + ', ' + esc(x.row || '__') + ', ' + esc(x.force || '__') + '</li>'; }).join('') + '</ul>';
+    h += '<p><b>Shift</b> ' + (c.d2 ? '' : '<span class="tag warn">not finished</span>') + '</p><ul class="list small">' + f.eventIds.map(function (e, n) { var x = d2ans(a, e), E = FP.EVENTS[e]; return '<li>Event ' + (n + 1) + ': ' + esc(x.row ? E.rows.filter(function (y) { return y[0] === x.row; })[0][1] : '__') + ', ' + esc(x.force || '__') + ', ' + esc(x.pestel || '__') + '</li>'; }).join('') + '</ul>';
+    var g = A.d3 || {}; h += '<p><b>Gap</b> ' + (c.d3 ? '' : '<span class="tag warn">not finished</span>') + '</p><ul class="list small"><li>' + esc(g.row || '__') + ', fact ' + (g.fact != null ? f.factOrder.indexOf(g.fact) + 1 : '__') + ', ' + esc(g.source || '__') + ', still there: ' + (g.lasts === true ? 'Yes' : g.lasts === false ? 'No' : '__') + '</li></ul>';
+    var p = A.d4 || {}; h += '<p><b>Place</b> ' + (c.d4 ? '' : '<span class="tag warn">not finished</span>') + '</p><ul class="list small"><li>' + esc(p.row ? FP.ROWS4[+p.row.slice(1) - 1].label : '__') + ', ' + esc(p.corner || '__') + '</li></ul></div>';
+    if (confirmBox === 'sign') h += '<div class="card" role="alertdialog" aria-label="Confirm signing"><p><b>Signed files cannot be changed. Sign?</b></p><div class="row"><button type="button" class="primary" data-go="signYes">Sign</button><button type="button" data-go="cancel">Cancel</button></div></div>';
+    else if (confirmBox === 'withdraw') h += '<div class="card" role="alertdialog" aria-label="Confirm withdrawing"><p><b>Withdraw this file? It scores 0 and counts in your track record. Its cases stay used.</b></p><div class="row"><button type="button" class="danger" data-go="withdrawYes">Withdraw</button><button type="button" data-go="cancel">Cancel</button></div></div>';
+    else h += '<div class="stack"><button type="button" class="primary" data-go="sign"' + (c.all ? '' : ' disabled') + '>Sign and send to the editor</button>' + (c.all ? '' : '<p class="note">Finish all four desks to sign. A dot on a tab means that desk is complete.</p>') +
+      '<button type="button" data-tab="d1">Back</button><button type="button" class="link danger" data-go="withdraw">Withdraw this file</button></div>';
+    return h;
+  }
+  function deskView() {
+    var a = openAttempt(); if (!a) { view = 'home'; return home(); }
+    var f = fileOf(a);
+    ctx.textContent = 'File ' + a.fileNo + (TEST ? ' · TEST' : '');
+    var h = tabs(a, f);
+    h += tab === 'd1' ? desk1(a, f) : tab === 'd2' ? desk2(a, f) : tab === 'd3' ? desk3(a, f) : tab === 'd4' ? desk4(a, f) : summary(a, f);
+    if (tab !== 'sign') {
+      var i = ['d1', 'd2', 'd3', 'd4'].indexOf(tab);
+      h += '<div class="row">' + (i > 0 ? '<button type="button" data-tab="' + ['d1', 'd2', 'd3', 'd4'][i - 1] + '">Previous desk</button>' : '') + '<button type="button" class="primary" data-tab="' + (i < 3 ? ['d1', 'd2', 'd3', 'd4'][i + 1] : 'sign') + '">' + (i < 3 ? 'Next desk' : 'Review and sign') + '</button><button type="button" class="link" data-go="home">Home</button></div>';
+    }
+    return h;
+  }
+
+  // ---------- FP-7 / FP-8 ----------
+  function proofView() {
+    var a = rec.attempts.filter(function (x) { return x.fileNo === proofNo; })[0];
+    if (!a || a.status === 'open') { view = 'home'; return home(); }
+    var f = fileOf(a), s = a.score;
+    ctx.textContent = 'File ' + a.fileNo + ' · marked proof';
+    var h = '<h1>File ' + a.fileNo + ': marked proof</h1><div class="card"><p class="big">' + s.total + '<span class="note" style="font-size:1rem"> / 50</span></p>' +
+      (a.status === 'withdrawn' ? '<p><span class="tag bad">Withdrawn: scored 0</span></p>' : '') +
+      '<p>Lineup <span class="scorepill">' + s.d1 + ' / 25</span> Shift <span class="scorepill">' + s.d2 + ' / 10</span> Gap <span class="scorepill">' + s.d3 + ' / 10</span> Place <span class="scorepill">' + s.d4 + ' / 5</span></p>' +
+      '<p class="note">Track record ' + (rec.trackRecord == null ? '__' : rec.trackRecord.toFixed(1)) + ' · personal best ' + (rec.best == null ? '__' : rec.best) + '</p></div>';
+    h += desk1(a, f, true) + desk2(a, f, true) + desk3(a, f, true) + desk4(a, f, true);
+    h += '<div class="stack"><button type="button" class="primary" data-go="home">Home</button><button type="button" data-go="files">My files</button></div>';
+    return h;
+  }
+  function filesView() {
+    ctx.textContent = rec.code + ' · my files';
+    var h = '<h1>My files</h1>';
+    if (!rec.attempts.length) return h + '<p>No files yet.</p><div class="row"><button type="button" data-go="home">Home</button></div>';
+    h += '<div class="tbl"><table><tr><th>File</th><th>Dealt</th><th>Lineup</th><th>Score</th><th>Status</th></tr>' + rec.attempts.slice().reverse().map(function (a) {
+      return '<tr><td><button type="button" class="link" data-file="' + a.fileNo + '">File ' + a.fileNo + '</button></td><td>' + esc(dateOf(a.dealtAt)) + '</td><td>' + esc(a.lineupId) + '</td><td>' + (a.score ? a.score.total : '__') + '</td><td>' + esc(a.status) + '</td></tr>';
+    }).join('') + '</table></div><div class="row"><button type="button" data-go="home">Home</button></div>';
+    return h;
+  }
+
+  // ---------- FP-9 / FP-10 ----------
+  function backupView(focusRestore) {
+    ctx.textContent = rec.code + ' · copy or restore';
+    var h = '<h1>Copy or restore</h1>' + (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '');
+    h += '<div class="card"><h2>Copy my record</h2><p class="note">One line that holds every file on this phone. Keep it in your notes or send it to yourself.</p><textarea id="bk" readonly rows="4" aria-label="Backup line">' + esc(FP.backupLine(rec)) + '</textarea>' +
+      '<div class="row"><button type="button" class="primary" data-go="copy">Copy</button><button type="button" data-go="download">Download as file</button></div><p class="ok small" id="copied" aria-live="polite"></p></div>';
+    h += '<div class="card" id="restoreCard"><h2>Restore a record</h2><p class="note">Paste a backup line (it starts FPR1:) or the contents of a downloaded file.</p><textarea id="rs" rows="4" aria-label="Paste a backup"></textarea>';
+    if (restoreCand) h += '<p><b>Restore ' + restoreCand.attempts.length + ' files, best ' + (restoreCand.best == null ? 'none' : restoreCand.best) + ', track record ' + (restoreCand.trackRecord == null ? 'none' : restoreCand.trackRecord.toFixed(1)) + '? This replaces what is on this phone.</b></p><div class="row"><button type="button" class="danger" data-go="restoreYes">Yes, restore</button><button type="button" data-go="restoreNo">Cancel</button></div>';
+    else h += '<div class="row"><button type="button" data-go="restoreCheck">Restore</button></div>';
+    h += '<p class="err" id="rserr" role="alert"></p></div><div class="row"><button type="button" class="link" data-go="home">Home</button></div>';
+    return h;
+  }
+  function clearView() {
+    ctx.textContent = rec.code + ' · clear';
+    return '<h1>Clear this phone</h1><div class="card"><p>This deletes your files, scores and visitor code from this phone. It cannot be undone.</p><label class="lbl" for="cl">Type CLEAR</label><input type="text" id="cl" autocomplete="off" autocapitalize="characters">' +
+      '<div class="row"><button type="button" class="danger" data-go="clearYes" id="clb" disabled>Delete</button><button type="button" data-go="home">Cancel</button></div></div>';
+  }
+
+  function render() {
+    var h = view === 'first' ? firstOpen() : view === 'desk' ? deskView() : view === 'proof' ? proofView() : view === 'files' ? filesView() :
+      view === 'backup' ? backupView() : view === 'clear' ? clearView() : home();
+    app.innerHTML = h;
+    var b = TEST ? 'TEST · seed ' + (openAttempt() ? openAttempt().seed : params.get('test')) + ' · nothing is saved' : !storeOK ? (msg && /newer page/.test(msg) ? msg : 'This window will not keep your record. Open the page in a normal tab.') : '';
+    showBanner(b);
+  }
+  function go(v) { view = v; confirmBox = null; render(); if (window.scrollTo) window.scrollTo(0, 0); }
+
+  function dealNew() {
+    if (openAttempt()) { go('desk'); return; }
+    var o = {};
+    if (TEST) {
+      o.seed = parseInt(params.get('test'), 10) >>> 0;
+      if (FP.LINEUPS[params.get('lineup')]) o.lineupId = params.get('lineup');
+      var ev = (params.get('events') || '').split(',').filter(function (e) { return FP.EVENTS[e]; }); if (ev.length === 2) o.eventIds = ev;
+      if (FP.PAIRS[params.get('pair')]) o.pairId = params.get('pair');
+      if (FP.CASES[params.get('case')]) o.caseId = params.get('case');
+    }
+    var a = FP.deal(rec, isoNow(), o);
+    rec.attempts.push(a); tab = 'd1';
+    if (save()) go('desk'); else render();
+  }
+  function setAns(fn) {
+    var a = openAttempt(); if (!a) return;
+    fn(a.answers); save(); var y = window.scrollY; render(); if (window.scrollTo) window.scrollTo(0, y);
+  }
+  function d2set(e, k, v) { setAns(function (A) { var x = A.d2.filter(function (y) { return y && y.event === e; })[0]; if (!x) { x = { event: e }; A.d2.push(x); } x[k] = v; }); }
+
+  function act(t) {
+    var g = t.getAttribute('data-go');
+    if (g) {
+      if (g === 'start') { if (!TEST) save(); go('home'); return; }
+      if (g === 'deal') { dealNew(); return; }
+      if (g === 'resume') { tab = 'd1'; go('desk'); return; }
+      if (g === 'home' || g === 'files' || g === 'clear') { msg = ''; restoreCand = null; go(g); return; }
+      if (g === 'backup' || g === 'restore') { restoreCand = null; go('backup'); if (g === 'restore') { var rs = document.getElementById('rs'); if (rs) { rs.focus(); var rc = document.getElementById('restoreCard'); if (rc && rc.scrollIntoView) rc.scrollIntoView(); } } return; }
+      if (g === 'sign' || g === 'withdraw') { confirmBox = g; render(); return; }
+      if (g === 'cancel') { confirmBox = null; render(); return; }
+      if (g === 'signYes' || g === 'withdrawYes') {
+        var a = openAttempt(); if (!a) return;
+        if (g === 'signYes' && !FP.complete(fileOf(a), a.answers).all) return;
+        a.status = g === 'signYes' ? 'signed' : 'withdrawn'; a.finishedAt = isoNow();
+        FP.recompute(rec); confirmBox = null; proofNo = a.fileNo;
+        if (save()) go('proof'); else render();
+        return;
+      }
+      if (g === 'copy') {
+        var ta = document.getElementById('bk'), done = function () { var c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); });
+        else { ta.select(); try { if (document.execCommand && document.execCommand('copy')) done(); } catch (e) {} }
+        return;
+      }
+      if (g === 'download') {
+        try {
+          var blob = new Blob([JSON.stringify(rec, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), l = document.createElement('a');
+          l.href = u; l.download = 'fingerprints-' + rec.code + '.json'; document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+        } catch (e) { var c = document.getElementById('copied'); if (c) c.textContent = 'This browser cannot download files. Use Copy instead.'; }
+        return;
+      }
+      if (g === 'restoreCheck') {
+        var r = FP.readBackup(document.getElementById('rs').value, PAGE_V);
+        if (!r.ok) { document.getElementById('rserr').textContent = r.msg; return; }
+        restoreCand = r.rec; var keep = document.getElementById('rs').value; render(); document.getElementById('rs').value = keep; return;
+      }
+      if (g === 'restoreNo') { restoreCand = null; render(); return; }
+      if (g === 'restoreYes') { rec = restoreCand; restoreCand = null; msg = ''; if (save()) go('home'); else render(); return; }
+      if (g === 'clearYes') {
+        if ((document.getElementById('cl').value || '').trim() !== 'CLEAR') return;
+        if (!TEST) { try { localStorage.removeItem(KEY); } catch (e) {} }
+        rec = FP.emptyRecord(FP.newCode(), isoNow()); if (!TEST && storeOK) save(); go('first'); return;
+      }
+    }
+    var tb = t.getAttribute('data-tab'); if (tb) { tab = tb; confirmBox = null; render(); if (window.scrollTo) window.scrollTo(0, 0); return; }
+    var fl = t.getAttribute('data-file');
+    if (fl) { var at = rec.attempts.filter(function (x) { return x.fileNo === +fl; })[0]; if (at.status === 'open') { tab = 'd1'; go('desk'); } else { proofNo = +fl; go('proof'); } return; }
+    if (t.hasAttribute('data-c')) { var ci = +t.getAttribute('data-c'), rr = t.getAttribute('data-r'); setAns(function (A) { var x = A.d1[ci] || { col: FP.COLS[ci] }; x.row = x.row === rr ? null : rr; A.d1[ci] = x; }); return; }
+    if (t.hasAttribute('data-e')) { var e = t.getAttribute('data-e'), row = t.getAttribute('data-row'); d2set(e, 'row', row); return; }
+    if (t.hasAttribute('data-f2')) { d2set(t.getAttribute('data-f2'), 'force', t.getAttribute('data-v')); return; }
+    if (t.hasAttribute('data-p2')) { d2set(t.getAttribute('data-p2'), 'pestel', t.getAttribute('data-v')); return; }
+    if (t.hasAttribute('data-g')) { var gr = t.getAttribute('data-g'); setAns(function (A) { A.d3.row = gr; }); return; }
+    if (t.hasAttribute('data-fact')) { var fi = +t.getAttribute('data-fact'); setAns(function (A) { A.d3.fact = fi; }); return; }
+    if (t.hasAttribute('data-src')) { var sv = t.getAttribute('data-v'); setAns(function (A) { A.d3.source = sv; }); return; }
+    if (t.hasAttribute('data-lasts')) { var lv = t.getAttribute('data-v') === 'yes'; setAns(function (A) { A.d3.lasts = lv; }); return; }
+    if (t.hasAttribute('data-pl')) { var pr = t.getAttribute('data-pl'); setAns(function (A) { A.d4.row = pr; }); return; }
+    if (t.hasAttribute('data-cor')) { var cv = t.getAttribute('data-v'); setAns(function (A) { A.d4.corner = cv; }); return; }
+  }
+  app.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button,[data-c],[data-e],[data-g],[data-pl]'); if (!t || t.disabled) return;
+    act(t);
+  });
+  app.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var t = ev.target; if (t.tagName === 'BUTTON' || !t.getAttribute('role')) return;
+    ev.preventDefault(); act(t);
+  });
+  app.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.hasAttribute('data-ind')) { var i = +t.getAttribute('data-ind'), v = t.value || null; setAns(function (A) { var x = A.d1[i] || { col: FP.COLS[i] }; x.named = v; A.d1[i] = x; }); }
+    if (t.hasAttribute('data-frc')) { var j = +t.getAttribute('data-frc'), w = t.value || null; setAns(function (A) { var x = A.d1[j] || { col: FP.COLS[j] }; x.force = w; A.d1[j] = x; }); }
+  });
+  app.addEventListener('input', function (ev) { if (ev.target.id === 'cl') document.getElementById('clb').disabled = ev.target.value.trim() !== 'CLEAR'; });
+
+  load();
+  if (TEST) {
+    rec = JSON.parse(JSON.stringify(rec));
+    rec.attempts.forEach(function (a) { if (a.status === 'open') a.status = 'withdrawn'; });
+    dealNew();
+  } else {
+    view = fresh ? 'first' : (openAttempt() ? 'home' : 'home');
+    render();
+  }
+})();
+</script>
+</body>
+</html>

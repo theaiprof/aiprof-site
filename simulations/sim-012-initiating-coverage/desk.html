@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initiating Coverage: desk phone — SIM-012</title>
+<meta name="description" content="Desk phone for Initiating Coverage, a classroom game on Five Forces, the value chain, core competence and Porter's Diamond. Runs the Copycat Chequebook from the printed card's code and adds up the Research Score. Saved on this phone only.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ic.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-012-initiating-coverage/desk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Initiating Coverage: desk phone — SIM-012">
+<meta property="og:description" content="Desk phone for Initiating Coverage, a classroom game on Five Forces, the value chain, core competence and Porter&#x27;s Diamond. Runs the Copycat Chequebook from the printed card&#x27;s code and adds up the Research Score. Saved on this phone only.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-012-initiating-coverage/desk.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<div class="bar"><div class="in"><span class="wm">Initiating Coverage</span><span class="ctx" id="ctx">Desk phone</span></div></div>
+<main id="app"></main>
+<footer>Saptarishi Airways and Tarangini Air are invented rivals; every price is illustrative. This page holds no prices: they arrive in the code on the printed Chequebook card, and the part of the address after # is never sent anywhere. Saved on this phone only. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="cb-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var IC = window.IC, app = document.getElementById('app'), ctx = document.getElementById('ctx');
+  var KEY = 'aiprof.sim012.desk.v1';
+  var st = load(), view = 'home', tab = 'S', msg = '', pickA = null, CB = null, cbErr = '';
+
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = {};
+    return { desk: s.desk || null, attack: s.attack || null };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function readHash() {
+    var r = IC.decode(location.hash);
+    CB = null; cbErr = '';
+    if (r.ok) {
+      CB = r;
+      var sig = String(IC.fnv1a(r.code));
+      if (!st.attack || st.attack.sig !== sig) { st.attack = { sig: sig, flip: false, rival: null, boxes: [], strands: [], claim: [null, null], locked: false }; save(); }
+      if (view === 'home' || view === 'bad') view = st.attack.locked ? 'check' : (st.attack.rival ? 'attack' : 'card');
+    } else if (!r.none) { cbErr = r.err; view = 'bad'; }
+    else if (view !== 'adder') view = 'home';
+  }
+  function rv(R) { return IC.rival(CB.data, R || st.attack.rival); }
+  function other(R) { return R === 'S' ? 'T' : 'S'; }
+
+  // ---------- D-0 start ----------
+  function home() {
+    ctx.textContent = st.desk ? 'Desk ' + st.desk : 'Desk phone';
+    var h = '<h1>Desk phone</h1>';
+    if (!st.desk) {
+      h += '<div class="card"><p>Which desk are you? The number is on your tent card.</p><label class="lbl" for="deskSel">Desk number</label>' +
+        '<select id="deskSel"><option value="">Choose</option>';
+      for (var i = 1; i <= 24; i++) h += '<option value="' + i + '">Desk ' + i + '</option>';
+      h += '</select></div>';
+    } else {
+      h += '<div class="card"><p class="big">Desk ' + st.desk + '.</p><p><b>Nothing to do here until Round 5.</b> Keep this page open.</p>' +
+        '<p class="note">In Round 5 your phone keeper scans the QR code on the Chequebook card. This page then opens with that card’s price lists.</p>' +
+        '<div class="row"><button type="button" class="link" data-go="changeDesk">Change desk number</button></div></div>';
+    }
+    h += '<div class="row"><button type="button" class="link" data-go="adder">Score adder</button><button type="button" class="link danger" data-go="clear">Clear this phone</button></div>';
+    h += '<p class="safe">Saved on this phone only: your desk number and any attack in progress. Nothing is sent anywhere.</p>';
+    return h;
+  }
+
+  // ---------- bad code ----------
+  function bad() {
+    return '<h1>Chequebook</h1><div class="card"><p class="err" role="alert"><b>' + esc(cbErr) + '</b></p>' +
+      '<p>Rescan once, holding the phone about 15 cm from the card. If it fails again, ask the facilitator for the paper slip. Never type prices in by hand.</p></div>' +
+      '<div class="row"><button type="button" class="link" data-go="home">Back to start</button></div>';
+  }
+
+  // ---------- D-1 card loaded ----------
+  function card() {
+    var a = st.attack, d = CB.data, R = rv(tab);
+    ctx.textContent = (st.desk ? 'Desk ' + st.desk + ' · ' : '') + 'Chequebook';
+    var h = '<h1>The Copycat Chequebook</h1><p class="note">Invented rivals. All prices are illustrative. Check this list against your printed card.</p>' +
+      '<p>Each rival has <b>' + IC.rs(d.budget) + '</b> and <b>' + (d.years || 3) + ' years</b>. Money spent on one box cannot buy another. A strand is CUT only if the attacker has acquired BOTH of its boxes.</p>' +
+      '<div class="tabs" role="tablist">' + ['S', 'T'].map(function (k) { return '<button type="button" role="tab" aria-selected="' + (tab === k) + '" data-tab="' + k + '">' + IC.RIVALS[k].short + '</button>'; }).join('') + '</div>' +
+      '<div class="tbl"><table class="terms"><tr><th>Box</th><th>To acquire the firm’s version (' + esc(R.name) + ')</th></tr>' +
+      R.boxes.map(function (b) { return '<tr><td>' + b + '</td><td>' + esc(IC.terms(R, b)) + '</td></tr>'; }).join('') + '</table></div>';
+    var lines = Object.keys(R.lines);
+    if (lines.length) h += '<p class="note">Give-up lines: ' + lines.sort().map(function (L) { return L + ' ' + IC.rs(R.lines[L]); }).join(' · ') + '. Each is charged once, however many boxes need it.</p>';
+    h += '<div class="card">';
+    if (!a.flip) {
+      h += '<p><b>Write your Moat Claim on the Call Sheet now.</b> Attack only after the coin flip.</p><p>Has the coin flip been projected?</p>' +
+        '<div class="row"><button type="button" class="primary" data-go="flipYes">Yes, it is on the screen</button></div>';
+    } else {
+      h += '<p>Which rival does your desk play? Read it from the projector.</p><div class="stack">' +
+        ['S', 'T'].map(function (k) { return '<button type="button" class="primary" data-rival="' + k + '">We are attacking as ' + IC.RIVALS[k].name.split(' ')[0] + '</button>'; }).join('') + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  // ---------- D-2 attack ----------
+  function strandRows() {
+    var a = st.attack, set = IC.withOwned(rv(), a.boxes);
+    if (!a.strands.length) return '<p class="note">No strands entered yet.</p>';
+    return a.strands.map(function (s, i) {
+      var cut = set.indexOf(s[0]) >= 0 && set.indexOf(s[1]) >= 0;
+      return '<div class="strand"><span><b>' + s[0] + ' to ' + s[1] + '</b></span><span class="verdict ' + (cut ? 'cut' : 'stands') + '">' + (cut ? 'CUT' : 'STANDS') + '</span>' +
+        (a.locked ? '' : '<button type="button" class="link" data-rmstrand="' + i + '" aria-label="Remove strand ' + s[0] + ' to ' + s[1] + '">Remove</button>') + '</div>';
+    }).join('');
+  }
+  function attack() {
+    var a = st.attack, R = rv(), set = IC.withOwned(R, a.boxes), c = IC.cost(R, set);
+    ctx.textContent = (st.desk ? 'Desk ' + st.desk + ' · ' : '') + 'Attacking as ' + R.short;
+    var h = '<div class="topbar" aria-live="polite"><div><b>' + esc(R.name) + '</b></div><div>Spent <b>' + IC.rs(c.total) + '</b> of ' + IC.fmt(R.budget) + '</div>' +
+      '<div class="small">Give-up lines charged: ' + (c.lines.length ? c.lines.join(', ') : 'none') + '</div></div>';
+    h += '<h2>Boxes</h2><p class="note">Tap a box to acquire it. Tap again to release it and get the money back.</p><div class="boxes">' +
+      R.boxes.map(function (b) {
+        var on = set.indexOf(b) >= 0, own = R.owned.indexOf(b) >= 0;
+        return '<button type="button" data-box="' + b + '" aria-pressed="' + on + '"' + (own ? ' class="owned"' : '') + '>' + b + '<small>' + (own ? 'already yours' : on ? 'acquired' : '') + '</small></button>';
+      }).join('') + '</div>';
+    h += '<p class="err" id="why" role="alert">' + esc(msg) + '</p>';
+    h += '<h2>Defender’s strands</h2><p class="note">Enter each strand you see on the defender’s strip (up to 7): tap its two boxes.</p>';
+    if (a.strands.length < 7) {
+      h += '<div class="pick" role="group" aria-label="Pick two boxes">' + IC.BOXES.map(function (b) { return '<button type="button" data-pick="' + b + '" aria-pressed="' + (pickA === b) + '">' + b + '</button>'; }).join('') + '</div>' +
+        '<p class="note">' + (pickA ? 'First box ' + pickA + '. Now tap the other end.' : 'Tap the first box of a strand.') + '</p>';
+    } else h += '<p class="note">Seven strands entered: the most a strip can hold.</p>';
+    h += strandRows();
+    h += '<h2>Defender’s Moat Claim</h2><div class="row">' + [0, 1].map(function (i) {
+      return '<select data-claim="' + i + '" aria-label="Claim box ' + (i + 1) + '"><option value="">B__</option>' + IC.BOXES.map(function (b) { return '<option' + (a.claim[i] === b ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select>';
+    }).join('<span>to</span>') + '</div>';
+    h += '<p class="note">Cut only strands this page shows as CUT, about 2 cm from one end, never through the flag. The defender may watch every tap.</p>' +
+      '<div class="stack"><button type="button" class="primary" data-go="lock">Lock attack</button><button type="button" class="link" data-go="card">See both price lists</button></div>';
+    return h;
+  }
+
+  // ---------- D-3 survival check ----------
+  function check() {
+    var a = st.attack, R = rv(), O = rv(other(a.rival)), set = IC.withOwned(R, a.boxes);
+    ctx.textContent = (st.desk ? 'Desk ' + st.desk + ' · ' : '') + 'Survival check';
+    var cut = a.strands.filter(function (s) { return set.indexOf(s[0]) >= 0 && set.indexOf(s[1]) >= 0; });
+    var h = '<h1>Survival check</h1><div class="card showbig" id="showcard"><p>Attacker: <b>' + esc(R.name) + '</b></p>' +
+      '<p>Strands cut: <b>' + cut.length + '</b>' + (cut.length ? ' (' + cut.map(function (s) { return s[0] + ' to ' + s[1]; }).join(', ') + ')' : '') + '</p>' +
+      (cut.length ? '<p class="small">Cut these with scissors now.</p>' : '');
+    var c0 = a.claim[0], c1 = a.claim[1];
+    if (c0 && c1 && c0 !== c1) {
+      var claimCut = set.indexOf(c0) >= 0 && set.indexOf(c1) >= 0;
+      var otherCut = IC.canCut(O, c0, c1);
+      h += '<p>Claim ' + c0 + ' to ' + c1 + ': <span class="verdict ' + (claimCut ? 'cut' : 'stands') + '">' + (claimCut ? 'CUT' : 'SURVIVED') + '</span></p>' +
+        '<p>Against ' + esc(O.name) + ', this claim would be: <span class="verdict ' + (otherCut ? 'cut' : 'stands') + '">' + (otherCut ? 'CUT' : 'SURVIVE') + '</span></p>';
+    } else h += '<p class="small">No Moat Claim entered.</p>';
+    h += '</div><p class="note">The page checked every set of boxes the other rival could buy within ' + IC.rs(O.budget) + '. It does not show which strands are keyed: Compliance checks that against the projector.</p>' +
+      '<div class="stack"><button type="button" class="primary" data-go="show">Show the defender</button><button type="button" class="link" data-go="unlock">Unlock and change the attack</button><button type="button" class="link" data-go="adder">Score adder</button></div>';
+    return h;
+  }
+
+  // ---------- D-4 score adder ----------
+  var adderVals = {};
+  function adder() {
+    ctx.textContent = (st.desk ? 'Desk ' + st.desk + ' · ' : '') + 'Score adder';
+    var h = '<h1>Score adder</h1><p class="note">Optional. Copy the red marks from your Call Sheet. Nothing is saved.</p><div class="card adder">';
+    IC.RANGES.forEach(function (r) {
+      h += '<label class="lbl" for="sa' + r.k + '">' + r.l + ' (' + r.min + ' to ' + r.max + ')</label><input type="number" inputmode="numeric" id="sa' + r.k + '" data-sa="' + r.k + '" min="' + r.min + '" max="' + r.max + '" value="' + (adderVals[r.k] != null ? esc(adderVals[r.k]) : '') + '">';
+    });
+    h += '<p class="big" id="satotal" aria-live="polite"></p></div><div class="row"><button type="button" data-go="saclear">Clear</button><button type="button" class="link" data-go="back">Back</button></div>';
+    return h;
+  }
+  function adderTotal() {
+    var tot = 0, bad = false, any = false;
+    IC.RANGES.forEach(function (r) {
+      var el = document.getElementById('sa' + r.k); if (!el) return;
+      var v = el.value.trim(); adderVals[r.k] = v;
+      if (v === '') { el.classList.remove('bad'); return; }
+      var n = Number(v), ok = isFinite(n) && Math.round(n) === n && n >= r.min && n <= r.max;
+      el.classList.toggle('bad', !ok); if (!ok) bad = true; else { tot += n; any = true; }
+    });
+    var t = document.getElementById('satotal');
+    if (t) t.textContent = bad ? 'Check the red field' : any ? 'Total ' + tot + ' / 70' : 'Total __ / 70';
+  }
+
+  function clearScreen() {
+    return '<h1>Clear this phone</h1><div class="card"><p>This removes the desk number and any attack in progress from this phone.</p>' +
+      '<div class="row"><button type="button" class="danger" data-go="clearYes">Clear</button><button type="button" data-go="back">Cancel</button></div></div>';
+  }
+
+  var prev = 'home';
+  function render() {
+    var h = view === 'adder' ? adder() : view === 'clear' ? clearScreen() : view === 'bad' ? bad() :
+      view === 'card' && CB ? card() : view === 'attack' && CB ? attack() : view === 'check' && CB ? check() : home();
+    app.innerHTML = h;
+    if (view === 'adder') adderTotal();
+  }
+  function go(v) { if (v !== 'adder' && v !== 'clear') prev = v; view = v; msg = ''; render(); window.scrollTo && window.scrollTo(0, 0); }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    var g = t.getAttribute('data-go');
+    if (g) {
+      if (g === 'adder' || g === 'clear') { prev = view; view = g; render(); return; }
+      if (g === 'back') { view = prev; readHash(); render(); return; }
+      if (g === 'home') { view = 'home'; render(); return; }
+      if (g === 'changeDesk') { st.desk = null; save(); render(); return; }
+      if (g === 'clearYes') { try { localStorage.removeItem(KEY); } catch (x) {} st = { desk: null, attack: null }; view = 'home'; readHash(); render(); return; }
+      if (g === 'flipYes') { st.attack.flip = true; save(); render(); return; }
+      if (g === 'card') { go('card'); return; }
+      if (g === 'lock') { st.attack.locked = true; save(); go('check'); return; }
+      if (g === 'unlock') { st.attack.locked = false; save(); go('attack'); return; }
+      if (g === 'show') { var c = document.getElementById('showcard'); if (c && c.scrollIntoView) c.scrollIntoView(); if (c && c.requestFullscreen) { try { c.requestFullscreen(); } catch (x) {} } return; }
+      if (g === 'saclear') { adderVals = {}; render(); return; }
+    }
+    var tb = t.getAttribute('data-tab'); if (tb) { tab = tb; render(); return; }
+    var r = t.getAttribute('data-rival'); if (r) { st.attack.rival = r; st.attack.boxes = []; save(); go('attack'); return; }
+    var b = t.getAttribute('data-box');
+    if (b) {
+      var R = rv(), set = IC.withOwned(R, st.attack.boxes), res;
+      if (set.indexOf(b) >= 0) res = IC.tryRemove(R, set, b); else res = IC.tryAdd(R, set, b);
+      if (res.ok) { st.attack.boxes = res.set.filter(function (x) { return R.owned.indexOf(x) < 0; }); save(); msg = ''; } else msg = res.reason;
+      render(); var w = document.getElementById('why'); if (w && msg && w.focus) { w.setAttribute('tabindex', '-1'); }
+      var bb = app.querySelector('[data-box="' + b + '"]'); if (bb) bb.focus();
+      return;
+    }
+    var p = t.getAttribute('data-pick');
+    if (p) {
+      if (!pickA) pickA = p;
+      else if (pickA === p) pickA = null;
+      else {
+        var k = IC.strandKey(pickA, p), dup = st.attack.strands.some(function (s) { return IC.strandKey(s[0], s[1]) === k; });
+        if (!dup && st.attack.strands.length < 7) st.attack.strands.push([pickA, p]);
+        pickA = null; save();
+      }
+      render(); var pb = app.querySelector('[data-pick="' + p + '"]'); if (pb) pb.focus();
+      return;
+    }
+    var rm = t.getAttribute('data-rmstrand'); if (rm !== null) { st.attack.strands.splice(+rm, 1); save(); render(); return; }
+  });
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'deskSel' && t.value) { st.desk = +t.value; save(); render(); return; }
+    var ci = t.getAttribute('data-claim'); if (ci !== null) { st.attack.claim[+ci] = t.value || null; save(); return; }
+  });
+  app.addEventListener('input', function (e) { if (e.target.getAttribute('data-sa')) adderTotal(); });
+  window.addEventListener('hashchange', function () { view = 'home'; readHash(); render(); });
+  readHash(); render();
+})();
+</script>
+</body>
+</html>
