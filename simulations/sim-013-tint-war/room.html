@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tint War: projector</title>
+<meta name="description" content="Tint War: projector">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="tw.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;font-size:clamp(17px,1.9vw,30px);background:var(--paper)}
+#stage{flex:1;overflow:auto;padding:2.5vh 4vw 1vh;max-width:1500px;width:100%;margin:0 auto}
+#stage h1{font-size:2.1em;margin-bottom:.4em}
+#stage h2{font-size:1.35em}
+#stage p,#stage li{max-width:62em}
+.timer{display:block;font-size:max(15vh,3.2em);line-height:1;margin:.1em 0 .2em;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.timer.paused{color:var(--muted)}
+.marks{font-size:.8em;color:var(--muted)}
+.marks b{color:var(--ink)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 2vw;background:var(--ledger);color:#fff;font-size:15px}
+.ctrl button{min-height:42px;background:transparent;color:#fff;border-color:#9cc3b4}
+.ctrl .pos{color:#d7e6df}
+.ctrl .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.missing{border:2px solid var(--marigold);background:#fff;border-radius:8px;padding:.6em .9em;font-size:.85em}
+.setup label{display:block;font-size:.75em;font-weight:700;margin-top:.6em}
+.setup input,.setup select{max-width:16em;font-size:.9em}
+.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:10px;margin:.6em 0}
+.mk div{border:3px solid var(--ink);border-radius:10px;padding:.4em .6em;background:#fff;text-align:center}
+.mk b{font-size:1.6em;display:block}
+.qr{display:flex;gap:4vw;align-items:center;flex-wrap:wrap}
+.qr img{width:min(30vh,14em);height:auto;background:#fff;padding:8px;border-radius:8px}
+.steps3 li{margin:.3em 0}
+.notches{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:.6em 0}
+.notches div{border:3px solid var(--ink);border-radius:8px;text-align:center;padding:.4em 0;font-weight:700;font-size:1.4em;background:#fff}
+.desk td,.desk th{font-size:.7em}
+.twin{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:.8em 1em}
+.twin .mom{font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.twin p{font-size:.9em}
+.src{font-size:.6em;color:var(--muted)}
+.blank{font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:2em;margin-top:8vh}
+.rules li{font-size:1.1em;margin:.6em 0;border-bottom:2px dotted var(--rule);min-height:1.6em}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.dim{opacity:.18}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-013-tint-war/room.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Tint War: projector">
+<meta property="og:description" content="Tint War: projector">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-013-tint-war/room.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Tint War: projector", "url": "https://aiprof.org.in/simulations/sim-013-tint-war/room.html", "description": "Tint War: projector", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Tint War: projector", "item": "https://aiprof.org.in/simulations/sim-013-tint-war/room.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="stage" aria-live="polite"></div>
+<div class="ctrl">
+  <div class="grp"><button type="button" id="bBack" title="Back (B or left arrow)">Back</button><button type="button" id="bNext" title="Next (N or right arrow)">Next</button><button type="button" id="bRev" title="Reveal next part (R)">Reveal</button><span class="pos" id="pos"></span></div>
+  <div class="grp" id="tctrl"><button type="button" id="bTime" title="Start or pause (space)">Start</button><button type="button" id="bPlus" title="Add 30 seconds (+)">+30 s</button><button type="button" id="bReset">Reset</button></div>
+  <div class="grp"><button type="button" id="bFull">Full screen</button></div>
+</div>
+<input type="file" id="file" accept=".json,application/json" class="hidden">
+<script src="tw-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TW = window.TW;
+  var stage = document.getElementById('stage'), fileIn = document.getElementById('file');
+  var SKEY = 'aiprof.sim013.room';
+  var NEED = ['peaceGrid', 'uCurve', 'payoff', 'corporate', 'worked', 'sale', 'cage', 'debrief'];
+  var PACK = null, packMsg = '', missing = [], markets = 6, setting = 'full', step = 0, cur = 0, resumeAt = null;
+  var timer = { total: 0, left: 0, running: false, last: 0 };
+  try {
+    var sv = JSON.parse(sessionStorage.getItem(SKEY) || 'null');
+    if (sv) { if (sv.markets >= 1 && sv.markets <= 16) markets = sv.markets; if (TW.SETTINGS.indexOf(sv.setting) >= 0) setting = sv.setting; if (sv.screen > 0) resumeAt = sv.screen; }
+  } catch (e) {}
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n, d) { var s = Number(n).toFixed(d == null ? 0 : d), neg = s.charAt(0) === '-'; if (neg) s = s.slice(1); var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (neg ? '−' : '') + p.join('.'); }
+  function persist() { try { sessionStorage.setItem(SKEY, JSON.stringify({ screen: cur, markets: markets, setting: setting })); } catch (e) {} }
+  var NOFILE = '<div class="missing"><b>Facilitator file not loaded.</b> This page holds no keys, no card values, no true retention and no debrief content. ' +
+    'Load the private facilitator file on P-0 (it is read on this laptop only; nothing is uploaded), or use the printed Key Booklet.' +
+    '<div class="row noprint"><button type="button" class="loadPack">Load facilitator file</button></div></div>';
+  function fmtT(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function T() { return '<span class="timer' + (timer.left <= 30 && timer.total > 30 ? ' low' : '') + (timer.running ? '' : ' paused') + '" id="tm" role="timer">' + fmtT(timer.left) + '</span>'; }
+  function D() { return PACK ? PACK.debrief || {} : {}; }
+  var FIRM = { L: 'Ilavanti', C: 'Vaikhari' };
+  function letters() { return TW.LETTERS.slice(0, markets).split(''); }
+  function teamsOf(l) { var i = TW.LETTERS.indexOf(l); return [2 * i + 1, 2 * i + 2]; }
+
+  // ---------- drawings ----------
+  function lineChart(series, opts) {
+    // series: [{label, color, pts:[numbers], dash}]; x labels opts.x
+    var W = 900, H = 400, L = 90, R = 30, Tp = 30, B = 60, all = [];
+    series.forEach(function (s) { all = all.concat(s.pts); });
+    var lo = opts.lo != null ? opts.lo : Math.min.apply(null, all), hi = opts.hi != null ? opts.hi : Math.max.apply(null, all);
+    var pad = (hi - lo) * 0.12 || 10; lo -= pad; hi += pad;
+    var n = opts.x.length, xs = function (i) { return L + i * (W - L - R) / (n - 1); }, ys = function (v) { return Tp + (hi - v) * (H - Tp - B) / (hi - lo); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:1100px" role="img" aria-label="' + esc(opts.aria) + '">';
+    s += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#17202A" stroke-width="2"/>';
+    opts.x.forEach(function (t, i) { s += '<text x="' + xs(i) + '" y="' + (H - B + 32) + '" text-anchor="middle" font-size="20">' + esc(t) + '</text>'; });
+    if (opts.xNote) s += '<text x="' + L + '" y="' + (H - 4) + '" font-size="16" fill="#5A6270">' + esc(opts.xNote[0]) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" font-size="16" fill="#5A6270" text-anchor="end">' + esc(opts.xNote[1]) + '</text>';
+    series.forEach(function (sr) {
+      var d = sr.pts.map(function (v, i) { return (i ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(v).toFixed(1); }).join(' ');
+      s += '<path d="' + d + '" fill="none" stroke="' + sr.color + '" stroke-width="5"' + (sr.dash ? ' stroke-dasharray="' + sr.dash + '"' : '') + '/>';
+      sr.pts.forEach(function (v, i) {
+        s += '<circle cx="' + xs(i) + '" cy="' + ys(v) + '" r="7" fill="' + sr.color + '"/>' +
+          '<text x="' + xs(i) + '" y="' + (ys(v) - 14) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + sr.color + '">' + fmt(v, opts.dp || 0) + '</text>';
+      });
+      if (sr.label) s += '<text x="' + (xs(n - 1) - 4) + '" y="' + (ys(sr.pts[n - 1]) + 34) + '" text-anchor="end" font-size="20" font-weight="700" fill="' + sr.color + '">' + esc(sr.label) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function priceLine(l) {
+    var W = 900, H = 230, x0 = 80, x1 = 840, lo = Math.min(l.price, l.trueValue, l.walkAway) - 80, hi = Math.max(l.price, l.trueValue, l.walkAway) + 80;
+    var xs = function (v) { return x0 + (v - lo) * (x1 - x0) / (hi - lo); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:1100px" role="img" aria-label="Walk-away, price paid and true value on one price line">';
+    s += '<line x1="' + x0 + '" y1="120" x2="' + x1 + '" y2="120" stroke="#17202A" stroke-width="4"/><text x="' + x1 + '" y="160" text-anchor="end" font-size="18" fill="#5A6270">Rs crore</text>';
+    [['Price paid', l.price, '#17202A', 60], ['True value', l.trueValue, '#1E5A47', 205], ['Walk-away', l.walkAway, '#9B2C2C', 60]].forEach(function (t) {
+      var x = xs(t[1]);
+      s += '<line x1="' + x + '" y1="95" x2="' + x + '" y2="145" stroke="' + t[2] + '" stroke-width="6"/>' +
+        '<text x="' + x + '" y="' + t[3] + '" text-anchor="middle" font-size="24" font-weight="700" fill="' + t[2] + '">' + t[0] + ' ' + fmt(t[1]) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function cageBars(c) {
+    var K = ['NEP', 'UAE', 'UK'], N = { NEP: 'Nepal', UAE: 'UAE', UK: 'UK' }, W = 900, H = 400, base = 330, max = 25000;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:1000px" role="img" aria-label="Raw and adjusted market size for Nepal, the UAE and the UK">';
+    s += '<line x1="60" y1="' + base + '" x2="860" y2="' + base + '" stroke="#17202A" stroke-width="2"/>';
+    K.forEach(function (k, i) {
+      var cx = 180 + i * 270, rh = c.raw[k] / max * 260, ah = Math.max(4, c.adjusted[k] / max * 260);
+      s += '<rect x="' + (cx - 90) + '" y="' + (base - rh) + '" width="80" height="' + rh + '" fill="#D8D2C4" stroke="#17202A"/>' +
+        '<text x="' + (cx - 50) + '" y="' + (base - rh - 10) + '" text-anchor="middle" font-size="20">' + fmt(c.raw[k]) + '</text>' +
+        '<rect x="' + (cx + 10) + '" y="' + (base - ah) + '" width="80" height="' + ah + '" fill="#1E5A47"/>' +
+        '<text x="' + (cx + 50) + '" y="' + (base - ah - 10) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1E5A47">' + fmt(c.adjusted[k]) + '</text>' +
+        '<text x="' + cx + '" y="' + (base + 34) + '" text-anchor="middle" font-size="24" font-weight="700">' + N[k] + '</text>';
+    });
+    s += '<rect x="560" y="10" width="22" height="22" fill="#D8D2C4" stroke="#17202A"/><text x="590" y="28" font-size="18">Raw size (illustrative)</text>' +
+      '<rect x="560" y="42" width="22" height="22" fill="#1E5A47"/><text x="590" y="60" font-size="18">After distance</text>';
+    return s + '</svg>';
+  }
+  function deskTable(withFoot) {
+    var c = PACK.cage, M = [['SUB', 'Own subsidiary'], ['JV', 'Joint venture'], ['LIC', 'Licence'], ['FRA', 'Franchise']];
+    var h = '<div class="tbl"><table class="desk"><tr><th>Flow per quarter from Quarter 6, Rs crore</th>';
+    ['NEP', 'UAE', 'UK'].forEach(function (k) { h += '<th>' + esc(c.countryDesk[k].name) + ' Standard</th><th>' + esc(c.countryDesk[k].name) + ' Adapted</th>'; });
+    h += '</tr>';
+    M.forEach(function (m) {
+      h += '<tr><td>' + m[1] + ' (' + m[0] + ')</td>';
+      ['NEP', 'UAE', 'UK'].forEach(function (k) { var f = c.countryDesk[k].flows[m[0]]; h += '<td>' + f.STD.toFixed(1) + '</td><td>' + f.ADP.toFixed(1) + '</td>'; });
+      h += '</tr>';
+    });
+    h += '</table></div>';
+    if (withFoot) h += '<ul class="list" style="font-size:.7em">' + ['NEP', 'UAE', 'UK'].map(function (k) { return '<li><b>' + esc(c.countryDesk[k].name) + '.</b> ' + esc(c.countryDesk[k].view) + '</li>'; }).join('') + '</ul><p class="note">' + esc(c.deskNote) + '</p>';
+    return h;
+  }
+
+  // ---------- screens ----------
+  var EXT = { 1: [360, [180, 300], ['choose and predict', 'reply', 'read and log']], 2: [300, [150, 240]], 3: [240, [120, 195]], 4: [180, [90, 150]], 5: [240, [120, 195]], 6: [240, [120, 195]] };
+  function exScreen(q) {
+    var t = EXT[q][0], mk = EXT[q][1];
+    if (setting === 'short') { t = 240; mk = [120, 195]; }
+    var mover = TW.MOVER ? TW.MOVER[q] : (q % 2 ? 'C' : 'L');
+    return { id: 'P-4', sub: 'Q' + q, t: t, render: function () {
+      return '<h1>Quarter ' + q + '. ' + FIRM[mover] + ' moves.</h1>' + T() +
+        '<p class="note">Clock times below are what the timer shows (time left).</p>' +
+        '<ol class="list steps3"><li><b>' + fmtT(t) + '</b> ' + FIRM[mover] + ': preview, choose a card and its segment, place it face up, enter it; shield the phone and lock the reply you expect.</li>' +
+        '<li><b>' + fmtT(t - mk[0]) + '</b> ' + FIRM[mover === 'L' ? 'C' : 'L'] + ': read the card, preview replies, choose, place, enter.</li>' +
+        '<li><b>' + fmtT(t - mk[1]) + '</b> Read the result. Recorders: log every card, the prediction and why.</li></ol>' +
+        '<p class="marks">A team not ready at its mark plays <b>Hold</b>: the facilitator taps "Time is up" on the phone.</p>' +
+        (q === 4 ? '<p class="note">Board Room moves and the sale land this quarter. Watch the one-off costs.</p>' : '');
+    } };
+  }
+  function build() {
+    var pl = TW.plan(setting), S = [];
+    S.push({ id: 'P-0', render: renderSetup });
+    S.push({ id: 'P-1', render: function () {
+      return '<h1 style="font-size:3em;margin-bottom:.2em">Tint War</h1><div class="mk">' + letters().map(function (l) {
+        var t = teamsOf(l); return '<div><b>' + l + '</b>Ilavanti Team ' + t[0] + '<br>Vaikhari Team ' + t[1] + '</div>';
+      }).join('') + '</div><div class="qr"><img src="market-qr.svg" alt="QR code that opens the market phone page"><p>On the Ilavanti phone, open<br><b>aiprof.org.in/simulations/<wbr>sim-013-tint-war/<wbr>market.html</b></p></div>';
+    } });
+    S.push({ id: 'P-2', t: 300, render: function () { return '<h1>Timer</h1>' + T() + '<p class="note">Any segment. Space starts or pauses; + adds 30 seconds.</p>'; } });
+    S.push({ id: 'P-3', t: 150, steps: function () { return 1; }, render: function () {
+      return '<h1>The Ground: ' + (step ? 'Vaikhari' : 'Ilavanti') + '</h1>' + T() +
+        '<div class="notches">' + [0, 1, 2, 3, 4, 5, 6].map(function (n) { return '<div>' + n + '</div>'; }).join('') + '</div>' +
+        '<p><b>0 = all distinction, 6 = all cost.</b> Then a scope: broad, or focus.</p>' +
+        '<p style="font-size:1.2em">' + (step ? 'Challengers, you can see the leader’s position. Where is it weak?' : 'Leader first, in the open.') + '</p>';
+    } });
+    pl.ex.filter(function (q) { return q <= 3; }).forEach(function (q) { S.push(exScreen(q)); });
+    S.push({ id: 'P-5', render: function () {
+      return '<h1>Board result</h1><p style="font-size:1.3em">Your phones have applied both board lines. A firm under renewal orders cannot bid and has a short Board Room menu.</p>' +
+        '<p class="note">Ilavanti: more than Rs 200 crore short of plan in Quarters 1 to 3. Vaikhari: more than Rs 250 crore of losses in Quarters 1 to 3.</p>';
+    } });
+    S.push({ id: 'P-6', t: 120, render: function () {
+      return '<h1>The Sale</h1>' + T() + '<p style="font-size:1.15em">Orunil Coatings is for sale. Lohvarta Steel has bid the reserve: 1.25 × Orunil’s standalone value (8 × its Quarter 3 profit). Fill your valuation slip. ' +
+        '<b>Walk-away = value to you + what you lose if your rival buys.</b></p><p>Your due-diligence card is an estimate, not the truth.</p>';
+    } });
+    S.push({ id: 'P-7', render: function () {
+      return '<h1>Auction</h1><p style="font-size:1.25em">Fingers on your pad. The price rises Rs 5 crore every 0.8 seconds. Lift your finger and you are out. ' +
+        'Last finger wins and pays the price at which the other lifted, or the reserve. If nobody stays, Lohvarta buys.</p><p style="font-size:1.25em"><b>Lift your finger when the price passes your slip.</b></p>';
+    } });
+    if (pl.board) {
+      S.push({ id: 'P-8', t: 240, render: function () {
+        return '<h1>CAGE</h1>' + T() + '<div class="notches" style="grid-template-columns:repeat(4,1fr)"><div>Close<br>× 1.0</div><div>Some<br>× 0.8</div><div>Far<br>× 0.5</div><div>Very far<br>× 0.25</div></div>' +
+          '<p><b>Adjusted size = raw size × the four factors multiplied together.</b> Cultural, Administrative, Geographic, Economic.</p><p style="font-size:1.2em">Rank by raw size. Rank again after distance.</p>';
+      } });
+      S.push({ id: 'P-9', t: 300, render: function () {
+        return '<h1>Board Room</h1>' + T() + '<p style="font-size:1.3em">Write your memo, then tap your move. One move. International choices lock now.</p>' +
+          '<p class="note">The memo is marked; the tap is not. The Country Desk answers after Quarter 4.</p>';
+      } });
+    }
+    pl.ex.filter(function (q) { return q >= 4; }).forEach(function (q) { S.push(exScreen(q)); });
+    S.push({ id: 'P-10', t: 120, steps: function () { return pl.board ? 1 : 0; }, render: function () {
+      var play = '<p style="font-size:1.2em">The phone plays the remaining quarters: both firms hold. Copy your value, your peace value and the change.</p>';
+      if (!pl.board) return '<h1>Playout</h1>' + T() + play;
+      if (step < 1) return '<h1>Country Desk</h1>' + (PACK ? '<p><b>Find the row you locked. Type its flow. Rivals, check the row.</b></p>' + deskTable(true) : NOFILE);
+      return '<h1>Playout</h1>' + T() + play;
+    } });
+    S.push({ id: 'P-11', t: 120, render: function () { return '<h1>Log and catch-up</h1>' + T() + '<p style="font-size:1.25em">Recorders: the last line of your Quarter Log. One prediction you got wrong, and why.</p>'; } });
+    S.push({ id: 'P-12', render: function () {
+      if (!PACK) return '<h1>The payoff matrix</h1>' + NOFILE;
+      var m = D().matrix;
+      return '<h1>' + esc(m.title) + '</h1><div class="tbl"><table><tr><th></th><th>' + esc(m.cols[0]) + '</th><th>' + esc(m.cols[1]) + '</th></tr>' +
+        m.rows.map(function (r) { return '<tr><th style="text-align:left">' + esc(r) + '</th><td style="height:4em"></td><td></td></tr>'; }).join('') + '</table></div>' +
+        '<p class="note">Copy this frame onto the whiteboard. Each market calls out its letter and pool change; write it in its cell.</p>';
+    } });
+    S.push({ id: 'P-13', steps: function () { return PACK ? 1 : 0; }, render: function () {
+      if (!PACK) return '<h1>The Ground and the U</h1>' + NOFILE;
+      var u = PACK.uCurve, lead = step < 1;
+      return '<h1>The U: ' + (lead ? 'Ilavanti (leader)' : 'Vaikhari (challenger)') + '</h1>' +
+        lineChart([{ pts: lead ? u.leader : u.challenger, color: lead ? '#1F4E8C' : '#8C3B1F' }], { x: ['0', '1', '2', '3', '4', '5', '6'], xNote: ['all distinction', 'all cost'], aria: 'Peace value at each notch' }) +
+        '<p class="note">' + esc(lead ? u.leaderNote : u.challengerNote) + ' Rs crore. Reveal to ' + (lead ? 'show the challenger.' : 'go on.') + '</p>';
+    } });
+    S.push({ id: 'P-14', steps: function () { return PACK ? 1 : 0; }, render: function () {
+      if (!PACK) return '<h1>The Sale</h1>' + NOFILE;
+      var l = D().sale.line;
+      return '<h1>The Sale: ' + esc(l.label) + '</h1>' + priceLine(l) + (step ? '<p style="font-size:1.3em"><b>Your market: copy your three numbers onto the board.</b></p>' : '');
+    } });
+    if (pl.board) S.push({ id: 'P-15', steps: function () { return PACK ? 1 : 0; }, render: function () {
+      if (!PACK) return '<h1>Distance, not size</h1>' + NOFILE;
+      return '<h1>Distance, not size</h1>' + (step < 1 ? cageBars(PACK.cage) : deskTable(false));
+    } });
+    if (pl.board) S.push({ id: 'P-16', render: function () {
+      if (!PACK) return '<h1>Renewal</h1>' + NOFILE;
+      var r = PACK.worked.R2alt, a = PACK.worked.A;
+      return '<h1>Renewal: Ilavanti in worked game A</h1>' +
+        lineChart([{ label: 'R1 retrenchment, value ' + fmt(a.value.L, 1), pts: r.r1path, color: '#9B2C2C', dash: '12 8' }, { label: 'R2 turnaround, value ' + fmt(r.value.L, 1), pts: r.path, color: '#1E5A47' }],
+          { x: ['Q4', 'Q5', 'Q6', 'Q7', 'Q8'], dp: 1, aria: 'Ilavanti profit, Quarters 4 to 8, under R1 and R2' }) +
+        '<p class="note">Profit per quarter, Rs crore.</p>';
+    } });
+    S.push({ id: 'P-17', steps: function () { return PACK ? D().twins.length : 0; }, render: function () {
+      if (!PACK) return '<h1>The real war</h1>' + NOFILE;
+      var d = D();
+      if (step < 1) return '<h1>The real war</h1><div class="twin"><p>' + esc(d.realWarShow) + '</p><p><b>' + esc(d.realWarAsk) + '</b></p><p class="src">' + esc(d.realWarSource) + '</p></div>';
+      var t = d.twins[step - 1];
+      return '<h1>Real twin ' + step + ' of ' + d.twins.length + '</h1><div class="twin"><div class="mom">' + esc(t.moment) + '</div><h2>' + esc(t.title) + '</h2><p>' + esc(t.show) + '</p><p class="src">Source: ' + esc(t.source) + '</p></div>';
+    } });
+    S.push({ id: 'P-18', render: function () { return '<p class="blank">Four rules of engagement, in your words.</p><ol class="rules"><li></li><li></li><li></li><li></li></ol>'; } });
+    return S;
+  }
+  function renderSetup() {
+    var h = '<h1>Setup</h1><div class="setup"><div class="row"><button type="button" class="primary loadPack">' + (PACK ? 'Load a different facilitator file' : 'Load facilitator file') + '</button></div>';
+    if (PACK) h += '<p class="ok"><b>File loaded: ' + esc(PACK.label || 'facilitator file') + '.</b> Kept in this tab only; a reload forgets it.</p>';
+    else if (missing.length) h += '<p class="err">Missing parts: ' + esc(missing.join(', ')) + '</p>';
+    if (packMsg) h += '<p class="err">' + esc(packMsg) + '</p>';
+    if (resumeAt) h += '<div class="row"><button type="button" id="resume" class="primary">Resume at screen ' + (resumeAt + 1) + ' (' + esc(label(resumeAt)) + ')</button></div>';
+    h += '<label for="markets">Number of markets (1 to 16)</label><input type="number" id="markets" min="1" max="16" value="' + markets + '">' +
+      '<label for="setting">Game setting (match the phones)</label><select id="setting">' + TW.SETTINGS.map(function (k) { return '<option value="' + k + '"' + (k === setting ? ' selected' : '') + '>' + esc(TW.SETTING_NAME[k]) + '</option>'; }).join('') + '</select></div>' +
+      '<p>Markets: ' + letters().map(function (l) { var t = teamsOf(l); return '<b>' + l + '</b> (' + t[0] + ', ' + t[1] + ')'; }).join(' &nbsp; ') + '</p>' +
+      '<p class="note">Not for students. Controls: N or right arrow next, B or left arrow back, R reveal the next part, space start or pause the timer, + add 30 seconds.</p>' + (PACK ? '' : NOFILE.replace(/<div class="row noprint">.*<\/div><\/div>$/, '</div>'));
+    return h;
+  }
+  var S = build();
+  function label(i) { var s = S[i]; return s ? s.id + (s.sub ? ' ' + s.sub : '') : ''; }
+  function stepsOf(s) { return typeof s.steps === 'function' ? s.steps() : (s.steps || 0); }
+
+  function setScreen(i) {
+    cur = Math.max(0, Math.min(S.length - 1, i)); step = 0;
+    timer.running = false; timer.total = S[cur].t || 0; timer.left = timer.total;
+    persist(); draw(); stage.scrollTop = 0;
+  }
+  function hasTimer(s) { return !!s.t && !(s.id === 'P-10' && stepsOf(s) && step < 1); }
+  function draw() {
+    var s = S[cur];
+    stage.innerHTML = s.render();
+    document.getElementById('pos').textContent = label(cur) + ' (' + (cur + 1) + ' of ' + S.length + ')';
+    document.getElementById('tctrl').classList.toggle('hidden', !hasTimer(s));
+    document.getElementById('bRev').classList.toggle('hidden', step >= stepsOf(s));
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+  }
+  function tickDraw() {
+    var el = document.getElementById('tm'); if (!el) return;
+    el.textContent = fmtT(timer.left);
+    el.className = 'timer' + (timer.left <= 30 && timer.total > 30 ? ' low' : '') + (timer.running ? '' : ' paused');
+    document.getElementById('bTime').textContent = timer.running ? 'Pause' : 'Start';
+  }
+  setInterval(function () {
+    if (!timer.running) return;
+    var now = Date.now(); timer.left -= (now - timer.last) / 1000; timer.last = now;
+    if (timer.left <= 0) { timer.left = 0; timer.running = false; }
+    tickDraw();
+  }, 250);
+  function toggleTimer() { if (!hasTimer(S[cur])) return; if (!timer.running && timer.left <= 0) return; timer.running = !timer.running; timer.last = Date.now(); tickDraw(); }
+  function plus() { if (!hasTimer(S[cur])) return; timer.left += 30; tickDraw(); }
+  function reveal() {
+    var s = S[cur];
+    if (step < stepsOf(s)) {
+      step++;
+      if (s.id === 'P-3' || s.id === 'P-10') { timer.running = false; timer.total = s.t; timer.left = s.t; }
+      draw(); return true;
+    }
+    return false;
+  }
+  function next() { if (!reveal()) { if (cur < S.length - 1) setScreen(cur + 1); } }
+  function back() { if (step > 0) { step--; draw(); return; } if (cur > 0) setScreen(cur - 1); }
+
+  function loadFile(f) {
+    var r = new FileReader();
+    r.onload = function () {
+      var p = null; missing = []; packMsg = '';
+      try { p = JSON.parse(r.result); } catch (e) { packMsg = 'Could not read that file: it is not a JSON file.'; }
+      if (p) {
+        if (p.format !== 'tint-war-facilitator-pack') packMsg = 'This is not a Tint War facilitator file.';
+        else {
+          missing = NEED.filter(function (k) { return !(k in p); });
+          if (!missing.length) {
+            try {
+              if (p.uCurve.leader.length !== 7 || p.uCurve.challenger.length !== 7 || !p.debrief.twins.length || !p.cage.countryDesk.UAE.flows.JV || !p.worked.R2alt.path.length) throw 0;
+              PACK = p;
+            } catch (e) { packMsg = 'The facilitator file is incomplete.'; }
+          }
+        }
+      }
+      if (cur !== 0) setScreen(0); else draw();
+    };
+    r.onerror = function () { packMsg = 'Could not read that file.'; draw(); };
+    r.readAsText(f);
+  }
+  fileIn.addEventListener('change', function () { if (fileIn.files && fileIn.files[0]) loadFile(fileIn.files[0]); fileIn.value = ''; });
+  stage.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('.loadPack')) { fileIn.click(); return; }
+    if (t.id === 'resume') { var n = resumeAt; resumeAt = null; setScreen(n); return; }
+  });
+  stage.addEventListener('change', function (e) {
+    if (e.target.id === 'markets') { var v = parseInt(e.target.value, 10); if (v >= 1 && v <= 16) markets = v; persist(); draw(); }
+    if (e.target.id === 'setting') { setting = e.target.value; S = build(); resumeAt = null; persist(); draw(); }
+  });
+  document.getElementById('bNext').onclick = next;
+  document.getElementById('bBack').onclick = back;
+  document.getElementById('bRev').onclick = reveal;
+  document.getElementById('bTime').onclick = toggleTimer;
+  document.getElementById('bPlus').onclick = plus;
+  document.getElementById('bReset').onclick = function () { timer.running = false; timer.left = timer.total; tickDraw(); };
+  document.getElementById('bFull').onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'n' || k === 'N' || k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+    else if (k === 'b' || k === 'B' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); back(); }
+    else if (k === 'r' || k === 'R') { e.preventDefault(); reveal(); }
+    else if (k === ' ') { e.preventDefault(); toggleTimer(); }
+    else if (k === '+' || k === '=') { e.preventDefault(); plus(); }
+  });
+  if (resumeAt != null && resumeAt >= S.length) resumeAt = null;
+  setScreen(0);
+})();
+</script>
+</body>
+</html>
