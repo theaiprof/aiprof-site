@@ -108,12 +108,13 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
     <button id="tplBtn">Download CSV templates</button>
   </div>
   <div id="quickBox">
-    <label for="quick">One student per line: roll, pre stake, pre value, post stake, post value, driver (optional). Leave post blank if the student did not vote post.</label>
-    <textarea id="quick" placeholder="23014, Divest, 8, Divest, 15, Strong alignment with target consumer behaviour&#10;23284, Fund, 4, Fund, 2"></textarea>
+    <label for="quick">One student per line: student code, pre stake, pre value, post stake, post value, driver (optional). Leave post blank if the student did not vote post.</label>
+    <p class="note">Privacy: use anonymous codes (S01, S02 ...) rather than real roll numbers or names, especially if you will project or share this screen. Nothing here leaves your device.</p>
+    <textarea id="quick" placeholder="S01, Divest, 8, Divest, 15, Strong alignment with target consumer behaviour&#10;S02, Fund, 4, Fund, 2"></textarea>
   </div>
   <div id="csvBox" class="hidden">
-    <label for="preFile">Pre CSV (Roll No, Team, Stake, Value)</label><input id="preFile" type="file" accept=".csv,text/csv">
-    <label for="postFile">Post CSV (Roll No, Presenting Team, Stake, Value, Strategic Driver)</label><input id="postFile" type="file" accept=".csv,text/csv">
+    <label for="preFile">Pre CSV (Roll No or Student Code, Team, Stake, Value)</label><input id="preFile" type="file" accept=".csv,text/csv">
+    <label for="postFile">Post CSV (Roll No or Student Code, Presenting Team, Stake, Value, Strategic Driver)</label><input id="postFile" type="file" accept=".csv,text/csv">
     <p class="note">Excel / Google Sheets: File → Download / Save as → CSV, one file per sheet.</p>
   </div>
   <div class="row"><button id="validateBtn">Check entries</button></div>
@@ -202,7 +203,7 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
     var rows = parseCSV(text); if (!rows.length) throw new Error(kind + ' file is empty.');
     var H = rows[0];
     var ci = {
-      roll: findCol(H, [eq('roll no'), starts('roll')]),
+      roll: findCol(H, [eq('roll no'), starts('roll'), eq('student code'), eq('student id'), eq('code'), starts('student')]),
       team: findCol(H, kind === 'Pre' ? [eq('team')] : [eq('presenting team'), has('team')]),
       stake: findCol(H, [eq('stake')]),
       value: findCol(H, [eq('value')]),
@@ -221,7 +222,7 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
   function quickToSheets(text) {
     var pre = [], post = [], seenPre = {}, seenPost = {};
     parseCSV(text).forEach(function (r) {
-      var roll = norm(r[0]); if (!roll || /^roll/i.test(roll)) return;
+      var roll = norm(r[0]); if (!roll || /^(roll|student|code)\b/i.test(roll)) return;
       if (!seenPre[roll] && (norm(r[1]) || norm(r[2]))) { seenPre[roll] = 1; pre.push({ roll: roll, team: '', stake: stance(r[1]), value: num(r[2]), driver: '' }); }
       if (!seenPost[roll] && (norm(r[3]) || norm(r[4]))) { seenPost[roll] = 1; post.push({ roll: roll, team: '', stake: stance(r[3]), value: num(r[4]), driver: norm(r.slice(5).join(',')) }); }
     });
