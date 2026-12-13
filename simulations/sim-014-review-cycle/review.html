@@ -125,7 +125,7 @@
         '<label class="sr" for="c' + i + '">Box ' + (i + 1) + ' check symbol</label><input id="c' + i + '" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(typed.c[i]) + '" placeholder="chk"></div>';
     }).join('');
     h('<p class="eyebrow">R-0 · Type the scenario</p><div class="sheet"><h1>Type it instead</h1><p>The back of your sheet has seven boxes of 20 symbols, each with a check symbol. Type each box and its check. A box turns red if a symbol is wrong.</p>' +
-      '<label class="lbl" for="sid">Scenario number on the sheet (S1 is the usual one)</label><input id="sid" type="text" maxlength="1" value="' + esc(typed.id) + '">' +
+      '<label class="lbl" for="sid">Scenario number on the sheet (S1 is the usual one)</label><input id="sid" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(typed.id) + '">' +
       rows + '<p class="err" role="alert" id="terr"></p><div class="stack">' + btn('load', 'Load the scenario', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
     function check(i) {
       var a = document.getElementById('b' + i), c = document.getElementById('c' + i), v = RC.clean(a.value), cv = RC.clean(c.value);
@@ -142,8 +142,9 @@
     on('load', function () {
       var all = true; for (var i = 0; i < 7; i++) if (!check(i)) all = false;
       if (!all) { document.getElementById('terr').textContent = 'One or more boxes do not check. Look at the red boxes.'; return; }
-      var str = 'S' + RC.clean(document.getElementById('sid').value || '1') + '.' + typed.b.map(RC.clean).join(''), d = RC.decodeScenario(str);
-      if (!d.ok) { document.getElementById('terr').textContent = d.err; return; }
+      var sid = RC.clean(document.getElementById('sid').value).replace(/^S/, '') || '1';
+      var str = 'S' + sid + '.' + typed.b.map(RC.clean).join(''), d = RC.decodeScenario(str);
+      if (!d.ok) { document.getElementById('terr').textContent = 'Every box checks, but the scenario does not. Check the scenario number (' + sid + ') and that the boxes are typed in order, 1 to 7.'; return; }
       sub = null; typed = null; go(function () { if (S.scen !== d.sc.str) S = blank(d.sc.str); });
     });
   }
@@ -331,6 +332,7 @@
     if (!isCell()) {
       var u = S.team - 1, dv = RC.divisionView(SC, p, ks(), u);
       h('<p class="eyebrow">R-11 · Results</p><div class="sheet copper"><h1>Quarter 4 and the year</h1>' + RCUI.divisionQuarter(dv.rows[3], u, p.L) + '<h2>Your business, no control</h2>' + RCUI.divisionResults(dv, u, p.L) +
+        (dv.rows[3] ? '<p class="alert">Your Quarter 4 report: On plan or Off plan? Your call. Log it with the others.</p>' : '') +
         '<p class="alert">Agenda Keeper: count the quarters you said On plan while this phone said Off track.</p></div>');
       return;
     }

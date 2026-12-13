@@ -140,8 +140,10 @@ body.chair main{max-width:1280px}
   function twist() { if (!PK) return null; for (var i = 0; i < PK.twists.length; i++) if (PK.twists[i].key === S.twist) return PK.twists[i]; return null; }
 
   // ---- derived game state ----
-  function rv() { return RC.review(S.counts, S.N, S.contests.map(function (c) { return c == null || c < 0 ? null : c; }), SC); }
-  function rvNoContest() { return RC.review(S.counts, S.N, null, SC); }
+  // Rule V1: a Cell that holds up no card counts as Hold, so every row is read as N cards.
+  function filled() { return S.counts.map(function (c) { var t = c.reduce(function (a, b) { return a + b; }, 0), d = c.slice(); if (t < S.N) d[1] += S.N - t; return d; }); }
+  function rv() { return RC.review(filled(), S.N, S.contests.map(function (c) { return c == null || c < 0 ? null : c; }), SC); }
+  function rvNoContest() { return RC.review(filled(), S.N, null, SC); }
   function plan() { var r = rv(); return { L: r.L, letters: S.letters }; }
   function ks(q) { return twist().k.slice(0, q); }
   function rel(q) { return RC.releaseCode(q, twist().k[q - 1], S.setup.t); }
@@ -184,7 +186,7 @@ body.chair main{max-width:1280px}
     var stage = '<p class="kick">Review Cycle</p><h1>Load the private file.</h1>' + (PK ? '<p class="okmsg">Scenario: ' + esc(PK.scenario.name) + ' (' + esc(PK.scenario.id) + '). Twist: ' + esc(tw ? tw.key : '') + '.</p>' : '<p>Choose review-cycle-facilitator-pack.json from this laptop. It is read here and never sent anywhere.</p>');
     var ctl = '<label class="lbl" for="file">Facilitator file</label><input type="file" id="file" accept=".json,application/json">' +
       (loadErr ? '<p class="err" role="alert">' + loadErr + '</p>' : '') +
-      (!PK && S.file ? '<p class="note">Your last session used ' + esc(S.file) + '. Load it again to carry on where you stopped; counts, contests and letters are kept on this laptop.</p>' : '');
+      (!PK && S.file ? '<p class="note">Your last session used ' + esc(S.file) + '. Load it again to carry on where you stopped' + (S.scr !== 'c0' && TITLES[S.scr] ? ' (' + esc(TITLES[S.scr]) + ')' : '') + '; counts, contests and letters are kept on this laptop.</p>' : '');
     if (PK) {
       ctl += '<label class="lbl" for="twist">Twist variant</label><select id="twist"' + (S.q > 0 ? ' disabled' : '') + '>' + PK.twists.map(function (t) { return '<option value="' + esc(t.key) + '"' + (t.key === S.twist ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select>' +
         '<p class="note">' + esc(tw ? tw.use : '') + (S.q > 0 ? ' The twist is fixed once Quarter 1 has been released.' : '') + '</p>' +
@@ -261,7 +263,7 @@ body.chair main{max-width:1280px}
       '<p class="note">N = ' + S.N + ' Cells. Strong if ' + T2 + ' or more hold up the same label. On a tie: Hold, Build, Harvest, Divest, Demerge. No card counts as Hold.</p>' + timerHtml();
     var ctl = timerCtl() + '<div class="row"><button type="button" id="subm" aria-pressed="' + S.sub + '" class="' + (S.sub ? 'primary' : 'quiet') + '">' + (S.sub ? 'Subtract mode is on' : 'Subtract mode') + '</button></div>' +
       '<p class="lbl">Row done</p><div class="row">' + RC.NAMES.map(function (n, u) { return '<button type="button" data-done="' + u + '" class="' + (S.done[u] ? '' : 'quiet') + '">' + (S.done[u] ? 'Done: ' : 'Row done: ') + esc(RC.SHORT[u]) + '</button>'; }).join('') + '</div>' +
-      '<p class="note">Row done fills any missing cards as Hold (rule V1). Counting more than N cards is flagged.</p>' +
+      '<p class="note">Row done fills any missing cards as Hold (rule V1) and shows the label. The Analytic Plan counts missing cards as Hold whether or not Row done was tapped. Counting more than N cards is flagged.</p>' +
       (S.counts.some(function (c) { return c.reduce(function (a, b) { return a + b; }, 0) > S.N; }) ? '<p class="err" role="alert">A row has more cards than Cells. Check the count.</p>' : '');
     return { stage: stage, ctl: ctl, notes: 'Call each business in order and count aloud; about 15 seconds each. Tap the cells on the projected table, or here; long-press (or Subtract mode) takes one off.' };
   };
@@ -296,7 +298,7 @@ body.chair main{max-width:1280px}
   };
   SCR.c9 = function () {
     var F = RC.F, words = ['fits', 'misfit', 'bad misfit'];
-    var card = '<table><thead><tr><th>Mandate</th>' + RC.LETTERS.map(function (l, i) { return '<th>' + l + ' ' + RC.LETTER_NAMES[i] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    var card = '<table><thead><tr><th>Mandate</th>' + RC.LETTERS.map(function (l) { return '<th>' + l + ' ' + RC.LETTER_NAMES[l] + '</th>'; }).join('') + '</tr></thead><tbody>' +
       RC.LABELS.map(function (l, i) { return '<tr><td><b>' + l + '</b></td>' + F[i].map(function (f) { return '<td>' + words[f] + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
     var menu = '<table><thead><tr><th>Business</th><th>Premise (1 tick)</th><th>Band</th><th>Milestone</th></tr></thead><tbody>' +
       RC.NAMES.map(function (n, u) { return '<tr><td>' + esc(n) + '</td><td>' + esc(RC.PREM[u].name) + '</td><td>' + esc(RC.PREM[u].band) + '</td><td>1 tick</td></tr>'; }).join('') +
@@ -337,7 +339,7 @@ body.chair main{max-width:1280px}
   SCR.c12 = function () {
     if (!S.setup) return { stage: '<h1>No setup code yet.</h1>', ctl: '', notes: '' };
     var stage = '<p class="kick">Quarter 4</p><h1>Quarter 4 close code</h1><div class="codebig rel">' + rel(4) + '</div>';
-    return { stage: stage, ctl: '<div class="row"><button type="button" id="paperOpen" class="quiet">Run a Cell from paper</button></div>' + paperPanel() + earlier(), notes: '"Last code. Quarter 4 plays out with no interventions. Then look at your result, and keep it to yourselves for a minute."' };
+    return { stage: stage, ctl: '<div class="row"><button type="button" id="paperOpen" class="quiet">Run a Cell from paper</button></div>' + paperPanel() + earlier(), notes: '"Last code. Quarter 4 plays out with no interventions. Then look at your result, and keep it to yourselves for a minute." Then: "Divisions, report: On plan or Off plan for Quarter 4." Agenda Keepers count Quarter 4 with the others.' };
   };
   function bridgeItems() {
     var r = rv(), b = RC.bridge(SC, r, plan(), ks(4)), lab = PK.bridgeLabels, it = [];
@@ -371,7 +373,7 @@ body.chair main{max-width:1280px}
     if (!S.setup) return { stage: '<h1>Loss sources need the setup code.</h1>', ctl: '', notes: '' };
     var b = RC.bridge(SC, rv(), plan(), ks(4)), st = PK.stand, i = Math.min(st.length - 1, S.sstep || 0), key = st[i].key;
     var src = RC.SOURCES.filter(function (s) { return s.key === key; })[0], v = b.split[key];
-    var stage = '<p class="kick">Loss source ' + (i + 1) + ' of ' + st.length + '</p><h1>' + esc(src.name) + '</h1><p class="big">' + fmt(Math.max(0, v)) + ' <span style="font-size:.45em">Rs crore lost in this room with no control</span></p><p class="alert">Stand if your phone says Caught.</p>';
+    var stage = '<p class="kick">Loss source ' + (i + 1) + ' of ' + st.length + '</p><h1>' + esc(src.name) + '</h1>' + (v > 0 ? '<p class="big">' + fmt(v) + ' <span style="font-size:.45em">Rs crore lost in this room with no control</span></p><p class="alert">Stand if your phone says Caught.</p>' : '<p class="big">0</p><p class="alert">This source did not arise under this room’s Approved Plan. Phones say None arose (or Made worse, if a Cell’s own action caused it); nobody stands.</p>');
     var ctl = '<div class="row"><button type="button" id="sprev" class="quiet"' + (i === 0 ? ' disabled' : '') + '>Previous source</button><button type="button" id="snext" class="primary"' + (i >= st.length - 1 ? ' disabled' : '') + '>Next source</button></div>';
     return { stage: stage, ctl: ctl, notes: 'Debrief step 2. Divisions stand for their own business when it is called. Say: "' + esc(st[i].line) + '"' };
   };
@@ -391,7 +393,7 @@ body.chair main{max-width:1280px}
   // ---- earlier codes and the paper Cell ----
   function earlier() {
     if (!S.setup) return '';
-    var l = ['Setup ' + S.setup.code]; for (var q = 1; q <= Math.max(1, S.q); q++) l.push(rel(q));
+    var l = ['Setup ' + S.setup.code]; for (var q = 1; q <= Math.min(4, S.q); q++) l.push(rel(q)); // only codes already released
     return '<details><summary>Earlier codes (laptop only)</summary><div><p class="num" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem">' + l.map(esc).join('<br>') + '</p><p class="note">For a team that restores its phone from the worksheet log.</p></div></details>';
   }
   function paperState() { var p = S.paper[S.paperCell]; if (!p) p = S.paper[S.paperCell] = { prem: [], ms: [], desk: false, trig: [null, null], iv: {} }; return p; }
@@ -454,16 +456,17 @@ body.chair main{max-width:1280px}
   });
 
   // ---- render ----
-  function nav() {
-    var i = ORDER.indexOf(S.scr);
-    var opts = ORDER.map(function (k) { var dis = !PK && k !== 'c0'; return '<option value="' + k + '"' + (k === S.scr ? ' selected' : '') + (dis ? ' disabled' : '') + '>' + TITLES[k] + (k === 'c11' ? ' ' + Math.max(1, Math.min(3, S.q || 1)) : '') + '</option>'; }).join('');
-    return '<button type="button" id="prev" class="quiet"' + (i <= 0 ? ' disabled' : '') + '>Back</button><label class="sr" for="goto">Go to screen</label><select id="goto">' + opts + '</select><button type="button" id="next" class="primary"' + (i >= ORDER.length - 1 || !PK ? ' disabled' : '') + '>Next screen</button>';
+  function nav(scr) {
+    var i = ORDER.indexOf(scr);
+    var opts = ORDER.map(function (k) { var dis = !PK && k !== 'c0'; return '<option value="' + k + '"' + (k === scr ? ' selected' : '') + (dis ? ' disabled' : '') + '>' + TITLES[k] + (k === 'c11' ? ' ' + Math.max(1, Math.min(3, S.q || 1)) : '') + '</option>'; }).join('');
+    return '<button type="button" id="prev" class="quiet"' + (i <= 0 || !PK ? ' disabled' : '') + '>Back</button><label class="sr" for="goto">Go to screen</label><select id="goto">' + opts + '</select><button type="button" id="next" class="primary"' + (i >= ORDER.length - 1 || !PK ? ' disabled' : '') + '>Next screen</button>';
   }
   function render() {
-    if (!PK && S.scr !== 'c0') S.scr = 'c0';
+    // Without the file only C-0 shows, but the saved screen is kept so that loading the file again resumes there.
+    var scr = PK ? S.scr : 'c0';
     document.getElementById('ctx').textContent = PK ? PK.scenario.name + ' (' + PK.scenario.id + ') · twist ' + S.twist + ' · N ' + S.N + (S.setup ? ' · setup ' + S.setup.code : '') : 'No file loaded';
-    var o = SCR[S.scr]();
-    document.getElementById('nav').innerHTML = nav();
+    var o = SCR[scr]();
+    document.getElementById('nav').innerHTML = nav(scr);
     document.getElementById('stage').innerHTML = o.stage;
     document.getElementById('ctl').innerHTML = (o.ctl || '') ;
     document.getElementById('ctl').classList.toggle('hidden', !o.ctl);
