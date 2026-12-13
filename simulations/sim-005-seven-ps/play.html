@@ -331,24 +331,27 @@ function save(){ Store.set(KEY, st); }
 function optById(id){ for(var i=0;i<S.PS.length;i++) for(var j=0;j<3;j++) if(S.PS[i].opts[j].id===id) return S.PS[i].opts[j]; }
 function posBy(k){ return S.POS.filter(function(p){return p.k===k;})[0]; }
 
+// Scale chart text up on narrow screens so labels stay readable on phones.
+function fontK(W){ var c=document.querySelector('main')||document.body; var w=Math.max(280,(c.clientWidth||W)-32); return Math.min(1.7, Math.max(1, W/w*0.75)); }
 function mapSVG(me){
   var W=640,H=380,pl=56,pr=34,pt=16,pb=48, cid='clip'+Math.random().toString(36).slice(2,8);
+  var k=fontK(W); pl=Math.round(pl*Math.min(k,1.4));
   var X=function(price){ return pl+(W-pl-pr)*S.lx(price)/10; }, Xv=function(v){ return pl+(W-pl-pr)*v/10; }, Y=function(a){ return pt+(H-pt-pb)*(1-a/10); };
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Market map: price against personal attention">';
   s+='<defs><clipPath id="'+cid+'"><rect x="'+pl+'" y="'+pt+'" width="'+(W-pl-pr)+'" height="'+(H-pt-pb)+'"/></clipPath></defs>';
   s+='<rect x="'+pl+'" y="'+pt+'" width="'+(W-pl-pr)+'" height="'+(H-pt-pb)+'" fill="#fff" stroke="#D8D2C4"/>';
-  [1000,2000,5000,10000,20000].forEach(function(p){ s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#EDE9DF"/><text x="'+X(p)+'" y="'+(H-pb+16)+'" font-size="11" text-anchor="middle" fill="#5A6270">₹'+p.toLocaleString('en-IN')+'</text>'; });
-  [0,5,10].forEach(function(a){ s+='<text x="'+(pl-8)+'" y="'+(Y(a)+4)+'" font-size="11" text-anchor="end" fill="#5A6270">'+a+'</text>'; });
-  s+='<text x="'+((W+pl)/2)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#17202A">Price per month</text>';
-  s+='<text transform="translate(16,'+((H-pb+pt)/2)+') rotate(-90)" font-size="12" text-anchor="middle" fill="#17202A">Personal attention (0–10)</text>';
+  [1000,2000,5000,10000,20000].forEach(function(p){ s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#EDE9DF"/><text x="'+X(p)+'" y="'+(H-pb+16)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#5A6270">₹'+p.toLocaleString('en-IN')+'</text>'; });
+  [0,5,10].forEach(function(a){ s+='<text x="'+(pl-8)+'" y="'+(Y(a)+4)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="end" fill="#5A6270">'+a+'</text>'; });
+  s+='<text x="'+((W+pl)/2)+'" y="'+(H-8)+'" font-size="'+(12*k).toFixed(1)+'" text-anchor="middle" fill="#17202A">Price per month</text>';
+  s+='<text transform="translate(16,'+((H-pb+pt)/2)+') rotate(-90)" font-size="'+(12*k).toFixed(1)+'" text-anchor="middle" fill="#17202A">Personal attention (0–10)</text>';
   S.RIVALS.forEach(function(r){
     var cx=X(r.price), cy=Y(r.att);
     s+='<ellipse clip-path="url(#'+cid+')" cx="'+cx+'" cy="'+cy+'" rx="'+((W-pl-pr)/10*2)+'" ry="'+((H-pt-pb)/10*2)+'" fill="#5A6270" fill-opacity=".07" stroke="#5A6270" stroke-opacity=".25" stroke-dasharray="3 3"/>';
     s+='<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#5A6270"/>';
     var anchor=cx>W*0.7?'end':'start', dx=anchor==='end'?-12:12;
-    s+='<text x="'+(cx+dx)+'" y="'+(cy+4)+'" font-size="12" text-anchor="'+anchor+'" fill="#17202A">'+esc(r.name.split(' (')[0])+'</text>';
+    s+='<text x="'+(cx+dx)+'" y="'+(cy+4)+'" font-size="'+(12*k).toFixed(1)+'" text-anchor="'+anchor+'" fill="#17202A">'+esc(r.name.split(' (')[0])+'</text>';
   });
-  if(me){ var mx=Xv(me.x), my=Y(me.y); s+='<circle cx="'+mx+'" cy="'+my+'" r="9" fill="#E39B2D" stroke="#17202A" stroke-width="1.5"/><text x="'+(mx+(mx>W*0.7?-14:14))+'" y="'+(my-10)+'" font-size="13" font-weight="700" text-anchor="'+(mx>W*0.7?'end':'start')+'" fill="#8a5a0f">Dhadkan</text>'; }
+  if(me){ var mx=Xv(me.x), my=Y(me.y); s+='<circle cx="'+mx+'" cy="'+my+'" r="9" fill="#E39B2D" stroke="#17202A" stroke-width="1.5"/><text x="'+(mx+(mx>W*0.7?-14:14))+'" y="'+(my-10)+'" font-size="'+(13*k).toFixed(1)+'" font-weight="700" text-anchor="'+(mx>W*0.7?'end':'start')+'" fill="#8a5a0f">Dhadkan</text>'; }
   s+='</svg>';
   return s;
 }
@@ -404,7 +407,7 @@ function showResult(){
   $('res-map').innerHTML=mapSVG(r.me)+legendMap()+(notes.length?'<div class="ixbox">'+notes.join(' ')+'</div>':'');
   $('pos-line').innerHTML='Your promise: <strong>“'+esc(P.name)+'”</strong>. Each P scores +2 if it keeps that promise, 0 if neutral, −2 if it contradicts it.';
   $('fit-table').innerHTML='<tr><th>P</th><th>Your choice</th><th class="num">Fit</th></tr>'+st.picks.map(function(id,i){ var o=optById(id); return '<tr><td>'+S.PS[i].p+'</td><td>'+esc(o.t)+'</td><td class="num">'+fitCell(o.fit[st.pos])+'</td></tr>'; }).join('')+(r.clashes.length?'<tr><td colspan="2">Clashes between Ps (below)</td><td class="num">'+fitCell(r.fit-st.picks.reduce(function(s,id){return s+optById(id).fit[st.pos];},0))+'</td></tr>':'')+'<tr><th colspan="2">Coherence score</th><th class="num">'+r.fit+'</th></tr>';
-  $('ix').innerHTML=r.clashes.map(function(k){ return '<div class="ixbox">'+CLASH[k]+'</div>'; }).join('')||'<div class="ixbox good"><strong>No clashes.</strong> None of your Ps undercuts another.</div>';
+  $('ix').innerHTML=r.clashes.map(function(k){ return '<div class="ixbox">'+CLASH[k]+'</div>'; }).join('')||'<div class="ixbox good"><strong>No P-vs-P clashes.</strong> None of your Ps undercuts another. (Fit with your promise is scored separately.)</div>';
   $('why').innerHTML='<div class="why"><h3>Positioning: choosing where to compete</h3><ul>'+S.POS.map(function(p){
      var best=S.evaluate(p.k, S.PS.map(function(ps){ return ps.opts.filter(function(o){return o.fit[p.k]===2;})[0].id; })), b=S.verdict(best);
      return '<li><b>“'+esc(p.name)+'”</b>'+(p.k===st.pos?'<span class="yours">your choice</span>':'')+'<br>Kept perfectly in all seven Ps, this positioning lands '+best.dist.toFixed(1)+' units from '+esc(best.nearest.split(' (')[0])+' — <em>'+esc(b.tiers.market)+'</em>. '+(best.contested?'A consistent copy of an incumbent splits the same customers with them.':'This is open space on the map.')+'</li>';
