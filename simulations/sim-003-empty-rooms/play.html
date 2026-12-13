@@ -383,14 +383,17 @@ var IX={
 var st=Store.get(KEY)||{};
 function save(){ Store.set(KEY, st); }
 
+// Scale chart text up on narrow screens so labels stay readable on phones.
+function fontK(W){ var c=document.querySelector('main')||document.body; var w=Math.max(280,(c.clientWidth||W)-32); return Math.min(2, Math.max(1, W/w*0.75)); }
 function chartSVG(rows, opts){
   // rows: [{m, cap, occ, lost, walked}] ; opts.mode 'intro' -> demand vs capacity
   var W=760,H=250,pl=44,pb=28,pt=10, max=0;
+  var k=fontK(W); pl=Math.round(pl*Math.min(k,1.4));
   rows.forEach(function(r){ max=Math.max(max, r.cap, (r.occ||0)+(r.lost||0)+(r.walked||0), r.demand||0); });
   max=Math.ceil(max/250)*250;
   var bw=(W-pl-10)/rows.length, y=function(v){ return pt+(H-pt-pb)*(1-v/max); };
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(opts.label)+'">';
-  for(var g=0; g<=max; g+=500){ s+='<line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#EDE9DF"/><text x="'+(pl-6)+'" y="'+(y(g)+4)+'" font-size="11" text-anchor="end" fill="#5A6270">'+g+'</text>'; }
+  for(var g=0; g<=max; g+=500){ s+='<line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#EDE9DF"/><text x="'+(pl-6)+'" y="'+(y(g)+4)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="end" fill="#5A6270">'+g+'</text>'; }
   rows.forEach(function(r,i){
     var x=pl+i*bw+bw*0.15, w=bw*0.7;
     if(opts.mode==='intro'){
@@ -404,9 +407,9 @@ function chartSVG(rows, opts){
       var top=r.cap;
       if(r.walked>0){ s+='<rect x="'+x+'" y="'+y(top+r.walked)+'" width="'+w+'" height="'+(y(top)-y(top+r.walked))+'" fill="#9B2C2C"/>'; top+=r.walked; }
       if(r.lost>0){ s+='<rect x="'+x+'" y="'+y(top+r.lost)+'" width="'+w+'" height="'+(y(top)-y(top+r.lost))+'" fill="#E39B2D"/>'; }
-      s+='<text x="'+(x+w/2)+'" y="'+(y(r.occ)-3)+'" font-size="10" text-anchor="middle" fill="#fff" dy="14">'+Math.round(r.occPct*100)+'%</text>';
+      s+='<text x="'+(x+w/2)+'" y="'+(y(r.occ)-3)+'" font-size="'+(10*k).toFixed(1)+'" text-anchor="middle" fill="#fff" dy="14">'+Math.round(r.occPct*100)+'%</text>';
     }
-    s+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" font-size="11" text-anchor="middle" fill="#5A6270">'+r.m+'</text>';
+    s+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#5A6270">'+r.m+'</text>';
   });
   s+='</svg>';
   return s;
