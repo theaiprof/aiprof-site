@@ -332,15 +332,15 @@ function optById(id){ for(var i=0;i<S.PS.length;i++) for(var j=0;j<3;j++) if(S.P
 function posBy(k){ return S.POS.filter(function(p){return p.k===k;})[0]; }
 
 // Scale chart text up on narrow screens so labels stay readable on phones.
-function fontK(W){ var c=document.querySelector('main')||document.body; var w=Math.max(280,(c.clientWidth||W)-32); return Math.min(1.7, Math.max(1, W/w*0.75)); }
+function fontK(W){ var c=document.querySelector('main')||document.body; var w=Math.max(280,(c.clientWidth||W)-32); return Math.min(2, Math.max(1, W/w)); }
 function mapSVG(me){
   var W=640,H=380,pl=56,pr=34,pt=16,pb=48, cid='clip'+Math.random().toString(36).slice(2,8);
-  var k=fontK(W); pl=Math.round(pl*Math.min(k,1.4));
+  var k=fontK(W), kk=Math.min(k,1.6); pl=Math.round(pl*kk); pb=Math.round(pb*kk);
   var X=function(price){ return pl+(W-pl-pr)*S.lx(price)/10; }, Xv=function(v){ return pl+(W-pl-pr)*v/10; }, Y=function(a){ return pt+(H-pt-pb)*(1-a/10); };
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Market map: price against personal attention">';
   s+='<defs><clipPath id="'+cid+'"><rect x="'+pl+'" y="'+pt+'" width="'+(W-pl-pr)+'" height="'+(H-pt-pb)+'"/></clipPath></defs>';
   s+='<rect x="'+pl+'" y="'+pt+'" width="'+(W-pl-pr)+'" height="'+(H-pt-pb)+'" fill="#fff" stroke="#D8D2C4"/>';
-  [1000,2000,5000,10000,20000].forEach(function(p){ s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#EDE9DF"/><text x="'+X(p)+'" y="'+(H-pb+16)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#5A6270">₹'+p.toLocaleString('en-IN')+'</text>'; });
+  [1000,2000,5000,10000,20000].forEach(function(p){ s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#EDE9DF"/><text x="'+X(p)+'" y="'+(H-pb+16*kk).toFixed(1)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#5A6270">₹'+p.toLocaleString('en-IN')+'</text>'; });
   [0,5,10].forEach(function(a){ s+='<text x="'+(pl-8)+'" y="'+(Y(a)+4)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="end" fill="#5A6270">'+a+'</text>'; });
   s+='<text x="'+((W+pl)/2)+'" y="'+(H-8)+'" font-size="'+(12*k).toFixed(1)+'" text-anchor="middle" fill="#17202A">Price per month</text>';
   s+='<text transform="translate(16,'+((H-pb+pt)/2)+') rotate(-90)" font-size="'+(12*k).toFixed(1)+'" text-anchor="middle" fill="#17202A">Personal attention (0–10)</text>';
