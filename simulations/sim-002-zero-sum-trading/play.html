@@ -403,7 +403,7 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
       var h = '<div class="kpi"><div>Pre entries<b>' + sh.pre.length + '</b></div><div>Post entries<b>' + sh.post.length + '</b></div><div>In both (scored)<b>' + j.rows.length + '</b></div><div>Valid<b>' + (j.rows.length - inv.length) + '</b></div><div>Invalid<b>' + inv.length + '</b></div></div>';
       if (j.onlyPre.length) h += '<div class="msg">Pre only, excluded this round: ' + esc(j.onlyPre.join(', ')) + '</div>';
       if (j.onlyPost.length) h += '<div class="msg">Post only, excluded this round: ' + esc(j.onlyPost.join(', ')) + '</div>';
-      if (inv.length) h += '<h3 style="margin-top:12px">Audit log</h3><div class="tbl"><table><tr><th>Roll</th><th>Reason</th><th>Pre</th><th>Post</th></tr>' + inv.map(function (r) { return '<tr><td>' + esc(r.roll) + '</td><td>' + esc(r.reasons.join(', ')) + '</td><td>' + esc(r.stakePre) + ' ' + esc(r.invPre) + '</td><td>' + esc(r.stakePost) + ' ' + esc(r.invPost) + '</td></tr>'; }).join('') + '</table></div>';
+      if (inv.length) h += '<h3 style="margin-top:12px">Audit log</h3><div class="tbl"><table><tr><th>Student</th><th>Reason</th><th>Pre</th><th>Post</th></tr>' + inv.map(function (r) { return '<tr><td>' + esc(r.roll) + '</td><td>' + esc(r.reasons.join(', ')) + '</td><td>' + esc(r.stakePre) + ' ' + esc(r.invPre) + '</td><td>' + esc(r.stakePost) + ' ' + esc(r.invPost) + '</td></tr>'; }).join('') + '</table></div>';
       $('valOut').innerHTML = h;
       if (!j.rows.length) throw new Error('No student appears in both Pre and Post.');
       $('verdictBox').classList.remove('hidden');
@@ -423,7 +423,7 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
   });
 
   function roundTable(rows) {
-    return '<div class="tbl"><table><tr><th class="num">Rank</th><th>Roll</th><th>Valid</th><th>Pre</th><th>Post</th><th>Aligned</th><th class="num">P&amp;L</th><th class="num">Score</th><th>Driver</th></tr>' +
+    return '<div class="tbl"><table><tr><th class="num">Rank</th><th>Student</th><th>Valid</th><th>Pre</th><th>Post</th><th>Aligned</th><th class="num">P&amp;L</th><th class="num">Score</th><th>Driver</th></tr>' +
       rows.map(function (r) {
         return '<tr><td class="num">' + r.rank + '</td><td>' + esc(r.roll) + '</td><td>' + (r.valid ? 'Yes' : 'No') + '</td><td>' + esc(r.stakePre) + ' ' + esc(r.invPre) + '</td><td>' + esc(r.stakePost) + ' ' + esc(r.invPost) + '</td><td>' + (r.aligned ? 'Yes' : 'No') + '</td><td class="num ' + (r.pnl > 0 ? 'pos' : r.pnl < 0 ? 'neg' : '') + '">' + f2(r.pnl) + '</td><td class="num">' + f2(r.displayed) + '</td><td>' + esc(r.driver) + '</td></tr>';
       }).join('') + '</table></div>';
@@ -450,7 +450,7 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
     var st = E.standings(S.rounds, S.cfg);
     if (!st.rows.length) return void ($('standOut').innerHTML = '<p class="note">No rounds yet.</p>');
     var h = '<p class="note">Rounds scored: ' + st.roundsDone + ' of ' + S.cfg.totalRounds + '. Minimum participation: ' + st.minReq + ' rounds. ' + (st.final ? 'Final — DQ applied.' : 'Provisional — DQ applied only after the last round.') + '</p>';
-    h += '<div class="tbl"><table><tr><th class="num">Rank</th><th>Roll</th><th class="num">Rounds</th><th class="num">Valid</th><th class="num">Switches</th><th class="num">Cum P&amp;L</th><th class="num">Score</th><th>Status</th></tr>' +
+    h += '<div class="tbl"><table><tr><th class="num">Rank</th><th>Student</th><th class="num">Rounds</th><th class="num">Valid</th><th class="num">Switches</th><th class="num">Cum P&amp;L</th><th class="num">Score</th><th>Status</th></tr>' +
       st.rows.map(function (r) { return '<tr><td class="num">' + r.rank + '</td><td>' + esc(r.roll) + '</td><td class="num">' + r.rounds + '</td><td class="num">' + r.validRounds + '</td><td class="num">' + r.switches + '</td><td class="num ' + (r.pnl > 0 ? 'pos' : r.pnl < 0 ? 'neg' : '') + '">' + f2(r.pnl) + '</td><td class="num">' + f2(r.displayed) + '</td><td>' + (r.dq ? 'DQ' : r.atRisk ? 'Cannot reach minimum' : '') + '</td></tr>'; }).join('') + '</table></div>';
     $('standOut').innerHTML = h;
   }
