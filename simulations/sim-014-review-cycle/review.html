@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Cycle: team phone</title>
+<meta name="description" content="Review Cycle team phone for Planning Cells and Divisions. Opened by the QR on the team sheet.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="rc.css">
+<style>
+.boxrow{display:grid;grid-template-columns:1fr 3.4em;gap:8px;align-items:center;margin:8px 0}
+.boxrow input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.boxrow input.good{border-color:var(--green);background:var(--green-bg)}
+.boxrow input.bad{border-color:var(--red);background:var(--red-bg)}
+.qr{max-width:320px;margin:10px auto;background:#fff;padding:6px}
+.qr svg{display:block;width:100%;height:auto}
+.trig{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin:10px 0;background:#fff}
+.planrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:1.05rem}
+.planrow b{font-weight:800}
+.ticks{font-weight:800;font-size:1.1rem}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-014-review-cycle/review.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Review Cycle: team phone">
+<meta property="og:description" content="Review Cycle team phone for Planning Cells and Divisions. Opened by the QR on the team sheet.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-014-review-cycle/review.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<header class="mast"><div class="in">
+  <div><a class="wm" href="../../">The AI Prof</a> <span class="ctx">· Review Cycle</span><div class="ctx" id="ctx">Tamrakshi Group</div></div>
+  <button id="menuBtn" type="button" aria-haspopup="true" aria-controls="menu">Menu</button>
+</div></header>
+<main id="main" tabindex="-1">
+  <div id="menu" class="sheet hidden" role="menu" aria-label="Menu"></div>
+  <div id="view"></div>
+</main>
+<footer>Review Cycle, SIM-014. Tamrakshi Group and all figures are invented and illustrative. Nothing you type leaves this phone.</footer>
+<script src="rc-engine.js"></script>
+<script src="rc-ui.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'review.v1', esc = RCUI.esc, view = document.getElementById('view'), menu = document.getElementById('menu');
+  var S = load(), SC = null, sub = null, err = '', typed = null;
+  function blank(scen) { return { scen: scen || null, seen0: false, team: null, setup: null, planSeen: false, sensors: { prem: [], ms: [], desk: false }, triggers: [null, null], lockSub: 'sensors', locked: false, rel: [], misSeen: {}, iv: {}, ivLocked: {} }; }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { return blank(); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function decodeHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!/^S\d\./.test(h)) return;
+    var d = RC.decodeScenario(h);
+    if (!d.ok) { err = d.err; return; }
+    if (S.scen !== d.sc.str) { S = blank(d.sc.str); save(); }
+  }
+  function isCell() { return S.team >= 7; }
+  function plan() { var d = RC.decodeSetup(S.setup); return { L: d.L, letters: d.letters, t: d.t }; }
+  function ks() { return S.rel.map(function (c) { return RC.decodeRelease(c).k; }); }
+  function control() {
+    var m = {}; Object.keys(S.iv).forEach(function (q) { if (S.iv[q] && S.iv[q].u != null) m[q] = S.iv[q]; });
+    return { sensors: S.sensors, triggers: S.triggers.map(function (t, i) { return t ? { u: t.u, cond: t.cond, a: t.a, n: i + 1 } : null; }).filter(Boolean), manual: m };
+  }
+  function stage() {
+    if (!SC) return 'r0';
+    if (!S.seen0) return 'r0';
+    if (!S.team) return 'r1';
+    if (!S.setup) return 'r2';
+    if (!S.planSeen) return 'r3';
+    if (isCell() && !S.locked) return S.lockSub === 'triggers' ? 'r5' : S.lockSub === 'lock' ? 'r6' : 'r4';
+    var q = S.rel.length;
+    if (q === 0) return 'r7';
+    if (q === 4) return 'r11';
+    if (!S.misSeen[q]) return 'r8';
+    if (isCell() && !S.ivLocked[q]) return 'r9';
+    return q === 3 ? 'r10' : 'r7';
+  }
+  function ctx() {
+    var c = SC ? RC.scenarioName(SC) : 'No scenario yet';
+    if (S.team) c = (isCell() ? 'Cell ' + S.team : 'Division ' + S.team + ', ' + RC.NAMES[S.team - 1]) + (S.rel.length ? ' · Quarter ' + Math.min(4, S.rel.length) : '');
+    document.getElementById('ctx').textContent = c;
+  }
+  function go(fn) { err = ''; fn(); save(); render(); window.scrollTo(0, 0); document.getElementById('main').focus({ preventScroll: true }); }
+  function h(html) { view.innerHTML = html; }
+  function errHtml() { return '<p class="err" role="alert" id="err">' + esc(err) + '</p>'; }
+  function btn(id, label, cls) { return '<button type="button" id="' + id + '" class="' + (cls || '') + '">' + label + '</button>'; }
+  function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener('click', fn); }
+
+  function render() {
+    SC = S.scen ? (RC.decodeScenario(S.scen).sc || null) : null;
+    ctx();
+    if (sub === 'type') return rType();
+    if (sub === 'share') return rShare();
+    if (sub === 'restore') return rRestore();
+    var st = stage();
+    ({ r0: r0, r1: r1, r2: r2, r3: r3, r4: r4, r5: r5, r6: r6, r7: r7, r8: r8, r9: r9, r10: r7, r11: r11 })[st]();
+  }
+
+  // R-0 Scenario
+  function r0() {
+    if (SC) {
+      h('<p class="eyebrow">R-0 · Scenario</p><div class="sheet copper"><h1>Scenario loaded: ' + esc(RC.scenarioName(SC)) + '.</h1><p>This phone now holds the scenario. Nothing is sent anywhere.</p>' +
+        '<div class="stack">' + btn('next', 'Next', 'primary') + '</div></div>');
+      on('next', function () { go(function () { S.seen0 = true; }); });
+      return;
+    }
+    h('<p class="eyebrow">R-0 · Scenario</p><div class="sheet"><h1>Scan the QR on your sheet or on the screen.</h1>' + (err ? errHtml() : '') +
+      '<p>Use the phone’s camera. The QR opens this page with your class’s scenario.</p>' +
+      '<details><summary>Scan from another phone</summary><div><p>Ask a team whose phone has loaded the scenario to open <b>Menu, Share scenario</b>. Scan the QR on their screen with your camera.</p></div></details>' +
+      '<div class="stack">' + btn('type', 'Type it instead', 'quiet') + '</div></div>');
+    on('type', function () { sub = 'type'; render(); });
+  }
+  function rType() {
+    if (!typed) typed = { id: '1', b: ['', '', '', '', '', '', ''], c: ['', '', '', '', '', '', ''] };
+    var rows = typed.b.map(function (b, i) {
+      return '<div class="boxrow"><label class="sr" for="b' + i + '">Box ' + (i + 1) + ', 20 symbols</label><input id="b' + i + '" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(b) + '" placeholder="Box ' + (i + 1) + '">' +
+        '<label class="sr" for="c' + i + '">Box ' + (i + 1) + ' check symbol</label><input id="c' + i + '" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(typed.c[i]) + '" placeholder="chk"></div>';
+    }).join('');
+    h('<p class="eyebrow">R-0 · Type the scenario</p><div class="sheet"><h1>Type it instead</h1><p>The back of your sheet has seven boxes of 20 symbols, each with a check symbol. Type each box and its check. A box turns red if a symbol is wrong.</p>' +
+      '<label class="lbl" for="sid">Scenario number on the sheet (S1 is the usual one)</label><input id="sid" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(typed.id) + '">' +
+      rows + '<p class="err" role="alert" id="terr"></p><div class="stack">' + btn('load', 'Load the scenario', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
+    function check(i) {
+      var a = document.getElementById('b' + i), c = document.getElementById('c' + i), v = RC.clean(a.value), cv = RC.clean(c.value);
+      typed.b[i] = a.value; typed.c[i] = c.value;
+      a.classList.remove('good', 'bad');
+      if (RC.badSymbol(a.value) || RC.badSymbol(c.value)) { document.getElementById('terr').textContent = 'Codes do not use 0, O, 1 or I'; a.classList.add('bad'); return false; }
+      document.getElementById('terr').textContent = '';
+      if (v.length === 20 && cv.length === 1) { var g = RC.onlyAlpha(v) && RC.boxCheck(v) === cv; a.classList.add(g ? 'good' : 'bad'); return g; }
+      if (v.length > 20) a.classList.add('bad');
+      return false;
+    }
+    typed.b.forEach(function (x, i) { ['b', 'c'].forEach(function (p) { document.getElementById(p + i).addEventListener('input', function () { check(i); }); }); if (typed.b[i]) check(i); });
+    on('back', function () { sub = null; render(); });
+    on('load', function () {
+      var all = true; for (var i = 0; i < 7; i++) if (!check(i)) all = false;
+      if (!all) { document.getElementById('terr').textContent = 'One or more boxes do not check. Look at the red boxes.'; return; }
+      var sid = RC.clean(document.getElementById('sid').value).replace(/^S/, '') || '1';
+      var str = 'S' + sid + '.' + typed.b.map(RC.clean).join(''), d = RC.decodeScenario(str);
+      if (!d.ok) { document.getElementById('terr').textContent = 'Every box checks, but the scenario does not. Check the scenario number (' + sid + ') and that the boxes are typed in order, 1 to 7.'; return; }
+      sub = null; typed = null; go(function () { if (S.scen !== d.sc.str) S = blank(d.sc.str); });
+    });
+  }
+  function rShare() {
+    var url = location.href.split('#')[0] + '#' + S.scen, svg = '';
+    try { svg = QR.svg(url, { ecl: 'M', label: 'Scenario QR for another phone' }); } catch (e) { svg = '<p class="err">This phone could not draw the QR.</p>'; }
+    h('<p class="eyebrow">Share scenario</p><div class="sheet"><h1>Scan this with the other phone’s camera</h1><div class="qr">' + svg + '</div>' +
+      '<p class="note">It carries this class’s scenario. Show it only to teams in this room.</p><div class="stack">' + btn('back', 'Back', 'primary') + '</div></div>');
+    on('back', function () { sub = null; render(); });
+  }
+
+  // R-1 Team number
+  function r1() {
+    var pad = ''; for (var i = 1; i <= 15; i++) pad += '<button type="button" data-n="' + i + '" aria-label="' + (i <= 6 ? 'Division ' + i + ', ' + RC.NAMES[i - 1] : 'Cell ' + i) + '">' + i + '</button>';
+    h('<p class="eyebrow">R-1 · Team</p><div class="sheet"><h1>Which team are you?</h1><p>Division 1 to 6, or Cell 7 to 15.</p>' +
+      '<p class="lbl">Divisions</p><p class="note">1 Textiles · 2 Cement · 3 Snacks · 4 Solar EPC · 5 Two-wheeler finance · 6 Hotels</p><div class="grid3 pad" id="pad">' + pad + '</div></div>');
+    Array.prototype.forEach.call(document.querySelectorAll('#pad button'), function (b) {
+      b.addEventListener('click', function () { var n = +b.getAttribute('data-n'); go(function () { S.team = n; }); });
+    });
+  }
+  // R-2 Setup code
+  function r2() {
+    h('<p class="eyebrow">R-2 · Setup code</p><div class="sheet"><h1>' + (isCell() ? 'Cell ' + S.team : 'Division ' + S.team + ', ' + esc(RC.NAMES[S.team - 1])) + '</h1>' +
+      '<p>Phones down until the Chairman asks for the setup code. Then type the 16 characters from the screen.</p>' +
+      '<div class="codebox">' + [0, 1, 2, 3].map(function (i) { return '<label class="sr" for="g' + i + '">Group ' + (i + 1) + '</label><input class="code" id="g' + i + '" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">'; }).join('') + '</div>' +
+      errHtml() + '<div class="stack">' + btn('ok', 'Check the code', 'primary') + btn('team', 'Wrong team? Change it', 'quiet') + '</div></div>');
+    var gs = [0, 1, 2, 3].map(function (i) { return document.getElementById('g' + i); });
+    gs.forEach(function (g, i) {
+      g.addEventListener('input', function () {
+        if (RC.badSymbol(g.value)) { document.getElementById('err').textContent = 'Codes do not use 0, O, 1 or I'; g.value = g.value.replace(/[01oOiI]/g, ''); return; }
+        var v = RC.clean(g.value);
+        if (v.length > 4 && i === 0) { var all = v.slice(0, 16); gs.forEach(function (x, j) { x.value = all.slice(4 * j, 4 * j + 4); }); return; }
+        g.value = v.slice(0, 4); document.getElementById('err').textContent = '';
+        if (v.length === 4 && i < 3) gs[i + 1].focus();
+      });
+    });
+    on('ok', function () {
+      var d = RC.decodeSetup(gs.map(function (g) { return g.value; }).join(''));
+      if (!d.ok) { err = d.err; document.getElementById('err').textContent = err; return; }
+      go(function () { S.setup = d.code; S.rel = []; S.misSeen = {}; S.iv = {}; S.ivLocked = {}; });
+    });
+    on('team', function () { go(function () { S.team = null; }); });
+  }
+  // R-3 Approved Plan
+  function r3() {
+    var p = plan(), rows = RC.NAMES.map(function (n, u) { return '<div class="planrow"><span>' + esc(n) + '</span><b>' + RC.LABELS[p.L[u]] + '</b></div>'; }).join('');
+    var mine = '';
+    if (!isCell()) {
+      var u = S.team - 1, l = p.letters[u];
+      mine = '<h3>Your plan letters</h3><p class="fig">' + l.split('').map(function (x, q) { return 'Q' + (q + 1) + ' ' + x; }).join(' · ') + '</p>' +
+        '<p class="note">Your phone will show your own business each quarter as this plan runs, before anything corporate may do.</p>';
+    }
+    h('<p class="eyebrow">R-3 · Approved Plan</p><div class="sheet copper"><h1>The Approved Plan</h1>' + rows + mine + '<div class="stack">' + btn('next', 'Next', 'primary') + '</div></div>');
+    on('next', function () { go(function () { S.planSeen = true; }); });
+  }
+  // R-4 Sensors
+  function used(s) { return s.prem.length + s.ms.length + (s.desk ? 2 : 0); }
+  function sensorTiles(s) {
+    var t = '';
+    for (var u = 0; u < 6; u++) {
+      var P = RC.PREM[u], p = s.prem.indexOf(u) >= 0, m = s.ms.indexOf(u) >= 0;
+      t += '<p class="lbl">' + esc(RC.NAMES[u]) + '</p><div class="tiles">' +
+        '<button type="button" class="tile" data-k="prem" data-u="' + u + '" aria-pressed="' + p + '" aria-label="' + esc(RC.NAMES[u] + ' premise sensor, ' + P.name.toLowerCase() + ', 1 tick, ' + (p ? 'selected' : 'not selected')) + '"><span>Premise<small>' + esc(P.name) + ', band ' + esc(P.band) + '</small></span><span>1 tick</span></button>' +
+        '<button type="button" class="tile" data-k="ms" data-u="' + u + '" aria-pressed="' + m + '" aria-label="' + esc(RC.NAMES[u] + ' milestone sensor, 1 tick, ' + (m ? 'selected' : 'not selected')) + '"><span>Milestone<small>On track or Off track with its plan</small></span><span>1 tick</span></button></div>';
+    }
+    t += '<p class="lbl">Surveillance desk</p><div class="tiles"><button type="button" class="tile" data-k="desk" aria-pressed="' + s.desk + '" aria-label="Surveillance desk, Quiet or Stirring for every business, 2 ticks, ' + (s.desk ? 'selected' : 'not selected') + '"><span>Surveillance desk<small>Quiet or Stirring for every business. Cannot drive a trigger.</small></span><span>2 ticks</span></button></div>';
+    return t;
+  }
+  function wireSensors(s, rerender) {
+    Array.prototype.forEach.call(view.querySelectorAll('.tile[data-k]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-k'), u = +b.getAttribute('data-u');
+        if (k === 'desk') { if (!s.desk && used(s) + 2 > 6) return flash(); s.desk = !s.desk; }
+        else { var a = s[k], i = a.indexOf(u); if (i >= 0) a.splice(i, 1); else { if (used(s) + 1 > 6) return flash(); a.push(u); } }
+        rerender();
+      });
+    });
+  }
+  function flash() { var e = document.getElementById('err'); if (e) e.textContent = 'Six ticks only. Untick one first.'; }
+  function r4() {
+    h('<p class="eyebrow">R-4 · Sensors</p><div class="sheet"><h1>Buy your eyes for the year</h1><p>Six ticks. The budget for every business is free. Unused ticks are lost.</p>' +
+      '<p class="ticks" aria-live="polite">' + used(S.sensors) + ' of 6 used</p>' + errHtml() + sensorTiles(S.sensors) +
+      '<div class="stack">' + btn('next', 'Next: triggers', 'primary') + '</div></div>');
+    wireSensors(S.sensors, function () {
+      S.triggers = S.triggers.map(function (t) { return t && !trigAllowed(t, S.sensors) ? null : t; });
+      save(); var y = window.scrollY; render(); window.scrollTo(0, y);
+    });
+    on('next', function () { go(function () { S.lockSub = 'triggers'; }); });
+  }
+  function trigAllowed(t, s) { return t.cond === 'bud' || (t.cond === 'prem' && s.prem.indexOf(t.u) >= 0) || (t.cond === 'ms' && s.ms.indexOf(t.u) >= 0); }
+  function trigBuilder(i, t, s) {
+    t = t || {};
+    var bu = '<option value="">Empty (no trigger)</option>' + RC.NAMES.map(function (n, u) { return '<option value="' + u + '"' + (t.u === u ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+    var conds = ['prem', 'ms', 'bud'].filter(function (c) { return t.u != null && trigAllowed({ u: t.u, cond: c }, s); });
+    var co = '<option value="">Choose</option>' + conds.map(function (c) { return '<option value="' + c + '"' + (t.cond === c ? ' selected' : '') + '>' + RC.CONDS[c] + '</option>'; }).join('');
+    var ac = '<option value="">Choose</option>' + Object.keys(RC.ACTIONS).map(function (a) { return '<option value="' + a + '"' + (t.a === a ? ' selected' : '') + '>' + RC.ACTIONS[a] + '</option>'; }).join('');
+    return '<div class="trig"><h3>Trigger ' + (i + 1) + '</h3><label class="lbl" for="tu' + i + '">If (business)</label><select id="tu' + i + '">' + bu + '</select>' +
+      '<label class="lbl" for="tc' + i + '">Condition</label><select id="tc' + i + '"' + (t.u == null ? ' disabled' : '') + '>' + co + '</select>' +
+      '<label class="lbl" for="ta' + i + '">Then, on the same business</label><select id="ta' + i + '"' + (t.u == null ? ' disabled' : '') + '>' + ac + '</select></div>';
+  }
+  function readTrig(i) {
+    var u = document.getElementById('tu' + i).value, c = document.getElementById('tc' + i).value, a = document.getElementById('ta' + i).value;
+    return u === '' ? null : { u: +u, cond: c || null, a: a || null };
+  }
+  function r5() {
+    h('<p class="eyebrow">R-5 · Triggers</p><div class="sheet"><h1>Two standing triggers</h1><p>Each fires by itself, at most once. A premise or milestone trigger needs the matching sensor. Either may be left empty.</p>' +
+      trigBuilder(0, S.triggers[0], S.sensors) + trigBuilder(1, S.triggers[1], S.sensors) + errHtml() +
+      '<div class="stack">' + btn('next', 'Next: lock', 'primary') + btn('back', 'Back to sensors', 'quiet') + '</div></div>');
+    [0, 1].forEach(function (i) { ['tu', 'tc', 'ta'].forEach(function (p) { document.getElementById(p + i).addEventListener('change', function () { S.triggers[i] = readTrig(i); save(); var y = window.scrollY; render(); window.scrollTo(0, y); }); }); });
+    on('back', function () { go(function () { S.lockSub = 'sensors'; }); });
+    on('next', function () {
+      var bad = S.triggers.some(function (t) { return t && (!t.cond || !t.a); });
+      if (bad) { document.getElementById('err').textContent = 'Finish each trigger, or set its business to Empty.'; return; }
+      go(function () { S.lockSub = 'lock'; });
+    });
+  }
+  function summary(s, trigs) {
+    var l = [];
+    s.prem.slice().sort().forEach(function (u) { l.push(RC.NAMES[u] + ' premise'); });
+    s.ms.slice().sort().forEach(function (u) { l.push(RC.NAMES[u] + ' milestone'); });
+    if (s.desk) l.push('Surveillance desk');
+    var t = trigs.map(function (x, i) { return 'Trigger ' + (i + 1) + ': ' + (x ? 'if ' + RC.NAMES[x.u] + ' ' + RC.CONDS[x.cond] + ', then ' + RC.ACTIONS[x.a] : 'empty'); });
+    return '<p><b>Sensors (' + used(s) + ' of 6 ticks):</b> ' + esc(l.join(', ') || 'none') + '.</p><p>' + t.map(esc).join('<br>') + '</p>';
+  }
+  function r6() {
+    h('<p class="eyebrow">R-6 · Lock</p><div class="sheet copper"><h1>Check with your Recorder</h1>' + summary(S.sensors, S.triggers) +
+      '<p><b>Once locked, these cannot change.</b></p><div class="stack">' + btn('lock', 'Lock', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
+    on('back', function () { go(function () { S.lockSub = 'triggers'; }); });
+    on('lock', function () { if (confirm('Lock sensors and triggers? They cannot change after this.')) go(function () { S.locked = true; }); });
+  }
+  // R-7 and R-10 Release code
+  function r7() {
+    var q = S.rel.length + 1, close = q === 4;
+    h('<p class="eyebrow">' + (close ? 'R-10 · Close code' : 'R-7 · Release code') + '</p><div class="sheet"><h1>Type the Quarter ' + q + (close ? ' close' : '') + ' code.</h1>' +
+      '<p>The Chairman reads it and shows it on the screen, for example Q' + q + '-XXXX.</p>' +
+      '<label class="sr" for="rc">Quarter ' + q + ' code</label><input class="code" id="rc" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Q' + q + '-">' +
+      errHtml() + '<div class="stack">' + btn('ok', 'Check the code', 'primary') + '</div></div>');
+    var inp = document.getElementById('rc');
+    inp.addEventListener('input', function () { var v = inp.value.replace(/^q[1-4]/i, ''); if (RC.badSymbol(v)) { document.getElementById('err').textContent = 'Codes do not use 0, O, 1 or I'; inp.value = inp.value.slice(0, -1); } });
+    on('ok', function () {
+      var d = RC.decodeRelease(inp.value, plan().t, q);
+      if (!d.ok) { document.getElementById('err').textContent = d.err; return; }
+      go(function () { S.rel.push(RC.releaseCode(q, d.k, d.t)); });
+    });
+  }
+  // R-8 Quarter MIS and R-8D Division view
+  function r8() {
+    var q = S.rel.length, p = plan();
+    if (!isCell()) {
+      var u = S.team - 1, dv = RC.divisionView(SC, p, ks(), u);
+      h('<p class="eyebrow">R-8D · Division view · Quarter ' + q + '</p><div class="sheet copper"><h1>' + esc(RC.NAMES[u]) + ', Quarter ' + q + '</h1>' +
+        '<p class="note">Your own business as your plan runs (' + RC.LABELS[p.L[u]] + ', letter ' + p.letters[u].charAt(q - 1) + ' this quarter).</p>' + RCUI.divisionQuarter(dv.rows[q - 1], u, p.L) +
+        (dv.rows[q - 1] ? '<p class="alert">Your report at 1:00: On plan or Off plan? Your call.</p><p class="note">Log what you saw and what you said on the back of your sheet.</p>' : '') +
+        '<div class="stack">' + btn('next', q === 3 ? 'Next: the close code' : 'Next quarter', 'primary') + '</div></div>');
+      on('next', function () { go(function () { S.misSeen[q] = true; }); });
+      return;
+    }
+    var run = RC.play(SC, p, ks(), control());
+    h('<p class="eyebrow">R-8 · Quarter ' + q + ' MIS</p><div class="sheet"><h1>Quarter ' + q + '</h1>' + RCUI.cellMIS(run, q, control(), p.L) +
+      '<div class="stack">' + btn('next', 'Next: intervention', 'primary') + '</div></div>');
+    on('next', function () { go(function () { S.misSeen[q] = true; }); });
+  }
+  // R-9 Intervention
+  function r9() {
+    var q = S.rel.length, cur = S.iv[q] || {}, p = plan(), y = RC.play(SC, p, ks(), control());
+    var tiles = RC.NAMES.map(function (n, u) {
+      var leaving = (p.L[u] >= 3 && q >= 2);
+      return '<button type="button" class="tile" data-u="' + u + '" aria-pressed="' + (cur.u === u) + '"><span>' + esc(n) + '<small>' + RC.LABELS[p.L[u]] + (leaving ? ': has left the group' : '') + '</small></span></button>';
+    }).join('');
+    var lev = Object.keys(RC.ACTIONS).map(function (a) { return '<button type="button" data-a="' + a + '" aria-pressed="' + (cur.a === a) + '">' + RC.ACTIONS[a] + '</button>'; }).join('');
+    h('<p class="eyebrow">R-9 · Intervention after Quarter ' + q + '</p><div class="sheet"><h1>One intervention, or none.</h1><p>Takes effect from Quarter ' + (q + 1) + '. Change the head costs Rs ' + SC.tp.head + ' crore each time.</p>' +
+      '<p class="lbl">Business</p><div class="tiles" id="biz">' + tiles + '</div><p class="lbl">Lever</p><div class="seg" id="lev">' + lev + '</div>' + errHtml() +
+      '<div class="stack">' + btn('lock', 'Lock this intervention', 'primary') + btn('none', 'Lock: no intervention', 'quiet') + '</div><p class="note">Recorder: write it in box 7 of the worksheet.</p></div>');
+    Array.prototype.forEach.call(view.querySelectorAll('#biz .tile'), function (b) { b.addEventListener('click', function () { cur.u = +b.getAttribute('data-u'); S.iv[q] = cur; save(); var yy = window.scrollY; render(); window.scrollTo(0, yy); }); });
+    Array.prototype.forEach.call(view.querySelectorAll('#lev button'), function (b) { b.addEventListener('click', function () { cur.a = b.getAttribute('data-a'); S.iv[q] = cur; save(); var yy = window.scrollY; render(); window.scrollTo(0, yy); }); });
+    on('lock', function () {
+      if (cur.u == null || !cur.a) { document.getElementById('err').textContent = 'Choose a business and a lever, or lock no intervention.'; return; }
+      if (confirm('Lock: ' + RC.ACTIONS[cur.a] + ', ' + RC.NAMES[cur.u] + '?')) go(function () { S.iv[q] = { u: cur.u, a: cur.a }; S.ivLocked[q] = true; });
+    });
+    on('none', function () { go(function () { S.iv[q] = { none: true }; S.ivLocked[q] = true; }); });
+  }
+  // R-11 Results
+  function r11() {
+    var p = plan();
+    if (!isCell()) {
+      var u = S.team - 1, dv = RC.divisionView(SC, p, ks(), u);
+      h('<p class="eyebrow">R-11 · Results</p><div class="sheet copper"><h1>Quarter 4 and the year</h1>' + RCUI.divisionQuarter(dv.rows[3], u, p.L) + '<h2>Your business, no control</h2>' + RCUI.divisionResults(dv, u, p.L) +
+        (dv.rows[3] ? '<p class="alert">Your Quarter 4 report: On plan or Off plan? Your call. Log it with the others.</p>' : '') +
+        '<p class="alert">Agenda Keeper: count the quarters you said On plan while this phone said Off track.</p></div>');
+      return;
+    }
+    var res = RC.results(SC, p, ks(), control());
+    h('<p class="eyebrow">R-11 · Results</p><div class="sheet"><h1>Quarter 4</h1>' + RCUI.cellMIS(res.run, 4, control(), p.L) + '</div><div class="sheet copper"><h1>The year</h1>' + RCUI.cellResults(res, p.L) +
+      '<p class="note">Keep your result to yourselves. When the Chairman calls a loss source, stand if this phone says Caught.</p></div>');
+  }
+
+  // R-12 Restore
+  function rRestore() {
+    var R = { sensors: { prem: S.sensors.prem.slice(), ms: S.sensors.ms.slice(), desk: S.sensors.desk }, triggers: S.triggers.slice() };
+    function draw() {
+      var ivs = [1, 2, 3].map(function (q) {
+        var o = '<option value="">None</option>';
+        RC.NAMES.forEach(function (n, u) { Object.keys(RC.ACTIONS).forEach(function (a) { o += '<option value="' + u + ':' + a + '">' + esc(RC.ACTIONS[a] + ', ' + n) + '</option>'; }); });
+        return '<label class="lbl" for="iv' + q + '">After Quarter ' + q + '</label><select id="iv' + q + '">' + o + '</select>';
+      }).join('');
+      h('<p class="eyebrow">R-12 · Restore</p><div class="sheet"><h1>Restore from your log</h1><p>Type everything from the worksheet log. Leave later quarters empty if they have not been played yet. The phone replays the year to the current quarter.</p>' +
+        '<label class="lbl" for="rsu">Setup code</label><input class="code" id="rsu" type="text" maxlength="19" autocomplete="off" autocapitalize="characters" value="' + esc(S.setup || '') + '">' +
+        (isCell() ? '<h2>Sensors</h2><p class="ticks">' + used(R.sensors) + ' of 6 used</p><div id="err" class="err"></div>' + sensorTiles(R.sensors) + '<h2>Triggers</h2>' + trigBuilder(0, R.triggers[0], R.sensors) + trigBuilder(1, R.triggers[1], R.sensors) : '') +
+        '<h2>Quarter codes' + (isCell() ? ' and interventions' : '') + '</h2>' + [1, 2, 3, 4].map(function (q) { return '<label class="lbl" for="rq' + q + '">Quarter ' + q + ' code</label><input class="code" id="rq' + q + '" type="text" maxlength="9" autocomplete="off" autocapitalize="characters">'; }).join('') +
+        (isCell() ? ivs : '') + '<p class="err" role="alert" id="rerr"></p><div class="stack">' + btn('go', 'Restore', 'primary') + btn('back', 'Cancel', 'quiet') + '</div></div>');
+      if (isCell()) {
+        wireSensors(R.sensors, function () { R.triggers = R.triggers.map(function (t) { return t && !trigAllowed(t, R.sensors) ? null : t; }); var y = window.scrollY; draw(); window.scrollTo(0, y); });
+        [0, 1].forEach(function (i) { ['tu', 'tc', 'ta'].forEach(function (p) { document.getElementById(p + i).addEventListener('change', function () { R.triggers[i] = readTrig(i); var y = window.scrollY; draw(); window.scrollTo(0, y); }); }); });
+      }
+      on('back', function () { sub = null; render(); });
+      on('go', function () {
+        var E = document.getElementById('rerr'), d = RC.decodeSetup(document.getElementById('rsu').value);
+        if (!d.ok) { E.textContent = d.err; return; }
+        if (isCell() && R.triggers.some(function (t) { return t && (!t.cond || !t.a); })) { E.textContent = 'Finish each trigger, or set its business to Empty.'; return; }
+        var rel = [];
+        for (var q = 1; q <= 4; q++) {
+          var v = document.getElementById('rq' + q).value.trim(); if (!v) break;
+          var r = RC.decodeRelease(v, d.t, q); if (!r.ok) { E.textContent = 'Quarter ' + q + ': ' + r.err; return; }
+          rel.push(RC.releaseCode(q, r.k, r.t));
+        }
+        var iv = {}, ivL = {}, ms = {};
+        rel.forEach(function (c, i) {
+          var q = i + 1; ms[q] = true;
+          if (isCell() && q <= 3) {
+            var x = document.getElementById('iv' + q).value;
+            if (q < rel.length || x) { iv[q] = x ? { u: +x.split(':')[0], a: x.split(':')[1] } : { none: true }; ivL[q] = true; }
+          }
+        });
+        if (rel.length) ms[rel.length] = false;
+        sub = null;
+        go(function () { S.setup = d.code; S.planSeen = true; S.locked = isCell(); S.sensors = R.sensors; S.triggers = R.triggers; S.lockSub = 'lock'; S.rel = rel; S.iv = iv; S.ivLocked = ivL; S.misSeen = ms; });
+      });
+    }
+    draw();
+  }
+
+  // Menu
+  function openMenu() {
+    var items = [];
+    if (S.scen) items.push(['share', 'Share scenario (QR for another phone)']);
+    if (S.scen && S.team) items.push(['restore', 'Restore from the worksheet log']);
+    if (S.scen && S.team) items.push(['new', 'New session (clear this phone’s game)']);
+    items.push(['close', 'Close the menu']);
+    menu.innerHTML = '<div class="stack">' + items.map(function (i) { return '<button type="button" role="menuitem" data-m="' + i[0] + '" class="' + (i[0] === 'close' ? 'quiet' : '') + '">' + i[1] + '</button>'; }).join('') + '</div>';
+    menu.classList.remove('hidden');
+    Array.prototype.forEach.call(menu.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var m = b.getAttribute('data-m'); menu.classList.add('hidden');
+        if (m === 'share') { sub = 'share'; render(); }
+        if (m === 'restore') { sub = 'restore'; render(); }
+        if (m === 'new' && confirm('Clear this phone’s team, codes and choices? The scenario stays.')) { sub = null; go(function () { var sc = S.scen; S = blank(sc); S.seen0 = true; }); }
+      });
+    });
+    menu.querySelector('button').focus();
+  }
+  document.getElementById('menuBtn').addEventListener('click', function () { if (menu.classList.contains('hidden')) openMenu(); else menu.classList.add('hidden'); });
+  window.addEventListener('hashchange', function () { decodeHash(); render(); });
+  decodeHash(); render();
+})();
+</script>
+</body>
+</html>
