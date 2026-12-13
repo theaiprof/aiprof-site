@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Warning: a solo strategic control game | The AI Prof</title>
+<meta name="description" content="Early Warning: you are the group controller. Follow five businesses through their year, month by month, raise the alarm when something is really wrong, and choose the cure that fits the cause.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="rc.css">
+<style>
+.month{border:1px solid var(--rule);border-left:4px solid var(--slate);border-radius:3px;background:#fff;padding:10px 12px;margin:10px 0}
+.month.newest{border-left-color:var(--copper)}
+.month.brk{border-left-color:var(--red);background:#FFF8F6}
+.month h3{margin:0 0 4px;font-size:1rem}
+.month dl{display:grid;grid-template-columns:7.2em 1fr;gap:4px 10px;margin:0}
+.month dt{font-size:.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.month dd{margin:0}
+.flag{font-weight:800;color:var(--red)}
+.news{border-left:3px solid var(--slate2);padding-left:8px;font-style:italic}
+.rec td,.rec th{text-align:center}
+.rec th:first-child,.rec td:first-child{text-align:left}
+.unit{border-top:3px solid var(--copper)}
+.unit dl{display:grid;grid-template-columns:1fr;gap:2px;margin:0}
+.unit dt{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.unit dd{margin:0}
+.resp button{justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;padding:8px 14px;min-height:60px}
+.resp button small{font-weight:400;font-size:.88rem}
+.resp button[aria-pressed="true"]{background:var(--slate);color:#fff;border-color:var(--slate)}
+.outcome{font-size:1.6rem;font-weight:800}
+.tblw{overflow-x:auto}
+.tblw table{min-width:340px;font-size:.88rem}
+tr.brk td{background:var(--red-bg)}
+tr.al td{outline:2px solid var(--copper);outline-offset:-2px}
+code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.15rem;font-weight:800;letter-spacing:.06em;word-break:break-all}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-014-review-cycle/earlywarning.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Early Warning: a solo strategic control game | The AI Prof">
+<meta property="og:description" content="Early Warning: you are the group controller. Follow five businesses through their year, month by month, raise the alarm when something is really wrong, and choose the cure that fits the cause.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-014-review-cycle/earlywarning.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Early Warning: a solo strategic control game | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-014-review-cycle/earlywarning.html", "description": "Early Warning: you are the group controller. Follow five businesses through their year, month by month, raise the alarm when something is really wrong, and choose the cure that fits the cause.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Early Warning: a solo strategic control game | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-014-review-cycle/earlywarning.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="mast"><div class="in">
+  <div><a class="wm" href="../../">The AI Prof</a> <span class="ctx">· Early Warning</span><div class="ctx" id="ctx"></div></div>
+  <a class="btn" href="./" style="min-height:44px;color:#fff;border-color:#8FA0B2;background:transparent">About</a>
+</div></header>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+<footer>Early Warning, the solo game of SIM-014 Review Cycle. Every unit and figure is invented and illustrative. Your code and record stay on this device; nothing is sent anywhere.</footer>
+<script src="ew-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'earlywarning.v1', view = document.getElementById('view'), page = 'home', showAll = false, pick = null, carryErr = '', carryOk = '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  var S = load();
+  if (!S || !/^EW-[2-9A-HJ-NP-Z]{6}$/.test(S.code || '')) S = { code: EW.newCode(), next: 1, cur: null, rec: EW.emptyRecord(), hist: [], seen: [] };
+  if (!S.seen) S.seen = [];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  save();
+  function go(p) { page = p; render(); window.scrollTo(0, 0); document.getElementById('main').focus({ preventScroll: true }); }
+  function btn(id, label, cls) { return '<button type="button" id="' + id + '" class="' + (cls || '') + '">' + label + '</button>'; }
+  function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener('click', fn); }
+  function h(x) { view.innerHTML = x; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+  function curWatch() { var c = S.cur, sid = EW.deal(S.code, c.n).slots[c.i]; return EW.watch(S.code, c.n, c.i, sid); }
+  function band(r) { var lo = r.base - r.w, hi = r.base + r.w; return lo.toFixed(r.dec) + ' to ' + hi.toFixed(r.dec); }
+  function respName(k) { for (var i = 0; i < EW.RESP.length; i++) if (EW.RESP[i].k === k) return EW.RESP[i].name; return 'none'; }
+
+  function record(rec) {
+    var real = rec.caught + rec.late, alarms = real + rec.wolf;
+    return '<table class="rec"><thead><tr><th></th><th>Raised the alarm</th><th>Did not</th></tr></thead><tbody>' +
+      '<tr><td><b>Real break</b></td><td>Caught (' + rec.caught + '), Too late (' + rec.late + ')</td><td>Missed (' + rec.missed + ')</td></tr>' +
+      '<tr><td><b>Scare</b></td><td>Cried wolf (' + rec.wolf + ')</td><td>Held steady (' + rec.steady + ')</td></tr></tbody></table>' +
+      (rec.early ? '<p class="note">Early alarm: ' + rec.early + ' of the Cried wolf count came before a real break started.</p>' : '') +
+      '<p><b>Alarms that were real:</b> ' + real + ' of ' + alarms + '</p><p><b>Right response:</b> ' + rec.right + ' of ' + real + '</p>';
+  }
+
+  // E-0 Welcome
+  function home() {
+    var c = S.cur;
+    h('<p class="eyebrow">E-0 · Welcome</p><div class="sheet copper"><h1>Early Warning</h1><p>You are the group controller. Five businesses, one year each. Raise the alarm when something is really wrong, and say what to do about it.</p>' +
+      '<p class="note">Your code: <b>' + esc(S.code) + '</b>. It deals your shifts and stays on this device.</p>' +
+      '<div class="stack">' + btn('start', c ? 'Resume shift ' + c.n : 'Start shift ' + S.next, 'primary') + btn('how', 'How it works', 'quiet') + btn('hist', 'History', 'quiet') + btn('carry', 'Carry code', 'quiet') +
+      (c ? btn('abandon', 'Abandon shift ' + c.n, 'quiet') : '') + '</div></div>' +
+      '<div class="sheet"><h2>Your watch record</h2>' + record(S.rec) + '<p class="note">Shifts played: ' + S.hist.length + '. No best score is kept, and nothing is ranked.</p></div>');
+    on('start', function () {
+      if (!S.cur) { S.cur = { n: S.next, i: 0, t: 0, begun: false, phase: 'month', res: [] }; S.next++; save(); }
+      go('play');
+    });
+    on('how', function () { go('how'); });
+    on('hist', function () { go('hist'); });
+    on('carry', function () { carryErr = carryOk = ''; go('carry'); });
+    on('abandon', function () {
+      if (!confirm('Abandon shift ' + S.cur.n + '? Every watch not yet played scores 0.')) return;
+      var c = S.cur;
+      for (var i = c.res.length; i < 5; i++) c.res.push({ sid: EW.deal(S.code, c.n).slots[i], a: null, x: null, outcome: 'Abandoned', points: 0 });
+      finishShift(); go('home');
+    });
+  }
+  function finishShift() {
+    var c = S.cur, tot = c.res.reduce(function (t, r) { return t + r.points; }, 0), counts = {};
+    c.res.forEach(function (r) { counts[r.outcome] = (counts[r.outcome] || 0) + 1; });
+    S.hist.unshift({ n: c.n, date: today(), total: tot, outcomes: c.res.map(function (r) { return r.outcome; }) });
+    S.hist = S.hist.slice(0, 50); S.last = c; S.cur = null; save();
+  }
+
+  function play() {
+    var c = S.cur;
+    if (!c) { if (S.last) return summary(); return go('home'); }
+    if (!c.begun) {
+      h('<p class="eyebrow">E-1 · Shift start</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><p class="fig">Five watches. Four have a real problem. One is a scare.</p><div class="stack">' + btn('begin', 'Begin', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
+      on('begin', function () { c.begun = true; save(); render(); }); on('home', function () { go('home'); });
+      return;
+    }
+    if (c.phase === 'reveal') return reveal();
+    var w = curWatch();
+    if (c.t === 0) return unitCard(w);
+    if (c.phase === 'confirm') return confirmAlarm(w);
+    if (c.phase === 'resp') return response(w);
+    month(w);
+  }
+  // E-2 Unit card
+  function unitCard(w) {
+    var c = S.cur, u = w.unit, seen = S.seen.indexOf(w.sid) >= 0;
+    h('<p class="eyebrow">E-2 · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet unit"><h1>' + esc(u.name) + '</h1>' + (seen ? '<p><span class="chip grey">Seen before</span> You have watched this storyline on an earlier shift. The month and every number are new.</p>' : '') +
+      '<dl><dt>What it does</dt><dd>' + esc(u.does) + '</dd><dt>Matrix reading</dt><dd>' + esc(u.matrix) + '</dd><dt>Mandate</dt><dd><b>' + esc(u.mandate) + '</b></dd>' +
+      '<dt>Budget row</dt><dd>Profit vs budget, %. Green at 0 or above, amber above -5, red at -5.0 or below.</dd>' +
+      '<dt>Premise row</dt><dd>' + esc(w.st.p.name) + '. Band ' + band(w.st.p) + '.</dd>' +
+      '<dt>Milestone row</dt><dd>' + esc(w.st.m.name) + '. Plan ' + w.st.m.base.toFixed(w.st.m.dec) + ', tolerance ' + band(w.st.m) + '.</dd></dl>' +
+      '<p class="note">Watch ' + (c.i + 1) + ' of 5. April to March, one month at a time.</p><div class="stack">' + btn('year', 'Start the year', 'primary') + '</div></div>');
+    on('year', function () { c.t = 1; c.phase = 'month'; if (S.seen.indexOf(w.sid) < 0) S.seen.push(w.sid); save(); render(); });
+  }
+  function premTxt(r, w) { return esc(r.Ptxt) + (r.pout ? ' <span class="flag">out of band</span>' : ''); }
+  function msTxt(r) { return esc(r.Mtxt) + (r.mout ? ' <span class="flag">outside tolerance, ' + r.mside + ' plan</span>' : ''); }
+  function budTxt(r) { return '<span class="chip ' + r.colour + '">' + esc(r.Btxt) + ' ' + r.colour + '</span>'; }
+  function monthCard(r, w, cls) {
+    return '<div class="month ' + (cls || '') + '"><h3>' + r.t + '. ' + esc(r.month) + '</h3><dl><dt>Budget</dt><dd>' + budTxt(r) + '</dd><dt>Premise</dt><dd>' + premTxt(r, w) + '</dd><dt>Milestone</dt><dd>' + msTxt(r) + '</dd>' +
+      '<dt>Head’s note</dt><dd>“' + esc(r.note) + '”</dd>' + (r.news ? '<dt>News</dt><dd class="news">' + esc(r.news.text) + '</dd>' : '') + '</dl></div>';
+  }
+  function yearTable(w, upto, mark) {
+    return '<div class="tblw"><table><thead><tr><th>Month</th><th class="n">Budget %</th><th class="n">Premise</th><th class="n">Milestone</th></tr></thead><tbody>' +
+      w.rows.slice(0, upto).map(function (r) {
+        var cl = (mark && mark.b === r.t ? 'brk' : '') + (mark && mark.a === r.t ? ' al' : '');
+        return '<tr class="' + cl + '"><td>' + esc(r.month.slice(0, 3)) + (mark && mark.b === r.t ? ' <b>break</b>' : '') + (mark && mark.a === r.t ? ' <b>alarm</b>' : '') + '</td><td class="n">' + budTxt(r) + '</td><td class="n">' + premTxt(r, w) + '</td><td class="n">' + msTxt(r) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="note">Premise: ' + esc(w.st.p.name) + ', band ' + band(w.st.p) + '. Milestone: ' + esc(w.st.m.name) + ', tolerance ' + band(w.st.m) + '.</p>';
+  }
+  // E-3 Month
+  function month(w) {
+    var c = S.cur, r = w.rows[c.t - 1], body;
+    if (showAll) body = yearTable(w, c.t) + '<h3>Notes and news</h3>' + w.rows.slice(0, c.t).map(function (x) { return '<p><b>' + esc(x.month.slice(0, 3)) + '.</b> “' + esc(x.note) + '”' + (x.news ? ' <span class="news">' + esc(x.news.text) + '</span>' : '') + '</p>'; }).reverse().join('');
+    else body = w.rows.slice(0, c.t).map(function (x) { return monthCard(x, w, x.t === c.t ? 'newest' : ''); }).reverse().join('');
+    h('<p class="eyebrow">E-3 · ' + esc(w.unit.name) + ' · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet"><h1>Month ' + c.t + ' of 12, ' + esc(r.month) + '</h1>' +
+      '<div class="row">' + btn('next', c.t === 12 ? 'End the year (no alarm)' : 'Next month', 'primary') + btn('alarm', 'Raise the alarm') + '</div>' +
+      '<div class="row">' + btn('all', showAll ? 'Show months as cards' : 'Show all months', 'link') + '</div>' + body + '</div>');
+    on('next', function () { if (c.t === 12) return endWatch(w, null, null); c.t++; save(); render(); });
+    on('alarm', function () { c.phase = 'confirm'; save(); render(); });
+    on('all', function () { showAll = !showAll; render(); });
+  }
+  // E-4 Confirm
+  function confirmAlarm(w) {
+    var c = S.cur;
+    h('<p class="eyebrow">E-4 · Confirm</p><div class="sheet copper"><h1>Raise the alarm in ' + esc(w.rows[c.t - 1].month) + '?</h1><p>' + esc(w.unit.name) + ', month ' + c.t + ' of 12.</p><div class="stack">' + btn('yes', 'Yes, raise the alarm', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
+    on('yes', function () { c.phase = 'resp'; pick = null; save(); render(); });
+    on('back', function () { c.phase = 'month'; save(); render(); });
+  }
+  // E-5 Response
+  function response(w) {
+    var c = S.cur;
+    h('<p class="eyebrow">E-5 · Response</p><div class="sheet"><h1>What should the group do?</h1><p class="note">' + esc(w.unit.name) + ', alarm in ' + esc(w.rows[c.t - 1].month) + '.</p><div class="stack resp" role="group" aria-label="Responses">' +
+      EW.RESP.map(function (r) { return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (pick === r.k) + '">' + esc(r.name) + '<small>' + esc(r.line) + '</small></button>'; }).join('') + '</div>' +
+      '<p class="err" role="alert" id="err"></p><div class="stack">' + btn('ok', 'Confirm', 'primary') + '</div></div>');
+    Array.prototype.forEach.call(view.querySelectorAll('.resp button'), function (b) { b.addEventListener('click', function () { pick = b.getAttribute('data-k'); render(); var n = view.querySelector('.resp button[data-k="' + pick + '"]'); if (n) n.focus(); }); });
+    on('ok', function () { if (!pick) { document.getElementById('err').textContent = 'Choose one response.'; return; } endWatch(w, c.t, pick); });
+  }
+  function endWatch(w, a, x) {
+    var c = S.cur, sc = EW.score(w, a, x);
+    c.res.push({ sid: w.sid, a: a, x: x, outcome: sc.outcome, points: sc.points, timing: sc.timing, resp: sc.resp });
+    EW.addToRecord(S.rec, sc);
+    c.phase = 'reveal'; save(); showAll = false; render(); window.scrollTo(0, 0);
+  }
+  // E-6 Reveal
+  function reveal() {
+    var c = S.cur, res = c.res[c.res.length - 1], w = EW.watch(S.code, c.n, c.i, res.sid), brk = w.s != null;
+    var pts = brk && (res.outcome === 'Caught' || res.outcome === 'Too late') ? '<p>Timing ' + res.timing + ' + response ' + res.resp + ' = <b>' + res.points + '</b> points.</p>' : '<p><b>' + res.points + '</b> points.</p>';
+    var val = brk ? '<p>Value protected: Rs ' + EW.protectedValue(w, { timing: res.timing || 0 }) + ' crore (illustrative).</p>' : '';
+    var key = brk ? '<p class="note">Your response: ' + esc(respName(res.x)) + '. The cure that fits: ' + esc(respName(w.st.key)) + (w.st.half ? ' (half credit: ' + esc(respName(w.st.half)) + ')' : '') + '.</p>' : '';
+    h('<p class="eyebrow">E-6 · Reveal · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet copper"><h1>' + esc(w.unit.name) + '</h1><p class="outcome">' + esc(res.outcome) + '</p>' + pts + val + key +
+      '<h2>What was really happening</h2><p>' + esc(EW.TEXT.real[w.ty]) + '</p><p class="note">Storyline: ' + esc(EW.TYPE_NAMES[w.ty]) + '. ' + (brk ? 'It started in ' + esc(EW.MONTHS[w.b - 1]) + (w.ty === 'PC' ? ', and the news came a month before' : '') + '.' : 'Nothing underneath was wrong.') + (res.a ? ' You raised the alarm in ' + esc(EW.MONTHS[res.a - 1]) + '.' : ' You did not raise the alarm.') + '</p>' +
+      '<h2>The full year</h2>' + yearTable(w, 12, { b: w.b, a: res.a }) +
+      '<div class="stack">' + btn('next', c.i < 4 ? 'Next watch' : 'See the shift', 'primary') + '</div></div>');
+    on('next', function () {
+      if (c.i < 4) { c.i++; c.t = 0; c.phase = 'month'; save(); render(); window.scrollTo(0, 0); }
+      else { finishShift(); go('summary'); }
+    });
+  }
+  // E-7 Shift summary
+  function summary() {
+    var c = S.last;
+    if (!c) return go('home');
+    var tot = c.res.reduce(function (t, r) { return t + r.points; }, 0);
+    h('<p class="eyebrow">E-7 · Shift summary</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><div class="tblw"><table><thead><tr><th>Unit</th><th>Outcome</th><th class="n">Points</th></tr></thead><tbody>' +
+      c.res.map(function (r) { return '<tr><td>' + esc(EW.UNITS[EW.ST[r.sid].u].name) + '</td><td>' + esc(r.outcome) + '</td><td class="n">' + r.points + '</td></tr>'; }).join('') +
+      '<tr><td colspan="2"><b>Shift total</b></td><td class="n"><b>' + tot + '</b> of 500</td></tr></tbody></table></div>' +
+      '<h2>Your watch record</h2>' + record(S.rec) + '<div class="stack">' + btn('nextS', 'Next shift', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
+    on('nextS', function () { S.cur = { n: S.next, i: 0, t: 0, begun: false, phase: 'month', res: [] }; S.next++; save(); go('play'); });
+    on('home', function () { go('home'); });
+  }
+  // E-8 History
+  function hist() {
+    h('<p class="eyebrow">E-8 · History</p><div class="sheet"><h1>History</h1>' + (S.hist.length ? '<div class="tblw"><table><thead><tr><th>Shift</th><th>Date</th><th class="n">Total</th><th>Outcomes</th></tr></thead><tbody>' +
+      S.hist.map(function (x) { var cn = {}; x.outcomes.forEach(function (o) { cn[o] = (cn[o] || 0) + 1; }); return '<tr><td>' + x.n + '</td><td>' + esc(x.date) + '</td><td class="n">' + x.total + '</td><td>' + Object.keys(cn).map(function (k) { return esc(k) + ' ' + cn[k]; }).join(', ') + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="note">The last 50 shifts on this device, newest first.</p>' : (S.next > 1 ? '<p>No shifts finished on this device yet. Shifts from a carry code count in your watch record on the home screen.</p>' : '<p>No finished shifts yet.</p>')) + '<div class="stack">' + btn('home', 'Home', 'primary') + '</div></div>');
+    on('home', function () { go('home'); });
+  }
+  // E-9 Carry code
+  function carry() {
+    var code = EW.carryCode(S.code, S.next, S.rec);
+    h('<p class="eyebrow">E-9 · Carry code</p><div class="sheet"><h1>Carry code</h1><p>Copy this code to move your visitor code and watch record to another phone. History and a shift in progress are not carried.</p>' +
+      '<p><code class="big" id="cc">' + esc(code) + '</code></p><div class="row">' + btn('copy', 'Copy') + '</div><p class="okmsg" role="status" id="cmsg">' + esc(carryOk) + '</p>' +
+      '<h2>Restore from a carry code</h2><label class="lbl" for="cin">Carry code</label><input type="text" id="cin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EWC1-">' +
+      '<p class="err" role="alert" id="cerr">' + esc(carryErr) + '</p><div class="stack">' + btn('restore', 'Restore', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
+    on('copy', function () {
+      var done = function () { document.getElementById('cmsg').textContent = 'Copied.'; };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done, sel); return; } } catch (e) {}
+      sel();
+      function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById('cc')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.getElementById('cmsg').textContent = 'Selected: copy it with your phone’s Copy.'; }
+    });
+    on('restore', function () {
+      var r = EW.readCarry(document.getElementById('cin').value);
+      if (!r.ok) { carryErr = r.err; carryOk = ''; return carry(); }
+      if (!confirm('This phone’s own record will be replaced. Restore?')) return;
+      S = { code: r.code, next: Math.max(1, r.next), cur: null, rec: r.rec, hist: [], seen: [] }; save();
+      carryErr = ''; carryOk = 'Restored ' + r.code + '. Next shift: ' + S.next + '.'; carry();
+    });
+    on('home', function () { go('home'); });
+  }
+  // E-10 How it works
+  function how() {
+    h('<p class="eyebrow">E-10 · How it works</p><div class="sheet"><h1>How it works</h1>' +
+      '<p>A shift is five watches. In each watch you follow one business from April to March. Each month shows its <b>budget</b> (profit against budget), one <b>premise</b> its plan rests on, with a band, one <b>milestone</b>, with a tolerance, a line from the <b>head</b>, and sometimes a line of <b>news</b>.</p>' +
+      '<p>Four watches hold a real problem: a premise that broke for good, spending the mandate does not allow, a build starved to make this year’s profit, a structure, a culture or a leader that blocks the plan, or growth bought with risk. One watch is a <b>scare</b>: a red month or a one-month blip with nothing behind it.</p>' +
+      '<p>Before a problem starts, nothing is out of band, outside tolerance or red. Once it starts, the premise or the milestone shows a flag every month. A scare shows a red budget or a single out-of-band month, and the news or the note says why.</p>' +
+      '<h2>Scoring</h2><ul><li>Raise the alarm in the month a perfect controller would act: 60 points for timing, less 12 for each month late (0 from five months late).</li><li>The response that fits the cause: 40 points; a near miss: 20.</li><li>An alarm before the problem starts, or on a scare: <b>Cried wolf</b>, 0.</li><li>No alarm on a real problem: <b>Missed</b>, 0. No alarm on a scare: <b>Held steady</b>, 100.</li></ul>' +
+      '<p>Each watch is worth at most 100, a shift at most 500. Your code deals your shifts, so a shift cannot be replayed. Your record counts how often your alarm was real and how often your cure fitted the cause. Nothing is ranked against anyone else.</p>' +
+      '<div class="stack">' + btn('home', 'Home', 'primary') + '</div></div>');
+    on('home', function () { go('home'); });
+  }
+  function render() {
+    document.getElementById('ctx').textContent = S.code + (S.cur ? ' · shift ' + S.cur.n : '');
+    ({ home: home, play: play, summary: summary, hist: hist, carry: carry, how: how })[page]();
+  }
+  if (S.cur) page = 'play';
+  render();
+})();
+</script>
+</body>
+</html>

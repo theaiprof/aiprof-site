@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Cycle: Chairman's screen</title>
+<meta name="description" content="Review Cycle: Chairman&#x27;s screen">
+<meta name="robots" content="noindex">
+<meta name="robots" content="nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="rc.css">
+<style id="chaircss">
+body.chair main{max-width:1280px}
+.stage{background:#fff;border:1px solid var(--rule);border-top:6px solid var(--copper);border-radius:4px;padding:clamp(14px,2.4vw,36px);margin:10px 0;min-height:52vh;position:relative;font-size:clamp(17px,1.6vw,26px)}
+.stage h1{font-size:clamp(1.5rem,3.2vw,3rem)}
+.stage h2{font-size:clamp(1.2rem,2.2vw,2rem)}
+.stage .kick{font-size:.75em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin:0 0 .3em}
+.stage table{font-size:.9em}
+.stage .codebig{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.06em;line-height:1.1;text-align:center;color:var(--slate)}
+.stage .codebig.setup{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:.1em .6em;font-size:clamp(56px,10vw,168px)}
+.stage .codebig.rel{font-size:clamp(64px,12vw,200px)}
+.proj .stage .codebig.setup{font-size:max(120px,9vw)}
+.proj .stage .codebig.rel{font-size:max(140px,12vw)}
+.tmr{display:flex;align-items:center;gap:.6em;margin:.6em 0}
+.tmr .clock{font-size:clamp(1.8rem,4vw,4.4rem);font-weight:800;font-variant-numeric:tabular-nums;color:var(--slate)}
+.tmr .clock.over{color:var(--red)}
+.tmr .track{flex:1;height:14px;background:#ECEAE4;position:relative;border-radius:2px}
+.tmr .track i{position:absolute;left:0;top:0;bottom:0;background:var(--slate)}
+.tmr .track b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--copper)}
+.qrcorner{position:absolute;right:clamp(10px,2vw,30px);top:clamp(10px,2vw,30px);width:min(32vh,34%);background:#fff;padding:6px;border:1px solid var(--rule)}
+.qrcorner svg{display:block;width:100%;height:auto}
+.qrcorner p{margin:.2em 0 0;font-size:.6em;text-align:center}
+.withqr{padding-right:min(36vh,38%)}
+.ctl{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px;margin:10px 0}
+.ctl h2{font-size:1.05rem}
+.navbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.navbar select{width:auto;flex:1 1 220px}
+.cnt td,.cnt th{text-align:center}
+.cnt td button{min-width:52px;min-height:48px;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cnt tr.done td{background:#F3F1EC}
+.letters input{max-width:7em;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase}
+.lbtn{display:flex;gap:6px;flex-wrap:wrap}
+.lbtn button{min-width:48px;padding:0 10px}
+.notes{background:var(--copper-soft);border:1px solid #E6CDBB;border-radius:4px;padding:12px 14px;margin:10px 0}
+.notes h2{font-size:1rem;color:var(--copper)}
+.gap{display:grid;gap:.5em;margin:.8em 0}
+.gap .b{display:grid;grid-template-columns:10em 1fr 5em;gap:.6em;align-items:center}
+.gap .t{height:1.4em;background:#ECEAE4;position:relative}
+.gap .t i{position:absolute;left:0;top:0;bottom:0;background:var(--slate)}
+.gap .t i.empty{background:repeating-linear-gradient(45deg,#fff 0 8px,#E2DED6 8px 16px);border:2px dashed var(--copper)}
+.bridge .t i.best{background:none;border-left:3px dotted var(--copper);width:0!important}
+.bcg{max-width:620px}
+.bcg svg{width:100%;height:auto;display:block}
+.hofer td,.hofer th{text-align:center}
+.hofer td.mark{background:var(--copper);color:#fff;font-weight:800}
+.biz td.n{white-space:nowrap}
+.cases li{margin:.45em 0}
+.paper{border:2px dashed var(--slate2);padding:12px;border-radius:4px;margin-top:10px}
+#printArea{display:none}
+@media print{body.pc>*:not(#printArea){display:none!important}body.pc #printArea{display:block;width:105mm;font:14pt/1.4 ui-monospace,Menlo,Consolas,monospace}#printArea h1{font:700 14pt system-ui,sans-serif}#printArea .c{font-size:22pt;font-weight:800;margin:4mm 0;border-bottom:1px dashed #000;padding-bottom:3mm}}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-014-review-cycle/chair.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Review Cycle: Chairman&#x27;s screen">
+<meta property="og:description" content="Review Cycle: Chairman&#x27;s screen">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-014-review-cycle/chair.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body class="chair">
+<header class="mast noprint"><div class="in">
+  <div><span class="wm">Review Cycle</span> <span class="ctx">· Chairman's screen</span><div class="ctx" id="ctx">No file loaded</div></div>
+  <button type="button" id="projBtn">Projector window</button>
+</div></header>
+<main id="main">
+  <div class="navbar noprint" id="nav"></div>
+  <section class="stage" id="stage" aria-live="polite"></section>
+  <section class="ctl noprint" id="ctl"></section>
+  <section class="notes noprint" id="notes"></section>
+</main>
+<div id="printArea"></div>
+<footer class="noprint">Review Cycle, SIM-014. This page runs on this laptop only. The facilitator file stays on this laptop; it is never uploaded or sent anywhere.</footer>
+<script src="rc-engine.js"></script>
+<script src="rc-ui.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'chair.v1', esc = RCUI.esc, fmt = RCUI.fmt, sgn = RCUI.sgn;
+  var PK = null, SC = null, PW = null, loadErr = '';
+  var ORDER = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c9a', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 'c17'];
+  var TITLES = { c0: 'C-0 Load', c1: 'C-1 Title', c2: 'C-2 Act 1', c3: 'C-3 Hearing', c4: 'C-4 Second opinions', c5: 'C-5 Show of cards', c6: 'C-6 Analytic Plan', c7: 'C-7 Contests', c8: 'C-8 Approved Plan', c9: 'C-9 Commit', c9a: 'C-9a Letter entry', c10: 'C-10 Setup code', c11: 'C-11 Quarter', c12: 'C-12 Close', c13: 'C-13 The Bridge', c14: 'C-14 Loss sources', c15: 'C-15 Three questions', c16: 'C-16 Real cases', c17: 'C-17 Close' };
+  var TIMER = { c2: [420], c3: [80, [60]], c5: [120], c9: [180], c9a: [120], c10: [120], c11: [240, [40, 60, 210]] };
+  // Data Book page 1 and the hearing definitions (public; printed in the Data Book students hold).
+  var BOOK = [['Textiles', 3000, 240], ['Cement', 6000, 1200], ['Snacks', 1500, 120], ['Solar EPC', 2000, 160], ['Two-wheeler finance', 1200, 600], ['Hotels', 800, 240]];
+  var HEAR = [{ u: 0, A: ['Cotton yarn, India', 0.40, 3], B: ['Technical textiles, India', 1.30, 18] },
+              { u: 2, A: ['Packaged snacks, India', 0.17, 12], B: ['Namkeen, Rajasthan and MP', 1.50, 9] },
+              { u: 4, A: ['Two-wheeler loans, our nine states', 1.20, 18], B: ['Two-wheeler loans, India', 0.40, 18] }];
+  var ASK = { 1: 'Textiles and Two-wheeler finance', 2: 'Cement and Hotels', 3: 'Snacks and Solar' };
+
+  function fresh() {
+    return { file: null, scen: null, twist: 'default', N: 6, students: '', scr: 'c0', counts: [0, 1, 2, 3, 4, 5].map(function () { return [0, 0, 0, 0, 0]; }),
+      done: [false, false, false, false, false, false], contests: [null, null, null, null, null, null], letters: ['', '', '', '', '', ''], missing: [false, false, false, false, false, false],
+      setup: null, q: 0, hear: 0, bstep: 0, sstep: 0, sub: false, onPlan: [0, 1, 2, 3, 4, 5].map(function () { return [false, false, false, false]; }), paper: {}, paperCell: 7, divU: 0 };
+  }
+  var S = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { return fresh(); } })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  // ---- pack loading and validation ----
+  function validate(p) {
+    if (!p || typeof p !== 'object') return 'This file is not a Review Cycle facilitator file (it is not JSON data).';
+    if (p.format !== 'review-cycle-facilitator-pack') return 'This file is not a Review Cycle facilitator file. Choose review-cycle-facilitator-pack.json.';
+    if (p.schemaVersion !== 1) return 'This facilitator file is schema version ' + esc(p.schemaVersion) + '. This page reads schema version 1. Use the file that came with this version of the game.';
+    var need = ['scenario', 'twists', 'reviewUrl', 'envelope', 'agenda', 'secondOpinions', 'realCases', 'bridgeLabels', 'questions', 'stand', 'act1Key'];
+    for (var i = 0; i < need.length; i++) if (p[need[i]] == null) return 'The facilitator file is missing its "' + need[i] + '" section. It may be damaged; use a fresh copy.';
+    if (!p.scenario.string) return 'The facilitator file has no scenario string.';
+    var d = RC.decodeScenario(p.scenario.string);
+    if (!d.ok) return 'The scenario in the facilitator file does not pass its check. The file may have been edited; use a fresh copy.';
+    if (!Array.isArray(p.twists) || !p.twists.length || p.twists.some(function (t) { return !t.key || !Array.isArray(t.k) || t.k.length !== 4 || t.k.some(function (k) { return !(k >= 0 && k <= 31); }); }))
+      return 'The twist list in the facilitator file is not valid.';
+    if (!Array.isArray(p.agenda.cards) || p.agenda.cards.length !== 6) return 'The agenda section of the facilitator file needs six cards.';
+    if (!/^https:\/\//.test(p.reviewUrl)) return 'The review address in the facilitator file must start with https://.';
+    return null;
+  }
+  function takePack(p, name) {
+    var e = validate(p);
+    if (e) { loadErr = e; PK = null; SC = null; return render(); }
+    PK = p; SC = RC.decodeScenario(p.scenario.string).sc; loadErr = '';
+    var fp = String(p.scenario.id) + '/' + String(p.scenario.check); // a fingerprint only; the scenario itself is not stored
+    if (S.scen !== fp) { var keep = S.N; S = fresh(); S.N = keep; S.scen = fp; S.scr = 'c0'; }
+    S.file = name; if (!twist()) S.twist = PK.twists[0].key;
+    save(); render();
+  }
+  function twist() { if (!PK) return null; for (var i = 0; i < PK.twists.length; i++) if (PK.twists[i].key === S.twist) return PK.twists[i]; return null; }
+
+  // ---- derived game state ----
+  function rv() { return RC.review(S.counts, S.N, S.contests.map(function (c) { return c == null || c < 0 ? null : c; }), SC); }
+  function rvNoContest() { return RC.review(S.counts, S.N, null, SC); }
+  function plan() { var r = rv(); return { L: r.L, letters: S.letters }; }
+  function ks(q) { return twist().k.slice(0, q); }
+  function rel(q) { return RC.releaseCode(q, twist().k[q - 1], S.setup.t); }
+  function lettersReady() { return S.letters.every(function (l) { return /^[CMPE]{4}$/.test(l); }); }
+
+  // ---- timer ----
+  var T = { dur: 0, left: 0, run: false, at: 0, marks: [] };
+  function setTimer(scr) { var t = TIMER[scr]; T.run = false; T.dur = t ? t[0] : 0; T.left = T.dur; T.marks = t && t[1] ? t[1] : []; }
+  function clockTxt(s) { var neg = s < 0; s = Math.abs(Math.ceil(s)); return (neg ? '+' : '') + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function timerHtml() {
+    if (!T.dur) return '';
+    var used = Math.min(1, (T.dur - T.left) / T.dur);
+    return '<div class="tmr" role="timer" aria-label="Timer"><span class="clock' + (T.left < 0 ? ' over' : '') + '" data-clock>' + clockTxt(T.left) + '</span><span class="track" aria-hidden="true"><i data-bar style="width:' + (used * 100).toFixed(1) + '%"></i>' +
+      T.marks.map(function (m) { return '<b style="left:' + (m / T.dur * 100).toFixed(1) + '%"></b>'; }).join('') + '</span></div>';
+  }
+  function paintTimer(doc) {
+    if (!doc) return;
+    var c = doc.querySelector('[data-clock]'), b = doc.querySelector('[data-bar]');
+    if (c) { c.textContent = clockTxt(T.left); c.className = 'clock' + (T.left < 0 ? ' over' : ''); }
+    if (b) b.style.width = (Math.min(1, (T.dur - T.left) / T.dur) * 100).toFixed(1) + '%';
+  }
+  setInterval(function () {
+    if (!T.run) return;
+    var now = Date.now(); T.left -= (now - T.at) / 1000; T.at = now;
+    paintTimer(document); if (PW && !PW.closed) paintTimer(PW.document);
+  }, 250);
+  function timerCtl() {
+    if (!T.dur) return '';
+    return '<div class="row"><button type="button" id="tgo" class="primary">' + (T.run ? 'Pause' : (T.left === T.dur ? 'Start timer' : 'Resume')) + '</button><button type="button" id="treset" class="quiet">Reset timer</button></div>';
+  }
+
+  // ---- screens: each returns {stage, ctl, notes} ----
+  function bizTable(withLabels, L) {
+    return '<table class="biz"><thead><tr><th>Business</th>' + (withLabels ? '<th>Mandate</th>' : '<th class="n">FY27 revenue</th><th class="n">FY27 EBITDA</th>') + '</tr></thead><tbody>' +
+      BOOK.map(function (b, u) { return '<tr><td>' + esc(b[0]) + '</td>' + (withLabels ? '<td><b>' + RC.LABELS[L[u]] + '</b></td>' : '<td class="n">' + fmt(b[1]) + '</td><td class="n">' + fmt(b[2]) + '</td>') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  var SCR = {};
+  SCR.c0 = function () {
+    var tw = twist();
+    var stage = '<p class="kick">Review Cycle</p><h1>Load the private file.</h1>' + (PK ? '<p class="okmsg">Scenario: ' + esc(PK.scenario.name) + ' (' + esc(PK.scenario.id) + '). Twist: ' + esc(tw ? tw.key : '') + '.</p>' : '<p>Choose review-cycle-facilitator-pack.json from this laptop. It is read here and never sent anywhere.</p>');
+    var ctl = '<label class="lbl" for="file">Facilitator file</label><input type="file" id="file" accept=".json,application/json">' +
+      (loadErr ? '<p class="err" role="alert">' + loadErr + '</p>' : '') +
+      (!PK && S.file ? '<p class="note">Your last session used ' + esc(S.file) + '. Load it again to carry on where you stopped; counts, contests and letters are kept on this laptop.</p>' : '');
+    if (PK) {
+      ctl += '<label class="lbl" for="twist">Twist variant</label><select id="twist"' + (S.q > 0 ? ' disabled' : '') + '>' + PK.twists.map(function (t) { return '<option value="' + esc(t.key) + '"' + (t.key === S.twist ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select>' +
+        '<p class="note">' + esc(tw ? tw.use : '') + (S.q > 0 ? ' The twist is fixed once Quarter 1 has been released.' : '') + '</p>' +
+        '<div class="row"><button type="button" id="newSession" class="quiet">New session (clear counts, contests and letters)</button></div>';
+    }
+    return { stage: stage, ctl: ctl, notes: 'Open this page on the laptop before students arrive. Load the file, choose the twist, then go to C-1 and enter the number of Cells.' };
+  };
+  SCR.c1 = function () {
+    var url = PK.reviewUrl + '#' + PK.scenario.string, svg;
+    try { svg = QR.svg(url, { ecl: 'M', label: 'Scenario QR' }); } catch (e) { svg = '<p class="err">QR could not be drawn.</p>'; }
+    var stage = '<div class="qrcorner">' + svg + '<p>Scan to load the scenario</p></div><div class="withqr"><p class="kick">FY28 portfolio review</p><h1>Tamrakshi Group. FY28 portfolio review.</h1>' +
+      bizTable(false) + '<p class="note">Rs crore. All figures illustrative.</p></div>';
+    var sz = S.students ? RC.teamSizes(+S.students) : null;
+    var ctl = '<div class="grid2"><div><label class="lbl" for="n">Number of Cells N (4 to 9)</label><select id="n">' + [4, 5, 6, 7, 8, 9].map(function (n) { return '<option' + (n === S.N ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' +
+      '<p class="fig">T = ' + RC.threshold(S.N) + '</p><p class="note">A label is Strong if at least T Cells hold it up.</p></div>' +
+      '<div><label class="lbl" for="stu">Students in the room (optional helper)</label><input type="text" id="stu" inputmode="numeric" value="' + esc(S.students) + '">' +
+      (sz ? '<p class="note">Divisions of ' + sz.D + '; ' + sz.N + ' Cells of ' + sz.sizes.join(', ') + '; T = ' + sz.T + '.</p>' : '') + '</div></div>';
+    return { stage: stage, ctl: ctl, notes: 'Read the opening script. At the word, Controllers and Reporters scan the QR on their sheet; this one is the fallback until 3:00. A phone that cannot scan either uses a neighbour’s Share scenario, then Type it instead.' };
+  };
+  SCR.c2 = function () {
+    var mom = SC.V.reduce(function (t, r) { return t + r[1]; }, 0), w = function (v) { return (v / 6000 * 100).toFixed(1) + '%'; };
+    var stage = '<p class="kick">Act 1</p><h1>The gap</h1><div class="gap">' +
+      '<div class="b"><span>Aspiration FY31</span><span class="t"><i style="width:100%"></i></span><span class="fig">6,000</span></div>' +
+      '<div class="b"><span>Momentum FY31</span><span class="t"><i style="width:' + w(mom) + '"></i></span><span class="fig">' + fmt(mom) + '</span></div>' +
+      '<div class="b"><span>Gap</span><span class="t"><i class="empty" style="left:' + w(mom) + ';width:' + w(6000 - mom) + '"></i></span><span class="fig">?</span></div></div>' +
+      '<p>Cells: the gap first (boxes 1 and 2). Then the matrix (box 3). Three businesses come with two ways of drawing their market. You choose.</p>' + timerHtml();
+    var k = PK.act1Key;
+    return { stage: stage, ctl: timerCtl(), notes: 'At 3:00: "Cells, the gap first. Then the matrix." At 8:00: "Two minutes." Key: gap ' + fmt(k.gap) + '; best plan ' + fmt(k.best) + '; cannot close ' + fmt(k.cannotClose) + '. Grand strategy: ' + esc(k.grand) + '<br>BCG: ' + esc(k.bcg || '') };
+  };
+  function bcgSvg(h) {
+    var W = 600, H = 360, x = function (r) { return 40 + (Math.log(2.0) - Math.log(r)) / (Math.log(2.0) - Math.log(0.1)) * (W - 60); }, y = function (g) { return H - 40 - g / 30 * (H - 70); };
+    var dot = function (d, k) { var cx = x(d[1]), cy = y(d[2]); return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="' + (k === 'A' ? '#26323F' : '#A24A1E') + '"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 6).toFixed(1) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">' + k + '</text>'; };
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BCG grid with definitions A and B for ' + esc(RC.NAMES[h.u]) + '">' +
+      '<rect x="40" y="30" width="' + (W - 60) + '" height="' + (H - 70) + '" fill="#FBFAF7" stroke="#26323F"/>' +
+      '<line x1="' + x(1).toFixed(1) + '" y1="30" x2="' + x(1).toFixed(1) + '" y2="' + (H - 40) + '" stroke="#26323F" stroke-dasharray="6 4"/>' +
+      '<line x1="40" y1="' + y(10).toFixed(1) + '" x2="' + (W - 20) + '" y2="' + y(10).toFixed(1) + '" stroke="#26323F" stroke-dasharray="6 4"/>' +
+      '<text x="' + ((40 + x(1)) / 2).toFixed(0) + '" y="52" text-anchor="middle" font-size="15" fill="#545B66">Star</text><text x="' + ((x(1) + W - 20) / 2).toFixed(0) + '" y="52" text-anchor="middle" font-size="15" fill="#545B66">Question mark</text>' +
+      '<text x="' + ((40 + x(1)) / 2).toFixed(0) + '" y="' + (H - 50) + '" text-anchor="middle" font-size="15" fill="#545B66">Cash cow</text><text x="' + ((x(1) + W - 20) / 2).toFixed(0) + '" y="' + (H - 50) + '" text-anchor="middle" font-size="15" fill="#545B66">Dog</text>' +
+      '<text x="40" y="' + (H - 14) + '" font-size="14" fill="#1A1D24">RMS 2.0 (high)</text><text x="' + (W - 20) + '" y="' + (H - 14) + '" text-anchor="end" font-size="14" fill="#1A1D24">0.1 (low)</text><text x="' + x(1).toFixed(0) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="14" fill="#1A1D24">1.0</text>' +
+      '<text x="34" y="' + (y(30) + 5).toFixed(0) + '" text-anchor="end" font-size="13" fill="#1A1D24">30%</text><text x="34" y="' + (y(10) + 5).toFixed(0) + '" text-anchor="end" font-size="13" fill="#1A1D24">10%</text><text x="34" y="' + (y(0) + 5).toFixed(0) + '" text-anchor="end" font-size="13" fill="#1A1D24">0%</text>' +
+      dot(h.A, 'A') + dot(h.B, 'B') + '</svg>';
+  }
+  SCR.c3 = function () {
+    var h = HEAR[S.hear];
+    var stage = '<p class="kick">The hearing ' + (S.hear + 1) + ' of 3</p><h1>' + esc(RC.NAMES[h.u]) + '</h1><div class="bcg">' + bcgSvg(h) + '</div>' +
+      '<table><thead><tr><th></th><th>Market</th><th class="n">RMS</th><th class="n">Growth</th></tr></thead><tbody>' +
+      ['A', 'B'].map(function (k) { return '<tr><td><b>' + k + '</b></td><td>' + esc(h[k][0]) + '</td><td class="n">' + h[k][1].toFixed(2) + '</td><td class="n">' + h[k][2] + '%</td></tr>'; }).join('') + '</tbody></table>' + timerHtml();
+    var ctl = timerCtl() + '<div class="row"><button type="button" id="prevD" class="quiet"' + (S.hear === 0 ? ' disabled' : '') + '>Previous Division</button><button type="button" id="nextD" class="primary"' + (S.hear === 2 ? ' disabled' : '') + '>Next Division</button></div>';
+    return { stage: stage, ctl: ctl, notes: 'The Division Head speaks for 1:00, then one question from the first Cell to raise a hand (0:20). Cut off at 1:00 and at 0:20. Do not comment.' };
+  };
+  SCR.c4 = function () {
+    var g = PK.secondOpinions.ge, hf = PK.secondOpinions.hofer;
+    function ge(rows, title, tot) {
+      return '<table><thead><tr><th>' + title + '</th><th class="n">Weight</th><th class="n">Score</th><th class="n">Weighted</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="n">' + r[1].toFixed(2) + '</td><td class="n">' + r[2] + '</td><td class="n">' + (r[1] * r[2]).toFixed(2) + '</td></tr>'; }).join('') +
+        '<tr><td><b>Total</b></td><td class="n">1.00</td><td></td><td class="n"><b>' + esc(tot) + '</b></td></tr></tbody></table>';
+    }
+    var stages = ['development', 'growth', 'shake-out', 'maturity and saturation', 'decline'], pos = ['strong', 'average', 'weak'];
+    var hof = '<table class="hofer"><thead><tr><th></th>' + stages.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      pos.map(function (p) { return '<tr><th>' + p + '</th>' + stages.map(function (s) { var m = (s.indexOf(hf.stage) === 0 && p === hf.position); return '<td' + (m ? ' class="mark"' : '') + '>' + (m ? esc(hf.business) : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    var stage = '<p class="kick">Second opinions</p><div class="grid2"><div><h2>' + esc(g.business) + ': GE nine-cell</h2>' + ge(g.attractiveness, 'Attractiveness', g.totals[0]) + ge(g.strength, 'Strength', g.totals[1]) + '<p>' + esc(g.reading) + '</p></div>' +
+      '<div><h2>' + esc(hf.business) + ': Hofer</h2>' + hof + '<p>' + esc(hf.why) + '</p><p>' + esc(hf.reading) + '</p></div></div>';
+    return { stage: stage, ctl: '', notes: 'Read aloud: "' + esc(PK.secondOpinions.spoken) + '" Then: "Mandates in two minutes."' };
+  };
+  SCR.c5 = function () {
+    var r = rvNoContest(), T2 = RC.threshold(S.N);
+    var rows = RC.NAMES.map(function (n, u) {
+      var c = S.counts[u], tot = c.reduce(function (a, b) { return a + b; }, 0);
+      return '<tr' + (S.done[u] ? ' class="done"' : '') + '><th scope="row" style="text-align:left">' + esc(n) + '</th>' + c.map(function (v, l) {
+        return '<td><button type="button" data-u="' + u + '" data-l="' + l + '" aria-label="' + esc(n + ', ' + RC.LABELS[l] + ': ' + v + '. Tap to add one' + (S.sub ? ' (subtract mode: tap to take one off)' : ', long-press to take one off')) + '">' + v + '</button></td>';
+      }).join('') + '<td>' + tot + ' of ' + S.N + '</td><td>' + (tot >= S.N || S.done[u] ? '<b>' + RC.LABELS[r.A[u]] + '</b> <span class="chip ' + (r.cons[u] === 'Strong' ? 'green' : 'amber') + '">' + r.cons[u] + '</span>' : '') + '</td></tr>';
+    }).join('');
+    var stage = '<p class="kick">Show of cards</p><h1>Hold up one card when I call the business.</h1><div class="tbl"><table class="cnt"><thead><tr><th></th>' + RC.LABELS.map(function (l) { return '<th>' + l + '</th>'; }).join('') + '<th>Counted</th><th>Label</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="note">N = ' + S.N + ' Cells. Strong if ' + T2 + ' or more hold up the same label. On a tie: Hold, Build, Harvest, Divest, Demerge. No card counts as Hold.</p>' + timerHtml();
+    var ctl = timerCtl() + '<div class="row"><button type="button" id="subm" aria-pressed="' + S.sub + '" class="' + (S.sub ? 'primary' : 'quiet') + '">' + (S.sub ? 'Subtract mode is on' : 'Subtract mode') + '</button></div>' +
+      '<p class="lbl">Row done</p><div class="row">' + RC.NAMES.map(function (n, u) { return '<button type="button" data-done="' + u + '" class="' + (S.done[u] ? '' : 'quiet') + '">' + (S.done[u] ? 'Done: ' : 'Row done: ') + esc(RC.SHORT[u]) + '</button>'; }).join('') + '</div>' +
+      '<p class="note">Row done fills any missing cards as Hold (rule V1). Counting more than N cards is flagged.</p>' +
+      (S.counts.some(function (c) { return c.reduce(function (a, b) { return a + b; }, 0) > S.N; }) ? '<p class="err" role="alert">A row has more cards than Cells. Check the count.</p>' : '');
+    return { stage: stage, ctl: ctl, notes: 'Call each business in order and count aloud; about 15 seconds each. Tap the cells on the projected table, or here; long-press (or Subtract mode) takes one off.' };
+  };
+  SCR.c6 = function () {
+    var r = rvNoContest();
+    var stage = '<p class="kick">Analytic Plan</p><h1>This is what the analysis says.</h1><table><thead><tr><th>Business</th><th>Analytic label</th><th>Consensus</th></tr></thead><tbody>' +
+      RC.NAMES.map(function (n, u) { return '<tr><td>' + esc(n) + '</td><td><b>' + RC.LABELS[r.A[u]] + '</b></td><td><span class="chip ' + (r.cons[u] === 'Strong' ? 'green' : 'amber') + '">' + r.cons[u] + '</span></td></tr>'; }).join('') +
+      '</tbody></table><p class="big">' + fmt(r.analytic) + ' <span style="font-size:.5em">Rs crore in FY31</span></p>';
+    return { stage: stage, ctl: '', notes: '"This is what the analysis says. It is worth ' + fmt(r.analytic) + ' crore in FY31."' };
+  };
+  SCR.c7 = function () {
+    var r = rv();
+    var stage = '<p class="kick">Contests</p><h1>Contests</h1><table><thead><tr><th>Business</th><th>Consensus</th><th class="n">Clout</th><th>Contest</th><th>Result</th></tr></thead><tbody>' +
+      RC.NAMES.map(function (n, u) {
+        var c = S.contests[u];
+        return '<tr><td>' + esc(n) + '</td><td><span class="chip ' + (r.cons[u] === 'Strong' ? 'green' : 'amber') + '">' + r.cons[u] + '</span></td><td class="n">' + RC.CLOUT[u] + '</td><td>' + (c == null ? '' : c < 0 ? 'No contest' : RC.LABELS[c]) + '</td><td>' + (r.contest[u] ? '<b>' + esc(r.contest[u]) + '</b>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table><p class="note">Granted only if the business is Split and its clout is 2 or more.</p>';
+    var ctl = RC.NAMES.map(function (n, u) {
+      var c = S.contests[u];
+      return '<label class="lbl" for="ct' + u + '">' + esc(n) + ' (' + r.cons[u] + ', clout ' + RC.CLOUT[u] + ')</label><select id="ct' + u + '" data-ct="' + u + '"><option value=""' + (c == null ? ' selected' : '') + '>Not called yet</option><option value="-1"' + (c === -1 ? ' selected' : '') + '>No contest</option>' +
+        RC.LABELS.map(function (l, i) { return '<option value="' + i + '"' + (c === i ? ' selected' : '') + '>Contest: ' + l + '</option>'; }).join('') + '</select>';
+    }).join('');
+    return { stage: stage, ctl: '<div class="grid2">' + ctl + '</div>', notes: 'Call Split businesses in order. A Strong business may speak; after its 20 seconds say "Refused: the Cells agree." Read each result aloud.' };
+  };
+  SCR.c8 = function () {
+    var r = rv(), e = PK.envelope;
+    var stage = '<p class="kick">Approved Plan</p><h1>The Approved Plan</h1>' + bizTable(true, r.L) +
+      (r.envelope ? '<p class="alert">' + esc(e.line) + '</p>' : '') +
+      '<p class="big">' + fmt(r.approved) + ' <span style="font-size:.5em">Rs crore in FY31; ' + sgn(r.approved - r.analytic) + ' against the Analytic Plan</span></p>';
+    var notes = r.envelope ? '<b>Open the envelope and read it aloud.</b> Outside: "' + esc(e.outside) + '"<br>' + e.text.map(esc).join('<br>') + '<br>Then: "' + esc(e.spoken) + '" and the line on the screen.' : 'The envelope stays sealed: the plan does not sell or separate the protected business.';
+    return { stage: stage, ctl: '', notes: notes + ' Then read the Approved Plan value. Buffer minute: "Divisions, your mandate is on the screen. Plans next."' };
+  };
+  SCR.c9 = function () {
+    var F = RC.F, words = ['fits', 'misfit', 'bad misfit'];
+    var card = '<table><thead><tr><th>Mandate</th>' + RC.LETTERS.map(function (l, i) { return '<th>' + l + ' ' + RC.LETTER_NAMES[i] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      RC.LABELS.map(function (l, i) { return '<tr><td><b>' + l + '</b></td>' + F[i].map(function (f) { return '<td>' + words[f] + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    var menu = '<table><thead><tr><th>Business</th><th>Premise (1 tick)</th><th>Band</th><th>Milestone</th></tr></thead><tbody>' +
+      RC.NAMES.map(function (n, u) { return '<tr><td>' + esc(n) + '</td><td>' + esc(RC.PREM[u].name) + '</td><td>' + esc(RC.PREM[u].band) + '</td><td>1 tick</td></tr>'; }).join('') +
+      '<tr><td colspan="4">Surveillance desk (2 ticks): Quiet or Stirring for every business. The budget, for every business, is free.</td></tr></tbody></table>';
+    var stage = '<p class="kick">Commit</p><h1>Divisions: one letter per quarter. Cells: six ticks and two triggers.</h1><div class="grid2"><div><h2>Rule card</h2>' + card + '</div><div><h2>Sensor menu</h2>' + menu + '</div></div>' + timerHtml();
+    return { stage: stage, ctl: timerCtl(), notes: '"You buy your eyes before the year starts." At 28:30: "Slips to the front."' };
+  };
+  SCR.c9a = function () {
+    var r = rv();
+    var stage = '<p class="kick">Plans</p><h1>Typing plans</h1>' + timerHtml();
+    var rows = RC.NAMES.map(function (n, u) {
+      return '<div class="letters" style="border-bottom:1px solid var(--rule);padding:8px 0"><label class="lbl" for="lt' + u + '">' + (u + 1) + '. ' + esc(n) + ': ' + RC.LABELS[r.L[u]] + (S.missing[u] ? ' (slip missing: rule L3)' : '') + '</label>' +
+        '<div class="row" style="margin-top:4px"><input type="text" id="lt' + u + '" data-lt="' + u + '" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(S.letters[u]) + '">' +
+        '<span class="lbtn">' + RC.LETTERS.map(function (l) { return '<button type="button" data-add="' + u + '" data-l="' + l + '" aria-label="' + esc(n) + ': add ' + l + '">' + l + '</button>'; }).join('') +
+        '<button type="button" data-back="' + u + '" class="quiet" aria-label="' + esc(n) + ': delete last letter">Del</button><button type="button" data-miss="' + u + '" class="quiet">Missing slip</button></span></div></div>';
+    }).join('');
+    var ctl = '<p class="note">If the projector mirrors this laptop, freeze or blank it while you type, or use Projector window: the room then sees only "Typing plans" and the timer.</p>' + timerCtl() + rows +
+      '<p class="err" role="alert" id="lerr"></p><div class="row"><button type="button" id="ldone" class="primary">Done: make the setup code</button></div>';
+    return { stage: stage, ctl: ctl, notes: 'Type the 24 letters in Division order, about 5 seconds per slip. A missing slip gets the letters that fit its mandate and loses its agenda points for letters.', hideStage: true };
+  };
+  SCR.c10 = function () {
+    if (!S.setup) return { stage: '<h1>No setup code yet.</h1><p>Finish letter entry on C-9a.</p>', ctl: '', notes: '' };
+    var g = S.setup.code.split('-');
+    var stage = '<p class="kick">Setup code</p><h1>Setup code. Read it twice before you type.</h1><div class="codebig setup" aria-label="' + esc(g.join(' ')) + '">' + g.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' + timerHtml();
+    var ctl = timerCtl() + '<div class="row"><button type="button" id="printc">Print codes</button><button type="button" id="paperOpen" class="quiet">Run a Cell from paper</button></div>' + paperPanel() + earlier();
+    return { stage: stage, ctl: ctl, notes: 'Read the code twice, in groups of four. At 32:30: "Thirty seconds to lock." Print codes makes one A6 sheet with the setup code and all four quarter codes for a student who needs them on a card.' };
+  };
+  SCR.c11 = function () {
+    if (!S.setup) return { stage: '<h1>No setup code yet.</h1>', ctl: '', notes: '' };
+    var q = Math.max(1, Math.min(3, S.q || 1)), code = rel(q);
+    var stage = '<p class="kick">Quarter ' + q + '</p><h1>Quarter ' + q + ' release code</h1><div class="codebig rel">' + code + '</div>' + timerHtml();
+    var ctl = timerCtl() + '<div class="row"><button type="button" id="nextQ" class="primary">' + (q < 3 ? 'Next quarter' : 'Go to the close code') + '</button></div>' +
+      '<details><summary>Division view (laptop only)</summary><div><label class="lbl" for="divU">Division</label><select id="divU">' + RC.NAMES.map(function (n, u) { return '<option value="' + u + '"' + (u === S.divU ? ' selected' : '') + '>' + (u + 1) + '. ' + esc(n) + '</option>'; }).join('') + '</select>' +
+      RCUI.divisionQuarter(RC.divisionView(SC, plan(), ks(q), S.divU).rows[q - 1], S.divU, plan().L) + '</div></details>' +
+      '<div class="row"><button type="button" id="paperOpen" class="quiet">Run a Cell from paper</button></div>' + paperPanel() + earlier();
+    return { stage: stage, ctl: ctl, notes: '0:00: project and read the code. 1:00: "Divisions, report." Ask ' + ASK[q] + ': "Are you on plan?" 3:30: "Thirty seconds." 4:00: "Locked." Do not mention any premise.' };
+  };
+  SCR.c12 = function () {
+    if (!S.setup) return { stage: '<h1>No setup code yet.</h1>', ctl: '', notes: '' };
+    var stage = '<p class="kick">Quarter 4</p><h1>Quarter 4 close code</h1><div class="codebig rel">' + rel(4) + '</div>';
+    return { stage: stage, ctl: '<div class="row"><button type="button" id="paperOpen" class="quiet">Run a Cell from paper</button></div>' + paperPanel() + earlier(), notes: '"Last code. Quarter 4 plays out with no interventions. Then look at your result, and keep it to yourselves for a minute."' };
+  };
+  function bridgeItems() {
+    var r = rv(), b = RC.bridge(SC, r, plan(), ks(4)), lab = PK.bridgeLabels, it = [];
+    it.push({ label: lab.aspiration, from: 0, to: b.aspiration });
+    it.push({ label: lab.momentum, from: 0, to: b.momentum, text: fmt(b.momentum) + ' (gap ' + fmt(b.gap) + ')' });
+    it.push({ label: lab.analytic, from: 0, to: b.analytic });
+    it.push({ label: lab.politics, from: b.analytic, to: b.approved, kind: b.approved < b.analytic ? 'down' : 'up', text: sgn(b.politics) });
+    it.push({ label: lab.approved, from: 0, to: b.approved });
+    var run = b.approved;
+    RC.SOURCES.forEach(function (s) { var v = b.split[s.key]; if (!v) return; it.push({ label: lab.execution + ': ' + s.name.toLowerCase(), from: run, to: run - v, kind: v > 0 ? 'down' : 'up', text: sgn(-v) }); run -= v; });
+    it.push({ label: lab.noControl, from: 0, to: b.noControl });
+    it.push({ label: lab.yours, from: b.noControl, to: Math.max(b.noControl, b.best), kind: 'mine', text: '?' });
+    it.push({ label: lab.best, from: b.best, to: b.best, kind: 'best', text: fmt(b.best) });
+    return { items: it, b: b };
+  }
+  SCR.c13 = function () {
+    if (!S.setup || !lettersReady()) return { stage: '<h1>The Bridge needs the setup code.</h1>', ctl: '', notes: '' };
+    var x = bridgeItems(), n = Math.max(1, Math.min(x.items.length, S.bstep || 1));
+    var stage = '<p class="kick">The Bridge</p><h1>From aspiration to result</h1>' + RCUI.bars(x.items.slice(0, n)) + '<p class="note">Rs crore, FY31 contribution.</p>';
+    var ag = PK.agenda, r = rv();
+    var helper = '<details><summary>Agenda points helper (laptop only)</summary><div><p class="note">Tick the quarters each Division reported On plan. ' + esc(ag.groupLine) + '</p><div class="tbl"><table><thead><tr><th>Division</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th class="n">Points</th></tr></thead><tbody>' +
+      ag.cards.map(function (c) {
+        var p = RC.agendaPoints(c.rule, r.L, S.letters, S.onPlan[c.u], x.b.noControl, ag.group, S.missing[c.u]);
+        return '<tr><td>' + esc(c.name) + '</td>' + [0, 1, 2, 3].map(function (q) { return '<td><input type="checkbox" data-op="' + c.u + ':' + q + '" aria-label="' + esc(c.name) + ' reported On plan in Quarter ' + (q + 1) + '"' + (S.onPlan[c.u][q] ? ' checked' : '') + ' style="width:28px;height:28px"></td>'; }).join('') +
+          '<td class="n" title="mandate ' + p.label + ', letters ' + p.letters + ', On plan ' + p.onPlan + ', group ' + p.group + '"><b>' + p.total + '</b><br><span class="note">' + p.label + ' + ' + p.letters + ' + ' + p.onPlan + ' + ' + p.group + '</span></td></tr>';
+      }).join('') + '</tbody></table></div><p class="note">Points: mandate + letters + On plan + group share. Group result with no control: ' + fmt(x.b.noControl) + '.</p></div></details>';
+    var ctl = '<div class="row"><button type="button" id="bprev" class="quiet"' + (n <= 1 ? ' disabled' : '') + '>Previous bar</button><button type="button" id="bnext" class="primary"' + (n >= x.items.length ? ' disabled' : '') + '>Next bar</button><button type="button" id="ball" class="quiet">Show all bars</button></div>' + helper;
+    return { stage: stage, ctl: ctl, notes: 'Debrief step 1. At 47:00 each Agenda Keeper reads out the points, then the count of quarters reported On plan while the phone said Off track (15 seconds each). ' + esc(ag.debrief || '') };
+  };
+  SCR.c14 = function () {
+    if (!S.setup) return { stage: '<h1>Loss sources need the setup code.</h1>', ctl: '', notes: '' };
+    var b = RC.bridge(SC, rv(), plan(), ks(4)), st = PK.stand, i = Math.min(st.length - 1, S.sstep || 0), key = st[i].key;
+    var src = RC.SOURCES.filter(function (s) { return s.key === key; })[0], v = b.split[key];
+    var stage = '<p class="kick">Loss source ' + (i + 1) + ' of ' + st.length + '</p><h1>' + esc(src.name) + '</h1><p class="big">' + fmt(Math.max(0, v)) + ' <span style="font-size:.45em">Rs crore lost in this room with no control</span></p><p class="alert">Stand if your phone says Caught.</p>';
+    var ctl = '<div class="row"><button type="button" id="sprev" class="quiet"' + (i === 0 ? ' disabled' : '') + '>Previous source</button><button type="button" id="snext" class="primary"' + (i >= st.length - 1 ? ' disabled' : '') + '>Next source</button></div>';
+    return { stage: stage, ctl: ctl, notes: 'Debrief step 2. Divisions stand for their own business when it is called. Say: "' + esc(st[i].line) + '"' };
+  };
+  SCR.c15 = function () {
+    var q = PK.questions;
+    var stage = '<p class="kick">Three questions</p><div class="grid2"><div><h2>1. The envelope</h2><p>' + PK.envelope.text.map(esc).join('<br>') + '</p></div><div><h2>2. Who chose the market?</h2><p>' + esc(q.textiles) + '</p><h2>3. Strategy or structure?</h2><p>' + esc(q.snacks) + '</p></div></div>';
+    return { stage: stage, ctl: '', notes: 'Debrief step 3. ' + esc(q.envelopeCost) };
+  };
+  SCR.c16 = function () {
+    var stage = '<p class="kick">Real cases</p><h1>Four real cases</h1><ul class="cases">' + PK.realCases.map(function (c) { return '<li><b>' + esc(c.title) + '.</b> ' + esc(c.line) + '</li>'; }).join('') + '</ul>';
+    return { stage: stage, ctl: '', notes: 'Debrief step 4. ' + PK.realCases.map(function (c) { return esc(c.title) + ' (' + esc(c.moment) + '): ' + esc(c.ask); }).join(' ') };
+  };
+  SCR.c17 = function () {
+    return { stage: '<p class="kick">Close</p><h1 style="font-size:clamp(2rem,4.4vw,4.4rem)">Next year’s review starts with this year’s control report.</h1>', ctl: '', notes: 'Debrief step 5. Hand out the real-cases sheet.' };
+  };
+
+  // ---- earlier codes and the paper Cell ----
+  function earlier() {
+    if (!S.setup) return '';
+    var l = ['Setup ' + S.setup.code]; for (var q = 1; q <= Math.max(1, S.q); q++) l.push(rel(q));
+    return '<details><summary>Earlier codes (laptop only)</summary><div><p class="num" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem">' + l.map(esc).join('<br>') + '</p><p class="note">For a team that restores its phone from the worksheet log.</p></div></details>';
+  }
+  function paperState() { var p = S.paper[S.paperCell]; if (!p) p = S.paper[S.paperCell] = { prem: [], ms: [], desk: false, trig: [null, null], iv: {} }; return p; }
+  function paperPanel() {
+    if (!S.paperOn || !S.setup) return '';
+    var p = paperState(), qn = Math.max(1, S.q), used = p.prem.length + p.ms.length + (p.desk ? 2 : 0);
+    var h = '<div class="paper"><h2>Cell from paper</h2><label class="lbl" for="pc">Cell number</label><select id="pc">' + [7, 8, 9, 10, 11, 12, 13, 14, 15].map(function (n) { return '<option' + (n === S.paperCell ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' +
+      '<p class="lbl">Sensors from box 5 (' + used + ' of 6 ticks)</p><div class="tbl"><table><thead><tr><th>Business</th><th>Premise</th><th>Milestone</th></tr></thead><tbody>' +
+      RC.NAMES.map(function (n, u) { return '<tr><td>' + esc(n) + '</td><td><input type="checkbox" data-pp="prem:' + u + '" aria-label="' + esc(n) + ' premise"' + (p.prem.indexOf(u) >= 0 ? ' checked' : '') + ' style="width:28px;height:28px"></td><td><input type="checkbox" data-pp="ms:' + u + '" aria-label="' + esc(n) + ' milestone"' + (p.ms.indexOf(u) >= 0 ? ' checked' : '') + ' style="width:28px;height:28px"></td></tr>'; }).join('') +
+      '<tr><td>Surveillance desk (2 ticks)</td><td colspan="2"><input type="checkbox" data-pp="desk:0" aria-label="Surveillance desk"' + (p.desk ? ' checked' : '') + ' style="width:28px;height:28px"></td></tr></tbody></table></div>' +
+      (used > 6 ? '<p class="err" role="alert">More than six ticks. Untick one.</p>' : '');
+    [0, 1].forEach(function (i) {
+      var t = p.trig[i] || {};
+      h += '<p class="lbl">Trigger ' + (i + 1) + ' from box 6</p><div class="grid3"><select data-pt="' + i + ':u" aria-label="Trigger ' + (i + 1) + ' business"><option value="">Empty</option>' + RC.NAMES.map(function (n, u) { return '<option value="' + u + '"' + (t.u === u ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
+        '<select data-pt="' + i + ':cond" aria-label="Trigger ' + (i + 1) + ' condition"><option value="">Condition</option>' + Object.keys(RC.CONDS).map(function (c) { return '<option value="' + c + '"' + (t.cond === c ? ' selected' : '') + '>' + RC.CONDS[c] + '</option>'; }).join('') + '</select>' +
+        '<select data-pt="' + i + ':a" aria-label="Trigger ' + (i + 1) + ' action"><option value="">Action</option>' + Object.keys(RC.ACTIONS).map(function (a) { return '<option value="' + a + '"' + (t.a === a ? ' selected' : '') + '>' + RC.ACTIONS[a] + '</option>'; }).join('') + '</select></div>';
+    });
+    var bad = p.trig.some(function (t) { return t && t.u != null && t.cond && t.cond !== 'bud' && p[t.cond].indexOf(t.u) < 0; });
+    if (bad) h += '<p class="err" role="alert">A premise or milestone trigger needs the matching sensor.</p>';
+    var cont = paperControl(p);
+    for (var q = 1; q <= Math.min(3, qn); q++) {
+      var iv = p.iv[q];
+      h += '<label class="lbl" for="piv' + q + '">Intervention after Quarter ' + q + ' (box 7)</label><select id="piv' + q + '" data-piv="' + q + '"><option value="">None</option>' +
+        RC.NAMES.map(function (n, u) { return Object.keys(RC.ACTIONS).map(function (a) { return '<option value="' + u + ':' + a + '"' + (iv && iv.u === u && iv.a === a ? ' selected' : '') + '>' + esc(RC.ACTIONS[a] + ', ' + n) + '</option>'; }).join(''); }).join('') + '</select>';
+    }
+    if (S.q >= 1 && used <= 6 && !bad) {
+      var run = RC.play(SC, plan(), ks(Math.min(4, S.q)), cont);
+      h += '<h3>Quarter ' + Math.min(4, S.q) + ' MIS for Cell ' + S.paperCell + '</h3>' + RCUI.cellMIS(run, Math.min(4, S.q), cont, plan().L);
+      if (S.q >= 4) h += RCUI.cellResults(RC.results(SC, plan(), ks(4), cont), plan().L);
+    }
+    return h + '<div class="row"><button type="button" id="paperClose" class="quiet">Close the paper Cell</button></div></div>';
+  }
+  function paperControl(p) {
+    var m = {}; Object.keys(p.iv).forEach(function (q) { if (p.iv[q]) m[q] = p.iv[q]; });
+    return { sensors: { prem: p.prem, ms: p.ms, desk: p.desk }, triggers: p.trig.map(function (t, i) { return t && t.u != null && t.cond && t.a ? { u: t.u, cond: t.cond, a: t.a, n: i + 1 } : null; }).filter(Boolean), manual: m };
+  }
+
+  function printCodes() {
+    var a = document.getElementById('printArea');
+    a.innerHTML = '<h1>Review Cycle codes</h1><div class="c">Setup ' + esc(S.setup.code) + '</div>' + [1, 2, 3, 4].map(function (q) { return '<div class="c">' + (q === 4 ? 'Close ' : '') + rel(q) + '</div>'; }).join('') + '<p>Cut along the lines. Hand over one code at a time.</p>';
+    document.body.classList.add('pc');
+    try { window.print(); } catch (e) {}
+    setTimeout(function () { document.body.classList.remove('pc'); }, 500);
+  }
+
+  // ---- projector window ----
+  function projDoc(html) {
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Review Cycle</title><link rel="stylesheet" href="' + esc(new URL('rc.css', location.href).href) + '"><style>' + document.getElementById('chaircss').textContent +
+      'body{margin:0}main{max-width:none;padding:2vw}.stage{min-height:92vh;border:none}</style></head><body class="chair proj"><main><section class="stage" id="stage">' + html + '</section></main></body></html>';
+  }
+  function paintProj(html) {
+    if (!PW || PW.closed) return;
+    try { var st = PW.document.getElementById('stage'); if (!st) { PW.document.open(); PW.document.write(projDoc(html)); PW.document.close(); } else st.innerHTML = html; } catch (e) {}
+  }
+  document.getElementById('projBtn').addEventListener('click', function () {
+    try { PW = window.open('', 'rc-projector'); } catch (e) { PW = null; }
+    if (!PW) { alert('The browser blocked the projector window. Allow pop-ups for this page, or mirror the laptop screen.'); return; }
+    try { PW.document.open(); PW.document.write(projDoc('')); PW.document.close(); } catch (e) {}
+    render();
+  });
+
+  // ---- render ----
+  function nav() {
+    var i = ORDER.indexOf(S.scr);
+    var opts = ORDER.map(function (k) { var dis = !PK && k !== 'c0'; return '<option value="' + k + '"' + (k === S.scr ? ' selected' : '') + (dis ? ' disabled' : '') + '>' + TITLES[k] + (k === 'c11' ? ' ' + Math.max(1, Math.min(3, S.q || 1)) : '') + '</option>'; }).join('');
+    return '<button type="button" id="prev" class="quiet"' + (i <= 0 ? ' disabled' : '') + '>Back</button><label class="sr" for="goto">Go to screen</label><select id="goto">' + opts + '</select><button type="button" id="next" class="primary"' + (i >= ORDER.length - 1 || !PK ? ' disabled' : '') + '>Next screen</button>';
+  }
+  function render() {
+    if (!PK && S.scr !== 'c0') S.scr = 'c0';
+    document.getElementById('ctx').textContent = PK ? PK.scenario.name + ' (' + PK.scenario.id + ') · twist ' + S.twist + ' · N ' + S.N + (S.setup ? ' · setup ' + S.setup.code : '') : 'No file loaded';
+    var o = SCR[S.scr]();
+    document.getElementById('nav').innerHTML = nav();
+    document.getElementById('stage').innerHTML = o.stage;
+    document.getElementById('ctl').innerHTML = (o.ctl || '') ;
+    document.getElementById('ctl').classList.toggle('hidden', !o.ctl);
+    document.getElementById('notes').innerHTML = o.notes ? '<h2>Chairman’s notes (laptop only)</h2><p>' + o.notes + '</p>' : '';
+    document.getElementById('notes').classList.toggle('hidden', !o.notes);
+    paintProj(o.stage);
+    wire();
+  }
+  function goScreen(k) {
+    if (k === 'c10' && !S.setup) { S.scr = 'c9a'; }
+    else if ((k === 'c11' || k === 'c12' || k === 'c13' || k === 'c14') && !S.setup) { S.scr = S.setup ? k : 'c9a'; }
+    else S.scr = k;
+    if (S.scr === 'c11' && S.q < 1) S.q = 1;
+    if (S.scr === 'c12' || S.scr === 'c13' || S.scr === 'c14') S.q = 4;
+    setTimer(S.scr); save(); render(); window.scrollTo(0, 0);
+  }
+  function on(id, ev, fn) { var e = document.getElementById(id); if (e) e.addEventListener(ev, fn); }
+  function all(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function wire() {
+    on('prev', 'click', function () { var i = ORDER.indexOf(S.scr); if (S.scr === 'c11' && S.q > 1) { S.q--; setTimer('c11'); save(); return render(); } goScreen(ORDER[i - 1]); });
+    on('next', 'click', function () {
+      var i = ORDER.indexOf(S.scr);
+      if (S.scr === 'c9a') return doneLetters();
+      if (S.scr === 'c11' && S.q < 3) { S.q++; setTimer('c11'); save(); return render(); }
+      goScreen(ORDER[i + 1]);
+    });
+    on('goto', 'change', function (e) { goScreen(e.target.value); });
+    on('tgo', 'click', function () { if (T.run) { T.run = false; } else { T.run = true; T.at = Date.now(); } render(); });
+    on('treset', 'click', function () { setTimer(S.scr); render(); });
+    on('file', 'change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { var p; try { p = JSON.parse(rd.result); } catch (x) { loadErr = 'This file is not valid JSON. Choose review-cycle-facilitator-pack.json.'; PK = null; return render(); } takePack(p, f.name); };
+      rd.onerror = function () { loadErr = 'The file could not be read. Try again.'; render(); };
+      rd.readAsText(f);
+    });
+    on('twist', 'change', function (e) { S.twist = e.target.value; save(); render(); });
+    on('newSession', 'click', function () { if (confirm('Clear the counts, contests, letters and codes of this session?')) { var sc = S.scen, f = S.file, n = S.N, tw = S.twist; S = fresh(); S.scen = sc; S.file = f; S.N = n; S.twist = tw; save(); render(); } });
+    on('n', 'change', function (e) { S.N = +e.target.value; save(); render(); });
+    on('stu', 'change', function (e) { var v = e.target.value.replace(/\D/g, ''); S.students = v && +v >= 30 ? v : ''; save(); render(); });
+    on('prevD', 'click', function () { S.hear = Math.max(0, S.hear - 1); setTimer('c3'); save(); render(); });
+    on('nextD', 'click', function () { S.hear = Math.min(2, S.hear + 1); setTimer('c3'); save(); render(); });
+    on('subm', 'click', function () { S.sub = !S.sub; save(); render(); });
+    all('.cnt button[data-u]', function (b) {
+      var u = +b.getAttribute('data-u'), l = +b.getAttribute('data-l'), tm = null, long = false;
+      function change(d) { S.counts[u][l] = Math.max(0, S.counts[u][l] + d); save(); render(); }
+      b.addEventListener('pointerdown', function () { long = false; tm = setTimeout(function () { long = true; change(-1); }, 550); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(tm); }); });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { if (long) { long = false; return; } change(S.sub ? -1 : 1); });
+    });
+    all('button[data-done]', function (b) {
+      b.addEventListener('click', function () {
+        var u = +b.getAttribute('data-done'), c = S.counts[u], tot = c.reduce(function (a, x) { return a + x; }, 0);
+        if (S.done[u]) S.done[u] = false; else { if (tot < S.N) c[1] += S.N - tot; S.done[u] = true; }
+        save(); render();
+      });
+    });
+    all('select[data-ct]', function (s) { s.addEventListener('change', function () { var u = +s.getAttribute('data-ct'); S.contests[u] = s.value === '' ? null : +s.value; save(); render(); }); });
+    all('input[data-lt]', function (i) {
+      i.addEventListener('input', function () { var u = +i.getAttribute('data-lt'); i.value = i.value.toUpperCase().replace(/[^CMPE]/g, '').slice(0, 4); S.letters[u] = i.value; S.missing[u] = false; save(); });
+      i.addEventListener('change', function () { render(); });
+    });
+    all('button[data-add]', function (b) { b.addEventListener('click', function () { var u = +b.getAttribute('data-add'); if (S.letters[u].length < 4) S.letters[u] += b.getAttribute('data-l'); S.missing[u] = false; save(); render(); var n = document.querySelector('button[data-add="' + u + '"][data-l="' + b.getAttribute('data-l') + '"]'); if (n) n.focus(); }); });
+    all('button[data-back]', function (b) { b.addEventListener('click', function () { var u = +b.getAttribute('data-back'); S.letters[u] = S.letters[u].slice(0, -1); save(); render(); }); });
+    all('button[data-miss]', function (b) { b.addEventListener('click', function () { var u = +b.getAttribute('data-miss'); S.letters[u] = RC.fittingLetters(rv().L[u]); S.missing[u] = true; save(); render(); }); });
+    on('ldone', 'click', doneLetters);
+    on('printc', 'click', printCodes);
+    on('nextQ', 'click', function () { if (S.q < 3) { S.q++; setTimer('c11'); save(); render(); } else goScreen('c12'); });
+    on('divU', 'change', function (e) { S.divU = +e.target.value; save(); render(); });
+    on('bnext', 'click', function () { S.bstep = (S.bstep || 1) + 1; save(); render(); });
+    on('bprev', 'click', function () { S.bstep = Math.max(1, (S.bstep || 1) - 1); save(); render(); });
+    on('ball', 'click', function () { S.bstep = 99; save(); render(); });
+    all('input[data-op]', function (c) { c.addEventListener('change', function () { var p = c.getAttribute('data-op').split(':'); S.onPlan[+p[0]][+p[1]] = c.checked; save(); render(); }); });
+    on('snext', 'click', function () { S.sstep = (S.sstep || 0) + 1; save(); render(); });
+    on('sprev', 'click', function () { S.sstep = Math.max(0, (S.sstep || 0) - 1); save(); render(); });
+    on('paperOpen', 'click', function () { S.paperOn = true; save(); render(); });
+    on('paperClose', 'click', function () { S.paperOn = false; save(); render(); });
+    on('pc', 'change', function (e) { S.paperCell = +e.target.value; save(); render(); });
+    all('input[data-pp]', function (c) { c.addEventListener('change', function () { var p = paperState(), k = c.getAttribute('data-pp').split(':'), u = +k[1]; if (k[0] === 'desk') p.desk = c.checked; else { var a = p[k[0]], i = a.indexOf(u); if (c.checked && i < 0) a.push(u); if (!c.checked && i >= 0) a.splice(i, 1); } save(); render(); }); });
+    all('select[data-pt]', function (s) { s.addEventListener('change', function () { var p = paperState(), k = s.getAttribute('data-pt').split(':'), i = +k[0]; p.trig[i] = p.trig[i] || {}; p.trig[i][k[1]] = s.value === '' ? null : (k[1] === 'u' ? +s.value : s.value); if (k[1] === 'u' && s.value === '') p.trig[i] = null; save(); render(); }); });
+    all('select[data-piv]', function (s) { s.addEventListener('change', function () { var p = paperState(), q = s.getAttribute('data-piv'); p.iv[q] = s.value ? { u: +s.value.split(':')[0], a: s.value.split(':')[1] } : null; save(); render(); }); });
+  }
+  function doneLetters() {
+    if (!lettersReady()) { var e = document.getElementById('lerr'); if (e) e.textContent = 'Every Division needs four letters (C, M, P or E). Use Missing slip for a slip that did not come in.'; return; }
+    var s = RC.setupCode(rv().L, S.letters);
+    if (S.setup && S.setup.code !== s.code && S.q > 0 && !confirm('The plan has changed after the quarter codes were shown. Make a new setup code? Every phone will need it.')) return;
+    S.setup = s; S.q = 0; goScreen('c10');
+  }
+  setTimer(S.scr); render();
+})();
+</script>
+</body>
+</html>
