@@ -12,14 +12,14 @@ p{margin:.45rem 0}
 .mast{background:var(--slate);color:#fff;border-bottom:4px solid var(--copper)}
 .mast .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .mast .wm{color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em}
-.mast .ctx{font-size:.85rem;color:#D5DCE4}
+.mast .ctx{font-size:1rem;color:#D5DCE4}
 .mast button{min-height:44px;color:#fff;border-color:#8FA0B2;background:transparent}
 main{max-width:760px;margin:0 auto;padding:14px 16px 72px}
-footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule)}
-.eyebrow{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--copper);margin:0 0 4px}
+footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:1rem;color:var(--muted);border-top:1px solid var(--rule)}
+.eyebrow{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);margin:0 0 4px}
 .sheet{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--slate);border-radius:4px;padding:16px;margin:14px 0}
 .sheet.copper{border-top-color:var(--copper)}
-.note{font-size:.9rem;color:var(--muted)}
+.note{font-size:1rem;color:var(--muted)}
 .big{font-size:2.4rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 button,.btn{min-height:48px;padding:0 18px;border-radius:4px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
@@ -34,19 +34,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pad button{min-height:56px;font-size:1.2rem}
-.lbl{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+.lbl{font-size:1rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 4px}
 input[type=text],select,textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
 input.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center;font-size:22px}
 .codebox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.err{color:var(--red);font-size:.95rem;font-weight:600}
+/* Four groups of four must fit a 390 px phone: about 64 px of text room per box. */
+.codebox input.code{padding:6px 2px;letter-spacing:.02em;font-size:20px}
+.err{color:var(--red);font-size:1rem;font-weight:600}
 .okmsg{color:var(--green);font-weight:700}
 .tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:1rem}
 th,td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;vertical-align:top}
-th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800;border-bottom:2px solid var(--slate)}
+th{font-size:1rem;text-transform:uppercase;letter-spacing:.02em;color:var(--muted);font-weight:800;border-bottom:2px solid var(--slate)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{font-size:18px}
 .fig{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;border-radius:3px;padding:1px 7px;font-size:.88rem;font-weight:800;white-space:nowrap}
+.chip{display:inline-block;border-radius:3px;padding:1px 7px;font-size:1rem;font-weight:800;white-space:nowrap}
 .chip.green{background:var(--green-bg);color:var(--green)}
 .chip.amber{background:var(--amber-bg);color:var(--amber)}
 .chip.red{background:var(--red-bg);color:var(--red)}
@@ -56,12 +59,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mis{list-style:none;margin:8px 0;padding:0}
 .mis li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule)}
 .mis li .nm{font-weight:700}
-.mis li .sub{grid-column:1/-1;font-size:.92rem;color:var(--muted)}
+.mis li .sub{grid-column:1/-1;font-size:1rem;color:var(--muted)}
 .alert{border-left:4px solid var(--copper);background:var(--copper-soft);padding:10px 12px;margin:10px 0;border-radius:2px;font-weight:600}
 .tiles{display:grid;grid-template-columns:1fr;gap:8px}
 .tile{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;text-align:left;border:1.5px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);font-weight:600}
 .tile[aria-pressed="true"]{border-color:var(--slate);background:var(--slate);color:#fff}
-.tile small{display:block;font-weight:400;font-size:.85rem;opacity:.85}
+.tile small{display:block;font-weight:400;font-size:1rem;opacity:.85}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
 .seg button{flex:1 1 0;min-width:64px;min-height:48px;padding:0 8px;font-weight:700;border-color:var(--rule);color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
@@ -72,11 +75,11 @@ details>div{padding:0 14px 12px}
 .hidden{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bridge{display:grid;gap:6px;margin:10px 0}
-.bridge .b{display:grid;grid-template-columns:9em 1fr 4.5em;gap:8px;align-items:center;font-size:.92rem}
+.bridge .b{display:grid;grid-template-columns:9em 1fr 4.5em;gap:8px;align-items:center;font-size:1rem}
 .bridge .t{position:relative;height:18px;background:#ECEAE4}
 .bridge .t i{position:absolute;top:0;bottom:0;background:var(--slate)}
 .bridge .t i.down{background:var(--red)}.bridge .t i.up{background:var(--green)}.bridge .t i.mine{background:repeating-linear-gradient(45deg,var(--copper) 0 6px,#C77F57 6px 12px)}
 .bridge .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-@media (max-width:420px){.bridge .b{grid-template-columns:6.5em 1fr 4em;font-size:.85rem}}
+@media (max-width:420px){.bridge .b{grid-template-columns:7em 1fr 4em;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.mast,.noprint,footer{display:none!important}body{background:#fff}}

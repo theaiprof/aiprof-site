@@ -13,7 +13,7 @@
 .month.brk{border-left-color:var(--red);background:#FFF8F6}
 .month h3{margin:0 0 4px;font-size:1rem}
 .month dl{display:grid;grid-template-columns:7.2em 1fr;gap:4px 10px;margin:0}
-.month dt{font-size:.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.month dt{font-size:1rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .month dd{margin:0}
 .flag{font-weight:800;color:var(--red)}
 .news{border-left:3px solid var(--slate2);padding-left:8px;font-style:italic}
@@ -21,16 +21,20 @@
 .rec th:first-child,.rec td:first-child{text-align:left}
 .unit{border-top:3px solid var(--copper)}
 .unit dl{display:grid;grid-template-columns:1fr;gap:2px;margin:0}
-.unit dt{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.unit dt{font-size:1rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
 .unit dd{margin:0}
 .resp button{justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;padding:8px 14px;min-height:60px}
-.resp button small{font-weight:400;font-size:.88rem}
+.resp button small{font-weight:400;font-size:1rem}
 .resp button[aria-pressed="true"]{background:var(--slate);color:#fff;border-color:var(--slate)}
 .outcome{font-size:1.6rem;font-weight:800}
 .tblw{overflow-x:auto}
-.tblw table{min-width:340px;font-size:.88rem}
+.tblw table{min-width:340px;font-size:1rem}
 tr.brk td{background:var(--red-bg)}
 tr.al td{outline:2px solid var(--copper);outline-offset:-2px}
+/* S10 10.4: the two main buttons sit at the bottom, full width, 56 px tall, 16 px apart. */
+.ewbar{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--rule);margin:14px -16px -16px;padding:12px 16px;display:flex;flex-direction:column;gap:16px}
+.ewbar button{width:100%;min-height:56px}
+.month dd .note{display:block}
 code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.15rem;font-weight:800;letter-spacing:.06em;word-break:break-all}
 </style>
 <!-- seo:start -->
@@ -63,8 +67,20 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   var S = load();
-  if (!S || !/^EW-[2-9A-HJ-NP-Z]{6}$/.test(S.code || '')) S = { code: EW.newCode(), next: 1, cur: null, rec: EW.emptyRecord(), hist: [], seen: [] };
-  if (!S.seen) S.seen = [];
+  if (!S || typeof S !== 'object' || !/^EW-[2-9A-HJ-NP-Z]{6}$/.test(S.code || '')) S = { code: EW.newCode(), next: 1, cur: null, rec: EW.emptyRecord(), hist: [], seen: [] };
+  // A damaged record must not blank the page: repair each part that is missing or of the wrong kind.
+  (function () {
+    var e = EW.emptyRecord(), r = S.rec && typeof S.rec === 'object' ? S.rec : {};
+    Object.keys(e).forEach(function (k) { e[k] = (typeof r[k] === 'number' && r[k] >= 0 && r[k] < 1024) ? Math.floor(r[k]) : 0; });
+    S.rec = e;
+    if (!Array.isArray(S.hist)) S.hist = [];
+    S.hist = S.hist.filter(function (x) { return x && typeof x === 'object' && Array.isArray(x.outcomes); });
+    if (!Array.isArray(S.seen)) S.seen = [];
+    if (!(typeof S.next === 'number' && S.next >= 1 && S.next < 1024)) S.next = 1 + S.hist.length;
+    var c = S.cur;
+    if (c && !(typeof c.n === 'number' && c.i >= 0 && c.i < 5 && c.t >= 0 && c.t <= 12 && Array.isArray(c.res))) S.cur = null;
+    if (S.last && !(Array.isArray(S.last.res))) S.last = null;
+  })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   save();
   function go(p) { page = p; render(); window.scrollTo(0, 0); document.getElementById('main').focus({ preventScroll: true }); }
@@ -93,7 +109,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
       '<p class="note">Your code: <b>' + esc(S.code) + '</b>. It deals your shifts and stays on this device.</p>' +
       '<div class="stack">' + btn('start', c ? 'Resume shift ' + c.n : 'Start shift ' + S.next, 'primary') + btn('how', 'How it works', 'quiet') + btn('hist', 'History', 'quiet') + btn('carry', 'Carry code', 'quiet') +
       (c ? btn('abandon', 'Abandon shift ' + c.n, 'quiet') : '') + '</div></div>' +
-      '<div class="sheet"><h2>Your watch record</h2>' + record(S.rec) + '<p class="note">Shifts played: ' + S.hist.length + '. No best score is kept, and nothing is ranked.</p></div>');
+      '<div class="sheet"><h2>Your watch record</h2>' + record(S.rec) + '<p class="note">Shifts played: ' + Math.max(0, S.next - 1 - (S.cur ? 1 : 0)) + '. No best score is kept, and nothing is ranked.</p></div>');
     on('start', function () {
       if (!S.cur) { S.cur = { n: S.next, i: 0, t: 0, begun: false, phase: 'month', res: [] }; S.next++; save(); }
       go('play');
@@ -145,7 +161,8 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   function msTxt(r) { return esc(r.Mtxt) + (r.mout ? ' <span class="flag">outside tolerance, ' + r.mside + ' plan</span>' : ''); }
   function budTxt(r) { return '<span class="chip ' + r.colour + '">' + esc(r.Btxt) + ' ' + r.colour + '</span>'; }
   function monthCard(r, w, cls) {
-    return '<div class="month ' + (cls || '') + '"><h3>' + r.t + '. ' + esc(r.month) + '</h3><dl><dt>Budget</dt><dd>' + budTxt(r) + '</dd><dt>Premise</dt><dd>' + premTxt(r, w) + '</dd><dt>Milestone</dt><dd>' + msTxt(r) + '</dd>' +
+    return '<div class="month ' + (cls || '') + '"><h3>' + r.t + '. ' + esc(r.month) + '</h3><dl><dt>Budget</dt><dd>' + budTxt(r) + '</dd><dt>Premise</dt><dd>' + premTxt(r, w) + '<span class="note">' + esc(w.st.p.name) + '; band ' + band(w.st.p) + '</span></dd>' +
+      '<dt>Milestone</dt><dd>' + msTxt(r) + '<span class="note">' + esc(w.st.m.name) + '; plan ' + w.st.m.base.toFixed(w.st.m.dec) + ', tolerance ' + band(w.st.m) + '</span></dd>' +
       '<dt>Head’s note</dt><dd>“' + esc(r.note) + '”</dd>' + (r.news ? '<dt>News</dt><dd class="news">' + esc(r.news.text) + '</dd>' : '') + '</dl></div>';
   }
   function yearTable(w, upto, mark) {
@@ -162,8 +179,8 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     if (showAll) body = yearTable(w, c.t) + '<h3>Notes and news</h3>' + w.rows.slice(0, c.t).map(function (x) { return '<p><b>' + esc(x.month.slice(0, 3)) + '.</b> “' + esc(x.note) + '”' + (x.news ? ' <span class="news">' + esc(x.news.text) + '</span>' : '') + '</p>'; }).reverse().join('');
     else body = w.rows.slice(0, c.t).map(function (x) { return monthCard(x, w, x.t === c.t ? 'newest' : ''); }).reverse().join('');
     h('<p class="eyebrow">E-3 · ' + esc(w.unit.name) + ' · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet"><h1>Month ' + c.t + ' of 12, ' + esc(r.month) + '</h1>' +
-      '<div class="row">' + btn('next', c.t === 12 ? 'End the year (no alarm)' : 'Next month', 'primary') + btn('alarm', 'Raise the alarm') + '</div>' +
-      '<div class="row">' + btn('all', showAll ? 'Show months as cards' : 'Show all months', 'link') + '</div>' + body + '</div>');
+      '<div class="row">' + btn('all', showAll ? 'Show months as cards' : 'Show all months', 'link') + '</div>' + body +
+      '<div class="ewbar">' + btn('next', c.t === 12 ? 'End the year (no alarm)' : 'Next month', 'primary') + btn('alarm', 'Raise the alarm') + '</div></div>');
     on('next', function () { if (c.t === 12) return endWatch(w, null, null); c.t++; save(); render(); });
     on('alarm', function () { c.phase = 'confirm'; save(); render(); });
     on('all', function () { showAll = !showAll; render(); });
@@ -178,7 +195,9 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   // E-5 Response
   function response(w) {
     var c = S.cur;
-    h('<p class="eyebrow">E-5 · Response</p><div class="sheet"><h1>What should the group do?</h1><p class="note">' + esc(w.unit.name) + ', alarm in ' + esc(w.rows[c.t - 1].month) + '.</p><div class="stack resp" role="group" aria-label="Responses">' +
+    h('<p class="eyebrow">E-5 · Response</p><div class="sheet"><h1>What should the group do?</h1><p class="note">' + esc(w.unit.name) + ' (mandate: ' + esc(w.unit.mandate) + '), alarm in ' + esc(w.rows[c.t - 1].month) + '.</p>' +
+      monthCard(w.rows[c.t - 1], w, 'newest') + (c.t > 1 ? '<details><summary>The months before</summary><div>' + yearTable(w, c.t) + w.rows.slice(0, c.t - 1).map(function (x) { return '<p><b>' + esc(x.month.slice(0, 3)) + '.</b> “' + esc(x.note) + '”' + (x.news ? ' <span class="news">' + esc(x.news.text) + '</span>' : '') + '</p>'; }).reverse().join('') + '</div></details>' : '') +
+      '<div class="stack resp" role="group" aria-label="Responses">' +
       EW.RESP.map(function (r) { return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (pick === r.k) + '">' + esc(r.name) + '<small>' + esc(r.line) + '</small></button>'; }).join('') + '</div>' +
       '<p class="err" role="alert" id="err"></p><div class="stack">' + btn('ok', 'Confirm', 'primary') + '</div></div>');
     Array.prototype.forEach.call(view.querySelectorAll('.resp button'), function (b) { b.addEventListener('click', function () { pick = b.getAttribute('data-k'); render(); var n = view.querySelector('.resp button[data-k="' + pick + '"]'); if (n) n.focus(); }); });
@@ -240,6 +259,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     on('restore', function () {
       var r = EW.readCarry(document.getElementById('cin').value);
       if (!r.ok) { carryErr = r.err; carryOk = ''; return carry(); }
+      if (r.code === S.code && r.next <= S.next) { carryErr = 'This phone already holds ' + r.code + ' and is up to date (next shift ' + S.next + '). Nothing to restore.'; carryOk = ''; return carry(); }
       if (!confirm('This phone’s own record will be replaced. Restore?')) return;
       S = { code: r.code, next: Math.max(1, r.next), cur: null, rec: r.rec, hist: [], seen: [] }; save();
       carryErr = ''; carryOk = 'Restored ' + r.code + '. Next shift: ' + S.next + '.'; carry();
