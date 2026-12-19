@@ -136,6 +136,7 @@ dialog.ps::backdrop{background:rgba(10,14,18,.55)}
 .pg-mode em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--ledger)}
 .pg-tag{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .pg-blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--marigold);color:transparent}
+.pg-blank.filled{color:var(--ink,inherit);font-weight:700;padding:0 .2em;min-width:0}.pg-blank.filled.ok{border-bottom-color:#1f6b4a}.pg-blank.filled.no{border-bottom-color:#b3402a}
 .pg-match{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
 .pg-col{display:flex;flex-direction:column;gap:8px}
 .pg-col button{font-size:.88rem;line-height:1.3}

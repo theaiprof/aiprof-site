@@ -344,6 +344,7 @@
     var right = +b.dataset.k === r.answer;
     gbody.querySelectorAll('#pg-q button').forEach(function (x) { x.disabled = true; if (+x.dataset.k === r.answer) x.classList.add('ok'); });
     if (right) { g.score++; g.streak++; } else { b.classList.add('no'); g.streak = 0; g.missed.push({ q: r.review, a: r.options[r.answer] }); }
+    var blank = gbody.querySelector('#pg-q .pg-blank'); if (blank) { blank.textContent = r.options[r.answer]; blank.classList.add('filled', right ? 'ok' : 'no'); }
     if (g.k === 'lens' && g.streak > (store.lens.best || 0)) { store.lens.best = g.streak; save(); }
     finishRound((right ? 'Right. ' : 'Not quite. ') + r.why);
   }
