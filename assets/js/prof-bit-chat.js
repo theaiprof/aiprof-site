@@ -1,6 +1,11 @@
 /* Prof Bit chat: a rule-based guide that runs entirely in the visitor's browser.
    It matches what people type to the simulation catalogue (assets/data/catalogue.js), a short concept glossary and site FAQs.
    No server, no API key, nothing typed is sent anywhere. Floating launcher by default; renders inline into #pb-chat-inline if present.
+   Voice (optional, only where the browser supports it):
+   - Listen: each answer has a button that reads it aloud with the device's own speech voices (speechSynthesis). Nothing leaves the device.
+   - Speak: a mic button uses the browser's speech recognition. In Chrome, Edge, Safari and some others the browser sends the audio to its
+     maker (for example Google or Apple) to turn it into text, unless the browser can do it on the device. A short note says so before the
+     first use, and the mic stays off until the person turns it on. This site receives and stores nothing; typing keeps everything on the device.
    MIT licence. */
 (function(){
   if (window.ProfBitChat) return;
@@ -69,12 +74,132 @@
   + '.pbc-f{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #E2DCCF}.pbc-f input{flex:1;min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1.5px solid #5A6270;border-radius:12px;background:#fff;color:#17202A}'
   + '.pbc-f button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#E39B2D;color:#17202A;font:inherit;font-weight:700;cursor:pointer}'
   + '.pbc-dots{display:inline-flex;gap:4px}.pbc-dots span{width:7px;height:7px;border-radius:50%;background:#5A6270;animation:pbcDot 1s infinite}.pbc-dots span:nth-child(2){animation-delay:.15s}.pbc-dots span:nth-child(3){animation-delay:.3s}'
+  + '.pbc-say{display:inline-flex;align-items:center;gap:5px;margin-top:8px;min-height:36px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid #1E5A47;background:#fff;color:#1E5A47;font:inherit;font-size:13px;font-weight:600;cursor:pointer}'
+  + '.pbc-say[aria-pressed="true"]{background:#1E5A47;color:#fff}.pbc-say svg{width:16px;height:16px;flex:none}'
+  + '.pbc-mic{flex:none;width:44px;min-height:44px;padding:0;border-radius:12px;border:1.5px solid #1E5A47;background:#fff;color:#1E5A47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.pbc-mic svg{width:22px;height:22px}'
+  + '.pbc-mic.on{background:#B3261E;border-color:#B3261E;color:#fff;animation:pbcRing 1.2s ease-out infinite}@keyframes pbcRing{0%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}100%{box-shadow:0 0 0 10px rgba(179,38,30,0)}}'
+  + '.pbc-live{display:none;align-items:center;gap:8px;padding:6px 12px;background:#FDECEA;color:#7A1C16;font-size:13px;font-weight:600;border-top:1px solid #E2DCCF}.pbc-live.on{display:flex}.pbc-live i{width:10px;height:10px;border-radius:50%;background:#B3261E;flex:none}'
+  + '.pbc-note{padding:12px;background:#FFF6E5;border-top:2px solid #E39B2D;font-size:14px}.pbc-note p{margin:0 0 10px}.pbc-note div{display:flex;gap:8px;flex-wrap:wrap}'
+  + '.pbc-note button{min-height:44px;padding:0 14px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid #1E5A47;background:#fff;color:#1E5A47}.pbc-note button.go{background:#1E5A47;color:#fff}'
   + '@keyframes pbcDot{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.pbc *{animation:none!important}}';
   var MARK = '<svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><path d="M32 12V5" stroke="#17202A" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#E39B2D"/><rect x="6" y="12" width="52" height="46" rx="16" fill="#1E5A47"/><rect x="13" y="19" width="38" height="32" rx="10" fill="#17202A"/><circle cx="24" cy="34" r="3.5" fill="#7FD8B4"/><circle cx="40" cy="34" r="3.5" fill="#7FD8B4"/><g stroke="#F2C66D" stroke-width="2.4" fill="none"><circle cx="24" cy="34" r="7"/><circle cx="40" cy="34" r="7"/></g></svg>';
 
+  var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+  /* Read aloud: on-device speechSynthesis. */
+  var TTS = ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null;
+  var sayBtn = null, sayRun = 0;
+  function pickVoice(lang){
+    var vs = []; try { vs = TTS.getVoices() || []; } catch (e) {}
+    function lg(v){ return String(v.lang || '').replace('_', '-').toLowerCase(); }
+    var order = lang === 'hi' ? ['hi-in', 'hi'] : ['en-in', 'en-gb', 'en-us', 'en'];
+    for (var i = 0; i < order.length; i++){
+      var hit = vs.filter(function(v){ return lg(v) === order[i] || lg(v).indexOf(order[i] + '-') === 0; });
+      if (hit.length) return hit.filter(function(v){ return v.localService; })[0] || hit[0];
+    }
+    return null;
+  }
+  function spoken(m){
+    var t = m.text || '';
+    if (m.sims && m.sims.length && window.AIPROF) t += ' ' + m.sims.map(function(id){ var s = simById(id); return s ? s.title + '.' : ''; }).join(' ');
+    return t.replace(/\u2022/g, '').replace(/[“”]/g, '').replace(/\s*\n\s*/g, '. ').replace(/\.\s*\./g, '.').replace(/\s+/g, ' ').trim();
+  }
+  function chunks(t){
+    var out = [], parts = t.match(/[^.!?:;]+[.!?:;]*\s*/g) || [t], cur = '';
+    parts.forEach(function(p){ if ((cur + p).length > 180 && cur){ out.push(cur.trim()); cur = ''; } cur += p; });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function sayReset(){ if (sayBtn){ sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.innerHTML = SPK + 'Listen'; sayBtn.setAttribute('aria-label', 'Read this answer aloud'); } sayBtn = null; }
+  function sayStop(){ sayRun++; try { TTS.cancel(); } catch (e) {} sayReset(); }
+  function say(m, btn){
+    if (!TTS) return;
+    var same = btn && btn === sayBtn; sayStop(); if (same) return;
+    var text = spoken(m); if (!text) return;
+    var run = sayRun, lang = /[\u0900-\u097F]/.test(text) ? 'hi' : 'en', v = pickVoice(lang), list = chunks(text);
+    if (btn){ sayBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = STOP + 'Stop'; btn.setAttribute('aria-label', 'Stop reading'); }
+    setTimeout(function(){
+      if (run !== sayRun) return;
+      list.forEach(function(c, i){
+        var u = new SpeechSynthesisUtterance(c);
+        if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+        u.rate = 1;
+        if (i === list.length - 1){ u.onend = u.onerror = function(){ if (run === sayRun) sayReset(); }; }
+        TTS.speak(u);
+      });
+    }, 60);
+  }
+  if (TTS){ try { TTS.getVoices(); } catch (e) {} }
+
+  /* Speak to it: the browser's speech recognition. Off until the person turns it on after reading the note. */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var VKEY = 'aiprof-pb-voice-note', rec = null, listening = false, micBtn, liveEl, noteEl, localSR = false, voiceAsked = false;
+  function noteSeen(){ try { return sessionStorage.getItem(VKEY) === '1'; } catch (e) { return false; } }
+  if (SR && typeof SR.available === 'function'){
+    try { SR.available({langs:['en-IN'], processLocally:true}).then(function(st){ localSR = st === 'available'; }, function(){}); } catch (e) {}
+  }
+  function showNote(){
+    if (noteEl){ noteEl.querySelector('button.go').focus(); return; }
+    noteEl = el('div', 'pbc-note'); noteEl.setAttribute('role', 'group'); noteEl.setAttribute('aria-label', 'Before you use the mic');
+    var p = el('p'); p.appendChild(el('b', null, 'Before you speak: '));
+    p.appendChild(document.createTextNode(localSR
+      ? 'this browser can turn your speech into text on this device, so your voice stays here. This site receives and stores nothing.'
+      : 'in Chrome, Edge, Safari and some other browsers, your voice is sent to the browser maker (for example Google or Apple) to turn it into text. This site receives and stores nothing. Only typing keeps everything on this device.'));
+    var row = el('div'), ok = el('button', 'go', 'Turn on the mic'), no = el('button', null, 'Keep typing');
+    ok.type = no.type = 'button';
+    ok.onclick = function(){ try { sessionStorage.setItem(VKEY, '1'); } catch (e) {} hideNote(); listen(); };
+    no.onclick = function(){ hideNote(); input.focus(); };
+    row.appendChild(ok); row.appendChild(no); noteEl.appendChild(p); noteEl.appendChild(row);
+    root.insertBefore(noteEl, root.querySelector('.pbc-f')); ok.focus(); log.scrollTop = log.scrollHeight;
+  }
+  function hideNote(){ if (noteEl){ noteEl.remove(); noteEl = null; } }
+  function setListening(on, msg){
+    listening = on; micBtn.classList.toggle('on', on); micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    micBtn.setAttribute('aria-label', on ? 'Stop listening' : 'Ask by voice');
+    liveEl.classList.toggle('on', !!(on || msg)); liveEl.lastChild.textContent = on ? 'Listening… speak now. Tap the mic to stop.' : (msg || '');
+    input.placeholder = on ? 'Listening…' : 'Ask about a topic, concept or course';
+    if (!on && msg) setTimeout(function(){ if (!listening && liveEl.lastChild.textContent === msg) liveEl.classList.remove('on'); }, 5000);
+  }
+  function listen(){
+    if (listening){ try { rec.stop(); } catch (e) {} return; }
+    if (!noteSeen()){ showNote(); return; }
+    sayStop();
+    try { rec = new SR(); } catch (e) { setListening(false, 'Voice input is not available in this browser. Please type.'); return; }
+    rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    if (localSR){ try { rec.processLocally = true; } catch (e) {} }
+    var final = '', failed = '';
+    rec.onresult = function(e){
+      if (rec && rec._cancel) return;
+      var interim = ''; final = '';
+      for (var i = 0; i < e.results.length; i++){ var r = e.results[i]; if (r.isFinal) final += r[0].transcript; else interim += r[0].transcript; }
+      input.value = (final + interim).trim();
+    };
+    rec.onerror = function(e){
+      var c = e && e.error;
+      failed = c === 'not-allowed' || c === 'service-not-allowed' ? 'The microphone is blocked. Allow it in your browser’s site settings, or type instead.'
+        : c === 'no-speech' ? 'I didn’t hear anything. Tap the mic and try again, or type.'
+        : c === 'network' ? 'Voice needs an internet connection in this browser. Please type instead.'
+        : c === 'audio-capture' ? 'No microphone found. Please type instead.'
+        : c === 'aborted' ? '' : 'Voice input stopped. Please try again or type.';
+    };
+    var me = rec;
+    rec.onend = function(){
+      if (me._cancel){ setListening(false); rec = null; return; }
+      setListening(false, failed);
+      var said = (final || input.value).trim();
+      rec = null;
+      if (!failed && said){ voiceAsked = true; send(said); }
+    };
+    try { rec.start(); setListening(true); } catch (e) { setListening(false, 'Voice input could not start. Please type.'); }
+  }
+  function cancelRec(){ if (rec){ rec._cancel = true; try { rec.abort(); } catch (e) {} } }
+  function stopAll(){ if (listening) cancelRec(); hideNote(); if (TTS) sayStop(); }
+
   var KEY = 'aiprof-pb-chat', hist = [];
   try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
-  function save(){ try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-40))); } catch (e) {} }
+  function save(){ try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-40), function(k, v){ return k === '_btn' ? undefined : v; })); } catch (e) {} }
   var root, log, face, input, chipsEl, launcher, isFloat;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -100,13 +225,19 @@
       m.links.forEach(function(l, i){ var a = el('a', null, l[0]); a.href = /^mailto:|^https?:/.test(l[1]) ? l[1] : base + l[1]; if (i) p.appendChild(document.createTextNode(' · ')); p.appendChild(a); });
       b.appendChild(p);
     }
+    if (m.who === 'bot' && TTS && m.text){
+      var sb = el('button', 'pbc-say'); sb.type = 'button'; sb.setAttribute('aria-pressed', 'false'); sb.setAttribute('aria-label', 'Read this answer aloud'); sb.innerHTML = SPK + 'Listen';
+      sb.onclick = function(){ say(m, sb); }; m._btn = sb;
+      var br = el('div'); br.appendChild(sb); b.appendChild(br);
+    }
     log.appendChild(b); log.scrollTop = log.scrollHeight;
   }
   function chips(list){
     chipsEl.innerHTML = '';
     (list || DEFAULT_CHIPS).forEach(function(c){ var b = el('button', null, c); b.type = 'button'; b.onclick = function(){ send(c); }; chipsEl.appendChild(b); });
   }
-  function bot(m, md){ m.who = 'bot'; hist.push(m); save(); render(m); chips(m.chips); mood(md || 'neutral'); }
+  function bot(m, md){ m.who = 'bot'; hist.push(m); save(); render(m); chips(m.chips); mood(md || 'neutral');
+    if (voiceAsked){ voiceAsked = false; if (TTS) say(m, m._btn); } }
 
   function has(t, re){ return re.test(t); }
   function answer(raw){
@@ -114,7 +245,7 @@
     var live = C.sims.filter(function(s){ return s.status !== 'Coming soon'; });
     if (!n) return null;
     if (has(t, / (who are you|what are you|are you (an? )?(ai|bot|robot|human|real|chatgpt|gpt)|your name) /))
-      return [{text:"I'm Prof Bit, The AI Prof's guide. I'm a simple rule-based helper: I match your words to this site's simulation library, a short glossary of the concepts they teach, and common questions. I'm not a general AI, so I can't hold open conversations yet. Everything runs in your browser and nothing you type is sent anywhere."}, 'welcome'];
+      return [{text:"I'm Prof Bit, The AI Prof's guide. I'm a simple rule-based helper: I match your words to this site's simulation library, a short glossary of the concepts they teach, and common questions. I'm not a general AI, so I can't hold open conversations yet. Everything runs in your browser and nothing you type is sent anywhere. If you use the mic, your browser may send your voice to its maker to turn it into text."}, 'welcome'];
     if (toks.length <= 2 && has(t, / (hi|hello|hey|namaste|namaskar|hola|good (morning|afternoon|evening)|yo) /))
       return [{text:'Namaste! Tell me a topic, concept or course, and I’ll find a simulation for it. Or ask me what a concept like SERVQUAL or perishability means.'}, 'welcome'];
     if (has(t, / (thanks|thank you|thx|great|awesome|cool|bye|goodbye) /) && toks.length <= 3)
@@ -122,7 +253,9 @@
     if (has(t, / (free|cost|costs|fee|fees|charge|charges|paid|pay|subscription|money to use) /) && !has(t, / (pricing|equity|gap|salary|salaries|wage|wages|bonus) /))
       return [{text:'Everything here is free: every simulation, guide, brief and rubric. No fees, no login, no account. The AI Prof is an initiative to make practice-based business education available to classrooms that can’t pay for commercial simulations.', links:[['About the initiative','about/']]}, 'happy'];
     if (has(t, / (login|log in|sign ?up|signup|register|account|password|privacy|my data|your data|personal data|track|tracking|cookies?) /))
-      return [{text:'No login or account, ever. There is no tracking. Simulations save your progress only in your own browser, and this chat runs in your browser too: nothing you type here is sent anywhere.', links:[['Privacy note','about/#privacy']]}, 'neutral'];
+      return [{text:'No login or account, ever. There is no tracking. Simulations save your progress only in your own browser, and this chat runs in your browser too: nothing you type here is sent anywhere. The mic is the one exception: when you speak to me, your browser may send the audio to its maker (such as Google) to turn it into text. Typing keeps everything on your device.', links:[['Privacy note','about/#privacy']]}, 'neutral'];
+    if (has(t, / (voice|speak|speaking|talk|mic|microphone|read aloud|read out|listen|audio|hindi voice) /) && toks.length <= 8)
+      return [{text:'Tap Listen under any answer and I’ll read it aloud with your phone’s own voice; that stays on your device. Tap the mic to ask by voice. In Chrome and most browsers your voice goes to the browser maker (such as Google) to turn it into text, so I show a short note before the first use. Typing keeps everything on your device.'}, 'happy'];
     if (has(t, / (phone|mobile|android|offline|internet|network|3g|4g|slow|data pack|laptop|computer) /))
       return [{text:'Every simulation runs in a phone browser and the pages are small, built for slow connections. Once a simulation page has loaded, it keeps running without the internet. No app to install.'}, 'neutral'];
     if (has(t, / (how (do|can|to) .*(run|use|conduct|play)|in (my )?class|classroom|teacher|faculty|facilitat|guide|rubric|brief|debrief|assess|grading|marks) /))
@@ -152,7 +285,7 @@
   }
 
   function send(text){
-    text = String(text || '').trim().slice(0, 200); if (!text) return;
+    text = String(text || '').trim().slice(0, 200); if (!text){ voiceAsked = false; return; }
     var m = {who:'you', text:text}; hist.push(m); save(); render(m);
     input.value = ''; mood('think');
     var typing = el('div', 'pbc-m bot'); typing.innerHTML = '<span class="pbc-dots" aria-label="Prof Bit is typing"><span></span><span></span><span></span></span>'; log.appendChild(typing); log.scrollTop = log.scrollHeight;
@@ -168,16 +301,21 @@
     log = el('div', 'pbc-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
     chipsEl = el('div', 'pbc-chips');
     var f = el('form', 'pbc-f'); input = el('input'); input.type = 'text'; input.placeholder = 'Ask about a topic, concept or course'; input.setAttribute('aria-label', 'Message Prof Bit'); input.maxLength = 200; input.autocomplete = 'off';
-    var go = el('button', null, 'Send'); go.type = 'submit'; f.appendChild(input); f.appendChild(go);
-    f.onsubmit = function(e){ e.preventDefault(); send(input.value); };
-    root.appendChild(h); root.appendChild(log); root.appendChild(chipsEl); root.appendChild(f); host.appendChild(root);
+    var go = el('button', null, 'Send'); go.type = 'submit'; f.appendChild(input);
+    liveEl = el('div', 'pbc-live'); liveEl.setAttribute('role', 'status'); liveEl.setAttribute('aria-live', 'polite'); liveEl.appendChild(el('i')); liveEl.appendChild(el('span'));
+    if (SR){ micBtn = el('button', 'pbc-mic'); micBtn.type = 'button'; micBtn.innerHTML = MIC; micBtn.setAttribute('aria-label', 'Ask by voice'); micBtn.setAttribute('aria-pressed', 'false'); micBtn.onclick = listen; f.appendChild(micBtn); }
+    f.appendChild(go);
+    f.onsubmit = function(e){ e.preventDefault(); if (listening) cancelRec(); send(input.value); };
+    root.appendChild(h); root.appendChild(log); root.appendChild(chipsEl); root.appendChild(liveEl); root.appendChild(f); host.appendChild(root);
+    window.addEventListener('pagehide', stopAll);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stopAll(); });
     if (window.ProfBit) window.ProfBit.mount(face);
     if (hist.length){ hist.forEach(render); chips(); mood('neutral'); }
     else bot({text:'Namaste! I’m Prof Bit. Tell me a topic, concept or course and I’ll find a simulation for it, or ask me what a concept means. Everything here is free, with no login.'}, 'welcome');
     root.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !inline) close(); });
   }
   function open(){ if (!root) build(document.body, false); root.hidden = false; launcher.hidden = true; setTimeout(function(){ input.focus(); log.scrollTop = log.scrollHeight; }, 30); }
-  function close(){ root.hidden = true; launcher.hidden = false; launcher.focus(); }
+  function close(){ stopAll(); root.hidden = true; launcher.hidden = false; launcher.focus(); }
 
   function init(){
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
