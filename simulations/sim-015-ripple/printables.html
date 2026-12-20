@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple: printables | The AI Prof</title>
+<meta name="description" content="Printables for Ripple, the Principles of Marketing Unit 1 class game: Firm sheets, rule card, Ring mats, Radar sheet, hand sheets for Summer, Monsoon and Winter, Actor cards with the stance tally, ripple slips, tray tents and the real-cases sheet. A4, black and white.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ripple.css">
+<style>
+.page{background:#fff;border:1px solid var(--rule);margin:14px 0;padding:10mm;width:210mm;overflow:hidden;font-size:12pt;line-height:1.35;color:#000}
+.page.land{width:297mm}
+.page h2{font-size:17pt;margin:0 0 3mm}
+.page h3{font-size:13pt;margin:3mm 0 1mm}
+.page p,.page li{font-size:12pt;margin:1.2mm 0}
+.page ul{margin:1mm 0;padding-left:6mm}
+.page table{font-size:11.5pt;background:#fff}
+.page th,.page td{border:1px solid #000;padding:1.2mm 1.5mm}
+.page th{background:#EEE}
+.preview{overflow-x:auto}
+.qrbox{float:right;width:34mm;margin:0 0 2mm 4mm;text-align:center;font-size:10pt}
+.qrbox img{width:32mm;height:32mm;display:block;margin:0 auto}
+.rule ol{padding-left:6mm}
+/* ring mat */
+.mat{display:grid;grid-template-columns:62mm 1fr;gap:2mm 4mm;align-items:center}
+.mat .lab b{display:block;font-size:14pt}
+.mat .lab span{font-size:11pt}
+.mat .boxes{display:grid;grid-template-columns:repeat(13,14mm);gap:0}
+.mat .boxes span{height:15mm;border:1.2px solid #000;margin-left:-1.2px;display:flex;align-items:flex-end;justify-content:center;font-size:11pt;padding-bottom:1mm}
+.mat .boxes span.z{border-width:3px;font-weight:800;background:#EEE}
+.matwrap{border:5mm solid #DDD;padding:4mm;position:relative}
+.matwrap .world{position:absolute;top:-5mm;left:6mm;font-size:9.5pt;color:#555;background:#DDD;padding:0 2mm;line-height:5mm}
+.mattitle{display:flex;align-items:center;gap:6mm;margin-bottom:3mm}
+.mattitle .ring{width:24mm;height:24mm;border-radius:50%;border:2.5px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:11pt;line-height:1.1}
+/* radar */
+.blk{border:1.5px solid #000;padding:2mm 3mm;margin:2mm 0}
+.blk h3{margin:0 0 1mm}
+.slips{display:grid;grid-template-columns:1fr 1fr;gap:0 4mm}
+.slips table td,.slips table th{padding:.6mm 1mm;font-size:10.5pt;text-align:center}
+.slips table td:first-child{text-align:left;width:34%}
+.wline{border-bottom:1px solid #000;display:inline-block;min-width:40mm;height:5mm;vertical-align:bottom}
+.wline.long{min-width:120mm}
+.ticks span{display:inline-block;margin-right:3mm;white-space:nowrap}
+.ticks span::before{content:"";display:inline-block;width:3.5mm;height:3.5mm;border:1.2px solid #000;margin-right:1mm;vertical-align:-0.5mm}
+/* hand sheets */
+.inside{border:2px solid #000;padding:2mm 3mm;margin-bottom:3mm}
+.inside p{margin:.6mm 0;font-size:12pt}
+.cards{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px dashed #000;border-left:1.5px dashed #000}
+.cards.w3{grid-template-columns:1fr 1fr 1fr}
+.card{border-right:1.5px dashed #000;border-bottom:1.5px dashed #000;padding:2mm 2.5mm;height:57mm;overflow:hidden}
+.cards.w3 .card{height:76mm}
+.card .no{font-size:28pt;font-weight:800;line-height:1;float:left;margin:0 2mm 0 0}
+.card .tt{font-size:14pt;font-weight:800;line-height:1.15;display:block;padding-top:1mm}
+.card p{font-size:13pt;line-height:1.22;margin:1mm 0;clear:both}
+.card .ch{font-size:11pt;line-height:1.2;margin:.5mm 0;clear:none}
+.card .ic{font-weight:800;font-size:11pt;border:1.5px solid #000;padding:0 1.5mm;margin-right:1mm;display:inline-block}
+/* actor */
+.tally td,.tally th{font-size:10.5pt;padding:1mm;height:11mm}
+/* slips and tents */
+.slipgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:88mm;border-top:1px dashed #000;border-left:1px dashed #000}
+.slipgrid>div{border-right:1px dashed #000;border-bottom:1px dashed #000;padding:3mm;font-size:12pt}
+.slipgrid .w{border-bottom:1px solid #000;height:7mm}
+.tentgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:88mm;border-top:1px dashed #000;border-left:1px dashed #000}
+.tentgrid>div{border-right:1px dashed #000;border-bottom:1px dashed #000;display:grid;grid-template-rows:1fr 1fr;text-align:center}
+.tentgrid>div>div{display:flex;align-items:center;justify-content:center;font-size:16pt;font-weight:800;padding:2mm}
+.tentgrid>div>div.up{transform:rotate(180deg);border-bottom:1px dotted #000}
+.cases p{font-size:11pt;margin:1mm 0}
+.cases .src{font-size:9.5pt;word-break:break-all;color:#222}
+@media print{
+  @page{size:A4;margin:9mm}
+  @page land{size:A4 landscape;margin:9mm}
+  body{background:#fff}
+  header.top,main>p,main>nav,.printsec>h2,.printsec>p,.printsec>.row,.noprint{display:none!important}
+  main{max-width:none;padding:0;margin:0}
+  .printsec{border:none;padding:0;margin:0;background:none}
+  body.only .printsec:not(.go){display:none!important}
+  .page{border:none;margin:0;padding:0;max-width:none;width:auto;break-after:page;page-break-after:always}
+  .page.land{page:land}
+  .preview{overflow:visible}
+}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-015-ripple/printables.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Ripple: printables | The AI Prof">
+<meta property="og:description" content="Printables for Ripple, the Principles of Marketing Unit 1 class game: Firm sheets, rule card, Ring mats, Radar sheet, hand sheets for Summer, Monsoon and Winter, Actor cards with the stance tally, ripple slips, tray tents and the real-cases sheet. A4, black and white.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-015-ripple/printables.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<header class="top">
+  <a class="wm" href="../../">The AI Prof</a>
+  <p class="meta"><a href="../">Simulations</a> / <a href="./">SIM-015 Ripple</a> / Printables</p>
+  <h1>Ripple: printables</h1>
+</header>
+<main>
+<p>Everything here is public, A4 and black and white. Each section has its own Print button, which prints only that section. Counts are for a class of 60 (four firms and eight Actor teams); see the <a href="facilitator.html#prep">facilitator guide</a> for 30 and 90. The sealed Actor season sheets, the teacher key sheet and the projector file are not on this site: teachers get them from the site owner (write to <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a> from your institutional address).</p>
+<nav class="toc" aria-label="Printables">
+<a href="#firm">Firm sheets</a> · <a href="#mat">Ring mats</a> · <a href="#radar">Radar sheet</a> · <a href="#hands">Hand sheets</a> · <a href="#actors">Actor cards</a> · <a href="#slips">Ripple slips</a> · <a href="#tents">Tray tents</a> · <a href="#cases">Real-cases sheet</a>
+</nav>
+
+<section class="printsec" id="firm"><h2>1 Firm sheets, with the rule card on the back</h2>
+<p>One per Firm team plus one spare. Print double-sided: each firm's front, then the rule card. The QR opens that firm's Day book.</p>
+<div class="row noprint"><button type="button" data-print="firm">Print Firm sheets</button></div>
+<div class="preview" id="firmPages"></div></section>
+
+<section class="printsec" id="mat"><h2>2 Ring mats</h2>
+<p>One per Firm team plus one spare, A4 landscape. Five paper clips per mat, one on the 0 box of each track. Laminate to reuse. The tracks are laid out as rows so that every box is 14 mm wide and a clip sits in one box.</p>
+<div class="row noprint"><button type="button" data-print="mat">Print Ring mats</button></div>
+<div class="preview" id="matPages"></div></section>
+
+<section class="printsec" id="radar"><h2>3 Radar sheet (two-sided)</h2>
+<p>One per Firm team plus one spare. Side 1: the first line, Summer and Monsoon. Side 2: Winter, the self-label, what you marketed, the last line and the Day book by hand.</p>
+<div class="row noprint"><button type="button" data-print="radar">Print Radar sheet</button></div>
+<div class="preview" id="radarPages"></div></section>
+
+<section class="printsec" id="hands"><h2>4 Hand sheets: Summer, Monsoon, Winter</h2>
+<p>One of each per Firm team plus one spare. Do not cut: teams tear along the dashed lines in play. No card shows a philosophy.</p>
+<div class="row noprint"><button type="button" data-print="hands">Print hand sheets</button></div>
+<div class="preview" id="handPages"></div></section>
+
+<section class="printsec" id="actors"><h2>5 Actor cards, with the rule card and stance tally on the back</h2>
+<p>One front per Actor team. The back (landscape) is the same for every actor: print one per Actor team.</p>
+<div class="row noprint"><button type="button" data-print="actors">Print Actor cards</button></div>
+<div class="preview" id="actorPages"></div></section>
+
+<section class="printsec" id="slips"><h2>6 Ripple slips</h2>
+<p>Six per A4. Cut before class. Two sheets per Actor team plus two spare (18 sheets for 60; three sheets per team for 90).</p>
+<div class="row noprint"><button type="button" data-print="slips">Print ripple slips</button></div>
+<div class="preview" id="slipPages"></div></section>
+
+<section class="printsec" id="tents"><h2>7 Tray tents</h2>
+<p>Fold along the dotted line so the name reads from both sides. One "Ripples in" tent per firm and one "Cards in" tent per Actor team. An A4 envelope or folded sheet makes the tray.</p>
+<div class="row noprint"><button type="button" data-print="tents">Print tray tents</button></div>
+<div class="preview" id="tentPages"></div></section>
+
+<section class="printsec" id="cases"><h2>8 Real-cases sheet</h2>
+<p>One per team, handed out at the debrief.</p>
+<div class="row noprint"><button type="button" data-print="cases">Print real-cases sheet</button></div>
+<div class="preview">
+<div class="page cases">
+<h2>Ripple: what really happens in Indian dairy and retail</h2>
+<p>The game's firms and numbers are invented. These facts are real. Sources were accessed on 19 December 2026.</p>
+<p><strong>1. Suppliers can own the firm: Amul.</strong> Amul's federation (GCMMF) is owned by 18 district milk unions, built on 18,600 village societies and 3.64 million milk producer members. The farmers who supply the milk are also its owners, which is why its supplier relationships look very different from a private dairy's. <em>Game moment:</em> the Farmer pledge card and the milk collective's demand for a buyer "who stays in good and bad seasons".</p>
+<p class="src">Source: Amul, Organisation page, https://amul.com/m/organisation (single source, the organisation's own page).</p>
+<p><strong>2. Lean and flush seasons are real.</strong> Milk output in India dips in the hot, humid months and peaks in the cooler months. One report gives the lean period as April to September and says sudden temperature swings can cut milk production by 10% to 30% in a first lactation. A dairy CEO quoted in 2022 said the flush season runs from September to January. <em>Game moment:</em> Summer and Winter.</p>
+<p class="src">Sources: Scroll (2024), https://scroll.in/article/1073394/how-the-changing-weather-is-decreasing-milk-yield ; Business Insider India, 3 September 2022, https://businessinsider.in/retail/news/the-upcoming-flush-season-holds-the-key-to-cooling-milk-prices-ceo-of-godrej-jersey/amp_articleshow/93945118.cms (each month range single-sourced; the two overlap on September).</p>
+<p><strong>3. A tax that reaches you through the shop: GST on packed curd and lassi.</strong> From 18 July 2022, curd and lassi sold pre-packaged and labelled attract 5% GST. When a retailer sells loose from a bigger pack, that sale is not treated as a packaged supply for this levy. <em>Game moment:</em> Winter, the kirana network, and the Honest price and Quiet shrink cards.</p>
+<p class="src">Source: Press Information Bureau, Ministry of Finance, FAQs on GST on pre-packaged and labelled goods, https://pib.gov.in/PressReleasePage.aspx?PRID=1842250 (primary).</p>
+<p><strong>4. Technology arrives as a new intermediary: 10-minute delivery.</strong> Blinkit added 308 net new dark stores in July to September 2026, taking its network to 2,751, and plans about 3,500 by March 2027 and about 5,000 by March 2028. <em>Game moment:</em> Monsoon, the Nimisha app and the kiranas' fear of being cut out.</p>
+<p class="src">Sources: Ventura Securities, 22 October 2026, https://www.venturasecurities.com/news/stocks/eternal-q2fy27-results-profit-blinkit-3500-stores/ ; Indian Startup News, 22 October 2026, https://indianstartupnews.com/news/eternal-q2-profit-jumps-92-to-rs-125-crore-as-blinkit-earns-rs-184-crore-and-targets-3500-stores-12696316 ; Business Today, 21 October 2026 (5,000 target), https://www.businesstoday.in/latest/corporate/story/blinkit-targets-5000-stores-by-march-2028-can-smaller-cities-drive-quick-commerce-growth-562876-2026-10-21</p>
+<p><strong>5. Publics with pride: Indore.</strong> In Swachh Survekshan 2024-25, Indore topped the new Super Swachh League for cities that had led before, and was widely reported as India's cleanest city for the eighth year in a row; the awards were presented on 17 July 2025. (Ahmedabad led the separate ranking of large cities.) <em>Game moment:</em> the citizens' forum counting milk pouches, and the Bottles back card.</p>
+<p class="src">Sources: Business Standard, 17 July 2025, https://www.business-standard.com/india-news/indore-named-india-s-cleanest-city-for-8th-time-surat-comes-second-125071700585_1.html ; Lokmat Times, https://www.lokmattimes.com/national/ahmedabad-tops-cleanliness-rankings-indore-rules-elite-super-swachh-league/amp/</p>
+<p><strong>6. Rumours versus evidence: milk safety.</strong> FSSAI's National Milk Quality Survey (interim report, 13 November 2018) tested 6,432 samples. Over 90% were found safe; under 10% had contaminants, mostly from farm practices; only 12 samples had adulterants that affect safety. FSSAI concluded milk in India is "largely safe, even though quality issues persist". <em>Game moment:</em> the Winter surprise, and why a lab-test card or earlier goodwill with publics protects a dairy.</p>
+<p class="src">Source: FSSAI press release, 13 November 2018, https://fssai.gov.in/upload/press_release/2018/11/5beaab0190f20Press_Release_Milk_Survey_Report_13_11_2018.pdf (primary).</p>
+</div></div></section>
+</main>
+<footer>Ripple, SIM-015. Text CC BY-NC-SA 4.0. Every company and number in the game is invented and illustrative. <a href="./">Back to Ripple</a></footer>
+<script src="ripple-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var R = window.RIPPLE;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var RULE = '<div class="rule"><h2>Ripple: the rules</h2><ol>' +
+    '<li>Each season: actors open a sealed flap; actors write one ripple slip per firm; couriers deliver; firms answer with cards; the teacher calls every firm; couriers move clips; the screen shows the truth.</li>' +
+    '<li>Actors: speak as your actor. Never name the force type. You may treat firms differently.</li>' +
+    '<li>Firms: play exactly 2 cards a season (1 if your Company clip is at -2 or lower). No [MILK] card if your Suppliers clip is at -2 or lower (lifted in Winter). No [SHELF] card if your Intermediaries clip is at -2 or lower.</li>' +
+    '<li>Tear out the cards you play. A card goes to the first actor named on it; everyone hears it at the call-out.</li>' +
+    '<li>Each actor moves each firm\u2019s clip on its own track by one step at most per season. Only that actor\u2019s Courier touches that clip. Firms move only their own Company clip (Inside note rule) and the step the screen asks for in Winter.</li>' +
+    '<li>Nobody buys, sells or pays. No deals.</li></ol></div>';
+
+  // 1 Firm sheets
+  var fh = '';
+  R.FIRMS.forEach(function (f) {
+    fh += '<div class="page"><div class="qrbox"><img src="daybook-qr-' + f.n + '.svg" alt="QR code for the ' + esc(f.name) + ' Day book">Day book: scan, or type aiprof.org.in/simulations/sim-015-ripple/daybook.html</div>' +
+      '<h2>' + esc(f.name) + ' Dairy, Indore</h2><p>You run a city dairy. Everything here is invented and illustrative. Your rivals at the other centre tables started with exactly the same sheet.</p><ul>' +
+      '<li>Plant: 20,000 litres a day, one old chiller. You sell about 15,000 litres a day.</li>' +
+      '<li>Seasons: cows and buffaloes give least milk in the hot months (the lean season) and most in the cool months (the flush season).</li>' +
+      '<li>Milk comes from the Kshipra Valley Milk Producers\u2019 Collective (1,200 farmer families), paid monthly.</li>' +
+      '<li><strong>Goods line:</strong> milk pouches (500 ml and 1 litre), dahi (400 g tub), lassi (in 1 litre bottles for families), paneer (200 g). Sold through one super-stockist (a big wholesaler for the whole city) and about 600 kirana shops.</li>' +
+      '<li><strong>Service line:</strong> a doorstep morning delivery subscription for 2,000 homes. Your own riders deliver between 6:30 and 7:45 am. Bills are sent monthly on paper.</li>' +
+      '<li>Customers: families, sweet shops and cafes, some hostel messes.</li>' +
+      '<li>Money: a cash credit limit with your bank (the bank lets you borrow up to a fixed amount for day-to-day costs).</li></ul>' +
+      '<h3>Your departments (one person each; the MD decides)</h3><ul>' +
+      '<li><strong>MD:</strong> You answer to the owners and to the city. You decide. You speak at the call-out.</li>' +
+      '<li><strong>Plant Head:</strong> Your bonus depends on cost per litre and keeping the plant full. You read suppliers\u2019 slips and the Inside note. You move the Company clip.</li>' +
+      '<li><strong>Sales Head:</strong> Your bonus depends on litres sold this month. You read the shops\u2019 and the app\u2019s slips. You carry played cards to the actors.</li>' +
+      '<li><strong>Customer Head:</strong> You read every complaint. You want to fix what customers tell you. You read customers\u2019 slips. You own the doorstep service.</li>' +
+      '<li><strong>Lab Head:</strong> You are proud of the recipe. You want the best dahi in Indore. You read the publics\u2019 slips.</li>' +
+      '<li><strong>Accounts Head:</strong> Cash is tight. Every rupee must come back. You keep the Day book on the phone.</li></ul>' +
+      '<p>Team of 5: Lab Head and Accounts Head are one person. Team of 4: also the MD takes Accounts and the Customer Head takes Lab.</p></div>' +
+      '<div class="page">' + RULE + '</div>';
+  });
+  document.getElementById('firmPages').innerHTML = fh;
+
+  // 2 Ring mats
+  var TR = [['Company', 'Your own departments: plant, sales, lab, accounts. Moved by you, by the Inside note rule.'],
+    ['Suppliers', 'Milk producers. At -2 or lower: no [MILK] cards next season (except Winter).'],
+    ['Intermediaries', 'Kiranas, the app, transporters. At -2 or lower: no [SHELF] cards next season.'],
+    ['Customers', 'Families, young singles, business buyers.'],
+    ['Publics', 'Media, citizens, bank, city office, union. At +2 or higher: protected from one bad surprise.']];
+  var mh = '';
+  R.FIRMS.forEach(function (f) {
+    var rows = TR.map(function (t) {
+      var b = ''; for (var i = -6; i <= 6; i++) b += '<span class="' + (i === 0 ? 'z' : '') + '">' + (i > 0 ? '+' + i : i) + '</span>';
+      return '<div class="lab"><b>' + t[0] + '</b><span>' + t[1] + '</span></div><div class="boxes">' + b + '</div>';
+    }).join('');
+    mh += '<div class="page land"><div class="matwrap"><span class="world">The world beyond: you never see it directly.</span>' +
+      '<div class="mattitle"><div class="ring">' + esc(f.name) + '<br>Dairy</div><div><h2 style="margin:0">Ring mat: ' + esc(f.name) + ' Dairy</h2><p>Each clip starts on the bold 0 box. Only an actor\u2019s Courier moves that actor\u2019s clip; you move only Company.</p></div></div>' +
+      '<div class="mat">' + rows + '<div class="lab"><b>Competitors</b><span>Write here the one rival move that matters most to you each season.</span></div>' +
+      '<div><p>Summer: <span class="wline long"></span></p><p>Monsoon: <span class="wline long"></span></p><p>Winter: <span class="wline long"></span></p></div></div></div></div>';
+  });
+  document.getElementById('matPages').innerHTML = mh;
+
+  // 3 Radar sheet
+  function seasonBlock(name) {
+    var rows = function (a, b) {
+      var h = '<table><thead><tr><th>Slip from (name)</th><th>Co</th><th>Sup</th><th>Int</th><th>Cus</th><th>Comp</th><th>Pub</th></tr></thead><tbody>';
+      for (var i = a; i <= b; i++) h += '<tr><td>' + i + (i > 8 ? ' (90 only)' : '') + '</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+      return h + '</tbody></table>';
+    };
+    return '<div class="blk"><h3>' + name + '</h3><p style="font-size:10.5pt">Tick who sent each slip: Co Company, Sup Supplier, Int Intermediary, Cus Customer, Comp Competitor, Pub Public.</p>' +
+      '<div class="slips">' + rows(1, 6) + rows(7, 11) + '</div>' +
+      '<p class="ticks">The two big forces behind this season (tick two): <span>Demographic</span><span>Economic</span><span>Natural</span><span>Technological</span><span>Political-legal</span><span>Socio-cultural</span></p>' +
+      '<p>In five words, what is really going on: <span class="wline long"></span></p>' +
+      '<p>Most urgent slip (number): <span class="wline" style="min-width:14mm"></span> &nbsp; After the truth, forces we named right: 0 / 1 / 2</p>' +
+      '<p>Cards we played: No. <span class="wline" style="min-width:10mm"></span> Which P? <span class="wline" style="min-width:28mm"></span> Goods or service line? <span class="wline" style="min-width:20mm"></span></p>' +
+      '<p>No. <span class="wline" style="min-width:10mm"></span> Which P? <span class="wline" style="min-width:28mm"></span> Goods or service line? <span class="wline" style="min-width:20mm"></span></p>' +
+      '<p>Market news, the rival move that matters most to us: <span class="wline" style="min-width:90mm"></span></p></div>';
+  }
+  document.getElementById('radarPages').innerHTML =
+    '<div class="page"><h2>Radar sheet, side 1 &nbsp; <span style="font-weight:400;font-size:12pt">Dairy: ____________</span></h2>' +
+    '<p><strong>Marketing is</strong> <span class="wline long"></span> (written before Summer)</p>' + seasonBlock('Summer') + seasonBlock('Monsoon') + '</div>' +
+    '<div class="page"><h2>Radar sheet, side 2</h2>' + seasonBlock('Winter') +
+    '<div class="blk"><p><strong>Self-label (minute 41):</strong> our firm ran mostly the <span class="wline"></span> concept.</p>' +
+    '<p class="ticks">This year our played cards marketed (tick every one that fits): <span>a good (milk, dahi, lassi)</span><span>a service (doorstep delivery)</span><span>an idea (save water, return pouches)</span><span>an event (a festival or show)</span><span>a place (our city)</span></p>' +
+    '<p><strong>Marketing is</strong> <span class="wline long"></span> (written at the end)</p></div>' +
+    '<div class="blk"><h3>Day book by hand (if no phone)</h3><p style="font-size:11pt">Litres a day = 15,000 x (1 + 0.04 x Customers) x 0.85 if Suppliers is -2 or lower (not in Winter) x 0.90 if Intermediaries is -2 or lower. Margin a litre = base (Summer 3.50, Monsoon 3.70, Winter 4.30) + 0.10 x Suppliers + 0.05 x Intermediaries, minus 0.40 if Company is -2 or lower. Contribution in Rs lakh = litres x margin x 120 / 100,000. (Contribution means the money left over from sales after paying for milk and running costs; 120 is the days in a season. All illustrative.)</p>' +
+    '<table><thead><tr><th>Season</th><th>Co</th><th>Sup</th><th>Int</th><th>Cus</th><th>Pub</th><th>Litres a day</th><th>Margin</th><th>Contribution</th></tr></thead><tbody>' +
+    ['Summer', 'Monsoon', 'Winter'].map(function (s) { return '<tr><td>' + s + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table></div></div>';
+
+  // 4 Hand sheets
+  var hh = '';
+  [1, 2, 3].forEach(function (s) {
+    var se = R.SEASONS[s - 1], ins = R.INSIDE[s];
+    hh += '<div class="page"><div class="inside"><p><strong>' + se.name + ' hand (' + se.months + '). Inside note (company).</strong></p>' +
+      '<p>Plant Head: "' + esc(ins.plant) + '"</p><p>Accounts Head: "' + esc(ins.accounts) + '"</p><p><strong>Company rule:</strong> ' + esc(ins.rule) + '</p>' + (ins.note ? '<p><strong>Note:</strong> ' + esc(ins.note) + '</p>' : '') + '</div>' +
+      '<div class="cards' + (s === 3 ? ' w3' : '') + '">' + R.hand(s).map(function (c) {
+        return '<div class="card"><span class="no">' + c.no + '</span><span class="tt">' + esc(c.title) + '</span><p>' + esc(c.text) + '</p>' +
+          '<p class="ch">Changes: ' + esc(c.mix) + ' (' + c.line.toLowerCase() + ').</p><p class="ch">Goes to: ' + esc(c.to) + '.</p>' +
+          (c.icons.length ? '<p class="ch">' + c.icons.map(function (i) { return '<span class="ic">[' + i + ']</span>'; }).join('') + '</p>' : '') + '</div>';
+      }).join('') + '</div></div>';
+  });
+  document.getElementById('handPages').innerHTML = hh;
+
+  // 5 Actor cards
+  var ACT = [
+    ['A1', 'Kshipra Valley Milk Producers\u2019 Collective', 'You are a supplier.', '1,200 farmer families around the city who pool their milk. You sell to all the dairies.', 'a fair price per litre, being paid on time, a buyer who stays with you in good and bad seasons.'],
+    ['A2', 'The kirana network', 'You are an intermediary (resellers).', 'One super-stockist and about 600 small shops. You stock every brand.', 'margin, fast-moving stock, not being left with spoiled or unsold goods, not losing customers to apps.'],
+    ['A3', 'Nimisha app and the refrigerated transporters', 'You are intermediaries (a reseller app and physical distribution firms).', 'A 10-minute delivery app and the truck owners who carry milk across the city.', 'listings and margin, safe riders and drivers, full trucks, products that suit quick delivery.'],
+    ['A4', 'Families of Indore', 'You are customers (the consumer market).', 'About 70% of the dairies\u2019 sales.', 'freshness, value, milk on time, products you can trust.'],
+    ['A5', 'Young singles and students', 'You are customers (a growing consumer segment).', 'Students and young workers in rented rooms.', 'small packs, convenience, your phone, your budget.'],
+    ['A6', 'Sweet shops, cafes and hostel messes', 'You are customers (the business market).', 'You buy in bulk to make your own products.', 'reliable volume, cost, quality you can prove to your own customers.'],
+    ['A7', 'Media and citizens', 'You are publics.', 'A city newspaper (the Malwa Prahari), a food blogger, residents\u2019 welfare associations and a citizens\u2019 cleanliness forum.', 'the city, a good story, honest firms.'],
+    ['A8', 'Money and government', 'You are publics.', 'The dairies\u2019 bank, the city corporation\u2019s ward office, and the dairy workers\u2019 union.', 'loans repaid, rules followed, workers treated fairly.'],
+    ['A1b', 'Feed and packaging suppliers (90 layout)', 'You are a supplier.', 'You sell pouch film to the dairies and cattle feed to the farmers.', 'regular orders, fair prices, being paid on time.'],
+    ['A3b', 'Refrigerated transporters (90 layout)', 'You are intermediaries (physical distribution firms).', 'The truck owners and drivers who carry chilled milk across the city.', 'safe drivers, full trucks, fair rates, fixed slots.'],
+    ['A7b', 'Citizens and residents (90 layout)', 'You are publics (local and citizen-action).', 'Residents\u2019 welfare associations and the citizens\u2019 cleanliness forum.', 'a clean, quiet, fair city.']
+  ];
+  var ah = '';
+  ACT.forEach(function (a) {
+    ah += '<div class="page"><p style="font-size:14pt;font-weight:800;margin:0">Actor card ' + a[0] + '</p><h2 style="font-size:22pt">' + esc(a[1]) + '</h2>' +
+      '<p style="font-size:16pt"><strong>' + esc(a[2]) + '</strong></p><p style="font-size:14pt">' + esc(a[3]) + '</p><p style="font-size:14pt"><strong>You care about:</strong> ' + esc(a[4]) + '</p>' +
+      '<h3>Your roles</h3><ul><li><strong>Speaker:</strong> opens the season flap at the teacher\u2019s word, reads it aloud, decides the move and the clip moves.</li>' +
+      '<li><strong>Pen (1 or 2):</strong> writes one ripple slip per firm.</li><li><strong>Courier:</strong> carries ripple slips to firms; later walks to every Ring mat and moves this actor\u2019s clip.</li>' +
+      '<li><strong>Spotter:</strong> listens to the call-out and marks every firm\u2019s cards on the stance tally (on the back).</li></ul>' +
+      '<p>Team of 4: one Pen. Team of 6: two Pens and two Spotters.</p><p>Your sealed season sheet comes from the teacher. Keep it face down. Never show it to a firm.</p></div>';
+  });
+  var tally = '<table class="tally"><thead><tr><th rowspan="2">Firm</th><th colspan="3">Summer</th><th colspan="3">Monsoon</th><th colspan="3">Winter</th></tr><tr><th>Cards heard</th><th>Move +1/0/-1</th><th>Why (if changed)</th><th>Cards</th><th>Move</th><th>Why</th><th>Cards</th><th>Move</th><th>Why</th></tr></thead><tbody>' +
+    R.FIRMS.map(function (f) { return '<tr><td>' + esc(f.name) + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'; }).join('') +
+    '<tr><td colspan="10">Our guess (optional): which philosophy did each firm run?</td></tr></tbody></table>';
+  ah += '<div class="page land"><div style="display:grid;grid-template-columns:1fr 1.9fr;gap:6mm"><div style="font-size:11pt">' + RULE + '</div><div><h2>Stance tally</h2>' +
+    '<p>Marketing is <span class="wline" style="min-width:60mm"></span> (before Summer)</p><p>Marketing is <span class="wline" style="min-width:60mm"></span> (at the end)</p>' + tally + '</div></div></div>';
+  document.getElementById('actorPages').innerHTML = ah;
+
+  // 6 Ripple slips
+  var one = '<div><p><strong>RIPPLE</strong> &nbsp; Season: Summer / Monsoon / Winter</p><p>From: <span class="wline" style="min-width:55mm"></span> (your actor\u2019s name)</p><p>To: <span class="wline" style="min-width:45mm"></span> Dairy</p><p>What we will do, and why (speak as your actor; never name the force type):</p><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>';
+  document.getElementById('slipPages').innerHTML = '<div class="page"><div class="slipgrid">' + one + one + one + one + one + one + '</div></div>';
+
+  // 7 Tray tents
+  var names = R.FIRMS.map(function (f) { return 'RIPPLES IN: ' + f.name + ' Dairy'; }).concat(ACT.map(function (a) { return 'CARDS IN: ' + a[1].replace(' (90 layout)', ''); }));
+  var th = '';
+  for (var i = 0; i < names.length; i += 6) {
+    th += '<div class="page"><div class="tentgrid">' + names.slice(i, i + 6).map(function (n) { return '<div><div class="up">' + esc(n) + '</div><div>' + esc(n) + '</div></div>'; }).join('') + '</div></div>';
+  }
+  document.getElementById('tentPages').innerHTML = th;
+
+  document.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = document.getElementById(b.getAttribute('data-print'));
+      document.body.classList.add('only'); sec.classList.add('go');
+      window.print();
+      setTimeout(function () { document.body.classList.remove('only'); sec.classList.remove('go'); }, 500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace: a solo marketing environment game | The AI Prof</title>
+<meta name="description" content="Trace, the solo mode of Ripple: signals reach a new marketing manager from suppliers, dealers, customers, rivals, banks and the news. Trace each to its micro actor and its macro force, say who feels it next, and label four managers' replies by marketing philosophy. Free, no login, nothing sent.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ripple.css">
+<style>
+.steps .lbl{margin-top:16px}
+.rings{display:block;margin:10px auto;max-width:340px}
+.score{font-size:1.1rem;font-weight:800}
+.recl{padding-left:1.4em}.recl li{margin:10px 0;font-variant-numeric:tabular-nums}
+.labs{display:grid;grid-template-columns:1fr;gap:8px}
+.labs small{display:block;font-weight:400;font-size:1rem;color:var(--muted)}
+.mark{font-weight:800}
+.mark.right{color:var(--good)}.mark.wrong{color:var(--bad)}
+.signal p{margin:0}
+.signal{font-size:18px}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-015-ripple/trace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Trace: a solo marketing environment game | The AI Prof">
+<meta property="og:description" content="Trace, the solo mode of Ripple: signals reach a new marketing manager from suppliers, dealers, customers, rivals, banks and the news. Trace each to its micro actor and its macro force, say who feels it next, and label four managers' replies by marketing philosophy. Free, no login, nothing sent.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-015-ripple/trace.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body class="phone">
+<div class="mast"><div class="in"><a href="./">Ripple</a><span class="ctx" id="ctx">Trace</span></div></div>
+<main id="app"></main>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><main><p>Trace needs JavaScript.</p></main></noscript>
+<footer><a href="../../">The AI Prof</a> · <a href="./">Ripple</a> (SIM-015). Trace is its solo mode. Your record stays on this phone. Every firm, person and number is invented and illustrative.</footer>
+<script src="trace-bank.js"></script>
+<script src="trace-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.TRACE, B = window.TRACE_BANK;
+  var store; try { store = window.localStorage; store.getItem('x'); } catch (e) { store = { d: {}, getItem: function (k) { return this.d[k] || null; }, setItem: function (k, v) { this.d[k] = v; } }; }
+  var st = T.load(store); T.save(store, st);
+  var view = st.cur ? 'play' : 'home', last = null;
+  var app = document.getElementById('app'), live = document.getElementById('live');
+  var RINGS = '<svg class="rings" viewBox="0 0 340 340" role="img" aria-label="Two rings. Inner ring: company, suppliers, intermediaries, customers, competitors, publics. Outer ring: demographic, economic, natural, technological, political-legal, socio-cultural."><circle cx="170" cy="170" r="160" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><circle cx="170" cy="170" r="98" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="170" cy="170" r="34" fill="currentColor" opacity=".12"/><text x="170" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Firm</text>' +
+    ['Company', 'Suppliers', 'Intermed.', 'Customers', 'Competitors', 'Publics'].map(function (t, i) { var a = (i / 6) * 2 * Math.PI - Math.PI / 2; return '<text x="' + (170 + 66 * Math.cos(a)).toFixed(0) + '" y="' + (174 + 66 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="12" fill="currentColor">' + t + '</text>'; }).join('') +
+    ['Demographic', 'Economic', 'Natural', 'Technological', 'Political-legal', 'Socio-cultural'].map(function (t, i) { var a = (i / 6) * 2 * Math.PI - Math.PI / 3; return '<text x="' + (170 + 130 * Math.cos(a)).toFixed(0) + '" y="' + (174 + 130 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">' + t + '</text>'; }).join('') + '</svg>';
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function persist() { if (!T.save(store, st)) say('This phone could not save your record.'); }
+  function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+  function cur() { return st.cur; }
+  function firmNow() { return B.FIRMS[cur().deal.order[cur().fi]]; }
+  function setNow() { return cur().deal.sets[cur().deal.order[cur().fi]]; }
+  function sigNow() { return firmNow().signals[setNow().signals[cur().si]]; }
+
+  function newPlay() {
+    var k = st.plays.length;
+    st.cur = { k: k, deal: T.deal(st.code, k), fi: 0, stage: 'firm', si: 0, ans: { c: null, r: null, sp: null }, answers: {}, labels: {}, sel: null, lab: [null, null, null, null] };
+    persist(); view = 'play'; render();
+  }
+
+  function recordLine() {
+    var r = T.record(st);
+    if (!r.plays) return '<p>No plays yet. Each play gives you two firms: one that sells goods and one that sells a service.</p>';
+    var mix = r.top.length ? ' ' + r.top.map(function (m) { return esc(m.text); }).join('. ') + '.' : '';
+    return '<p>Carrier right: ' + r.carrier + ' of ' + r.signals + '. Root right: ' + r.root + ' of ' + r.signals + '. Spread right: ' + r.spread + ' of ' + r.signals +
+      '. Replies labelled right: ' + r.labels + ' of ' + r.replies + '.' + mix + ' Plays: ' + r.plays + '.</p>';
+  }
+
+  function btn(cls, data, label, pressed, extra) {
+    return '<button class="' + cls + '" ' + data + (pressed != null ? ' aria-pressed="' + !!pressed + '"' : '') + (extra || '') + '>' + label + (pressed ? '<span class="sr"> chosen</span>' : '') + '</button>';
+  }
+
+  function render() {
+    var h = '';
+    document.getElementById('ctx').textContent = 'Trace \u00b7 ' + st.code;
+    if (view === 'home') {
+      h = '<h1>Trace</h1><p class="lede">Every signal has a messenger and a cause.</p><p>Your visitor code: <strong>' + esc(st.code) + '</strong>. It deals your plays, so each play is new.</p>' +
+        '<div class="sheet teal"><h2>Your trace record</h2>' + recordLine() + '</div>' +
+        '<div class="stack">' + (st.cur ? '<button class="primary" id="resume">Carry on play ' + (st.cur.k + 1) + '</button>' : '<button class="primary" id="start">Start play ' + (st.plays.length + 1) + '</button>') + '<button id="how">How it works</button>' +
+        (st.plays.length ? '<button id="rec">Record</button>' : '') + '</div>' +
+        '<p class="note">About 12 to 15 minutes a play. No timer, no best score, nothing leaves this phone.</p>';
+    } else if (view === 'how') {
+      h = '<h1>How it works</h1>' + RINGS +
+        '<p>You are the new marketing manager of a firm. Signals arrive on your desk. For each one:</p><ol><li><strong>Carrier:</strong> who brought it to you? One of the six micro actors, or the news.</li><li><strong>Root:</strong> what bigger force is behind it? One of the six macro forces, or nothing bigger.</li><li><strong>Spread:</strong> who feels it next? Up to two other micro actors, or no one else.</li></ol>' +
+        '<p>After six signals, four managers answer the firm\u2019s main problem. Label each answer with the marketing philosophy it shows. One label is left over.</p><p>A play is two firms: one sells goods, one sells a service.</p><div class="stack"><button id="home">Back</button></div>';
+    } else if (view === 'record') {
+      h = '<h1>Record</h1>' + recordLine();
+      if (st.plays.length) {
+        h += '<ol class="recl" reversed>' + st.plays.slice().reverse().map(function (p) {
+          return '<li><strong>Play ' + (p.k + 1) + '</strong> \u00b7 ' + esc(p.date || '') + '<br>' + esc(B.FIRMS[p.goods].name) + ' and ' + esc(B.FIRMS[p.service].name) +
+            '<br>Carrier ' + p.carrier + '/12 \u00b7 Root ' + p.root + '/12 \u00b7 Spread ' + p.spread + '/12 \u00b7 Labels ' + p.labels + '/8</li>';
+        }).join('') + '</ol>';
+      }
+      h += '<div class="stack"><button id="home">Back</button>' + (st.plays.length ? '<button class="quiet" id="clear">Clear record</button>' : '') + '</div>';
+    } else if (view === 'summary') {
+      var s = last, mixes = T.topMixes(s.rootMix, s.carrierMix, 3);
+      h = '<h1>Play ' + (s.k + 1) + ' summary</h1><div class="kpi"><div><span>Carrier</span><b class="big">' + s.carrier + '/12</b></div><div><span>Root</span><b class="big">' + s.root + '/12</b></div><div><span>Spread</span><b class="big">' + s.spread + '/12</b></div><div><span>Replies labelled</span><b class="big">' + s.labels + '/8</b></div></div>';
+      h += '<h2>What you mixed up this time</h2>' + (mixes.length ? '<ul>' + mixes.map(function (m) { return '<li>' + esc(m.text) + '</li>'; }).join('') + '</ul>' : '<p>None. Every carrier and root was right.</p>');
+      if (s.wrongRoots.length) h += '<h2>To revise</h2><ul>' + s.wrongRoots.map(function (r) { return '<li>' + esc(B.REVISION[r]) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="stack"><button class="primary" id="start">Play again</button><button id="home">Home</button></div>';
+    } else if (view === 'play') {
+      h = renderPlay();
+    }
+    app.innerHTML = h;
+  }
+
+  function renderPlay() {
+    var c = cur(), f = firmNow(), h = '';
+    if (c.stage === 'firm') {
+      h = '<p class="lbl">Play ' + (c.k + 1) + ' \u00b7 Firm ' + (c.fi + 1) + ' of 2</p><h1>' + esc(f.name) + ', ' + esc(f.city) + '</h1><p><span class="chip teal">' + f.kind + '</span> It sells ' + esc(f.sells) + '.</p><p>' + esc(f.situation) + '</p><p><strong>Firm ' + (c.fi + 1) + ' of 2. Six signals.</strong></p><div class="stack"><button class="primary" id="begin">Begin</button><button class="quiet" id="home">Home (keeps this play)</button></div>';
+    } else if (c.stage === 'signal') {
+      var s = sigNow(), a = c.ans;
+      h = '<p class="lbl">' + esc(f.name) + ' \u00b7 Signal ' + (c.si + 1) + ' of 6</p><h1 class="sr">Signal ' + (c.si + 1) + ' of 6</h1><div class="signal"><p class="from">From: ' + esc(s.from) + '</p><p>\u201c' + esc(s.msg) + '\u201d</p></div><div class="steps">';
+      h += '<p class="lbl" id="l1">1. Carrier: who brought this to you?</p><div class="grid2" role="group" aria-labelledby="l1">' +
+        T.CARRIERS.map(function (x) { return btn('choice', 'data-c="' + x + '"', esc(T.CARRIER_NAME[x]), a.c === x); }).join('') + '</div>';
+      if (a.c) h += '<p class="lbl" id="l2">2. Root: what bigger force is behind it?</p><div class="grid2" role="group" aria-labelledby="l2">' +
+        T.ROOTS.map(function (x) { return btn('choice', 'data-r="' + x + '"', esc(T.ROOT_NAME[x]), a.r === x); }).join('') + '</div>';
+      if (a.c && a.r) {
+        h += '<p class="lbl" id="l3">3. Spread: who else will feel it soon? Tap up to two, or no one else.</p><div class="grid2" role="group" aria-labelledby="l3">' +
+          T.MICRO.filter(function (x) { return x !== a.c; }).map(function (x) { return btn('choice', 'data-sp="' + x + '"', esc(T.CARRIER_NAME[x]), Array.isArray(a.sp) && a.sp.indexOf(x) >= 0); }).join('') +
+          btn('choice', 'data-sp="none"', 'No one else', a.sp === 'none') + '</div>';
+      }
+      var ready = a.c && a.r && (a.sp === 'none' || (Array.isArray(a.sp) && a.sp.length));
+      h += '</div><div class="stack"><button class="primary" id="check"' + (ready ? '' : ' disabled') + '>Check</button></div>';
+    } else if (c.stage === 'feedback') {
+      var s2 = sigNow(), a2 = c.answers[c.deal.order[c.fi]][c.si], sc = T.scoreSignal(s2, a2);
+      var spKey = s2.sp === 'none' ? 'No one else' : s2.sp.map(function (x) { return T.CARRIER_NAME[x]; }).join(', ');
+      var spMine = a2.sp === 'none' ? 'No one else' : a2.sp.map(function (x) { return T.CARRIER_NAME[x]; }).join(', ');
+      h = '<p class="lbl">' + esc(f.name) + ' \u00b7 Signal ' + (c.si + 1) + ' of 6</p><h1>' + (sc.c + sc.r + sc.sp) + ' of 3 points</h1><div class="signal"><p class="from">From: ' + esc(s2.from) + '</p><p>\u201c' + esc(s2.msg) + '\u201d</p></div>' +
+        fbLine('Carrier', sc.c, T.CARRIER_NAME[s2.c], T.CARRIER_NAME[a2.c]) + fbLine('Root', sc.r, T.ROOT_NAME[s2.r], T.ROOT_NAME[a2.r]) + fbLine('Spread', sc.sp, spKey, spMine) +
+        '<p><strong>Why:</strong> ' + esc(s2.why) + '</p><div class="stack"><button class="primary" id="nextsig">' + (c.si < 5 ? 'Next signal' : 'Next: four replies') + '</button></div>';
+    } else if (c.stage === 'replies') {
+      var set = setNow();
+      h = '<p class="lbl">' + esc(f.name) + ' \u00b7 Replies</p><h1>Label each reply</h1><p><strong>The main problem this year:</strong> ' + esc(f.problem) + '</p><p>Four managers answered. Tap a reply, then tap the philosophy it shows. One label is left over.</p>';
+      set.replies.forEach(function (ri, i) {
+        var lab = c.lab[i];
+        h += '<button class="reply" data-rep="' + i + '" aria-pressed="' + (c.sel === i) + '"><span class="sr">Reply ' + (i + 1) + ': </span>' + esc(f.replies[ri].text) + '<span class="lab">' + (lab ? 'Label: ' + T.PHIL_NAME[lab] : 'No label yet') + '</span></button>';
+      });
+      h += '<p class="lbl" id="ll">' + (c.sel == null ? 'Tap a reply first' : 'Label for reply ' + (c.sel + 1)) + '</p><div class="labs" role="group" aria-labelledby="ll">' +
+        T.PHILS.map(function (p) { return '<button class="choice" data-lab="' + p + '"' + (c.sel == null ? ' disabled' : '') + ' aria-pressed="' + (c.sel != null && c.lab[c.sel] === p) + '">' + T.PHIL_NAME[p] + '<small>&nbsp;' + esc(T.PHIL_LINE[p]) + '</small></button>'; }).join('') + '</div>' +
+        '<div class="stack"><button class="primary" id="checkrep"' + (c.lab.every(Boolean) ? '' : ' disabled') + '>Check</button></div>';
+    } else if (c.stage === 'replyfb') {
+      var set2 = setNow(), got = c.labels[c.deal.order[c.fi]], right = 0;
+      h = '<p class="lbl">' + esc(f.name) + ' \u00b7 Replies</p>';
+      var body = '';
+      set2.replies.forEach(function (ri, i) {
+        var rp = f.replies[ri], okk = got[i] === rp.key; if (okk) right++;
+        body += '<div class="fb ' + (okk ? 'right' : 'wrong') + '"><p>\u201c' + esc(rp.text) + '\u201d</p><p><span class="mark ' + (okk ? 'right">\u2713 Right' : 'wrong">\u2717 Not quite') + '</span>: ' + T.PHIL_NAME[rp.key] + (okk ? '' : ' (you chose ' + T.PHIL_NAME[got[i]] + ')') + '. ' + esc(rp.why) + '</p></div>';
+      });
+      h += '<h1>' + right + ' of 4 labelled right</h1>' + body + '<p><strong>Left over: ' + T.PHIL_NAME[f.unused.key] + '.</strong> ' + esc(f.unused.why) + '</p>' +
+        '<div class="stack"><button class="primary" id="nextfirm">' + (c.fi === 0 ? 'Next firm' : 'Play summary') + '</button></div>';
+    }
+    return h;
+  }
+  function fbLine(name, okk, key, mine) {
+    return '<div class="fb ' + (okk ? 'right' : 'wrong') + '"><span class="mark ' + (okk ? 'right">\u2713 Right' : 'wrong">\u2717 Not quite') + '</span>. ' + name + ': ' + esc(key) + (okk ? '' : ' (you chose ' + esc(mine) + ')') + '</div>';
+  }
+  function focusTop() { var el = app.querySelector('h1'); if (el) { el.setAttribute('tabindex', '-1'); el.focus(); } }
+
+  app.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || b.disabled) return;
+    var c = cur(), d = b.dataset;
+    if (d.c && c) { c.ans.c = d.c; if (Array.isArray(c.ans.sp)) { c.ans.sp = c.ans.sp.filter(function (x) { return x !== d.c; }); if (!c.ans.sp.length) c.ans.sp = null; } persist(); render(); refocus('[data-c="' + d.c + '"]'); return; }
+    if (d.r && c) { c.ans.r = d.r; persist(); render(); refocus('[data-r="' + d.r + '"]'); return; }
+    if (d.sp && c) {
+      if (d.sp === 'none') c.ans.sp = c.ans.sp === 'none' ? null : 'none';
+      else {
+        var sp = Array.isArray(c.ans.sp) ? c.ans.sp.slice() : [], i = sp.indexOf(d.sp);
+        if (i >= 0) sp.splice(i, 1); else { sp.push(d.sp); while (sp.length > 2) sp.shift(); }
+        c.ans.sp = sp.length ? sp : null;
+      }
+      persist(); render(); refocus('[data-sp="' + d.sp + '"]'); return;
+    }
+    if (d.rep != null && c) { c.sel = +d.rep; persist(); render(); refocus('[data-lab]:not([disabled])'); return; }
+    if (d.lab && c && c.sel != null) {
+      for (var j = 0; j < 4; j++) if (c.lab[j] === d.lab) c.lab[j] = null;
+      c.lab[c.sel] = d.lab;
+      var nxt = c.lab.indexOf(null); c.sel = nxt >= 0 ? nxt : c.sel;
+      persist(); render(); refocus(nxt >= 0 ? '[data-rep="' + nxt + '"]' : '#checkrep'); return;
+    }
+    switch (b.id) {
+      case 'start': newPlay(); focusTop(); return;
+      case 'resume': view = 'play'; break;
+      case 'how': view = 'how'; break;
+      case 'rec': view = 'record'; break;
+      case 'home': view = 'home'; break;
+      case 'clear': if (confirm('Clear your Trace record on this phone? Your visitor code stays.')) { st.plays = []; delete st.cur; persist(); view = 'home'; } break;
+      case 'begin': c.stage = 'signal'; c.si = 0; c.ans = { c: null, r: null, sp: null }; persist(); view = 'play'; say('Signal 1 of 6'); break;
+      case 'check': {
+        var fid = c.deal.order[c.fi];
+        c.answers[fid] = c.answers[fid] || [];
+        c.answers[fid][c.si] = { c: c.ans.c, r: c.ans.r, sp: c.ans.sp === 'none' ? 'none' : c.ans.sp.slice() };
+        c.stage = 'feedback'; persist();
+        var sc = T.scoreSignal(sigNow(), c.answers[fid][c.si]); say((sc.c + sc.r + sc.sp) + ' of 3 points'); break;
+      }
+      case 'nextsig':
+        if (c.si < 5) { c.si++; c.ans = { c: null, r: null, sp: null }; c.stage = 'signal'; say('Signal ' + (c.si + 1) + ' of 6'); }
+        else { c.stage = 'replies'; c.sel = 0; c.lab = [null, null, null, null]; }
+        persist(); break;
+      case 'checkrep': c.labels[c.deal.order[c.fi]] = c.lab.slice(); c.stage = 'replyfb'; persist(); break;
+      case 'nextfirm':
+        if (c.fi === 0) { c.fi = 1; c.stage = 'firm'; c.si = 0; c.sel = null; c.lab = [null, null, null, null]; persist(); }
+        else {
+          var s = T.summarise(c), dt = new Date();
+          var row = { k: c.k, date: dt.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getFullYear(),
+            goods: s.goods, service: s.service, carrier: s.carrier, root: s.root, spread: s.spread, labels: s.labels, rootMix: s.rootMix, carrierMix: s.carrierMix };
+          st.plays.push(row); delete st.cur; persist(); last = s; view = 'summary';
+        }
+        break;
+      default: return;
+    }
+    render(); focusTop();
+  });
+  function refocus(sel) { var el = app.querySelector(sel); if (el) el.focus(); }
+  render();
+})();
+</script>
+</body>
+</html>

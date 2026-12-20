@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof</title>
+<meta name="description" content="Thumb Stop: scroll a fast evening feed of ads under a town or village lens, say what you saw, find out what got in the way of decoding, then diagnose two failed campaigns and choose the next promotion tool. Free, no login, nothing sent anywhere.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ct.css">
+<style>
+.lenscard{border:3px solid var(--ink);border-radius:8px;padding:18px;background:var(--card);margin:12px 0}
+.lenscard .lt{font-size:2rem;font-weight:800;margin:0}
+.feedwrap{display:flex;flex-direction:column;align-items:center;gap:8px;user-select:none;-webkit-user-select:none}
+.prog{width:100%;max-width:340px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink)}
+.tcard{position:relative;width:340px;max-width:100%;aspect-ratio:1/1;background:#fff;color:#17202A;border:2px solid #17202A;border-radius:8px;padding:12px;overflow:hidden;display:flex;flex-direction:column;gap:6px;touch-action:manipulation}
+.tcard .ic{display:flex;gap:8px;align-items:flex-end;min-width:0}
+.tcard .ic svg{fill:none;stroke:#17202A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.tcard .ic svg.i0{width:140px;height:140px}
+.tcard .ic svg.i1{width:56px;height:56px;flex:0 1 56px;min-width:40px}
+.tcard .tx{display:flex;flex-direction:column;gap:2px}
+.tcard .L{font-size:26px;font-weight:800;line-height:1.15}
+.tcard .M{font-size:18px;font-weight:600;line-height:1.25}
+.tcard .S{font-size:16px;line-height:1.2}
+.tcard .br{margin-top:auto;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tcard .bL{font-size:30px;font-weight:900;letter-spacing:.01em}
+.tcard .bS{font-size:16px;font-weight:700}
+.bars{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;vertical-align:middle}
+.bars i{display:inline-block;height:.7em;background:#9AA0A8;border-radius:2px}
+.tcard .notif{position:absolute;left:6px;right:6px;top:6px;height:32%;background:#2B2F36;color:#fff;border-radius:10px;padding:10px 12px;font-size:17px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.tcard .slow{position:absolute;inset:0;background:#C9CDD2;display:flex;align-items:center;justify-content:center;color:#3A3F46;font-weight:800}
+.tcard.call{background:#1C2E25;color:#fff;align-items:center;justify-content:center;text-align:center}
+.tcard.call b{font-size:28px}
+.thumbi{position:absolute;right:8px;bottom:8px;font-size:28px;background:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #17202A}
+.chips{display:grid;grid-template-columns:1fr;gap:8px}
+.chips button{justify-content:flex-start;text-align:left;min-height:56px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opts button{justify-content:flex-start;text-align:left;min-height:56px;padding:8px 14px;width:100%}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.mark{font-weight:800}
+.rv{border-left:4px solid var(--ink);padding:6px 12px;margin:8px 0;background:var(--card)}
+.pts{font-size:1.4rem;font-weight:800}
+.rec td,.rec th{text-align:center}.rec td:first-child,.rec th:first-child{text-align:left}
+.cardwrap{display:flex;justify-content:center}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-019-cut-through/thumbstop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof">
+<meta property="og:description" content="Thumb Stop: scroll a fast evening feed of ads under a town or village lens, say what you saw, find out what got in the way of decoding, then diagnose two failed campaigns and choose the next promotion tool. Free, no login, nothing sent anywhere.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-019-cut-through/thumbstop.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body class="app">
+<header class="mast"><div class="in">
+  <div><a class="wm" href="../../">The AI Prof</a> <span class="ctx">· Thumb Stop</span><div class="ctx" id="ctx"></div></div>
+  <a class="btn" href="./">About</a>
+</div></header>
+<main id="main"><div id="view"><p>Loading. Thumb Stop needs JavaScript.</p></div></main>
+<footer>Thumb Stop, the solo mode of <a href="./">Cut Through</a> (SIM-019). Your plays stay on this phone. No accounts, no analytics. Every brand and figure is invented and illustrative.</footer>
+<script src="ts-bank.js"></script>
+<script src="ts-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.TSBANK, TS = window.TS, KEY = 'thumbstop.v1';
+  var view = document.getElementById('view'), ctx = document.getElementById('ctx');
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function randBytes() { var a = new Uint8Array(4); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 4; i++) a[i] = Math.floor(Math.random() * 256); return a; }
+  var D = (function () {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && TS.validCode(s.code) && Array.isArray(s.plays)) return s; } catch (e) { /* none */ }
+    return { code: TS.newCode(randBytes()), created: today(), plays: [], access: false, cur: null };
+  })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* storage blocked: play on */ } }
+  save();
+  var P = null, A = null, scr = 'H0', sub = 0;
+  function acc() { return D.cur ? !!D.cur.access : !!D.access; }
+
+  // ---------------------------------------------------------------- card rendering (S14 14.3)
+  function icon(k, cls) {
+    var ic = B.ICONS[k]; if (!ic) return '';
+    return '<svg class="' + cls + '" viewBox="0 0 64 64" role="img" aria-label="' + esc(ic[0]) + '"><path d="' + ic[1] + '"/></svg>';
+  }
+  function bars(text) { return '<span class="bars" role="img" aria-label="English words you cannot read">' + TS.barsFor(text).map(function (n) { return '<i style="width:' + Math.max(8, n * 9) + 'px"></i>'; }).join('') + '</span>'; }
+  function cardHTML(item, lens, isTest) {
+    var h = '<div class="ic">' + item.icons.map(function (k, i) { return icon(k, i === 0 ? 'i0' : 'i1'); }).join('') + '</div><div class="tx">';
+    item.lines.forEach(function (ln) {
+      h += '<div class="' + ln[1] + '"' + (ln[0] === 'HI' ? ' lang="hi"' : '') + '>' + (ln[0] === 'EN' && lens === 'V' ? bars(ln[2]) : esc(ln[2])) + '</div>';
+    });
+    h += '</div><div class="br">';
+    if (isTest) {
+      var nm = B.CARDNAME[item.b];
+      if (item.bl) h += '<span class="b' + item.bl + '">' + (lens === 'V' ? bars(nm[0]) : esc(nm[0])) + '</span>';
+      if (item.bd) h += '<span class="b' + item.bd + '" lang="hi">' + esc(item.bdText || nm[1]) + '</span>';
+    } else {
+      h += '<span class="bS">' + (lens === 'V' ? bars(item.lat) : esc(item.lat)) + '</span><span class="bS" lang="hi">' + esc(item.dev) + '</span>';
+    }
+    return h + '</div>';
+  }
+  window.TSUI = { cardHTML: cardHTML };
+  function itemOf(f) { return f.kind === 'test' ? TS.adById(f.id) : TS.fillerById(f.id); }
+
+  // ---------------------------------------------------------------- screens
+  function setView(h) { view.innerHTML = h; window.scrollTo(0, 0); var t = view.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+  function nextN() { return D.plays.length + 1; }
+  function H0() {
+    scr = 'H0'; ctx.textContent = 'Visitor code ' + D.code;
+    var r = TS.record(D.plays);
+    var rec = D.plays.length ? '<div class="sheet"><p class="lbl">Your record</p><p>Plays: <b>' + r.plays + '</b></p>' +
+      '<p>Your decoding: Village ' + (r.avgV === null ? 'no plays yet' : r.avgV + ' / 9') + ', Town ' + (r.avgT === null ? 'no plays yet' : r.avgT + ' / 9') + (r.avgAccess !== null ? '. Access mode ' + r.avgAccess + ' / 9 (kept apart)' : '') + '.</p>' +
+      (r.topBlock ? '<p>The block you meet most often: <b>' + esc(B.BLOCKS[r.topBlock].name) + '</b>. ' + esc(B.BLOCKS[r.topBlock].line) + '</p>' : '') +
+      '<p>Fix desk: steps right ' + r.step[0] + ' of ' + r.step[1] + '; tool points ' + r.tool[0] + ' of ' + r.tool[1] + '.</p></div>' : '<p>Each play is a new evening scroll. Your plays and record stay on this phone.</p>';
+    setView('<p class="eyebrow">H-0</p><h1>Thumb Stop</h1><p class="lede">You are scrolling at 8 pm. Notice what you notice.</p>' +
+      '<p>A fast feed of ads, under a town or village lens. Then: what did you see, what did each ad say, and what got in the way? Last, sit in the sender\u2019s chair and fix two campaigns. About 10 to 14 minutes.</p>' + rec +
+      '<p class="note">Visitor code <b>' + esc(D.code) + '</b>. It deals your feeds and is never sent anywhere.</p>' +
+      '<div class="stack"><button type="button" class="primary" id="start">Start play ' + nextN() + '</button>' +
+      '<button type="button" id="hist">History</button><button type="button" id="how">How it works</button>' +
+      '<button type="button" id="acc" aria-pressed="' + !!D.access + '">Access mode: ' + (D.access ? 'on' : 'off') + '</button></div>' +
+      '<p class="note">Access mode: cards stay 4 seconds, no pop-ups or calls, pictures described for screen readers. Scores in access mode are kept apart.</p>');
+  }
+  function H1() {
+    scr = 'H1'; var k = nextN(); P = TS.makePlay(D.code, k);
+    A = { tapped: [], decode: {}, fix: [], thumb: null };
+    D.cur = { k: k, stage: 'H1', A: A, access: !!D.access }; save();
+    var v = P.lens === 'V';
+    setView('<p class="eyebrow">H-1 Play ' + k + '</p><h1>Your lens</h1><div class="lenscard"><p class="lt">' + (v ? 'Village' : 'Town') + '</p>' +
+      (v ? '<p>You are Sunita, 24, in a village near Bhoomipur. You read Hindi. You do not read English: English words will look like grey bars.</p>'
+        : '<p>You are Kabir, 19, in Bhoomipur town. You read English and Hindi. Town feeds are busier: two extra ads.</p>') + '</div>' +
+      '<p>' + (P.feed.length) + ' cards, ' + (acc() ? '4 seconds' : '2.5 seconds') + ' each. No pause, no going back.</p>' +
+      '<p>You get one thumb stop: press and hold any card (or tap the Thumb stop button) to keep it for 3 more seconds.</p>' +
+      '<div class="bottombar"><button type="button" class="primary" id="ready">I\u2019m ready</button><button type="button" class="quiet" id="home">Not now</button></div>');
+  }
+  // H-2 Feed
+  var feedT = null;
+  function H2() {
+    scr = 'H2'; D.cur.stage = 'H2'; save();
+    var feed = TS.feedFor(P, acc()), i = -1, cardEnd = 0, thumbUsed = false, holdT = null, cardStart = 0, ev = null;
+    setView('<p class="eyebrow">H-2 Feed</p><h1 class="sr">Feed</h1><div class="feedwrap"><div class="prog"><i id="pg" style="width:0"></i></div><p class="note" id="cnt" aria-live="polite"></p><div id="card" class="tcard" aria-live="polite"></div>' +
+      '<button type="button" id="thumb">Thumb stop (once)</button></div>');
+    var cardEl = document.getElementById('card'), pg = document.getElementById('pg'), cnt = document.getElementById('cnt'), thumbBtn = document.getElementById('thumb');
+    function show(j) {
+      i = j; var f = feed[j], it = itemOf(f); ev = f.event; cardStart = Date.now(); cardEnd = cardStart + f.ms;
+      cnt.textContent = 'Card ' + (j + 1) + ' of ' + feed.length;
+      pg.style.width = (100 * j / feed.length) + '%';
+      if (ev === 'call') { cardEl.className = 'tcard call'; cardEl.innerHTML = '<div><b>Incoming call</b><p>' + (P.lens === 'V' ? 'Didi' : 'Mummy') + '</p><p aria-hidden="true">\u260E</p></div>'; }
+      else { cardEl.className = 'tcard'; cardEl.innerHTML = cardHTML(it, P.lens, f.kind === 'test'); }
+      if (ev === 'slow') { var s = document.createElement('div'); s.className = 'slow'; s.textContent = 'Loading\u2026'; cardEl.appendChild(s); }
+    }
+    function step() {
+      var now = Date.now(), t = now - cardStart, f = feed[i];
+      if (ev === 'slow') { var sl = cardEl.querySelector('.slow'); if (sl && t >= 1200) sl.remove(); }
+      if (ev === 'notif') {
+        var n = cardEl.querySelector('.notif');
+        if (t >= 400 && t < 1600 && !n) { n = document.createElement('div'); n.className = 'notif'; n.textContent = P.lens === 'V' ? 'Mummy: dinner ready?' : 'Group: who\u2019s coming tonight??'; cardEl.appendChild(n); }
+        if (t >= 1600 && n) n.remove();
+      }
+      pg.style.width = (100 * (i + Math.min(1, t / (cardEnd - cardStart))) / feed.length) + '%';
+      if (now >= cardEnd) { if (i + 1 < feed.length) show(i + 1); else { clearInterval(feedT); feedT = null; afterFeed(); } }
+    }
+    function useThumb() {
+      if (thumbUsed || i < 0) return;
+      thumbUsed = true; A.thumb = feed[i].id; cardEnd += TS.THUMB_MS;
+      var t = document.createElement('div'); t.className = 'thumbi'; t.setAttribute('aria-label', 'Thumb stop: 3 more seconds'); t.textContent = '\u270B'; cardEl.appendChild(t);
+      thumbBtn.disabled = true; thumbBtn.textContent = 'Thumb stop used';
+    }
+    cardEl.addEventListener('pointerdown', function () { clearTimeout(holdT); holdT = setTimeout(useThumb, 500); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (e) { cardEl.addEventListener(e, function () { clearTimeout(holdT); }); });
+    cardEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    thumbBtn.addEventListener('click', useThumb);
+    show(0); feedT = setInterval(step, 50);
+  }
+  function afterFeed() { D.cur.stage = 'H3'; D.cur.A = A; save(); H3(); }
+  // H-3 Seen?
+  function H3() {
+    scr = 'H3';
+    setView('<p class="eyebrow">H-3</p><h1>Which of these did you see?</h1><p>Tap all that you saw. Careful: some names look alike.</p><div class="chips" role="group" aria-label="Brands">' +
+      P.chips.map(function (c, i) { return '<button type="button" data-chip="' + i + '" aria-pressed="' + (A.tapped.indexOf(i) >= 0) + '"' + (P.lens === 'V' ? ' lang="hi"' : '') + '>' + esc(TS.chipLabel(c, P.lens)) + '</button>'; }).join('') + '</div>' +
+      '<div class="bottombar"><button type="button" class="primary" id="seenDone">Done</button></div>');
+  }
+  function tappedTests() {
+    var ids = [];
+    P.feed.forEach(function (f) { if (f.kind !== 'test') return; var ci = -1; P.chips.forEach(function (c, j) { if (c.kind === 'test' && c.ad === f.id) ci = j; }); if (A.tapped.indexOf(ci) >= 0) ids.push(f.id); });
+    return ids;
+  }
+  // H-4 Decode
+  function H4() {
+    var list = tappedTests();
+    if (sub >= list.length) { sub = 0; D.cur.stage = 'H5'; save(); return H5(); }
+    scr = 'H4'; D.cur.stage = 'H4'; D.cur.sub = sub; save();
+    var id = list[sub], t = TS.adById(id), o = P.opts[id], a = A.decode[id] || {}, nm = P.lens === 'V' ? B.BRANDS[t.b].dev : B.BRANDS[t.b].lat;
+    function opts(kind, arr, cur) { return '<div class="opts" role="group" aria-label="' + kind + '">' + arr.map(function (x) { return '<button type="button" data-' + kind + '="' + esc(x) + '" aria-pressed="' + (cur === x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; }
+    setView('<p class="eyebrow">H-4 Decode ' + (sub + 1) + ' of ' + list.length + '</p><h1>What did ' + esc(nm) + ' say?</h1>' + opts('msg', o.msg, a.msg) +
+      '<h2 style="margin-top:18px">What did it ask you to do?</h2>' + opts('act', o.act, a.act) +
+      '<p class="err" id="e4" aria-live="polite"></p><div class="bottombar"><button type="button" class="primary" id="decNext">Next</button></div>');
+  }
+  // H-5 Reveal
+  function H5() {
+    scr = 'H5'; D.cur.stage = 'H5'; D.cur.sub = sub; save();
+    var sc = TS.scorePlay(P, A, acc());
+    var order = P.feed.filter(function (f) { return f.kind === 'test'; }).map(function (f) { return f.id; });
+    if (sub >= 3) { sub = 0; return H6(); }
+    var id = order[sub], t = TS.adById(id), r = sc.ads.filter(function (x) { return x.id === id; })[0], d = A.decode[id] || {};
+    var took = r.brand ? 'You took: \u201c' + esc(d.msg || 'no answer') + '\u201d ' + (r.msg ? '<span class="mark">(right)</span>' : '<span class="mark">(not the message)</span>') + '. Asked you to: \u201c' + esc(d.act || 'no answer') + '\u201d ' + (r.act ? '<span class="mark">(right)</span>' : '<span class="mark">(not the action)</span>') + '.' : 'You did not notice it.';
+    var blk = B.BLOCKS[r.block], other = B.BLOCKS[r.other];
+    var way = r.full ? 'You got it (' + esc(blk.name) + ': ' + esc(blk.line) + ')'
+      : r.block === 'CLEAR' ? 'nothing in the ad itself. It was <b>Clear</b>: ' + esc(t.reveal) + ' In a fast feed even a clear ad can slip past; that is why brands repeat.'
+      : r.block === 'NOISE' ? '<b>' + esc(blk.name) + '.</b> ' + esc(blk.line) + ' Without the call, through your lens: <b>' + esc(B.BLOCKS[r.lensBlock].name) + '</b>. ' + esc(t.reveal)
+      : '<b>' + esc(blk.name) + '.</b> ' + esc(blk.line) + ' ' + esc(t.reveal);
+    var nz = r.noise ? '<p class="rv">Also: the ' + (r.noise === 'call' ? 'call' : r.noise === 'notif' ? 'notification' : 'slow network') + ' hit this card.</p>' : '';
+    setView('<p class="eyebrow">H-5 Reveal ' + (sub + 1) + ' of 3</p><h1>' + esc(P.lens === 'V' ? B.BRANDS[t.b].dev : B.BRANDS[t.b].lat) + '</h1>' +
+      '<div class="cardwrap"><div class="tcard">' + cardHTML(t, P.lens, true) + '</div></div>' +
+      '<p class="meant">The sender meant: ' + esc(t.meant) + '</p><p class="rv">' + took + '</p><p class="rv">What got in the way: ' + way + '</p>' +
+      '<p class="rv">Through the other lens (' + (P.lens === 'V' ? 'Town' : 'Village') + '): <b>' + esc(other.name) + '</b>.</p>' + nz +
+      '<p class="pts">Points for this ad: ' + (r.brand + r.msg + r.act) + ' of 3</p>' +
+      '<div class="bottombar"><button type="button" class="primary" id="revNext">Next</button></div>');
+  }
+  // H-6 Fix desk, H-7 Fix reveal
+  var fixSel = { step: null, tool: null };
+  function ladder(c) {
+    var vals = [100].concat(c.L), names = ['Reached', 'Noticed', 'Linked', 'Decoded', 'Acted'];
+    return '<ul class="lad">' + names.map(function (n, i) { return '<li><span class="nm">' + n + '</span><span class="bar"><i style="width:' + vals[i] + '%"></i><b>' + vals[i] + '</b></span><span class="rt"></span></li>'; }).join('') + '</ul>';
+  }
+  function H6() {
+    if (sub >= 2) { sub = 0; return H8(); }
+    scr = 'H6'; D.cur.stage = 'H6'; D.cur.sub = sub; save();
+    var c = TS.caseById(P.cases[sub]); fixSel = A.fix[sub] ? { step: A.fix[sub].step, tool: A.fix[sub].tool } : { step: null, tool: null };
+    setView('<p class="eyebrow">H-6 Fix desk ' + (sub + 1) + ' of 2</p><h1>Where did it break?</h1><p>You are the sender now. ' + esc(c.ctx) + ' Out of 100 people reached:</p>' + ladder(c) +
+      '<h2>Where did it lose most people?</h2><div class="seg" role="group" aria-label="Step">' + B.STEPS.map(function (s) { return '<button type="button" data-step="' + s + '" aria-pressed="' + (fixSel.step === s) + '">' + s + '</button>'; }).join('') + '</div>' +
+      '<p class="note">Attention = Noticed of 100. Linking = Linked of Noticed. Meaning = Decoded of Linked. Action = Acted of Linked.</p>' +
+      '<h2>Which tool next?</h2><div class="opts" role="group" aria-label="Tool">' + B.TOOLS.map(function (t) { return '<button type="button" data-tool="' + t + '" aria-pressed="' + (fixSel.tool === t) + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="bottombar"><button type="button" class="primary" id="check"' + (fixSel.step && fixSel.tool ? '' : ' disabled') + '>Check</button></div>');
+  }
+  function H7() {
+    scr = 'H7'; D.cur.stage = 'H7'; D.cur.sub = sub; save();
+    var c = TS.caseById(P.cases[sub]), r = TS.caseRatios(c), a = A.fix[sub];
+    var stepPt = a.step === c.step ? 1 : 0, toolPt = a.tool === c.best ? 2 : a.tool === c.ok ? 1 : 0;
+    setView('<p class="eyebrow">H-7 Fix reveal ' + (sub + 1) + ' of 2</p><h1>' + esc(c.step) + ' was the weakest step</h1>' +
+      '<ul class="lad">' + B.STEPS.map(function (s, i) { return '<li class="' + (s === c.step ? 'lost' : '') + '"><span class="nm">' + s + '</span><span class="bar"><i style="width:' + r[i] + '%"></i><b>' + r[i] + '%</b></span><span class="rt">' + (s === c.step ? 'lowest' : '') + '</span></li>'; }).join('') + '</ul>' +
+      '<p class="rv">You said: ' + esc(a.step) + (stepPt ? ' (right, 1 point)' : ' (0 points)') + '. Tool: ' + esc(a.tool) + ' (' + toolPt + ' of 2).</p>' +
+      '<p class="rv"><b>Best: ' + esc(c.best) + '.</b> ' + esc(c.bestWhy) + '</p><p class="rv"><b>Also fair: ' + esc(c.ok) + '.</b> ' + esc(c.okWhy) + '</p>' +
+      '<p class="meant">' + esc(c.reveal) + '</p><p class="pts">Points: ' + (stepPt + toolPt) + ' of 3</p>' +
+      '<div class="bottombar"><button type="button" class="primary" id="fixNext">Next</button></div>');
+  }
+  function H8() {
+    scr = 'H8';
+    var wasAccess = acc(), sc = TS.scorePlay(P, A, wasAccess);
+    if (D.cur && D.cur.k === P.n && !D.cur.saved) {
+      D.plays.push({ n: P.n, date: today(), lens: P.lens, set: P.set, access: !!D.cur.access, decode: sc.decode, fix: sc.fix, foils: sc.foils, thumb: A.thumb,
+        ads: sc.ads.map(function (x) { return { id: x.id, brand: x.brand, msg: x.msg, act: x.act, block: x.block, noise: x.noise }; }),
+        cases: sc.cases.map(function (x) { return { id: x.id, step: x.step, tool: x.tool }; }) });
+      D.cur = null; save();
+    }
+    var blocks = sc.ads.map(function (x) { return B.BLOCKS[x.block].name; });
+    var nl = TS.lensFor(P.n + 1) === 'V' ? 'Village' : 'Town';
+    setView('<p class="eyebrow">H-8 Play ' + P.n + ' summary</p><h1>Your evening scroll</h1>' +
+      '<div class="sheet"><p>Lens: <b>' + (P.lens === 'V' ? 'Village' : 'Town') + '</b>' + (wasAccess ? ' (access mode)' : '') + '</p><p class="pts">Decoded: ' + sc.decode + ' of 9</p>' + (sc.foils ? '<p class="note">' + sc.foils + ' look-alike or unseen name' + (sc.foils > 1 ? 's' : '') + ' tapped: minus ' + sc.foils + '.</p>' : '') +
+      '<p class="pts">Fix desk: ' + sc.fix + ' of 6</p><p>Blocks met: ' + blocks.map(esc).join(', ') + '.</p></div>' +
+      '<p>Your next play is under the ' + nl + ' lens. Same ads look different through the other lens.</p>' +
+      '<div class="stack"><button type="button" class="primary" id="start">Next play</button><button type="button" id="home">Home</button></div>');
+  }
+  function H9() {
+    scr = 'H9';
+    var rows = D.plays.slice().reverse().map(function (p) { return '<tr><td>' + p.n + '</td><td>' + esc(p.date) + '</td><td>' + (p.lens === 'V' ? 'Village' : 'Town') + (p.access ? '*' : '') + '</td><td>' + p.decode + '/9</td><td>' + p.fix + '/6</td><td>' + (p.ads || []).map(function (a) { return esc(B.BLOCKS[a.block].name); }).join(', ') + '</td></tr>'; }).join('');
+    setView('<p class="eyebrow">H-9</p><h1>History</h1><p class="note">Visitor code ' + esc(D.code) + '. * access mode.</p>' +
+      (rows ? '<div class="tbl"><table class="rec"><tr><th>#</th><th>Date</th><th>Lens</th><th>Decoded</th><th>Fix</th><th>Blocks met</th></tr>' + rows + '</table></div>' : '<p>No plays yet.</p>') +
+      '<div class="stack"><button type="button" id="home">Back</button>' + (rows ? '<button type="button" class="quiet" id="clear">Clear history</button>' : '') + '</div>');
+  }
+  function H10() {
+    scr = 'H10';
+    setView('<p class="eyebrow">H-10</p><h1>How it works</h1><h2>The communication process in six lines</h2><ol><li>A <b>sender</b> has an idea.</li><li>It is <b>encoded</b> into words, pictures and sounds: the <b>message</b>.</li><li>A <b>medium</b> carries it: here, a phone feed.</li><li>The <b>receiver</b> <b>decodes</b> it with the words and symbols they already have.</li><li><b>Noise</b> gets in the way at every step: a call, a pop-up, clutter, a word you cannot read.</li><li><b>Feedback</b> tells the sender what really got through. In this game, that is your answers.</li></ol>' +
+      '<h2>The blocks</h2><ul>' + Object.keys(B.BLOCKS).map(function (k) { return '<li><b>' + esc(B.BLOCKS[k].name) + ':</b> ' + esc(B.BLOCKS[k].line) + '</li>'; }).join('') + '</ul>' +
+      '<h2>The fix desk ladder</h2><p>Out of 100 people reached: <b>Noticed</b> (Attention = Noticed of 100), <b>Linked</b> to the brand (Linking = Linked of Noticed), <b>Decoded</b> the message (Meaning = Decoded of Linked), <b>Acted</b> (Action = Acted of Linked). The weakest step tells you which promotion tool to try next.</p>' +
+      '<h2>Scoring</h2><p>Each test ad: 1 for spotting the brand, 1 for the message, 1 for the action; minus 1 for each look-alike or unseen name you tap. Fix desk: 1 for the step, 2 for the best tool or 1 for a fair one. No best score, no ranks.</p>' +
+      '<div class="stack"><button type="button" id="home">Back</button></div>');
+  }
+
+  // ---------------------------------------------------------------- events
+  view.addEventListener('click', function (e) {
+    var el = e.target.closest('button'); if (!el) return;
+    var id = el.id, d = el.dataset;
+    if (id === 'start') return H1();
+    if (id === 'ready') return H2();
+    if (id === 'home') { if (scr === 'H1') { D.cur = null; save(); } return H0(); }
+    if (id === 'hist') return H9();
+    if (id === 'how') return H10();
+    if (id === 'acc') { D.access = !D.access; save(); return H0(); }
+    if (id === 'clear') { if (confirm('Delete all your Thumb Stop plays on this phone?')) { try { localStorage.removeItem(KEY); } catch (x) { /* none */ } D = { code: D.code, created: today(), plays: [], access: D.access, cur: null }; save(); } return H9(); }
+    if (d.chip !== undefined) { var c = +d.chip, k = A.tapped.indexOf(c); if (k >= 0) A.tapped.splice(k, 1); else A.tapped.push(c); el.setAttribute('aria-pressed', k < 0); D.cur.A = A; save(); return; }
+    if (id === 'seenDone') { sub = 0; return H4(); }
+    if (d.msg !== undefined || d.act !== undefined) {
+      var list = tappedTests(), aid = list[sub]; A.decode[aid] = A.decode[aid] || {};
+      var kind = d.msg !== undefined ? 'msg' : 'act'; A.decode[aid][kind] = d[kind];
+      Array.prototype.forEach.call(el.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === el); });
+      D.cur.A = A; save(); return;
+    }
+    if (id === 'decNext') {
+      var l2 = tappedTests(), a2 = A.decode[l2[sub]] || {};
+      if (!a2.msg || !a2.act) { document.getElementById('e4').textContent = 'Choose one answer for each question. Guess if you are not sure.'; return; }
+      sub++; return H4();
+    }
+    if (id === 'revNext') { sub++; return H5(); }
+    if (d.step) { fixSel.step = d.step; Array.prototype.forEach.call(el.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === el); }); document.getElementById('check').disabled = !(fixSel.step && fixSel.tool); return; }
+    if (d.tool) { fixSel.tool = d.tool; Array.prototype.forEach.call(el.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === el); }); document.getElementById('check').disabled = !(fixSel.step && fixSel.tool); return; }
+    if (id === 'check') { A.fix[sub] = { step: fixSel.step, tool: fixSel.tool }; D.cur.A = A; save(); return H7(); }
+    if (id === 'fixNext') { sub++; return H6(); }
+  });
+
+  // A reload mid-play: the scroll cannot be watched again, so a play interrupted during the feed resumes at H-3.
+  if (D.cur && D.cur.k === D.plays.length + 1) {
+    P = TS.makePlay(D.code, D.cur.k); A = D.cur.A || { tapped: [], decode: {}, fix: [], thumb: null };
+    var st = D.cur.stage; sub = D.cur.sub || 0;
+    if (st === 'H1') H1();
+    else if (st === 'H2' || st === 'H3') { D.cur.stage = 'H3'; save(); H3(); }
+    else if (st === 'H4') H4(); else if (st === 'H5') H5(); else if (st === 'H6') H6(); else if (st === 'H7') { if (A.fix[sub]) H7(); else H6(); }
+    else H0();
+  } else { D.cur = null; save(); H0(); }
+})();
+</script>
+</body>
+</html>
