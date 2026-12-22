@@ -1,6 +1,7 @@
 /* Prof Bit, The AI Prof's guide. Plain SVG + vanilla JS, no library. MIT licence (code); artwork all rights reserved.
    Usage: <div data-prof-bit="welcome" data-follow></div>  then  ProfBit.mood(el, 'happy', 'optional line')
-   Moods: neutral, welcome, think, idea, happy, encourage, surprised, chai. Respects prefers-reduced-motion. */
+   Moods: neutral, welcome, think, idea, happy, encourage, surprised, chai. Respects prefers-reduced-motion.
+   Talking: ProfBit.talk(el, true) while speech plays, ProfBit.talk(el, false) when it ends (mouth moves, head nods; static glow if reduced motion). */
 (function(){
   if (window.ProfBit) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +18,8 @@
   + '.pb.surprised .pb-open{transform:scale(1.25);animation:none}.pb .pb-chai{opacity:0;transition:opacity .3s}.pb.chai .pb-chai{opacity:1}'
   + '.pb .pb-steam{animation:pbSteam 2.2s ease-in-out infinite}.pb .pb-steam+.pb-steam{animation-delay:1.1s}'
   + '@keyframes pbSteam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}'
+  + '.pb.talking .pb-head{animation:pbNod .9s ease-in-out infinite}@keyframes pbNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(-1px)}}'
+  + '.pb .pb-voice{opacity:0;transition:opacity .2s}.pb.talking .pb-voice{opacity:.9}'
   + '@media (prefers-reduced-motion:reduce){.pb *{animation:none!important;transition:none!important}}';
   var SVG = '<svg viewBox="0 0 220 262" role="img" aria-label="Prof Bit, a friendly robot professor with round spectacles and a saffron vest">'
   + '<ellipse cx="110" cy="250" rx="60" ry="7" fill="#000" opacity=".15"/><g class="pb-all">'
@@ -37,6 +40,7 @@
   + '<g class="pb-arcs pb-st"><path d="M80 95Q88 84 96 95M124 95Q132 84 140 95" stroke="#7FD8B4" stroke-width="4" stroke-linecap="round" fill="none"/></g></g>'
   + '<g class="pb-cheeks pb-st"><rect x="70" y="108" width="12" height="6" rx="3" fill="#E8876B"/><rect x="138" y="108" width="12" height="6" rx="3" fill="#E8876B"/></g>'
   + '<path class="pb-mouth" d="M98 116Q110 124 122 116" stroke="#7FD8B4" stroke-width="4" stroke-linecap="round" fill="none"/>'
+  + '<g class="pb-voice" stroke="#E39B2D" stroke-width="4" stroke-linecap="round" fill="none"><path d="M192 60q10 10 0 20"/><path d="M200 52q16 18 0 36"/></g>'
   + '<g stroke="#F2C66D" stroke-width="3.5" fill="none"><circle cx="88" cy="92" r="17"/><circle cx="132" cy="92" r="17"/><path d="M105 89Q110 84 115 89"/></g></g></g></svg>';
   var MOUTH = {neutral:['M98 116Q110 124 122 116','none'], smile:['M95 113Q110 128 125 113','none'], grin:['M94 112Q110 132 126 112Z','#7FD8B4'],
     flat:['M101 119L119 116','none'], o:['M104 119a6 7 0 1 0 12 0a6 7 0 1 0-12 0','#7FD8B4'], soft:['M100 117Q110 122 120 117','none']};
@@ -47,11 +51,29 @@
   function look(el, x, y){ var g = q(el, 'pb-look'); if (g) g.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
   function mood(el, k, line){
     var m = MOODS[k] || MOODS.neutral, mo = MOUTH[m[0]], p = q(el, 'pb-mouth');
+    if (el._tk){ clearInterval(el._tk); el._tk = null; } el._mood = MOODS[k] ? k : 'neutral';
     el.className = 'pb ' + m[1] + (el.dataset.extra ? ' ' + el.dataset.extra : '');
     p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]);
     el._lock = m[2] || null; if (m[2]) look(el, m[2][0], m[2][1]);
     if (m[3] && !reduce){ var a = q(el, 'pb-all'); a.classList.remove('hop'); void a.getBBox(); a.classList.add('hop'); }
     if (line && el.dataset.say){ var s = document.getElementById(el.dataset.say); if (s) s.textContent = line; }
+  }
+  var TALK = ['smile','soft','o','grin','flat','smile'];
+  function talk(el, on){
+    if (!el || !q(el, 'pb-mouth')) return;
+    if (el._tk){ clearInterval(el._tk); el._tk = null; }
+    var p = q(el, 'pb-mouth');
+    if (!on){
+      el.classList.remove('talking');
+      var m = MOODS[el._mood] || MOODS.neutral, mo = MOUTH[m[0]]; p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]); return;
+    }
+    el.classList.add('talking');
+    if (reduce) return;
+    var i = 0;
+    el._tk = setInterval(function(){
+      if (!document.body.contains(el)){ clearInterval(el._tk); el._tk = null; return; }
+      var k = TALK[(i += 1 + (i % 3 === 0 ? 1 : 0)) % TALK.length], mo = MOUTH[k]; p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]);
+    }, 130);
   }
   function follow(px, py){
     all.forEach(function(el){
@@ -72,7 +94,7 @@
     } else mood(el, start);
   }
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-  window.ProfBit = {mood: mood, mount: mount};
+  window.ProfBit = {mood: mood, mount: mount, talk: talk};
   function init(){
     Array.prototype.forEach.call(document.querySelectorAll('[data-prof-bit]'), mount);
     addEventListener('pointermove', function(e){ follow(e.clientX, e.clientY); }, {passive: true});

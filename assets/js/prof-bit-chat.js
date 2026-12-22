@@ -65,6 +65,7 @@
   + '@media (max-width:520px){.pbc.float{inset:0;width:auto;height:auto;border-radius:0;border:0}}'
   + '.pbc.inline{height:min(620px,80vh)}'
   + '.pbc-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1E5A47;color:#fff}.pbc-h .pbc-face{width:42px;flex:none}.pbc-h b{display:block;font-size:16px}.pbc-h small{color:#CFE3DA;font-size:12px}'
+  + '.pbc-h .pbc-lang{margin-left:auto;font-size:14px;font-weight:600;padding:0 10px;border:1px solid rgba(255,255,255,.5);min-height:36px;min-width:44px}.pbc-h .pbc-lang+button{margin-left:0}'
   + '.pbc-h button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer;border-radius:10px}'
   + '.pbc-log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}'
   + '.pbc-m{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}.pbc-m.bot{background:#fff;border:1px solid #E2DCCF;border-top-left-radius:4px}.pbc-m.you{align-self:flex-end;background:#1E5A47;color:#fff;border-top-right-radius:4px}'
@@ -112,7 +113,8 @@
     if (cur.trim()) out.push(cur.trim());
     return out;
   }
-  function sayReset(){ if (sayBtn){ sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.innerHTML = SPK + 'Listen'; sayBtn.setAttribute('aria-label', 'Read this answer aloud'); } sayBtn = null; }
+  function talking(on){ if (face && window.ProfBit && window.ProfBit.talk && face.firstChild) window.ProfBit.talk(face, on); }
+  function sayReset(){ talking(false); if (sayBtn){ sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.innerHTML = SPK + 'Listen'; sayBtn.setAttribute('aria-label', 'Read this answer aloud'); } sayBtn = null; }
   function sayStop(){ sayRun++; try { TTS.cancel(); } catch (e) {} sayReset(); }
   function say(m, btn){
     if (!TTS) return;
@@ -122,6 +124,7 @@
     if (btn){ sayBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = STOP + 'Stop'; btn.setAttribute('aria-label', 'Stop reading'); }
     setTimeout(function(){
       if (run !== sayRun) return;
+      talking(true);
       list.forEach(function(c, i){
         var u = new SpeechSynthesisUtterance(c);
         if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
@@ -144,7 +147,7 @@
     if (noteEl){ noteEl.querySelector('button.go').focus(); return; }
     noteEl = el('div', 'pbc-note'); noteEl.setAttribute('role', 'group'); noteEl.setAttribute('aria-label', 'Before you use the mic');
     var p = el('p'); p.appendChild(el('b', null, 'Before you speak: '));
-    p.appendChild(document.createTextNode(localSR
+    p.appendChild(document.createTextNode(localSR && !hiMode
       ? 'this browser can turn your speech into text on this device, so your voice stays here. This site receives and stores nothing.'
       : 'in Chrome, Edge, Safari and some other browsers, your voice is sent to the browser maker (for example Google or Apple) to turn it into text. This site receives and stores nothing. Only typing keeps everything on this device.'));
     var row = el('div'), ok = el('button', 'go', 'Turn on the mic'), no = el('button', null, 'Keep typing');
@@ -159,7 +162,7 @@
     listening = on; micBtn.classList.toggle('on', on); micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     micBtn.setAttribute('aria-label', on ? 'Stop listening' : 'Ask by voice');
     liveEl.classList.toggle('on', !!(on || msg)); liveEl.lastChild.textContent = on ? 'Listening… speak now. Tap the mic to stop.' : (msg || '');
-    input.placeholder = on ? 'Listening…' : 'Ask about a topic, concept or course';
+    input.placeholder = on ? (hiMode ? 'सुन रहा हूँ…' : 'Listening…') : (hiMode ? 'विषय, अवधारणा या कोर्स पूछिए' : 'Ask about a topic, concept or course');
     if (!on && msg) setTimeout(function(){ if (!listening && liveEl.lastChild.textContent === msg) liveEl.classList.remove('on'); }, 5000);
   }
   function listen(){
@@ -167,8 +170,8 @@
     if (!noteSeen()){ showNote(); return; }
     sayStop();
     try { rec = new SR(); } catch (e) { setListening(false, 'Voice input is not available in this browser. Please type.'); return; }
-    rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-    if (localSR){ try { rec.processLocally = true; } catch (e) {} }
+    rec.lang = hiMode ? 'hi-IN' : 'en-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    if (localSR && !hiMode){ try { rec.processLocally = true; } catch (e) {} }
     var final = '', failed = '';
     rec.onresult = function(e){
       if (rec && rec._cancel) return;
@@ -197,6 +200,57 @@
   function cancelRec(){ if (rec){ rec._cancel = true; try { rec.abort(); } catch (e) {} } }
   function stopAll(){ if (listening) cancelRec(); hideNote(); if (TTS) sayStop(); }
 
+  /* Hindi (हिन्दी): typed or spoken Devanagari gets Hindi replies. Same rule-based approach, same honesty; wording to be reviewed by a Hindi-speaking teacher. */
+  var DEV = /[\u0900-\u097F]/, hiMode = false;
+  try { hiMode = sessionStorage.getItem('aiprof-pb-lang') === 'hi'; } catch (e) {}
+  var HI_CHIPS = ['सिमुलेशन खोजें', 'मूल्य निर्धारण', 'सेवा गुणवत्ता', 'क्या यह मुफ़्त है?', 'कक्षा में कैसे चलाएँ?'];
+  var HI_TOPIC = [ // Hindi words -> English search terms used by the catalogue
+    [/मूल्य|कीमत|दाम|प्राइसिंग/, 'pricing'], [/सेवा गुणवत्ता|सर्विस क्वालिटी|सेवा की गुणवत्ता/, 'service quality'],
+    [/निवेश|इन्वेस्ट/, 'investing'], [/शेयर|स्टॉक|बाज़ार|बाजार/, 'stock market'], [/लेखा|हिसाब|अकाउंट/, 'accounting'],
+    [/वित्त|फाइनेंस|पूंजी|पूँजी/, 'finance'], [/विपणन|मार्केटिंग/, 'marketing'], [/रणनीति|स्ट्रैटेजी/, 'strategy'],
+    [/टीम|समूह/, 'team'], [/मानव संसाधन|एचआर|प्रबंधन|ओबी/, 'hr'], [/अर्थशास्त्र|इकोनॉमिक्स|माँग|मांग|आपूर्ति/, 'economics'],
+    [/संचालन|ऑपरेशन/, 'operations'], [/पोज़िशनिंग|पोजिशनिंग|स्थिति निर्धारण/, 'positioning'], [/चाय|कैश|नकदी/, 'cash']
+  ];
+  var HI_GLOSS = [
+    [/नाशवंत|नश्वर|पेरिशेबिलिटी/, 'सेवाओं की नाशवंतता (perishability) का मतलब है कि सेवा को जमा करके नहीं रखा जा सकता। आज रात का खाली होटल कमरा या आज की उड़ान की खाली सीट हमेशा के लिए खो जाती है। इसलिए कंपनियाँ मूल्य और प्रचार से माँग को सँभालती हैं।', ['SIM-003']],
+    [/ब्रेक.?ईवन|समविच्छेद|सम.?विच्छेद/, 'ब्रेक-ईवन वह बिक्री मात्रा है जहाँ कुल योगदान स्थिर लागत के बराबर हो जाता है: स्थिर लागत ÷ प्रति इकाई योगदान। इससे ऊपर बिक्री पर मुनाफ़ा होता है।', ['SIM-006']],
+    [/लोच|इलास्टिसिटी/, 'माँग की मूल्य-लोच बताती है कि दाम बदलने पर खरीदी गई मात्रा कितनी बदलती है। लोचदार माँग में दाम बढ़ाने पर बिक्री ज़्यादा घटती है; बेलोचदार माँग में कम।', ['SIM-006']],
+    [/उपचय|एक्रूअल/, 'उपचय (accrual) सिद्धांत में आय और खर्च उस अवधि में दर्ज होते हैं जिससे वे जुड़े हैं, चाहे नकद तब आए-गए हों या नहीं। इसीलिए मुनाफ़े वाला व्यवसाय भी नकदी की कमी में फँस सकता है।', ['SIM-007']],
+    [/सर्वक्वाल|servqual/i, 'SERVQUAL सेवा गुणवत्ता को ग्राहक की अपेक्षा और अनुभव के अंतर से मापता है, पाँच आयामों पर: विश्वसनीयता, प्रतिक्रियाशीलता, आश्वासन, सहानुभूति और भौतिक साक्ष्य।', ['SIM-004']],
+    [/7 ?पी|सात ?पी|सेवा विपणन मिश्रण/, 'सेवा विपणन मिश्रण में 4 P (उत्पाद, मूल्य, स्थान, प्रचार) के साथ तीन और P जुड़ते हैं: लोग, प्रक्रिया और भौतिक साक्ष्य।', ['SIM-005']]
+  ];
+  var HI_FAQ = [
+    [/नमस्ते|नमस्कार|हेलो|हैलो|हाय|प्रणाम/, 'नमस्ते! कोई विषय, अवधारणा या कोर्स बताइए, मैं उसके लिए सिमुलेशन खोज दूँगा। या पूछिए कि "नाशवंतता" जैसी अवधारणा का क्या मतलब है।', 'welcome'],
+    [/धन्यवाद|शुक्रिया|थैंक/, 'आपका स्वागत है। मैं मुख्य पन्नों के कोने में रहता हूँ, जब चाहें पूछिए।', 'happy'],
+    [/कौन हो|आप कौन|तुम कौन|क्या हो तुम|नाम/, 'मैं Prof Bit हूँ, The AI Prof का सहायक। मैं एक सरल नियम-आधारित सहायक हूँ: आपके शब्दों को इस साइट के सिमुलेशन, कुछ अवधारणाओं और आम सवालों से मिलाता हूँ। मैं कोई सामान्य AI नहीं हूँ, और शिक्षक की जगह नहीं लेता।', 'neutral'],
+    [/मुफ़्त|मुफ्त|फ्री|शुल्क|कीमत क्या|पैसे|फीस/, 'यहाँ सब कुछ मुफ़्त है: हर सिमुलेशन, गाइड, ब्रीफ़ और रूब्रिक। कोई शुल्क नहीं, कोई लॉगिन नहीं, कोई खाता नहीं।', 'happy'],
+    [/लॉगिन|लॉग इन|रजिस्टर|खाता|पासवर्ड|गोपनीयता|प्राइवेसी|डेटा|ट्रैक/, 'कोई लॉगिन या खाता नहीं है और कोई ट्रैकिंग नहीं है। सिमुलेशन आपकी प्रगति सिर्फ़ आपके अपने ब्राउज़र में रखते हैं, और यह चैट भी आपके ब्राउज़र में चलती है: यहाँ जो लिखते हैं वह कहीं नहीं भेजा जाता। माइक इसका अपवाद है: Chrome जैसे ब्राउज़र आपकी आवाज़ को शब्दों में बदलने के लिए अपने निर्माता (जैसे Google) को भेजते हैं। यह साइट कुछ नहीं लेती या रखती। टाइप करने पर सब कुछ आपके डिवाइस पर रहता है।', 'neutral'],
+    [/आवाज़|आवाज|बोल|माइक|सुन|ऑडियो/, 'किसी भी जवाब के नीचे "Listen" दबाइए, मैं आपके फ़ोन की अपनी आवाज़ में उसे पढ़कर सुनाऊँगा; यह आपके डिवाइस पर ही रहता है। बोलकर पूछने के लिए माइक दबाइए (ऊपर "हिन्दी" चुनने पर हिंदी में)। ध्यान रहे, ज़्यादातर ब्राउज़र में आपकी आवाज़ ब्राउज़र निर्माता को जाती है। हिंदी आवाज़ आपके फ़ोन में उपलब्ध होने पर ही सुनाई देगी।', 'neutral'],
+    [/फ़ोन|फोन|मोबाइल|ऑफ़लाइन|ऑफलाइन|इंटरनेट|नेटवर्क|धीमा/, 'हर सिमुलेशन फ़ोन के ब्राउज़र में चलता है और पन्ने हल्के हैं, धीमे नेटवर्क के लिए बनाए गए हैं। पन्ना एक बार खुल जाए तो बिना इंटरनेट के भी चलता रहता है। कोई ऐप इंस्टॉल नहीं करना।', 'neutral'],
+    [/कक्षा|क्लास|शिक्षक|अध्यापक|फैसिलिटेट|चलाएँ|चलाएं|कैसे चला/, 'कोई सिमुलेशन चुनिए और उसका पन्ना खोलिए। हर सिमुलेशन के साथ संचालक गाइड (समय, भूमिकाएँ, चर्चा के सवाल), विद्यार्थियों के लिए ब्रीफ़ और अंकन रूब्रिक मिलता है, सब प्रिंट करने योग्य। विद्यार्थी अपने फ़ोन पर खेल सकते हैं।', 'neutral'],
+    [/सुझाव|अनुरोध|योगदान|बनवाना|बनाओ|साझेदारी/, 'हमें आपकी बात सुनकर खुशी होगी। विषय या अपने पाठ्यक्रम की एक पंक्ति hey@aiprof.org.in पर भेजिए। आपके पास कोई सिमुलेशन है जो कक्षा में काम करता है, तो हम गाइड और रूब्रिक के साथ उसे आपके नाम से जोड़ देंगे।', 'neutral']
+  ];
+  function hiSimsFor(q){ var C = window.AIPROF; return C.search(q).filter(function(x, i, a){ return a.indexOf(x) === i; }).filter(function(x){ return x.status !== 'Coming soon'; }).slice(0, 4).map(function(x){ return x.id; }); }
+  function hindi(raw){
+    var t = raw.replace(/[?।!.,]/g, ' ');
+    for (var i = 0; i < HI_GLOSS.length; i++) if (HI_GLOSS[i][0].test(t)) return [{text: HI_GLOSS[i][1] + '\nयहाँ अभ्यास करें:', sims: HI_GLOSS[i][2]}, 'idea'];
+    if (/सिमुलेशन खोजें/.test(t)) return [{text:'कोई विषय, अवधारणा या कोर्स बताइए। जैसे: मूल्य निर्धारण, सेवा गुणवत्ता, निवेश, शेयर बाज़ार, या बस "वित्त"।', chips: HI_CHIPS}, 'neutral'];
+    for (var j = 0; j < HI_FAQ.length; j++) if (HI_FAQ[j][0].test(t)) return [{text: HI_FAQ[j][1]}, HI_FAQ[j][2]];
+    var terms = HI_TOPIC.filter(function(x){ return x[0].test(t); }).map(function(x){ return x[1]; });
+    if (terms.length){
+      var ids = hiSimsFor(terms.join(' '));
+      if (ids.length) return [{text: 'इस विषय के लिए ' + ids.length + (ids.length === 1 ? ' सिमुलेशन' : ' सिमुलेशन') + ' मिले:', sims: ids}, 'idea'];
+    }
+    return [{text:'मैं आपकी बात को अभी किसी सिमुलेशन या विषय से नहीं मिला पाया। एक-दो मुख्य शब्द आज़माइए (मूल्य, सेवा गुणवत्ता, निवेश, लेखा), या अंग्रेज़ी में लिखिए। नया विषय चाहिए तो hey@aiprof.org.in पर बताइए।', links:[['विषय का अनुरोध','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request')]]}, 'encourage'];
+  }
+  function setLang(on){
+    hiMode = on; try { sessionStorage.setItem('aiprof-pb-lang', on ? 'hi' : 'en'); } catch (e) {}
+    if (langBtn){ langBtn.textContent = on ? 'English' : 'हिन्दी'; langBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); langBtn.setAttribute('aria-label', on ? 'Switch voice and suggestions to English' : 'हिन्दी में बोलें और सुझाव देखें'); }
+    if (input) input.placeholder = on ? 'विषय, अवधारणा या कोर्स पूछिए' : 'Ask about a topic, concept or course';
+    if (chipsEl) chips(on ? HI_CHIPS : null);
+  }
+  var langBtn = null;
+
   var KEY = 'aiprof-pb-chat', hist = [];
   try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
   function save(){ try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-40), function(k, v){ return k === '_btn' ? undefined : v; })); } catch (e) {} }
@@ -207,7 +261,7 @@
   function mood(k){ if (face && window.ProfBit && face.firstChild) window.ProfBit.mood(face, k); }
 
   function render(m){
-    var b = el('div', 'pbc-m ' + m.who);
+    var b = el('div', 'pbc-m ' + m.who); if (m.text && DEV.test(m.text)) b.lang = 'hi';
     if (m.text) b.appendChild(document.createTextNode(m.text));
     if (m.sims && m.sims.length){
       var g = el('div', 'pbc-cards');
@@ -234,13 +288,14 @@
   }
   function chips(list){
     chipsEl.innerHTML = '';
-    (list || DEFAULT_CHIPS).forEach(function(c){ var b = el('button', null, c); b.type = 'button'; b.onclick = function(){ send(c); }; chipsEl.appendChild(b); });
+    (list || (hiMode ? HI_CHIPS : DEFAULT_CHIPS)).forEach(function(c){ var b = el('button', null, c); b.type = 'button'; b.onclick = function(){ send(c); }; chipsEl.appendChild(b); });
   }
   function bot(m, md){ m.who = 'bot'; hist.push(m); save(); render(m); chips(m.chips); mood(md || 'neutral');
     if (voiceAsked){ voiceAsked = false; if (TTS) say(m, m._btn); } }
 
   function has(t, re){ return re.test(t); }
   function answer(raw){
+    if (DEV.test(raw)) return hindi(raw);
     var C = window.AIPROF, t = ' ' + raw.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9₹' ]+/g, ' ') + ' ', n = C.norm(raw), toks = C.tokens(raw);
     var live = C.sims.filter(function(s){ return s.status !== 'Coming soon'; });
     if (!n) return null;
@@ -297,6 +352,7 @@
     root.setAttribute('aria-label', 'Chat with Prof Bit'); if (!inline){ root.setAttribute('role', 'dialog'); root.hidden = true; }
     var h = el('div', 'pbc-h'); face = el('div', 'pbc-face'); face.setAttribute('aria-hidden', 'true'); h.appendChild(face);
     var who = el('div'); who.appendChild(el('b', null, 'Prof Bit')); who.appendChild(el('small', null, 'Finds simulations and explains concepts')); h.appendChild(who);
+    langBtn = el('button', 'pbc-lang', 'हिन्दी'); langBtn.type = 'button'; langBtn.setAttribute('aria-pressed', 'false'); langBtn.setAttribute('aria-label', 'हिन्दी में बोलें और सुझाव देखें'); langBtn.onclick = function(){ setLang(!hiMode); }; h.appendChild(langBtn);
     if (!inline){ var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close chat'); x.onclick = close; h.appendChild(x); }
     log = el('div', 'pbc-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
     chipsEl = el('div', 'pbc-chips');
@@ -310,7 +366,8 @@
     window.addEventListener('pagehide', stopAll);
     document.addEventListener('visibilitychange', function(){ if (document.hidden) stopAll(); });
     if (window.ProfBit) window.ProfBit.mount(face);
-    if (hist.length){ hist.forEach(render); chips(); mood('neutral'); }
+    if (hiMode) setLang(true);
+    if (hist.length){ hist.forEach(render); chips(hiMode ? HI_CHIPS : null); mood('neutral'); }
     else bot({text:'Namaste! I’m Prof Bit. Tell me a topic, concept or course and I’ll find a simulation for it, or ask me what a concept means. Everything here is free, with no login.'}, 'welcome');
     root.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !inline) close(); });
   }
