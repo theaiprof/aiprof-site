@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Trace — SIM-015 — Play</title>
+<meta name="description" content="Play Trace, a free marketing environment and marketing philosophies simulation, alone or in teams. Find who carried each message to the firm and which bigger force is behind it. No login.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="trace.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-015-trace/play.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Trace — SIM-015 — Play">
+<meta property="og:description" content="Play Trace, a free marketing environment and marketing philosophies simulation, alone or in teams. Find who carried each message to the firm and which bigger force is behind it. No login.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-015-trace/play.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Trace", "url": "https://aiprof.org.in/simulations/sim-015-trace/play.html", "description": "Play Trace, a free marketing environment and marketing philosophies simulation, alone or in teams. Find who carried each message to the firm and which bigger force is behind it. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Trace", "item": "https://aiprof.org.in/simulations/sim-015-trace/play.html"}]}]}</script>
+<!-- seo:end -->
+</head><body>
+<div class="top"><div class="in"><b>Trace</b><span><a href="../../">The AI Prof</a> · <a href="./">Guide, brief and rubric</a> · Principles of Marketing: environment and philosophies</span><span class="clock" id="clock" role="timer"></span></div></div>
+<main id="app"></main>
+<noscript><main><p>Trace needs JavaScript turned on in your browser.</p></main></noscript>
+<footer>SIM-015 v2.0 (December 2026) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Every firm, person and number is invented · Rules decide the result, not AI · No accounts, no analytics.</footer>
+<script src="trace-bank.js"></script>
+<script src="trace-engine.js"></script>
+<script src="trace-ui.js"></script>
+<script>
+{
+const C = TR, E = UI.esc, $ = i => document.getElementById(i), app = $('app'), KEY = 'aiprof-trace-v2', rnd = n => 1 + Math.floor(Math.random() * n);
+const blank = () => ({ view: 'home', mode: 'solo', cfg: { ...C.DEF, fb: 0, n: 3 }, code: '', team: 0, size: 4, i: 0, j: 0, step: 'firm', ans: [], cur: {}, own: {}, plays: [], fifth: 1, room: { codes: [], at: null, show: 0, end: 0 }, hc: null, end: 0 });
+let S = blank(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.cfg && o.ans) S = { ...S, ...o }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const D = () => C.deal(S.cfg), team = () => S.mode === 'team', see = () => S.cfg.fb !== 2, vote = () => team() && S.cfg.vote;
+const go = (v, x) => { Object.assign(S, { view: v }, x); save(); draw(); scrollTo(0, 0); const h = app.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+const on = (q, f) => app.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
+const begin = (cfg, mode, x) => go('play', { cfg, mode, i: 0, j: 0, step: 'firm', ans: C.deal(cfg).map(() => ({ s: [], l: [] })), cur: {}, own: {}, end: 0, ...x });
+const soloCfg = () => { const last = S.plays.slice(-1)[0], pick = (k, p) => { let g; do g = rnd(4); while (last && last.ids.includes(p + g)); return g; }; return { ...C.DEF, seed: rnd(1000), g: pick(0, 'G'), v: pick(0, 'V'), n: 2, fb: 0, fifth: S.fifth, nat: 1 - S.fifth }; };
+const fifthPick = () => `<div class="pick" role="group" aria-label="Fifth philosophy in your syllabus"><button data-f="1" aria-pressed="${!!S.fifth}">Holistic<small>BMS</small></button><button data-f="0" aria-pressed="${!S.fifth}">Societal<small>many other courses</small></button></div>`;
+const tapF = () => on('[data-f]', b => { S.fifth = +b.dataset.f; save(); draw(); });
+const opt = (k, v, t, h, p) => `<button data-${k}="${v}" aria-pressed="${!!p}">${t}${h ? `<small>${h}</small>` : ''}</button>`;
+const yes = (o, a, b) => o === 1 ? '<span class="ok">Right.</span> ' + a : `<span class="no">${o ? 'Partly.' : 'Not quite.'}</span> It was ${a}. You chose ${b}.`;
+
+const V = {
+home() {
+  const live = S.view === 'home' && S.ans.length && !S.done && S.ans.some(a => a.s.length);
+  app.innerHTML = `<h1>Every message has a messenger and a cause.</h1><p>You are the new marketing manager. A supplier wants more money. A dealer wants smaller packs. The bank says no. For each message, work out who brought it and what bigger force, if any, is behind it. Then judge how four managers would answer.</p>
+  ${UI.ring({ ...C.DEF, nat: 1 - S.fifth }, [{ r: 'T', c: 'IN', on: 1 }])}<p class="note" style="text-align:center">New technology makes ten-minute delivery possible. You hear of it from the app that sells your goods.</p>
+  ${live ? '<div class="row"><button class="go" id="res">Carry on where you stopped</button></div>' : ''}
+  <h3>Which fifth philosophy does your syllabus list?</h3>${fifthPick()}
+  <div class="row"><button class="${live ? '' : 'go'}" id="solo">Play alone</button><button id="join">I have a class code</button><button id="host">Run it for a group</button></div>
+  <p class="note">Alone: about 15 minutes, two firms, answers after each message.${S.plays.length ? ` You have finished ${S.plays.length} ${S.plays.length === 1 ? 'game' : 'games'}.` : ''}</p>${S.plays.length ? mixes() : ''}`;
+  tapF(); on('#solo', () => begin(soloCfg(), 'solo', { code: '', team: 0, done: 0 })); on('#join', () => go('class')); on('#host', () => go('host')); on('#res', () => go('play'));
+},
+class() {
+  app.innerHTML = `<h1>Join a class</h1><form id="f"><label for="cc">Class code</label><input type="text" id="cc" value="${E(S.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" id="ce" role="alert"></p><h3>How are you playing?</h3><div class="pick" role="group" aria-label="Mode"><button type="button" data-m="team" aria-pressed="${team()}">As a team<small>one phone</small></button><button type="button" data-m="solo" aria-pressed="${!team()}">Alone</button></div>
+  ${team() ? `<div class="cols"><div><label for="tn">Team number</label><input type="number" id="tn" min="1" max="30" value="${S.team || ''}"></div><div><label for="ts">People in the team</label><input type="number" id="ts" min="2" max="8" value="${S.size}"></div></div>` : ''}<div class="row"><button class="go">Start</button><button type="button" class="plain" id="bk">Back</button></div></form>`;
+  on('[data-m]', b => { S.code = $('cc').value; S.mode = b.dataset.m; draw(); }); on('#bk', () => go('home'));
+  $('f').onsubmit = e => { e.preventDefault(); const c = C.readClass($('cc').value), t = team() ? +$('tn').value : 0, z = team() ? +$('ts').value : 1; if (!c) return $('ce').textContent = 'That code has a typing mistake. Check it letter by letter.'; if (team() && !(t >= 1 && t <= 30 && z >= 2 && z <= 8)) return $('ce').textContent = 'Give a team number from 1 to 30 and 2 to 8 people.'; begin(c, S.mode, { code: C.classCode(c), team: t, size: z, done: 0 }); };
+},
+host() {
+  const c = S.hc;
+  if (!c) { app.innerHTML = `<h1>Run it for a group</h1><p>You get a class code. Each team plays on one phone, with answers hidden, and gives you a team code at the end. You type those codes here and show where the room disagrees. Allow about 45 minutes.</p><h3>Fifth philosophy in your syllabus</h3>${fifthPick()}<div class="row"><button class="go" id="mk">Make a class code</button><button class="plain" id="bk">Back</button></div><p class="note">Teachers who want to choose the firms, the number of messages or the difficulty can ask for the faculty desk at hey@aiprof.org.in.</p>`; tapF(); on('#mk', () => { S.hc = { ...C.DEF, seed: rnd(1000), fifth: S.fifth, nat: 1 - S.fifth }; S.room = { codes: [], at: null, show: 0, end: 0 }; go('host'); }); on('#bk', () => go('home')); return; }
+  app.innerHTML = `<h1>The class board</h1><label>Class code for every team</label><div class="code">${C.classCode(c)}</div><p class="note">Firms: ${C.deal(c).map(d => E(d.f.name)).join(' and ')}. About ${C.minutes(c, 1)} minutes of play.</p><div id="bd"></div><div class="row"><button class="plain" id="bk">Leave the board</button><button class="plain" id="nw">Make a new code</button></div>`;
+  UI.board($('bd'), c, S.room, save); on('#bk', () => go('home')); on('#nw', () => { S.hc = null; go('host'); });
+},
+play() {
+  const all = D(), d = all[S.i], a = S.ans[S.i], n = d.sig.length;
+  const head = t => `<ol class="steps">${all.flatMap((x, i) => [[E(x.f.name), i]]).map(([t2, i]) => `<li class="${i === S.i ? 'on' : i < S.i ? 'done' : ''}">${t2}</li>`).join('')}</ol><p class="note">${t}</p>`;
+  if (S.step === 'firm') {
+    app.innerHTML = `${head('Firm ' + (S.i + 1) + ' of ' + all.length)}<h1>${E(d.f.name)}, ${E(d.f.city)}</h1><p>It sells ${E(d.f.sells)}: a ${d.f.kind === 'Goods' ? 'good' : 'service'}. ${E(d.f.situation)}</p><p><b>${n} messages are on your desk.</b> ${vote() ? 'For each one, everybody votes on the cause in secret first. Then you talk, then you decide together.' : ''}</p><div class="row"><button class="go" id="g">Read the first message</button></div>`;
+    on('#g', next1); return;
+  }
+  if (S.step === 'vote' || S.step === 'split' || S.step === 'sig') {
+    const s = d.sig[S.j], c = S.cur, rs = C.roots(S.cfg), card = `<div class="sig"><p class="from">From: ${E(s.from)}</p><p class="msg">“${E(s.msg)}”</p></div>`, hint = o => S.cfg.hint ? o : null;
+    const h = head(`Message ${S.j + 1} of ${n}`);
+    if (S.step === 'vote') {
+      const k = c.v.length + 1;
+      app.innerHTML = `${h}<h2>Person ${k} of ${S.size}: what is the bigger force?</h2>${card}<p>Tap your own view, then pass the phone. Do not say it aloud yet.</p><div class="opts">${rs.map(r => opt('r', r, C.RN[r], hint(C.RH[r]))).join('')}</div>`;
+      on('[data-r]', b => { c.v.push(b.dataset.r); if (c.v.length >= S.size) S.step = 'split'; go('play'); }); return;
+    }
+    if (S.step === 'split') {
+      const m = {}; c.v.forEach(r => m[r] = (m[r] || 0) + 1); const ks = Object.keys(m).sort((x, y) => m[y] - m[x]);
+      app.innerHTML = `${h}<h2>${ks.length === 1 ? 'You all agree' : 'You disagree'}</h2>${card}${ks.map(r => `<div class="bar"><span>${C.RN[r]}</span><span><i style="width:${m[r] / S.size * 100}%"></i></span><b>${m[r]}</b></div>`).join('')}<p><b>${ks.length === 1 ? 'Say why before you lock it.' : 'One person from each side: give one reason.'}</b> Point to the words in the message that prove it.</p><div class="row"><button class="go" id="g">We are ready to decide</button></div>`;
+      on('#g', () => { S.step = 'sig'; go('play'); }); return;
+    }
+    const done = () => c.r && (!S.cfg.ask || c.c) && (S.cfg.ask < 2 || c.sp === 'none' || (c.sp || []).length);
+    app.innerHTML = `${h}<h2 class="sr">${vote() ? 'Decide together' : 'Trace this message'}</h2>${card}${S.cfg.ask ? `<h3>Who brought it to you?</h3><div class="opts">${C.CARR.map(x => opt('c', x, C.CN[x], hint(C.CH[x]), c.c === x)).join('')}</div>` : ''}<h3>What bigger force is behind it?</h3><div class="opts">${rs.map(r => opt('r', r, C.RN[r], hint(C.RH[r]), c.r === r)).join('')}</div>${S.cfg.ask === 2 ? `<h3>Who else will feel it soon? Choose one or two.</h3><div class="opts">${C.CARR.filter(x => x !== 'NW' && x !== c.c).map(x => opt('s', x, C.CN[x], '', Array.isArray(c.sp) && c.sp.includes(x))).join('')}${opt('s', 'none', 'No one else', '', c.sp === 'none')}</div>` : ''}<div class="row">${team() ? '<button class="go" id="lk">Lock our answer</button>' : '<button class="go" id="su">I’m sure</button><button id="gu">I’m guessing</button>'}</div><p class="note" id="nt">${done() ? '' : 'Answer each question to go on.'}</p>`;
+    const sync = () => { app.querySelectorAll('#lk,#su,#gu').forEach(b => b.disabled = !done()); $('nt').textContent = done() ? '' : 'Answer each question to go on.'; }; sync();
+    const press = (k, f) => app.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', f(b.dataset[k])));
+    on('[data-c]', b => { const was = c.c; c.c = b.dataset.c; if (S.cfg.ask === 2 && was !== c.c) { if (Array.isArray(c.sp)) c.sp = c.sp.filter(x => x !== c.c); save(); const y = scrollY; draw(); scrollTo(0, y); const q = app.querySelector(`[data-c="${c.c}"]`); q.focus({ preventScroll: true }); return; } press('c', x => x === c.c); sync(); save(); });
+    on('[data-r]', b => { c.r = b.dataset.r; press('r', x => x === c.r); sync(); save(); });
+    on('[data-s]', b => { const x = b.dataset.s; if (x === 'none') c.sp = 'none'; else { const q = Array.isArray(c.sp) ? c.sp : []; c.sp = q.includes(x) ? q.filter(y => y !== x) : q.concat(x).slice(-2); } press('s', y => c.sp === y || Array.isArray(c.sp) && c.sp.includes(y)); sync(); save(); });
+    const lock = sure => { a.s[S.j] = { r: c.r, c: c.c, sp: c.sp, v: c.v, sure }; S.end = 0; if (S.cfg.fb === 0) { S.step = 'fb'; go('play'); } else next2(); };
+    on('#lk', () => lock(0)); on('#su', () => lock(1)); on('#gu', () => lock(0)); return;
+  }
+  if (S.step === 'fb') {
+    const s = d.sig[S.j], x = a.s[S.j];
+    app.innerHTML = `${head(`Message ${S.j + 1} of ${n}`)}<h2>${x.r === s.r ? 'You traced it' : 'The trail led elsewhere'}</h2><div class="sig"><p class="from">From: ${E(s.from)}</p><p class="msg">“${E(s.msg)}”</p></div>${res(s, x)}<p>${E(s.why)}</p>${UI.ring(S.cfg, d.sig.slice(0, S.j + 1).map((q, k) => ({ r: q.r, c: q.c, on: k === S.j })))}<p class="note">The thick line is this message. Thin lines are the ones before it.</p><div class="row"><button class="go" id="g">${S.j < n - 1 ? 'Next message' : S.cfg.rep ? 'Four managers reply' : 'Go on'}</button></div>`;
+    on('#g', next2); return;
+  }
+  if (S.step === 'rep') {
+    const l = S.cur.l, sel = S.cur.sel;
+    app.innerHTML = `${head('Four managers reply')}<h1>Which philosophy is each manager using?</h1><p><b>The problem this year:</b> ${E(d.f.problem)}</p><p>Tap a reply, then a philosophy. One philosophy is left over.</p>${d.rep.map((q, k) => `<button class="rep" data-q="${k}" aria-pressed="${sel === k}">${E(q.text)}<b>${l[k] ? C.pn(S.cfg, l[k]) : 'Not named yet'}</b></button>`).join('')}<h3>Philosophy for reply ${sel + 1}</h3><div class="opts">${C.PH.map(p => opt('p', p, C.pn(S.cfg, p), C.pl(S.cfg, p), l[sel] === p)).join('')}</div><div class="row"><button class="go" id="g" ${l.every(Boolean) ? '' : 'disabled'}>${see() ? 'Check' : 'Lock these'}</button></div>`;
+    const re = () => { save(); const y = scrollY; draw(); scrollTo(0, y); };
+    on('[data-q]', b => { S.cur.sel = +b.dataset.q; re(); app.querySelector('.opts button').focus(); });
+    on('[data-p]', b => { const p = b.dataset.p, k = l.indexOf(p); if (k >= 0) l[k] = null; l[sel] = p; const z = l.indexOf(null) < 0 ? -1 : l.findIndex(x => !x); if (z >= 0) S.cur.sel = z; re(); (z >= 0 ? app.querySelector(`[data-q="${z}"]`) : $('g')).focus(); });
+    on('#g', () => { a.l = l.slice(); if (S.cfg.fb === 0) { S.step = 'repfb'; go('play'); } else next3(); }); return;
+  }
+  if (S.step === 'repfb') { app.innerHTML = `${head('Four managers reply')}<h1>${d.rep.filter((q, k) => q.key === a.l[k]).length} of 4 right</h1>${repOut(d, a)}<div class="row"><button class="go" id="g">${S.i < all.length - 1 ? 'Next firm' : 'Finish'}</button></div>`; on('#g', next3); return; }
+  if (S.step === 'own') {
+    const o = S.own;
+    app.innerHTML = `<h1>Now find one yourself</h1><p>Write one real message that reached a shop, business or college you know this month. Then trace it.</p><label for="ot">The message, and who said it</label><textarea id="ot" maxlength="400" placeholder="My uncle’s stationery shop: the wholesaler says…">${E(o.t || '')}</textarea><h3>Who brought it?</h3><div class="opts">${C.CARR.map(x => opt('c', x, C.CN[x], '', o.c === x)).join('')}</div><h3>What bigger force is behind it?</h3><div class="opts">${C.roots(S.cfg).map(r => opt('r', r, C.RN[r], '', o.r === r)).join('')}</div><label for="oy">How do you know?</label><textarea id="oy" maxlength="300">${E(o.y || '')}</textarea><div class="row"><button class="go" id="g">Finish</button></div><p class="note">No rule can mark this one. It goes into your record for your teacher or a classmate to check.</p>`;
+    $('ot').oninput = e => { o.t = e.target.value; save(); }; $('oy').oninput = e => { o.y = e.target.value; save(); };
+    ['c', 'r'].forEach(k => on(`[data-${k}]`, b => { o[k] = b.dataset[k]; app.querySelectorAll(`[data-${k}]`).forEach(q => q.setAttribute('aria-pressed', q === b)); save(); })); on('#g', fin);
+  }
+},
+done() {
+  const z = C.score(S.cfg, S.ans), all = D(), cl = !!S.code, tc = C.teamCode(S.cfg, S.team, S.ans);
+  const code = cl ? `<h3>${team() ? 'Team ' + S.team + ' code' : 'Code'} for your teacher</h3><div class="code">${tc}</div>` : '';
+  if (!see()) app.innerHTML = `<h1>Your answers are locked</h1><p>Give this code to your teacher. The answers come up on the class board.</p>${code}<div class="row"><button id="cp">Copy the whole record</button><button class="plain" id="hm">Home</button></div>${team() ? '<p><b>While you wait:</b> which message split your team most? Be ready to say who changed their mind, and why.</p>' : ''}<p class="note" id="cn" role="status"></p>`;
+  else app.innerHTML = `<h1>${z.root} of ${z.n} causes traced</h1><div class="nums">${S.cfg.ask ? `<div><b>${z.carr} of ${z.n}</b>messengers right</div>` : ''}${S.cfg.ask === 2 ? `<div><b>${z.spr} of ${z.n}</b>who feels it next</div>` : ''}${S.cfg.rep ? `<div><b>${z.lab} of ${z.labn}</b>philosophies right</div>` : ''}${vote() ? `<div><b>${z.first} of ${z.n}</b>causes right on the first vote</div>` : ''}</div>
+  ${vote() ? `<p>${z.root > z.first ? 'Talking helped: you got more right together than your first votes did.' : z.root < z.first ? 'Your first votes did better than your final answers. Who talked you out of a right answer?' : 'Talking did not change your total.'}</p>` : ''}
+  ${z.sureWrong.length ? `<h2>Sure, but wrong</h2><p>Revise these first.</p><ul>${z.sureWrong.map(s => `<li><b>${E(s.from)}:</b> ${E(s.why)}</li>`).join('')}</ul>` : ''}
+  ${Object.keys(z.mix).length ? `<h2>What you mixed up</h2><ul>${Object.keys(z.mix).map(k => { const [a, b] = k.split('>'); return `<li>You said ${C.RN[b]} when it was <b>${C.RN[a]}</b> (${C.RH[a]}).</li>`; }).join('')}</ul>` : ''}
+  <h2>The whole map</h2>${UI.ring(S.cfg, all.flatMap(d => d.sig.map(s => ({ r: s.r, c: s.c }))))}<p>The wider world rarely knocks on the door itself. It arrives through people close to the firm, so listen to them.</p>
+  ${S.cfg.fb === 1 ? all.map((d, i) => `<h2>${E(d.f.name)}</h2>${d.sig.map((s, j) => `<details><summary>${E(s.from)}: ${S.ans[i].s[j].r === s.r ? 'right' : 'not quite'}</summary><p>“${E(s.msg)}”</p>${res(s, S.ans[i].s[j])}<p>${E(s.why)}</p></details>`).join('')}${S.cfg.rep ? repOut(d, S.ans[i]) : ''}`).join('') : ''}
+  ${code}<div class="row"><button class="go" id="ag">${cl ? 'Home' : 'Play two new firms'}</button><button id="cp">Copy the whole record</button>${cl ? '' : '<button class="plain" id="hm">Home</button>'}</div><p class="note" id="cn" role="status"></p>`;
+  on('#hm', () => go('home')); on('#ag', () => cl ? go('home') : begin(soloCfg(), 'solo', { code: '', team: 0, done: 0 }));
+  on('#cp', async () => { const t = record(z, tc); try { await navigator.clipboard.writeText(t); $('cn').textContent = 'Copied. Paste it into your notes or your classroom post.'; } catch (e) { $('cn').innerHTML = `<label for="rt">Copy this text</label><textarea id="rt" readonly rows="8">${E(t)}</textarea>`; $('rt').select(); } });
+}
+};
+const res = (s, x) => `<dl class="res">${S.cfg.ask ? `<dt>Messenger</dt><dd>${yes(+(x.c === s.c), C.CN[s.c], C.CN[x.c])}</dd>` : ''}<dt>Cause</dt><dd>${yes(+(x.r === s.r), C.RN[s.r], C.RN[x.r])}</dd>${S.cfg.ask === 2 ? `<dt>Next</dt><dd>${yes(C.spread(s.sp, x.sp), UI.names(s.sp), UI.names(x.sp))}</dd>` : ''}</dl>`;
+const repOut = (d, a) => d.rep.map((q, k) => `<div class="panel"><p>“${E(q.text)}”</p><p style="margin:0">${yes(+(q.key === a.l[k]), C.pn(S.cfg, q.key), C.pn(S.cfg, a.l[k] || 'P'))} ${E(q.why)}</p></div>`).join('') + `<p><b>Left over: ${C.pn(S.cfg, d.left.key)}.</b> ${E(d.left.why)}</p>`;
+const mixes = () => { const m = {}; S.plays.forEach(p => Object.keys(p.mix).forEach(k => m[k] = (m[k] || 0) + p.mix[k])); const t = Object.keys(m).sort((a, b) => m[b] - m[a])[0]; const r = S.plays.reduce((a, p) => a + p.root, 0), n = S.plays.reduce((a, p) => a + p.n, 0); return `<p class="note">Causes right so far: ${r} of ${n}.${t ? ` Your most common mix-up: saying ${C.RN[t.split('>')[1]]} when it is ${C.RN[t.split('>')[0]]}.` : ''}</p>`; };
+const record = (z, tc) => ['TRACE record', S.code ? 'Class code ' + S.code + (S.team ? ', team ' + S.team : ', solo') + '. Hand-in code ' + tc : 'Open game, solo', ...D().flatMap((d, i) => ['', d.f.name + ', ' + d.f.city, ...d.sig.map((s, j) => { const x = S.ans[i].s[j]; return `${j + 1}. ${s.from}: "${s.msg}" We said: ${C.RN[x.r]}${x.c ? ', through ' + C.CN[x.c] : ''}${see() ? ' (' + (x.r === s.r ? 'cause right' : 'it was ' + C.RN[s.r]) + ')' : ''}`; }), ...(S.cfg.rep ? d.rep.map((q, k) => `Reply: "${q.text}" We said: ${C.pn(S.cfg, S.ans[i].l[k])}${see() ? ' (' + (q.key === S.ans[i].l[k] ? 'right' : 'it was ' + C.pn(S.cfg, q.key)) + ')' : ''}`) : [])]), ...(S.cfg.own ? ['', 'My own message: ' + (S.own.t || 'left blank'), 'Messenger: ' + (C.CN[S.own.c] || 'not chosen') + '. Cause: ' + (C.RN[S.own.r] || 'not chosen'), 'How I know: ' + (S.own.y || 'left blank')] : [])].join('\n');
+const next1 = () => { S.cur = { v: [], r: null, c: null, sp: null }; S.step = vote() ? 'vote' : 'sig'; S.end = C.TM[S.cfg.timer] ? Date.now() + C.TM[S.cfg.timer] * 1000 : 0; go('play'); };
+const next2 = () => { if (S.j < D()[S.i].sig.length - 1) { S.j++; next1(); } else { S.end = 0; if (S.cfg.rep) { S.cur = { l: [null, null, null, null], sel: 0 }; S.step = 'rep'; go('play'); } else next3(); } };
+const next3 = () => { if (S.i < D().length - 1) { S.i++; S.j = 0; S.step = 'firm'; go('play'); } else if (S.cfg.own) { S.step = 'own'; go('play'); } else fin(); };
+const fin = () => { const z = C.score(S.cfg, S.ans); if (!S.code) S.plays.push({ ids: D().map(d => d.id), root: z.root, n: z.n, mix: z.mix }); go('done', { done: 1, end: 0 }); };
+const draw = () => (V[S.view] || V.home)();
+setInterval(() => { const e = $('clock'), l = S.view === 'play' && S.end ? Math.ceil((S.end - Date.now()) / 1000) : null; e.textContent = l === null ? '' : l > 0 ? Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0') : 'Time: decide now'; e.className = 'clock' + (l !== null && l <= 0 ? ' out' : ''); }, 500);
+draw();
+}
+</script></body></html>
