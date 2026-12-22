@@ -21,7 +21,7 @@ FOOT = '<footer>{id} v{ver} (December 2026) · The AI Prof · aiprof.org.in · C
 def e(s): return html.escape(s, quote=True)
 
 def play(s):
-    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<script src="../../assets/js/prof-bit.js" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
+    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<script src="../../assets/js/prof-bit.js?v=20261223" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
     return (HEAD.format(title=e(f"{s['title']} — {s['id']} — Play"), desc=e(s['desc']), extra=extra)
         + f'''<header>
   <a class="wm" href="../../">The AI Prof</a>

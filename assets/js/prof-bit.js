@@ -1,7 +1,7 @@
 /* Prof Bit, The AI Prof's guide. Plain SVG + vanilla JS, no library. MIT licence (code); artwork all rights reserved.
    Usage: <div data-prof-bit="welcome" data-follow></div>  then  ProfBit.mood(el, 'happy', 'optional line')
    Moods: neutral, welcome, think, idea, happy, encourage, surprised, chai. Respects prefers-reduced-motion.
-   Talking: ProfBit.talk(el, true) while speech plays, ProfBit.talk(el, false) when it ends (mouth moves, head nods; static glow if reduced motion). */
+   Talking: ProfBit.talk(el, true, {text, rate}) while speech plays, ProfBit.talk(el, false) when it ends; ProfBit.speak(text, el) reads a line aloud with the device voice (no server); ProfBit.slow(true) for slow speech. Reduced motion: static sound arcs only. */
 (function(){
   if (window.ProfBit) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,29 +51,107 @@
   function look(el, x, y){ var g = q(el, 'pb-look'); if (g) g.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
   function mood(el, k, line){
     var m = MOODS[k] || MOODS.neutral, mo = MOUTH[m[0]], p = q(el, 'pb-mouth');
-    if (el._tk){ clearInterval(el._tk); el._tk = null; } el._mood = MOODS[k] ? k : 'neutral';
+    if (el._tk){ clearTimeout(el._tk); el._tk = null; } el._plan = null; el._mood = MOODS[k] ? k : 'neutral';
     el.className = 'pb ' + m[1] + (el.dataset.extra ? ' ' + el.dataset.extra : '');
     p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]);
     el._lock = m[2] || null; if (m[2]) look(el, m[2][0], m[2][1]);
     if (m[3] && !reduce){ var a = q(el, 'pb-all'); a.classList.remove('hop'); void a.getBBox(); a.classList.add('hop'); }
     if (line && el.dataset.say){ var s = document.getElementById(el.dataset.say); if (s) s.textContent = line; }
   }
+  /* Talking: the mouth follows the words of the line being spoken. Browser voices give no audio to measure, so timing is estimated
+     from syllables and pauses at punctuation, and re-synced whenever the voice reports a word boundary (ProfBit.sync). */
   var TALK = ['smile','soft','o','grin','flat','smile'];
-  function talk(el, on){
+  function syl(w){
+    var d = (w.match(/[\u0915-\u0939\u0958-\u095F]/g) || []).length - (w.match(/\u094D/g) || []).length + (w.match(/[\u0904-\u0914]/g) || []).length;
+    var l = (w.match(/[aeiouy]+/gi) || []).length;
+    return Math.max(1, d > 0 ? Math.round(d * .8) : l);
+  }
+  function shapeOf(w){
+    if (/[ouaā]{2}|[ou]|[\u093E\u094B\u0941\u0942\u094C\u0913\u0909\u0906]/i.test(w) && !/[ei]{2}/i.test(w)) return 'o';
+    if (/[ei]|[\u0940\u0947\u0948\u0907\u090F]/i.test(w)) return 'grin';
+    return 'smile';
+  }
+  function plan(text, rate){
+    var out = [], re = /\S+/g, m, r = rate || 1;
+    while ((m = re.exec(text))){
+      var w = m[0], core = w.replace(/[^A-Za-z0-9\u0900-\u097F]/g, '');
+      if (core) out.push({s: m.index, e: m.index + w.length, shape: shapeOf(core), ms: (syl(core) * 150 + 40) / r});
+      out.push({s: m.index + w.length, e: m.index + w.length, shape: 'soft', ms: 40 / r});
+      if (/[.!?\u0964]$/.test(w)) out.push({s: m.index + w.length, e: m.index + w.length, shape: 'flat', ms: 280 / r});
+      else if (/[,;:]$/.test(w)) out.push({s: m.index + w.length, e: m.index + w.length, shape: 'flat', ms: 140 / r});
+    }
+    return out;
+  }
+  function setMouth(el, k){ var p = q(el, 'pb-mouth'), mo = MOUTH[k]; if (p && mo){ p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]); } }
+  function step(el){
+    if (el._tk){ clearTimeout(el._tk); el._tk = null; }
+    if (!el._plan) return;
+    if (!document.body.contains(el)){ el._plan = null; return; }
+    var it = el._plan[el._i++];
+    if (!it){ setMouth(el, 'soft'); return; }
+    setMouth(el, it.shape); el._tk = setTimeout(function(){ step(el); }, it.ms);
+  }
+  function sync(el, charIndex){
+    if (!el || !el._plan) return;
+    for (var i = 0; i < el._plan.length; i++){ var it = el._plan[i]; if (it.shape !== 'soft' && it.shape !== 'flat' && it.s <= charIndex && charIndex < it.e + 1){ el._i = i; step(el); return; } }
+  }
+  function talk(el, on, opt){
     if (!el || !q(el, 'pb-mouth')) return;
-    if (el._tk){ clearInterval(el._tk); el._tk = null; }
-    var p = q(el, 'pb-mouth');
+    if (el._tk){ clearTimeout(el._tk); el._tk = null; }
+    el._plan = null;
     if (!on){
       el.classList.remove('talking');
-      var m = MOODS[el._mood] || MOODS.neutral, mo = MOUTH[m[0]]; p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]); return;
+      var m = MOODS[el._mood] || MOODS.neutral; setMouth(el, m[0]); return;
     }
     el.classList.add('talking');
     if (reduce) return;
-    var i = 0;
-    el._tk = setInterval(function(){
-      if (!document.body.contains(el)){ clearInterval(el._tk); el._tk = null; return; }
-      var k = TALK[(i += 1 + (i % 3 === 0 ? 1 : 0)) % TALK.length], mo = MOUTH[k]; p.setAttribute('d', mo[0]); p.setAttribute('fill', mo[1]);
-    }, 130);
+    if (opt && opt.text){ el._plan = plan(opt.text, opt.rate); el._i = 0; step(el); return; }
+    var pl = [], i;
+    for (i = 0; i < 40; i++) pl.push({shape: TALK[(i * 5 + (i >> 1)) % TALK.length], ms: 130, s: -1, e: -1});
+    el._plan = pl; el._i = 0; step(el);
+  }
+  /* Speed: normal or slow, remembered for the session. */
+  function slow(on){
+    if (arguments.length){ try { sessionStorage.setItem('aiprof-pb-slow', on ? '1' : '0'); } catch (e) {} }
+    try { return sessionStorage.getItem('aiprof-pb-slow') === '1'; } catch (e) { return false; }
+  }
+  function rate(){ return slow() ? .8 : 1; }
+  /* Speak a line with the device's own voice (sims). Devanagari picks a Hindi voice. Nothing leaves the device. */
+  var TTS = ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null, runId = 0, cur = null;
+  function voiceFor(lang){
+    var vs = []; try { vs = TTS.getVoices() || []; } catch (e) {}
+    function lg(v){ return String(v.lang || '').replace('_', '-').toLowerCase(); }
+    var order = lang === 'hi' ? ['hi-in', 'hi'] : ['en-in', 'en-gb', 'en-us', 'en'];
+    for (var i = 0; i < order.length; i++){
+      var hit = vs.filter(function(v){ return lg(v) === order[i] || lg(v).indexOf(order[i] + '-') === 0; });
+      if (hit.length) return hit.filter(function(v){ return v.localService; })[0] || hit[0];
+    }
+    return null;
+  }
+  function stop(){ runId++; if (TTS){ try { TTS.cancel(); } catch (e) {} } if (cur){ talk(cur.el, false); if (cur.done) cur.done(); cur = null; } }
+  function speak(text, el, done){
+    if (!TTS) return false;
+    stop(); text = String(text || '').replace(/\s+/g, ' ').trim(); if (!text) return false;
+    var run = runId, lang = /[\u0900-\u097F]/.test(text) ? 'hi' : 'en', v = voiceFor(lang), r = rate();
+    var parts = text.match(/[^.!?:;\u0964]+[.!?:;\u0964]*\s*/g) || [text], list = [], c = '';
+    parts.forEach(function(x){ if ((c + x).length > 180 && c){ list.push(c.trim()); c = ''; } c += x; }); if (c.trim()) list.push(c.trim());
+    cur = {el: el, done: done};
+    setTimeout(function(){
+      if (run !== runId) return;
+      var off = 0;
+      list.forEach(function(ch, i){
+        var base = text.indexOf(ch, off); if (base < 0) base = off; off = base + ch.length;
+        var u = new SpeechSynthesisUtterance(ch);
+        if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+        u.rate = r;
+        u.onstart = function(){ if (run === runId && el) talk(el, true, {text: ch, rate: r}); };
+        u.onboundary = function(e){ if (run === runId && el && e && typeof e.charIndex === 'number') sync(el, e.charIndex); };
+        if (i === list.length - 1) u.onend = u.onerror = function(){ if (run === runId) stop(); };
+        TTS.speak(u);
+      });
+      if (el) talk(el, true, {text: list[0], rate: r});
+    }, 60);
+    return true;
   }
   function follow(px, py){
     all.forEach(function(el){
@@ -94,7 +172,7 @@
     } else mood(el, start);
   }
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-  window.ProfBit = {mood: mood, mount: mount, talk: talk};
+  window.ProfBit = {mood: mood, mount: mount, talk: talk, sync: sync, speak: speak, stop: stop, slow: slow, rate: rate, canSpeak: !!TTS};
   function init(){
     Array.prototype.forEach.call(document.querySelectorAll('[data-prof-bit]'), mount);
     addEventListener('pointermove', function(e){ follow(e.clientX, e.clientY); }, {passive: true});
