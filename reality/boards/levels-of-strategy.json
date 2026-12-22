@@ -1,0 +1,71 @@
+{
+  "theory": "levels-of-strategy",
+  "card": "PUL-0008",
+  "title": "One company, five decisions. Who at Reliance should make each one?",
+  "blurb": "Place five Reliance decisions on the three levels of strategy.",
+  "action": "place",
+  "items": [
+    {
+      "t": "Sell shares in Jio to outside investors",
+      "level": 0,
+      "why": "This changes what the group owns and how it raises capital, so it sits at the top."
+    },
+    {
+      "t": "Build a renewable energy hub in Kutch",
+      "level": 0,
+      "why": "Entering a new line of business is a question of which businesses to be in."
+    },
+    {
+      "t": "Form an AI venture with Meta",
+      "level": 0,
+      "why": "Choosing a partner to enter a new business is a corporate decision."
+    },
+    {
+      "t": "Compete in cola with ₹10 packs",
+      "level": 1,
+      "why": "This is how one business competes in its own market."
+    },
+    {
+      "t": "Launch ice cream in western India first",
+      "level": 2,
+      "why": "Where and when to roll out is a marketing and distribution choice that carries out the business strategy."
+    }
+  ],
+  "pins": [
+    {
+      "text": "Reliance's board approved filing papers for a Jio share sale and set out a Kutch energy hub.",
+      "src": [
+        "PUL-0008",
+        0
+      ]
+    },
+    {
+      "text": "Its consumer business is pushing ₹10 packs, with ice cream launched first in western India.",
+      "src": [
+        "PUL-0014",
+        0
+      ]
+    },
+    {
+      "text": "Reliance and Meta formed an AI joint venture in August 2025.",
+      "src": [
+        "PUL-0016",
+        0
+      ]
+    }
+  ],
+  "empty": [
+    "Who approved the ₹10 price: the group or the consumer business?",
+    "Does Jio's listing change how Jio competes, or only who owns it?",
+    "Which functional choices are missing from the news altogether?"
+  ],
+  "limit": "The three levels look tidy on paper. In a family-led group the same few people may decide at all three, so the level tells you the type of decision, not who took it.",
+  "next": {
+    "text": "Decide what to delegate in The Stranger Test",
+    "href": "simulations/sim-011-stranger-test/"
+  },
+  "how": {
+    "what": "Corporate strategy picks the businesses to be in. Business strategy decides how each one competes. Functional strategy carries it out in marketing, operations and so on.",
+    "example": "Invented example: a dairy decides to enter bakery (corporate), sells premium bread (business) and bakes at night for morning delivery (functional)."
+  }
+}

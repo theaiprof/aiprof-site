@@ -26,6 +26,18 @@ for (const c of D.cards) {
   });
   check(c.id + ' page has seo block', () => assert(fs.readFileSync(P('reality', c.slug, 'index.html'), 'utf8').includes('<!-- seo:start -->'), 'run python3 tools/seo.py after build_pulse.py'));
 }
+// ---------- boards ----------
+const boardFiles = fs.readdirSync(P('reality', 'boards')).filter(f => /^[a-z].*\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(P('reality', 'boards', f), 'utf8')));
+check('boards home', () => { const h = fs.readFileSync(P('reality', 'boards', 'index.html'), 'utf8'); assert.strictEqual((h.match(/class="bd-tile"/g) || []).length, Object.keys(D.theories).length); assert.strictEqual((h.match(/Open board/g) || []).length, boardFiles.length); });
+for (const b of boardFiles) check('board ' + b.theory, () => {
+  const h = fs.readFileSync(P('reality', 'theory', b.theory, 'index.html'), 'utf8'); assert(h.includes('id="bd-play"') && h.includes('<!-- seo:start -->'));
+  const root = { innerHTML: '', on: null, addEventListener(t, f) { this.on = f; }, querySelector() { return null; } };
+  const doc = { body: {}, getElementById: id => id === 'bd-play' ? root : id === 'bd-data' ? { textContent: h.match(/id="bd-data">([\s\S]*?)<\/script>/)[1] } : null };
+  new Function('document', fs.readFileSync(P('assets', 'js', 'boards.js'), 'utf8'))(doc);
+  const keys = () => [...root.innerHTML.matchAll(/data-k="([^"]+)"/g)].map(m => m[1]); const first = root.innerHTML; assert(keys().length >= 4, 'no controls');
+  for (const k of keys()) root.on({ target: { closest: () => ({ dataset: { k } }) } });
+  assert(!/undefined|NaN/.test(root.innerHTML), 'broken output'); assert(first !== root.innerHTML, 'board did not react'); assert(fs.existsSync(P(b.next.href, 'index.html')), 'missing next link');
+});
 check('feed static list', () => assert((fs.readFileSync(P('reality', 'index.html'), 'utf8').match(/class="p-list"[\s\S]*?<\/ul>/) || [''])[0].split('<li>').length > D.cards.length));
 check('old /pulse/ links redirect', () => { assert(/aiprof-redirect/.test(fs.readFileSync(P('pulse', 'index.html'), 'utf8'))); D.cards.forEach(c => assert(fs.existsSync(P('pulse', c.slug, 'index.html')), 'no redirect for ' + c.slug)); assert(/unregister/.test(fs.readFileSync(P('pulse', 'sw.js'), 'utf8'))); });
 check('service worker version', () => assert(!/VERSION = 'pulse-dev'/.test(fs.readFileSync(P('reality', 'sw.js'), 'utf8')), 'build_pulse.py did not stamp sw.js'));

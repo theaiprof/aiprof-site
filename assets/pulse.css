@@ -26,6 +26,7 @@ html.pf-snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--pf-top,132px)
 html[data-theme=dark] .pf-play{color:#0F1A16}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .pf-play{color:#0F1A16}}
 @media (max-width:520px){.pf-icon .lbl{display:none}.pf-icon{padding:0 10px}}
+@media (max-width:520px){.pf-tools>.wrap:first-child{padding:8px 10px;gap:5px}.pf-tools .pf-search{flex:1 1 0;min-width:0}.pf-tools .pf-search input{padding-left:34px;padding-right:6px}.pf-tools .pf-icon{padding:0}}
 .pf-filters{padding:4px 0 12px}
 .pf-filters .row{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none;align-items:center}
 .pf-filters .row::-webkit-scrollbar{display:none}

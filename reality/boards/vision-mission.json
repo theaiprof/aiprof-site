@@ -1,0 +1,64 @@
+{
+  "theory": "vision-mission",
+  "card": "PUL-0007",
+  "title": "Motherson wants $108bn by 2029‑30. Is that a vision, or just a number?",
+  "blurb": "Strike out the words nobody could check. See what is left.",
+  "action": "strike",
+  "lead": "Motherson's plan, in our words",
+  "parts": [
+    [
+      "Reach $108bn in gross revenue",
+      "number"
+    ],
+    [
+      "by 2029-30,",
+      "date"
+    ],
+    [
+      "by entering more product segments",
+      "route"
+    ],
+    [
+      "and more countries,",
+      "route"
+    ],
+    [
+      "through acquisitions and joint ventures,",
+      "route"
+    ],
+    [
+      "and by bringing its global technology to India.",
+      "vague"
+    ]
+  ],
+  "pins": [
+    {
+      "text": "Motherson has set a gross revenue target of $108bn for 2029-30.",
+      "src": [
+        "PUL-0007",
+        0
+      ]
+    },
+    {
+      "text": "It plans to add product segments and countries, partly through acquisitions and joint ventures.",
+      "src": [
+        "PUL-0007",
+        0
+      ]
+    }
+  ],
+  "empty": [
+    "Why $108bn, and not $90bn or $150bn?",
+    "What does Motherson exist to do? The target does not say.",
+    "How much profit should come with the revenue?"
+  ],
+  "limit": "A vision guides choices, but it cannot show that the choices are good ones. A firm can reach its number and earn less on every rupee.",
+  "next": {
+    "text": "Test a mission statement on real decisions in The Stranger Test",
+    "href": "simulations/sim-011-stranger-test/"
+  },
+  "how": {
+    "what": "A vision says where a firm wants to be. A mission says why it exists. A useful goal has a number, a deadline and a route.",
+    "example": "Invented example: \"Be the best school in the city\" cannot be checked. \"Send 90% of students to college by 2030\" can. Neither says why the school exists."
+  }
+}
