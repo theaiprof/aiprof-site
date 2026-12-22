@@ -77,6 +77,7 @@
   + '.pbc-dots{display:inline-flex;gap:4px}.pbc-dots span{width:7px;height:7px;border-radius:50%;background:#5A6270;animation:pbcDot 1s infinite}.pbc-dots span:nth-child(2){animation-delay:.15s}.pbc-dots span:nth-child(3){animation-delay:.3s}'
   + '.pbc-say{display:inline-flex;align-items:center;gap:5px;margin-top:8px;min-height:36px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid #1E5A47;background:#fff;color:#1E5A47;font:inherit;font-size:13px;font-weight:600;cursor:pointer}'
   + '.pbc-say[aria-pressed="true"]{background:#1E5A47;color:#fff}.pbc-say svg{width:16px;height:16px;flex:none}'
+  + '.pbc-slow{margin-left:8px}'
   + '.pbc-f .pbc-mic{flex:none;width:44px;min-height:44px;padding:0;border-radius:12px;border:1.5px solid #1E5A47;background:#fff;color:#1E5A47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.pbc-f .pbc-mic svg{width:22px;height:22px}'
   + '.pbc-f .pbc-mic.on{background:#B3261E;border-color:#B3261E;color:#fff;animation:pbcRing 1.2s ease-out infinite}@keyframes pbcRing{0%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}100%{box-shadow:0 0 0 10px rgba(179,38,30,0)}}'
   + '.pbc-live{display:none;align-items:center;gap:8px;padding:6px 12px;background:#FDECEA;color:#7A1C16;font-size:13px;font-weight:600;border-top:1px solid #E2DCCF}.pbc-live.on{display:flex}.pbc-live i{width:10px;height:10px;border-radius:50%;background:#B3261E;flex:none}'
@@ -113,7 +114,8 @@
     if (cur.trim()) out.push(cur.trim());
     return out;
   }
-  function talking(on){ if (face && window.ProfBit && window.ProfBit.talk && face.firstChild) window.ProfBit.talk(face, on); }
+  function talking(on, text, rate){ if (face && window.ProfBit && window.ProfBit.talk && face.firstChild) window.ProfBit.talk(face, on, text ? {text: text, rate: rate} : null); }
+  function slowOn(){ return !!(window.ProfBit && window.ProfBit.slow && window.ProfBit.slow()); }
   function sayReset(){ talking(false); if (sayBtn){ sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.innerHTML = SPK + 'Listen'; sayBtn.setAttribute('aria-label', 'Read this answer aloud'); } sayBtn = null; }
   function sayStop(){ sayRun++; try { TTS.cancel(); } catch (e) {} sayReset(); }
   function say(m, btn){
@@ -124,14 +126,16 @@
     if (btn){ sayBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = STOP + 'Stop'; btn.setAttribute('aria-label', 'Stop reading'); }
     setTimeout(function(){
       if (run !== sayRun) return;
-      talking(true);
       list.forEach(function(c, i){
         var u = new SpeechSynthesisUtterance(c);
         if (v){ u.voice = v; u.lang = v.lang; } else u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-        u.rate = 1;
+        u.rate = slowOn() ? .8 : 1;
+        u.onstart = (function(ch, r){ return function(){ if (run === sayRun) talking(true, ch, r); }; })(c, u.rate);
+        u.onboundary = function(e){ if (run === sayRun && e && typeof e.charIndex === 'number' && window.ProfBit && window.ProfBit.sync) window.ProfBit.sync(face, e.charIndex); };
         if (i === list.length - 1){ u.onend = u.onerror = function(){ if (run === sayRun) sayReset(); }; }
         TTS.speak(u);
       });
+      talking(true, list[0], slowOn() ? .8 : 1);
     }, 60);
   }
   if (TTS){ try { TTS.getVoices(); } catch (e) {} }
@@ -282,7 +286,10 @@
     if (m.who === 'bot' && TTS && m.text){
       var sb = el('button', 'pbc-say'); sb.type = 'button'; sb.setAttribute('aria-pressed', 'false'); sb.setAttribute('aria-label', 'Read this answer aloud'); sb.innerHTML = SPK + 'Listen';
       sb.onclick = function(){ say(m, sb); }; m._btn = sb;
-      var br = el('div'); br.appendChild(sb); b.appendChild(br);
+      var br = el('div'); br.appendChild(sb);
+      var sl = el('button', 'pbc-say pbc-slow', 'Slow'); sl.type = 'button'; sl.setAttribute('aria-pressed', slowOn() ? 'true' : 'false'); sl.setAttribute('aria-label', 'Read more slowly');
+      sl.onclick = function(){ var on = !slowOn(); if (window.ProfBit && window.ProfBit.slow) window.ProfBit.slow(on); Array.prototype.forEach.call(document.querySelectorAll('.pbc-slow'), function(x){ x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); };
+      br.appendChild(sl); b.appendChild(br);
     }
     log.appendChild(b); log.scrollTop = log.scrollHeight;
   }

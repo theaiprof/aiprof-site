@@ -53,7 +53,28 @@
     if (root.ProfBit && el.firstChild) root.ProfBit.mood(el, mood);
     var say = $(id + '-say'); if (say && line) say.textContent = line;
   }
-  function ensureBit(){ if (!root.ProfBit) return; Array.prototype.forEach.call(document.querySelectorAll('[data-pb]'), function(el){ if (!el.firstChild){ el.setAttribute('data-prof-bit', el.getAttribute('data-pb')); root.ProfBit.mount(el); } }); }
+  /* Listen: Prof Bit reads its own line aloud (and the verdict on the result page) in the device's voice; the mouth moves while it speaks. */
+  function addListen(){
+    var PB = root.ProfBit; if (!PB || !PB.canSpeak) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.pbsay'), function(say){
+      if (say.parentNode.className === 'pbwrap') return;
+      var id = say.id.replace(/-say$/, ''), wrap = document.createElement('div'); wrap.className = 'pbwrap';
+      say.parentNode.insertBefore(wrap, say); wrap.appendChild(say);
+      var row = document.createElement('div'); row.className = 'pbtools noprint';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pblisten'; b.textContent = 'Listen'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Read this aloud');
+      var sl = document.createElement('button'); sl.type = 'button'; sl.className = 'pblisten'; sl.textContent = 'Slow'; sl.setAttribute('aria-pressed', PB.slow() ? 'true' : 'false'); sl.setAttribute('aria-label', 'Read more slowly');
+      function reset(){ b.setAttribute('aria-pressed', 'false'); b.textContent = 'Listen'; }
+      b.onclick = function(){
+        if (b.getAttribute('aria-pressed') === 'true'){ PB.stop(); return; }
+        var txt = say.textContent, v = id === 'pb3' ? document.querySelector('#s-result .verdict') : null; if (v) txt += ' ' + v.textContent.replace(/\s+/g, ' ');
+        if (PB.speak(txt, $(id), reset)){ b.setAttribute('aria-pressed', 'true'); b.textContent = 'Stop'; }
+      };
+      sl.onclick = function(){ var on = !PB.slow(); PB.slow(on); Array.prototype.forEach.call(document.querySelectorAll('.pblisten'), function(x){ if (x.textContent === 'Slow') x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); };
+      row.appendChild(b); row.appendChild(sl); wrap.appendChild(row);
+    });
+  }
+  window.addEventListener('pagehide', function(){ if (root.ProfBit && root.ProfBit.stop) root.ProfBit.stop(); });
+  function ensureBit(){ if (!root.ProfBit) return; setTimeout(addListen, 0); Array.prototype.forEach.call(document.querySelectorAll('[data-pb]'), function(el){ if (!el.firstChild){ el.setAttribute('data-prof-bit', el.getAttribute('data-pb')); root.ProfBit.mount(el); } }); }
 
   /* ---------- play page ---------- */
   function renderPlay(main){
