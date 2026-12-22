@@ -28,10 +28,10 @@
   ],
   "summary_short": "Swiggy told the stock exchanges on 9 December 2026 that Instamart is recalibrating in select smaller markets. Press reports put the number at about 10 cities. Swiggy has not named them and says the effect on group results is not material. In the July to September quarter Instamart had added 69 dark stores net, taking it to 1,240.",
   "body": [
-    "The pullback follows about 340 job cuts in November, mostly corporate and support roles. Swiggy's net loss for the July to September quarter was ₹922 crore, smaller than the ₹1,092 crore a year earlier.",
+    "About 340 jobs, mostly corporate and support roles, went in November. Instamart's own loss is still growing: its adjusted EBITDA loss was ₹895 crore in July to September, against ₹778 crore the quarter before and ₹849 crore a year earlier. Swiggy says that loss has now peaked.",
     "Swiggy says it judges its store network on local demand, store use and unit economics. In strategy terms this is retrenchment in one part of the business while other parts still grow. A small-town store that never gets enough orders uses money that a busier area could use."
   ],
-  "fit_limits": "Retrenchment theory describes firms that cut to survive. Instamart was adding stores overall just before this, so the label fits part of the business, not the whole.",
+  "fit_limits": "Retrenchment theory describes firms that cut to survive. Instamart's loss was growing, but so was its store count, so the label fits part of the business and not the whole.",
   "parallels": [],
   "classic_case": "Starbucks in 2008: closed hundreds of weak US stores after growing too fast, then rebuilt around the stores it kept.",
   "quote": null,
@@ -103,6 +103,13 @@
       "title": "Swiggy Instamart exit from 10 cities",
       "url": "https://pingtalks.com/e-commerce/swiggy-instamart-exit-cities/",
       "date": "2026-12",
+      "kind": "news"
+    },
+    {
+      "publisher": "Logistics Insider",
+      "title": "Why is Swiggy Instamart shutting down operations in around 10 cities?",
+      "url": "https://www.logisticsinsider.in/why-swiggy-instamart-shutting-down-10-cities/",
+      "date": "2026-12-09",
       "kind": "news"
     }
   ],

@@ -99,6 +99,7 @@ def check():
     terms = [k['term'].lower() for x in PRACTICE.values() for k in x['keys']]
     if len(terms) != len(set(terms)): errs.append('practice.json: a keyword appears under two theories, which breaks Odd one out')
     by, today, seen = {c['id']: c for c in CARDS}, datetime.date.today(), set()
+    unchecked = {c['id'] for c in CARDS if c['id'] > 'PUL-0020' and c['verified_by'] == 'pending'}  # the first 20 cards went live before this rule
     for t in THEORIES:
         if t not in GLYPHS: errs.append(f'{t}: needs a line drawing in GLYPHS')
     if WEEK not in BOARDS: errs.append('boards/_week.json: that theory has no board')
@@ -108,13 +109,18 @@ def check():
         if not lead or t not in lead['theories']: errs.append(f'{n}: its lead card must exist and carry this theory'); continue
         if b['action'] not in ACTIONS or b['action'] in seen: errs.append(f'{n}: needs its own action, not shared with another board')
         seen.add(b['action'])
+        if not all(b.get('how', {}).get(k) for k in ('what', 'example')): errs.append(f'{n}: needs a two-line explanation and a worked example')
         if len(b['empty']) < 2: errs.append(f'{n}: needs at least two empty boxes')
         if not b['pins'] or not b['limit'].strip(): errs.append(f'{n}: needs pinned facts and a limit')
         for p in b['pins']:
             cid, i = p.get('src', [None, 0])
             if cid not in by or not 0 <= i < len(by[cid]['sources']): errs.append(f'{n}: every pinned fact must point at a card source')
-            elif by[cid]['verified_by'] == 'pending': print(f'  note: {n} uses {cid}, which still needs its second check')
+            elif by[cid]['verified_by'] == 'pending': unchecked.add(cid)
         if (today - datetime.date.fromisoformat(lead['move_date'])).days > 365: print(f'  note: {n} leads with a move over a year old')
+    if unchecked:
+        need = 'still need a second person to check them (set verified_by and verified_on): ' + ', '.join(sorted(unchecked))
+        if '--preview' in sys.argv: print('  PREVIEW BUILD, not for merging. These cards ' + need)
+        else: errs.append('these cards ' + need + '. To look at the pages first, add --preview')
     if errs: sys.exit('Pulse check failed:\n  ' + '\n  '.join(errs))
 
 def e(s): return html.escape(str(s), quote=True)
@@ -349,8 +355,9 @@ def board_page(slug, cards):
     h = head(f'{t["name"]} on the board: {lead["company"]} — Reality, The AI Prof', f'{b["title"]} {b["blurb"]} {t["name"]}, DSC 16 Unit {t["unit"]}.', 3, BOARD_HEAD(up)).replace('class="pulse-doc"', 'class="pulse-doc bd-page"')
     out = [h, '<main class="wrap bd-main">', f'<div class="bd-top"><p class="p-crumb"><a href="../../boards/">On the Board</a> · Unit {t["unit"]} · {e(t["name"])} · {e(fdate(lead["move_date"]))}</p>',
            '<div class="bd-tools"><button type="button" id="bd-big" aria-pressed="false">Class view</button><button type="button" id="bd-printb">Print a blank one</button></div></div>',
-           f'<h1>{e(b["title"])}</h1>', f'<div class="bd-play" id="bd-play"><noscript>This board needs JavaScript. The facts and questions below work without it.</noscript></div>',
-           f'<script type="application/json" id="bd-data">{data}</script>', '<div class="bd-cols">',
+           f'<h1>{e(b["title"])}</h1>', f'<div class="bd-how"><p>{e(b["how"]["what"])}</p><details><summary>See a worked example</summary><p>{e(b["how"]["example"])}</p></details></div>', f'<div class="bd-play" id="bd-play"><noscript>This board needs JavaScript. The facts and questions below work without it.</noscript></div>',
+           f'<script type="application/json" id="bd-data">{data}</script>',
+           '<div class="bd-notes"><label for="bd-note"><b>Your defence</b> Say what you chose, the fact behind it, and what would change your mind.</label><textarea id="bd-note" rows="4"></textarea><p id="bd-copy" class="bd-copy"></p><div class="bd-tools"><button type="button" id="bd-mineb">Print or save as PDF</button><span class="bd-check">Nothing is stored. Save it before you leave this page.</span></div></div>', '<div class="bd-cols">',
            '<section><h2>Pinned: what is reported</h2>' + ''.join(pin(p) for p in b['pins']) + ('<p class="bd-check">A second person has not checked these facts against their sources yet.</p>' if pending else '') + '</section>',
            '<section class="bd-empty"><h2>Empty: argue it</h2>' + ''.join(f'<p>{e(x)}</p>' for x in b['empty']) + '</section>',
            f'<section><h2>Where the theory stops</h2><p>{e(b["limit"])}</p><p>Next: <a href="{up}{b["next"]["href"]}">{e(b["next"]["text"])}</a></p></section>', '</div>',
@@ -371,10 +378,10 @@ def boards_home(used):
         return f'<a class="bd-tile" data-u="{v["unit"]}" href="../theory/{t}/">{glyph(t)}<b>{e(v["name"])}</b><small>Unit {v["unit"]} · {note}</small></a>'
     order = sorted([t for t in THEORIES if t in used], key=lambda t: THEORIES[t]['unit'])
     out = [head('On the Board: business news drawn on strategy theory — The AI Prof', 'Recent business moves pinned onto the diagram of each strategy theory. Work the board, then argue about what the news leaves out. Free, no login.', 2, BOARD_HEAD(up)),
-           '<main class="wrap bd-main">', tabs(up, 'On the Board'), '<div><h1>Business news, drawn on the theory it tests.</h1><p class="p-lede" style="margin-top:12px;max-width:36em">Facts are already pinned. You work the diagram, then argue about the boxes the news leaves empty.</p></div>',
+           '<main class="wrap bd-main">', tabs(up, 'On the Board'), '<div><h1>Business news, drawn on the theory it tests.</h1><p class="p-lede" style="margin-top:12px;max-width:36em">Free activities for students, teachers and anyone curious about business. Each one puts a real company move on the diagram of a strategy theory. You work the diagram, then argue about what the news leaves out.</p></div>',
            f'<section class="bd-week" aria-label="Board of the week"><div><p class="bd-u">Unit {wt["unit"]} · {e(wt["name"])}</p><h2>{e(wb["title"])}</h2><p>{e(wb["blurb"])}</p><a class="cta" href="../theory/{WEEK}/">Open the board</a></div><img src="../covers/{lead["id"].lower()}.svg" alt="{e(lead["visual"]["alt"])}" width="800" height="450"></section>',
-           '<div class="bd-top"><h2>Every theory in DSC 16</h2><div class="bd-units" id="bd-units" role="group" aria-label="Filter by unit"><button type="button" data-u="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-u="{u}" aria-pressed="false">Unit {u}</button>' for u in (1, 2, 3, 4)) + '</div></div>',
-           f'<p class="p-muted">{len(BOARDS)} boards are open. The other theories show their cards for now.</p>', '<div class="bd-grid">' + ''.join(tile(t) for t in order) + '</div>', '</main>', foot(2)]
+           '<div class="bd-top"><h2>Every strategy theory</h2><div class="bd-units" id="bd-units" role="group" aria-label="Filter by unit"><button type="button" data-u="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-u="{u}" aria-pressed="false">Unit {u}</button>' for u in (1, 2, 3, 4)) + '</div></div>',
+           f'<p class="p-muted">{len(BOARDS)} boards are open. The other theories show their news cards for now. Units follow Delhi University\'s Business Strategies course (DSC 16).</p>', '<div class="bd-grid">' + ''.join(tile(t) for t in order) + '</div>', '</main>', foot(2)]
     return '\n'.join(out)
 
 def static_list(cards):

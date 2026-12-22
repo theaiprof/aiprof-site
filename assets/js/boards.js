@@ -47,21 +47,28 @@
 
   B.gap = function () {
     var M = [['Sell more of today\u2019s cars', 'Market penetration', '#F3C67F'], ['New SUVs and new fuels', 'Product development', '#E39B2D'], ['Win first-time buyers', 'Market development', '#C9DDD3'], ['Export more cars', 'Growth, but is it this share?', '#7FA897']];
-    var Y = function (v) { return 274 - v * 15.5; };
-    return { a: [0, 0, 0, 0], trap: false,
+    var NOW = 39.26, Y = function (v) { return +(30 + (56 - v) * 10.6).toFixed(1); };
+    return { a: [0, 0, 0, 0], end: NOW, goal: 50, trap: false,
+      sum: function () { return this.a.reduce(function (x, y) { return x + y; }, 0); },
       tap: function (k) {
-        var i = +k[1], dv = k[0] === 'p' ? 0.5 : -0.5; this.trap = i === 3; if (this.trap) return;
-        var v = Math.max(0, this.a[i] + dv), sum = this.a.reduce(function (x, y) { return x + y; }, 0) - this.a[i] + v;
-        if (sum <= 10.5) this.a[i] = v;
+        this.trap = false;
+        if (k[0] === 'f') { this.end = k === 'f0' ? NOW : NOW - 10; if (this.sum() > this.goal - this.end) this.a = [0, 0, 0, 0]; return; }
+        if (k[0] === 'g') { this.goal = +k.slice(1); if (this.sum() > this.goal - this.end) this.a = [0, 0, 0, 0]; return; }
+        var i = +k[1], v; if (i === 3) { this.trap = true; return; }
+        v = Math.max(0, this.a[i] + (k[0] === 'p' ? 1 : -1));
+        if (this.sum() - this.a[i] + v <= this.goal - this.end) this.a[i] = v;
       },
       draw: function () {
-        var a = this.a, base = 0, sum = 0, w = '', k = 0;
-        a.forEach(function (v, i) { if (v) w += '<path d="M360 274L620 ' + Y(base) + 'V' + Y(base + v) + 'Z" fill="' + M[i][2] + '" stroke="#1E5A47" stroke-width="1.5"/>'; base += v; if (v > a[k]) k = i; });
-        sum = base; var left = (10.7 - sum).toFixed(1), msg = this.trap ? 'Exports raise sales, but the goal is a share of India\u2019s market. They close none of this gap.' : sum >= 10.5 ? 'Filled on paper. What evidence backs your largest number: ' + M[k][0].toLowerCase() + '?' : left + ' points still unfilled.';
-        return '<div class="bd-l"><svg viewBox="0 0 700 420" role="img" aria-label="Maruti Suzuki share: about 51% in FY20, 39.26% in FY26, goal 50% in FY31. ' + sum + ' points filled."><path d="M70 20V370H690" fill="none" stroke="#A9C6BA" stroke-width="1.5"/><path d="M360 274L620 107.5V274Z" fill="none" stroke="#F3C67F" stroke-width="2" stroke-dasharray="6 6"/>' + w +
-          '<path d="M90 92L360 274" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M360 274H640" stroke="#fff" stroke-width="2" stroke-dasharray="9 7"/><circle cx="90" cy="92" r="8" fill="#fff"/><circle cx="360" cy="274" r="9" fill="#fff"/><circle cx="620" cy="107.5" r="9" fill="#1E5A47" stroke="#F3C67F" stroke-width="4"/><g class="bd-n"><text x="108" y="84">about 51%</text><text x="250" y="314">39.26%</text><text x="556" y="82" fill="#F3C67F">50% goal</text></g><g class="bd-t"><text x="66" y="398">FY20</text><text x="336" y="398">FY26</text><text x="596" y="398">FY31</text><text x="410" y="304">if the share stays flat</text></g></svg></div>' +
-          '<div class="bd-r"><p class="bd-h">Share out the points. You will have to defend them.</p>' + M.map(function (m, i) {
-            return '<div class="bd-step"><i style="background:' + m[2] + '"></i><span>' + m[0] + '<small>' + m[1] + '</small></span>' + btn('m' + i, '\u2212', null, 'bd-pm', 'Fewer points: ' + m[0]) + '<b>' + a[i].toFixed(1) + '</b>' + btn('p' + i, '+', null, 'bd-pm', 'More points: ' + m[0]) + '</div>'; }).join('') + say(msg) + '</div>';
+        var t = this, a = t.a, base = t.end, w = '', k = 0, gap = t.goal - t.end, left = gap - t.sum(), low = t.goal < 50, msg;
+        a.forEach(function (v, i) { if (v) w += '<path d="M360 ' + Y(NOW) + 'L620 ' + Y(base) + 'V' + Y(base + v) + 'Z" fill="' + M[i][2] + '" stroke="#1E5A47" stroke-width="1.5"/>'; base += v; if (v > a[k]) k = i; });
+        if (t.trap) msg = 'Exports raise sales, but the goal is a share of India\u2019s market. They close none of this gap.';
+        else if (left < 1) msg = 'Filled on paper. What evidence backs your largest number: ' + M[k][0].toLowerCase() + '?' + (low ? ' And who would agree to the lower goal?' : '');
+        else msg = left.toFixed(1) + ' points still unfilled.' + (low ? ' You closed ' + (50 - t.goal) + ' by moving the goal. When is that honest, and when is it giving up?' : '');
+        return '<div class="bd-l"><svg viewBox="0 0 700 410" role="img" aria-label="Maruti Suzuki share: about 51% in FY20, 39.26% in FY26, goal ' + t.goal + '% in FY31. Forecast ' + t.end.toFixed(0) + '%. Gap ' + gap.toFixed(1) + ' points, ' + t.sum() + ' filled."><path d="M70 16V360H690" fill="none" stroke="#A9C6BA" stroke-width="1.5"/><path d="M360 ' + Y(NOW) + 'L620 ' + Y(t.goal) + 'V' + Y(t.end) + 'Z" fill="none" stroke="#F3C67F" stroke-width="2" stroke-dasharray="6 6"/>' + w +
+          '<path d="M90 ' + Y(51) + 'L360 ' + Y(NOW) + '" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M360 ' + Y(NOW) + 'L620 ' + Y(t.end) + '" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7"/><circle cx="90" cy="' + Y(51) + '" r="8" fill="#fff"/><circle cx="360" cy="' + Y(NOW) + '" r="9" fill="#fff"/><circle cx="620" cy="' + Y(t.goal) + '" r="9" fill="#1E5A47" stroke="#F3C67F" stroke-width="4"/><g class="bd-n"><text x="108" y="' + (Y(51) - 6) + '">about 51%</text><text x="250" y="' + (Y(NOW) + 38) + '">39.26%</text><text x="556" y="' + (Y(t.goal) - 22) + '" fill="#F3C67F">' + t.goal + '% goal</text><text x="' + (t.end < NOW ? 590 : 634) + '" y="' + (Y(t.end) + (t.end < NOW ? 32 : 8)) + '">' + (t.end < NOW ? 'about ' : '') + t.end.toFixed(0) + '%</text></g><g class="bd-t"><text x="66" y="388">FY20</text><text x="336" y="388">FY26</text><text x="596" y="388">FY31</text></g></svg>' +
+          '<div class="bd-opt"><span>If nothing changes, the share</span>' + btn('f0', 'stays flat', t.end === NOW) + btn('f1', 'keeps falling', t.end !== NOW) + '</div><div class="bd-opt"><span>The goal</span>' + [50, 45, 40].map(function (x) { return btn('g' + x, x + '%', t.goal === x); }).join('') + '</div></div>' +
+          '<div class="bd-r"><p class="bd-h">A gap of ' + gap.toFixed(1) + ' points. Share it out.</p>' + M.map(function (m, i) {
+            return '<div class="bd-step"><i style="background:' + m[2] + '"></i><span>' + m[0] + '<small>' + m[1] + '</small></span>' + btn('m' + i, '\u2212', null, 'bd-pm', 'Fewer points: ' + m[0]) + '<b>' + a[i] + '</b>' + btn('p' + i, '+', null, 'bd-pm', 'More points: ' + m[0]) + '</div>'; }).join('') + say(msg) + '</div>';
       } };
   };
 
@@ -80,12 +87,12 @@
   };
 
   B.grid = function () {
-    var C = [['Star', 'High growth, high share', 'A Star is normally funded, not sold. So either the box is wrong, or the grid is asking the wrong question.'], ['Question mark', 'High growth, low share', 'Then selling avoids a costly bet. But buyers paid \u20b916,660 crore, so they saw something stronger.'], ['Cash cow', 'Low growth, high share', 'Cows are usually kept and milked. What made cash today worth more than cash every season?'], ['Dog', 'Low growth, low share', 'Dogs are sold cheaply. \u20b916,660 crore is hard to square with that.']];
+    var C = [['Star', 'High growth, high share', 'A Star is normally funded, not sold. So either the box is wrong, or the grid is asking the wrong question.'], ['Question mark', 'High growth, low share', 'Then selling avoids a costly bet. But is \u20b916,660 crore the price of a weak business?'], ['Cash cow', 'Low growth, high share', 'Cows are usually kept and milked. What made cash today worth more than cash every season?'], ['Dog', 'Low growth, low share', 'Dogs are sold cheaply. \u20b916,660 crore is hard to square with that.']];
     return { c: -1, tap: function (k) { this.c = this.c === +k ? -1 : +k; },
       draw: function () {
         var s = this.c;
-        return '<div class="bd-l"><p class="bd-h">Tap a box to place the team</p><div class="bd-bcg">' + C.map(function (c, i) { return btn(i, '<b>' + c[0] + '</b>' + (s === i ? '<strong>Your team is here. On what number?</strong>' : '') + '<small>' + c[1] + '</small>', s === i, 'bd-cell'); }).join('') + '</div><p class="bd-tip">Up: faster market growth. Left: larger share against the biggest rival.</p></div>' +
-          '<div class="bd-r"><p class="bd-h">The two numbers the grid needs</p><p class="bd-hole"><b>Market growth:</b> not in the announcement</p><p class="bd-hole"><b>Relative share:</b> not in the announcement. What would "share" even mean for a cricket team?</p>' + say(s < 0 ? 'Place the team, then say which number put it there.' : C[s][2]) + '</div>';
+        return '<div class="bd-l"><p class="bd-h">Tap a box to place RCB</p><div class="bd-bcg">' + C.map(function (c, i) { return btn(i, '<b>' + c[0] + '</b>' + (s === i ? '<strong>RCB is here. On what number?</strong>' : '') + '<small>' + c[1] + '</small>', s === i, 'bd-cell'); }).join('') + '</div><p class="bd-tip">Up: faster market growth. Left: larger share against the biggest rival.</p></div>' +
+          '<div class="bd-r"><p class="bd-h">The two numbers the grid needs</p><p class="bd-hole"><b>Market growth:</b> not in the announcement</p><p class="bd-hole"><b>Relative share:</b> not in the announcement. Share of what: fans, sponsors, league income?</p>' + say(s < 0 ? 'Try a box. If you cannot name the number behind it, say what you would need to find out.' : C[s][2]) + '</div>';
       } };
   };
 
@@ -97,7 +104,9 @@
   }
   var big = document.getElementById('bd-big'), pr = document.getElementById('bd-printb');
   if (big) big.addEventListener('click', function () { var on = document.body.classList.toggle('bd-big'); big.setAttribute('aria-pressed', on); });
-  if (pr) pr.addEventListener('click', function () { window.print(); });
+  if (pr) pr.addEventListener('click', function () { document.body.classList.remove('bd-mine'); window.print(); });
+  var mine = document.getElementById('bd-mineb'), note = document.getElementById('bd-note'), copy = document.getElementById('bd-copy');
+  if (mine) mine.addEventListener('click', function () { copy.textContent = note.value; document.body.classList.add('bd-mine'); window.print(); });
   var fl = document.getElementById('bd-units');
   if (fl) fl.addEventListener('click', function (ev) {
     var t = ev.target.closest('button'); if (!t) return;

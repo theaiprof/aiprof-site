@@ -6,10 +6,10 @@
   "action": "balance",
   "facts": [
     "Leaving about 10 of 133 cities, by press reports",
-    "About 340 jobs cut in November",
-    "69 dark stores added, net, in the quarter before",
-    "Swiggy says the effect is not material",
-    "Quarterly loss down from ₹1,092 crore to ₹922 crore"
+    "About 340 corporate and support jobs cut in November",
+    "69 dark stores added, net, in July to September",
+    "Instamart's own loss grew from ₹778 crore to ₹895 crore in a quarter",
+    "Swiggy says Instamart's loss has now peaked"
   ],
   "pins": [
     {
@@ -27,7 +27,14 @@
       ]
     },
     {
-      "text": "About 340 jobs went in November. The July to September loss was ₹922 crore, against ₹1,092 crore a year before.",
+      "text": "Instamart's adjusted EBITDA loss was ₹895 crore in July to September, against ₹778 crore the quarter before and ₹849 crore a year earlier. Swiggy says it has peaked.",
+      "src": [
+        "PUL-0021",
+        3
+      ]
+    },
+    {
+      "text": "The 340 jobs were mainly corporate and support roles, cut in November, before the city exits were reported.",
       "src": [
         "PUL-0021",
         0
@@ -39,9 +46,13 @@
     "Will Blinkit move into the cities Instamart leaves?",
     "What would you need to see by June 2027 to call this a turnaround?"
   ],
-  "limit": "Retrenchment theory describes firms that cut to survive. Instamart was adding stores overall just before this, so the label fits part of the firm and not the whole.",
+  "limit": "Retrenchment theory describes firms that cut to survive. Instamart's loss and its store count were both growing, so the label fits part of the firm and not the whole.",
   "next": {
     "text": "Choose where to pull back in Tint War",
     "href": "simulations/sim-013-tint-war/"
+  },
+  "how": {
+    "what": "Retrenchment means pulling back from activities that do not pay. It can be a retreat, made under pressure, or a trim, made to help the rest grow.",
+    "example": "Invented example: a bakery chain shuts 3 of 40 shops. If the other 37 are also losing money, it is a retreat. If they are growing and need the cash, it is a trim."
   }
 }

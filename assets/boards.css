@@ -79,10 +79,19 @@ html[data-theme=dark] .bd-empty{border-color:#EAA94A}
 body.bd-big header.site,body.bd-big footer.site,body.bd-big .bd-cards{display:none}
 body.bd-big .bd-main{max-width:1500px;font-size:1.3rem}
 body.bd-big .bd-play small,body.bd-big .bd-tip{font-size:1.05rem}
-.bd-blank{display:none}
+.bd-how{max-width:48em;display:flex;flex-direction:column;gap:6px}
+.bd-how summary{cursor:pointer;color:var(--ledger);font-weight:600;padding:8px 0}
+.bd-opt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bd-opt span{margin-right:6px}
+.bd-notes{display:flex;flex-direction:column;gap:10px}
+.bd-notes textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:8px;padding:12px;resize:vertical}
+.bd-notes .bd-tools{align-items:center}
+.bd-copy,.bd-blank{display:none}
 @media print{
-  body.bd-page>*:not(main),body.bd-page main>*:not(.bd-blank){display:none!important}
-  .bd-blank{display:block;color:#000;font-size:12pt}
+  body.bd-page>*:not(main),body.bd-page:not(.bd-mine) main>*:not(.bd-blank),.bd-mine .bd-blank,.bd-mine .bd-top,.bd-mine .bd-cards,.bd-mine details,.bd-mine textarea,.bd-mine .bd-tools{display:none!important}
+  .bd-mine .bd-copy{display:block;white-space:pre-wrap;color:#000}.bd-mine .bd-play{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .bd-mine .bd-l,.bd-mine .bd-r{flex:1 1 100%;padding:4mm;gap:2mm}.bd-mine .bd-l svg{max-height:62mm}.bd-mine .bd-play button{min-height:0}.bd-mine .bd-pm{display:none}.bd-mine .bd-step{grid-template-columns:12px 1fr 40px}.bd-mine .bd-step i{height:20px}.bd-mine .bd-cell{min-height:70px!important}.bd-mine .bd-main{font-size:10pt;gap:4mm;color:#000}.bd-mine h1{font-size:18pt}.bd-mine .bd-check{display:none}
+  body:not(.bd-mine) .bd-blank{display:block;color:#000;font-size:12pt}
   .bd-blank h2{font-size:20pt;margin-bottom:4mm}
   .bd-blank svg{width:100%;height:92mm;fill:none;stroke:#000;stroke-width:.35;margin:4mm 0}
   .bd-blank p{margin:0 0 7mm;border-bottom:.3mm solid #888;padding-bottom:1mm}

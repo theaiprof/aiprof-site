@@ -63,5 +63,9 @@
   "next": {
     "text": "Decide what to delegate in The Stranger Test",
     "href": "simulations/sim-011-stranger-test/"
+  },
+  "how": {
+    "what": "Corporate strategy picks the businesses to be in. Business strategy decides how each one competes. Functional strategy carries it out in marketing, operations and so on.",
+    "example": "Invented example: a dairy decides to enter bakery (corporate), sells premium bread (business) and bakes at night for morning delivery (functional)."
   }
 }

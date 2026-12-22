@@ -1,12 +1,12 @@
 {
   "theory": "bcg-matrix",
   "card": "PUL-0022",
-  "title": "United Spirits sold its cricket team for ₹16,660 crore. Where did it sit on the grid?",
-  "blurb": "Place the team, then name the number that put it there.",
+  "title": "United Spirits sold Royal Challengers Bengaluru for ₹16,660 crore. Can the BCG matrix explain it?",
+  "blurb": "Try to place the cricket team, then name the number that put it there.",
   "action": "grid",
   "pins": [
     {
-      "text": "United Spirits completed the sale of all of Royal Challengers Sports on 17 December for ₹16,660 crore.",
+      "text": "United Spirits, a drinks company, completed the sale of the company that owns Royal Challengers Bengaluru (RCB) on 17 December for ₹16,660 crore.",
       "src": [
         "PUL-0022",
         0
@@ -21,13 +21,17 @@
     }
   ],
   "empty": [
-    "If the team was a Star, why sell it?",
+    "If RCB was a Star, why sell it?",
     "Who is the best owner of a cricket team: a drinks firm, a media firm or an investor?",
     "What should United Spirits do with the money?"
   ],
-  "limit": "BCG ranks businesses by growth and share. This sale turned on a different test: does the business belong with this owner? A firm can sell a winner and still be right.",
+  "limit": "BCG ranks businesses by growth and share. The company's word, non-core, suggests another test: does the business belong with this owner? That is our reading. A firm can sell a winner and still be right.",
   "next": {
     "text": "Manage a portfolio in Review Cycle",
     "href": "simulations/sim-014-review-cycle/"
+  },
+  "how": {
+    "what": "The BCG matrix sorts a company's businesses by market growth and by share against the largest rival. The box suggests whether to fund, milk or sell.",
+    "example": "Invented example: a tea brand sells twice as much as its nearest rival in a market growing 2% a year. High share, low growth: a cash cow."
   }
 }

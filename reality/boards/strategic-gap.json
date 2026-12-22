@@ -2,7 +2,7 @@
   "theory": "strategic-gap",
   "card": "PUL-0023",
   "title": "Maruti Suzuki is 10.7 points short of its own goal. Fill the gap.",
-  "blurb": "Share out the points, then defend your largest number.",
+  "blurb": "Choose a forecast, share out the points, then defend your largest number.",
   "action": "gap",
   "pins": [
     {
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "text": "The share has fallen nearly 12 points since FY20. That is where \"about 51%\" on the board comes from.",
+      "text": "The share has fallen nearly 12 points since FY20. \"About 51%\" and the falling line, about 2 points a year, are our arithmetic from that.",
       "src": [
         "PUL-0023",
         0
@@ -32,9 +32,13 @@
     "Would 45% at a higher margin be a failure?",
     "Who loses the 10.7 points, and what will they do about it?"
   ],
-  "limit": "Gap analysis shows the size of the shortfall. It takes the target as right, and cannot tell you whether 50% is still worth wanting in a market with more rivals.",
+  "limit": "Gap analysis shows the size of the shortfall. It depends on a forecast somebody has to choose, and it cannot say whether 50% is still worth wanting in a market with more rivals.",
   "next": {
     "text": "Run a plan that falls behind in Review Cycle",
     "href": "simulations/sim-014-review-cycle/"
+  },
+  "how": {
+    "what": "Gap analysis compares where a firm is heading with where it wants to be. The difference is the gap, and strategy is the list of moves that fill it.",
+    "example": "Invented example: a gym has 400 members, expects 420 next year and wants 500. The gap is 80, not 100, because 20 will come anyway."
   }
 }
