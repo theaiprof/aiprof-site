@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cut the Crowd — SIM-016 — Play</title>
+<meta name="description" content="Play Cut the Crowd, a free segmentation, targeting and positioning simulation, alone or in teams. Cut 120 people into groups, ask a few what they want, then choose whom to serve. No login.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ctc.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Cut the Crowd — SIM-016 — Play">
+<meta property="og:description" content="Play Cut the Crowd, a free segmentation, targeting and positioning simulation, alone or in teams. Cut 120 people into groups, ask a few what they want, then choose whom to serve. No login.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Cut the Crowd", "url": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html", "description": "Play Cut the Crowd, a free segmentation, targeting and positioning simulation, alone or in teams. Cut 120 people into groups, ask a few what they want, then choose whom to serve. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Cut the Crowd", "item": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html"}]}]}</script>
+<!-- seo:end -->
+</head><body>
+<div class="top"><div class="in"><b>Cut the Crowd</b><span><a href="../../">The AI Prof</a> · <a href="./">Guide, brief and rubric</a></span><span id="ctx">Principles of Marketing: segmentation, targeting, positioning</span><span class="clock" id="clock" role="timer"></span></div></div>
+<main id="app"></main>
+<noscript><main><p>Cut the Crowd needs JavaScript turned on in your browser.</p></main></noscript>
+<footer>SIM-016 v1.3 (December 2026) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Every person, brand and rupee is invented · Rules decide the result, not AI · No accounts, no analytics.</footer>
+<script src="ctc-engine.js"></script>
+<script src="ctc-ui.js"></script>
+<script>
+{
+const C = CTC, E = UI.esc, $ = i => document.getElementById(i), app = $('app');
+const KEY = 'aiprof-cut-the-crowd-v2';
+/* every open game gets its own city, checked so that the deciding fact really wins */
+const newCity = first => { const q = [0, 1, 2, 3], pick = a => a[Math.floor(Math.random() * a.length)], a = pick(q), b = pick(q.filter(x => x !== a)), c = { ...C.DEF, two: 1, rival: 1, p1: a, p2: b, twist: Math.random() < .6 ? 1 : 0, mass: !first && Math.random() < .25 ? pick([1, 2]) : 0 }; c.seed = C.deal(c, 1 + Math.floor(Math.random() * 1000)); return c; };
+const fresh = () => ({ asked: [], guess: null, cuts: [], offers: [{ cells: [], want: null, price: null }], at: 0, kind: '', why: '', self: null, step: 'guess', end: 0, over: false });
+const blank = () => ({ view: 'home', mode: 'solo', team: 0, cfg: { ...C.DEF }, code: '', round: 1, plays: 0, r: { 1: fresh(), 2: fresh() }, room: { 1: [], 2: [], round: 1, show: 0 }, learn: '', pre: '', post: '', host: false });
+let S = blank(), stage = null, person = null, people = null;
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.r && o.cfg) S = { ...S, ...o, cfg: { ...C.DEF, ...o.cfg } }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const R = () => S.r[S.round], pid = (k = S.round) => k === 2 ? S.cfg.p2 : S.cfg.p1, P = () => C.PRODUCTS[pid()];
+const cap = () => C.ASKS[S.cfg.asks];
+/* with the same product in both rounds, round 1 answers still hold */
+const known = () => S.round === 2 && S.cfg.p1 === S.cfg.p2 ? S.r[1].asked.concat(R().asked) : R().asked;
+const plan = (k = S.round) => ({ cuts: S.r[k].cuts, offers: S.r[k].offers.filter(o => o.cells.length && o.want !== null && o.price !== null) });
+const full = c => c.length === C.cellCount(R().cuts);
+const GN = g => g === 5 ? 'None of them' : C.BASES[g].name, ASK = 'A city is launching a night-bus pass. Which fact would you use to divide people, and why?';
+const STEPS = [['guess', 'Guess'], ['cut', 'Cut and ask'], ['aim', 'Target'], ['promise', 'Position'], ['done', 'Market']];
+const hostCity = () => { const c = { ...newCity(true), reveal: 0, rival: 0 }; c.seed = C.deal(c, 1 + Math.floor(Math.random() * 1000)); return c; };
+const rivalNow = () => S.mode === 'solo' ? C.rivalPlan(S.cfg, S.round) : null;
+const rivalCard = () => { const v = rivalNow(); if (!v) return ''; const o = v.plan.offers[0]; return `<div class="panel"><p style="margin:0"><b>A rival brand is already here.</b> It promises “${P().wants[o.want].toLowerCase()}” at ${P().prices[o.price]}, and it is doing well. You can’t see whom it targets. If you both suit a person, ${['the offer aimed at fewer people wins, then the cheaper one', 'the cheaper offer wins, then the one aimed at fewer people', 'you share the sale'][S.cfg.contest]}.</p></div>`; };
+/* positioning: three marks by rule, one by the student's own answer */
+const EMPTY = ['best', 'quality', 'good', 'great', 'trusted', 'trust', 'affordable', 'premium', 'world-class', 'number one', 'no. 1', 'amazing', 'perfect', 'leading', 'finest', 'superior'];
+const posMarks = (k, fit) => { const r = S.r[k], pl = plan(k), txt = (r.kind + ' ' + r.why).toLowerCase(), bad = EMPTY.filter(w => new RegExp('(^|[^a-z])' + w.replace('.', '\\.') + '([^a-z]|$)').test(txt));
+  return [[pl.offers.every(o => o.cells.length < C.cellCount(pl.cuts)), 'Names one clear target, not everyone'], [fit >= 50, 'Promises what most of that target wants'], [r.kind.trim().length > 2 && r.why.trim().split(/\s+/).length > 2 && !bad.length, bad.length ? 'Uses a word any brand could use: “' + bad[0] + '”' : 'Says what it is and gives a reason, with no empty words'], [r.self === 1, 'Your own check: a rival could not say the same']]; };
+const twoOK = () => S.cfg.two && (S.code || S.round === 2);
+const per = () => UI.money(C.REACH[R().cuts.length]);
+const steps = () => `<ol class="steps">${STEPS.map(([k, n], i) => { const at = STEPS.findIndex(x => x[0] === R().step); return `<li class="${i === at ? 'on' : i < at ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''}>${n}</li>`; }).join('')}</ol>`;
+const head = t => `<p class="note" style="margin-bottom:4px">${S.mode === 'team' ? 'Team ' + S.team + '. ' : ''}${S.code ? '' : 'City ' + S.cfg.seed + '. '}Round ${S.round} of ${S.cfg.rounds}: ${P().name}</p><h2>${t}</h2>${steps()}`;
+const on = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = () => fn(b));
+const go = () => { save(); render(); };
+const to = s => { R().step = s; person = null; go(); scrollTo(0, 0); };
+const mount = (id, o) => { stage && stage.stop(); stage = UI.Stage($(id), people); stage.draw(o); };
+const colour = x => known().includes(x.id) ? x.want[pid()] : -1;
+const tally = g => { const k = known(), t = [0, 0, 0]; g.forEach(x => k.includes(x.id) && t[x.want[pid()]]++); return t; };
+const tallyText = (c, g) => { const t = tally(g), n = t[0] + t[1] + t[2]; return !n ? 'nobody asked' : S.cfg.hints ? t.map((v, i) => v ? v + UI.L[i] : '').filter(Boolean).join(' ') : n + ' asked'; };
+const inCells = c => people.filter(x => c.includes(C.cellOf(x, R().cuts)));
+
+function start(cfg, mode, code) { S = { ...blank(), cfg: { ...cfg }, mode, code: code || '', view: mode === 'team' ? 'team' : cfg.probe ? 'pre' : 'play', plays: S.plays + 1 }; arm(); go(); scrollTo(0, 0); }
+function arm() { const m = C.TIMERS[S.cfg.timer]; R().end = m ? Date.now() + m * 60000 : 0; }
+
+const V = {
+home() {
+  app.innerHTML = `<h1>120 people. You can’t sell to all of them.</h1>
+  <p>Cut the crowd into groups, ask a few people what they want, then choose whom to serve and what to promise. The hard part is choosing which fact to cut by.</p>
+  <div class="row"><button class="go" id="solo">Play alone (15 min)</button><button id="mk">Run a team game</button></div>
+  <div id="st"></div><p class="note" id="cap"></p>
+  <form class="panel" id="cf"><label for="cc">Do you have a class code or city code?</label><div class="row" style="margin:0"><input id="cc" type="text" autocomplete="off" spellcheck="false" style="flex:1 1 220px;width:auto"><button>Use it</button></div><p class="err" id="ce" role="status"></p></form>
+  <div class="cols"><section><h3>How a round works</h3><ol><li>Guess which fact about people predicts what they want.</li><li>Cut the crowd by one or two facts. People walk to their groups.</li><li>Tap people to ask what they want. You can ask only a few. You can cut again as often as you like.</li><li>Pick your target, one promise and one price.</li><li>Open the market and see who buys. In some crowds, one offer for everyone does as well as any cut.</li></ol></section>
+  <section><h3>How money works</h3><ul><li>Every person you target costs money to reach, buyer or not: ₹2,500 a week each if you speak to everyone, ₹3,000 after one cut, ₹4,000 after two. Sharper targets are harder to find.</li><li>Each buyer earns you ₹6,000, ₹10,000 or ₹14,000 at the low, middle or top price.</li><li>Running the offer costs ₹30,000 a week.</li><li>People buy only if they want your promise and can pay your price.</li><li>One figure on the mat stands for many real customers.</li></ul></section>
+  <section><h3>Playing in teams, with no teacher</h3><p>Two to twelve teams of three to five people, one phone each. One device opens the market screen, which deals a city and shows its city code. Each team types that code above, picks Play in a team, and gets a team code for each round. The market screen takes the team codes and shows who won which people.</p></section></div>`;
+  people = C.crowd(C.DEF); const demo = [[], [0], [2], [3]], names = ['Everyone, uncut.', 'Cut by life stage.', 'Cut by area.', 'Cut by outlook.']; let i = 1;
+  const show = () => { stage.draw({ cuts: demo[i], color: () => -1, onPerson: () => {} }); $('cap').textContent = names[i] + ' The same 120 people each time.'; };
+  mount('st', { cuts: demo[i], color: () => -1 }); show();
+  $('st').onclick = () => { i = (i + 1) % 4; show(); };
+  $('cap').after(Object.assign(document.createElement('button'), { textContent: 'Try another cut', onclick: () => { i = (i + 1) % 4; show(); } }));
+  $('solo').onclick = () => start(newCity(!S.plays), 'solo'); $('mk').onclick = () => { if (!S.host) { const c = hostCity(); S = { ...blank(), plays: S.plays, cfg: c, host: true }; } S.view = 'market'; go(); scrollTo(0, 0); };
+  $('cf').onsubmit = e => { e.preventDefault(); const c = C.readClass($('cc').value); if (!c) { $('ce').textContent = 'That is not a class or city code. Check it letter by letter.'; return; } S = { ...blank(), plays: S.plays, cfg: c, code: C.classCode(c), view: 'class' }; go(); scrollTo(0, 0); };
+},
+class() {
+  const c = S.cfg; app.innerHTML = `<h2>Code accepted</h2><p>Everyone with this code meets the same 120 people.</p><ul>
+  <li>${c.rounds === 2 ? 'Two rounds: ' + C.PRODUCTS[c.p1].name.toLowerCase() + ', then ' + (c.p1 === c.p2 ? 'the same product again' : C.PRODUCTS[c.p2].name.toLowerCase()) : 'One round: ' + C.PRODUCTS[c.p1].name.toLowerCase()}.</li>
+  <li>You can ask ${C.ASKS[c.asks]} people a round and cut by ${c.cuts === 2 ? 'up to two facts' : 'one fact'} at a time.</li>
+  ${c.min ? `<li>A target needs at least ${C.MINS[c.min]} people.</li>` : ''}${c.two ? '<li>You may run two offers. The second costs ₹90,000 a week to run.</li>' : ''}${c.timer ? `<li>${C.TIMERS[c.timer]} minutes a round.</li>` : ''}${c.reveal ? '' : '<li>Your teacher or host opens the market. You will get a code to hand in.</li>'}</ul>
+  <div class="row"><button class="go" id="a">Play alone</button><button id="b">Play in a team</button><button class="plain" id="h">Leave this class</button></div>`;
+  $('a').onclick = () => start(c, 'solo', S.code); $('b').onclick = () => start(c, 'team', S.code); $('h').onclick = () => { S = { ...blank(), plays: S.plays }; go(); };
+},
+team() {
+  app.innerHTML = `<h2>Which team are you?</h2><p>One phone per team. Pick your number, then share out the four jobs.</p><div class="pick">${[...Array(12)].map((_, i) => `<button data-t="${i + 1}">Team ${i + 1}</button>`).join('')}</div>
+  <div class="cols"><section><h3>Cutter</h3><p>Holds the phone. Chooses which fact to cut by next, and says why before tapping.</p></section><section><h3>Researcher</h3><p>Chooses whom to ask. Spends the questions where the team is least sure.</p></section><section><h3>Banker</h3><p>Works out reach cost and likely buyers before the team locks a target and a price.</p></section><section><h3>Voice</h3><p>Writes the positioning statement and reads it aloud. With five people, the fifth argues for a different target.</p></section></div><button class="plain" id="h">Back</button>`;
+  on('[data-t]', b => { S.team = +b.dataset.t; S.view = 'play'; arm(); go(); }); $('h').onclick = () => { S.view = 'home'; go(); };
+},
+market() {
+  app.innerHTML = `<h2>The market screen</h2><p><b>City code for the teams:</b></p><div class="code">${C.classCode(S.cfg)}</div><p>All teams’ offers go to the same 120 people at once. ${['When two offers suit a person, the one aimed at fewer people wins, because it feels made for them. Price breaks ties.', 'When two offers suit a person, the cheaper one wins. If prices match, the one aimed at fewer people wins.', 'When two or more offers suit a person, the sale is shared equally.'][S.cfg.contest]}</p><div id="room"></div><button class="plain" id="h">Leave the market screen</button><button class="plain" id="nc">Deal a new city</button>`;
+  UI.Room($('room'), S.cfg, S.room, save); $('h').onclick = () => { S.view = 'home'; go(); }; $('nc').onclick = () => { S = { ...blank(), plays: S.plays, cfg: hostCity(), host: true, view: 'market' }; go(); };
+},
+pre() {
+  app.innerHTML = `<h2>One question before you start</h2><label for="pre">${ASK}</label><textarea id="pre" maxlength="500">${E(S.pre)}</textarea><p class="note">Two or three lines. There is no mark for this. You will see the question again at the end.</p><div class="row"><button class="go" id="next">Start</button></div>`;
+  const chk = () => { $('next').disabled = S.pre.trim().length < 10; }; chk(); $('pre').oninput = e => { S.pre = e.target.value; chk(); save(); }; $('next').onclick = () => { S.view = 'play'; arm(); go(); scrollTo(0, 0); };
+},
+play() { people = C.crowd(S.cfg); V['s_' + R().step](); },
+s_guess() {
+  app.innerHTML = head('Before you ask anyone: what splits this crowd?') + `<p>You are launching <b>${P().brand}</b>, a new ${P().name.toLowerCase()} brand. People want one of three things from it.${S.round === 2 && S.cfg.p1 !== S.cfg.p2 ? ' <b>These are the same 120 people as round 1.</b> Only the product has changed.' : S.round === 2 ? ' Same people, same product. This time you know how the market behaved. Your old answers still show, and you have new questions to spend.' : ''}${S.round === 2 && S.cfg.shock ? ' <b>Prices of everything else have gone up, so people can pay less than before.</b>' : ''}</p>${UI.key(pid())}
+  ${rivalCard()}<p><b>Which fact best predicts which of the three a person wants?</b> Lock a guess. It costs nothing to be wrong.</p><div class="pick">${C.allowed(S.cfg).map(i => `<button data-g="${i}">${C.BASES[i].name}<small>${C.BASES[i].type}: ${C.BASES[i].short.join(', ')}</small></button>`).join('')}<button data-g="5">None of them<small>Most people want the same thing</small></button></div><button class="plain" id="quit">Leave this game</button>`;
+  on('[data-g]', b => { R().guess = +b.dataset.g; to('cut'); }); $('quit').onclick = () => { S = { ...blank(), plays: S.plays }; go(); };
+},
+s_cut() {
+  const r = R(), left = cap() - r.asked.length;
+  app.innerHTML = head('Cut the crowd, then ask') + `<p style="margin-bottom:6px">Look for a cut where each group turns one colour. Two groups that want the same thing are not two segments.</p>
+  <div class="pick" role="group" aria-label="Cut by">${C.allowed(S.cfg).map(i => `<button data-k="${i}" aria-pressed="${r.cuts.includes(i)}">${C.BASES[i].name}</button>`).join('')}<button data-k="-1" class="plain">No cut</button></div>
+  <div class="cols" style="align-items:center;gap:4px 16px"><p style="margin:0"><b class="big" id="left">${left}</b> questions left</p><div class="who" id="who" aria-live="polite"></div></div>
+  <div id="st"></div>${UI.key(pid())}
+  <div class="row"><button id="some">Ask one more in every group</button><button class="go" id="next">Lock this cut and choose a target</button></div><p class="note">${S.cfg.cuts === 2 ? 'Cut by one fact or two together. ' : 'One fact at a time. '}Cutting again is free, and people you have asked keep their colour. Reaching people costs more after each cut: ₹2,500, ₹3,000, then ₹4,000 each.</p>`;
+  const card = () => { $('who').innerHTML = person ? `<b>${UI.facts(person)}.</b><br>${known().includes(person.id) ? 'Wants ' + UI.L[person.want[pid()]] + ': ' + P().wants[person.want[pid()]].toLowerCase() + '. ' + (C.wtpOf(person, pid(), S.cfg, S.round) < 0 ? 'Can’t afford any price.' : 'Would pay up to ' + P().prices[C.wtpOf(person, pid(), S.cfg, S.round)] + '.') : 'You have no questions left.'}` : 'Tap a person to ask what they want and what they would pay.'; };
+  const ask = x => { person = x; if (!known().includes(x.id) && r.asked.length < cap()) r.asked.push(x.id); };
+  const redraw = () => { $('left').textContent = cap() - r.asked.length; $('some').disabled = r.asked.length >= cap(); app.querySelectorAll('[data-k]').forEach(b => b.dataset.k >= 0 && b.setAttribute('aria-pressed', r.cuts.includes(+b.dataset.k))); card(); stage.draw(opt()); save(); };
+  const opt = () => ({ cuts: r.cuts, color: colour, ring: x => person && x.id === person.id, head: tallyText, onPerson: x => { ask(x); redraw(); } });
+  mount('st', opt()); card(); $('some').disabled = !left;
+  on('[data-k]', b => { const k = +b.dataset.k; if (k < 0) r.cuts = []; else if (r.cuts.includes(k)) r.cuts = r.cuts.filter(x => x !== k); else r.cuts = S.cfg.cuts === 1 ? [k] : r.cuts.concat(k).slice(-2); redraw(); });
+  $('some').onclick = () => { for (let c = 0; c < C.cellCount(r.cuts); c++) { const g = people.filter(x => C.cellOf(x, r.cuts) === c && !known().includes(x.id)).sort((a, b) => a.order - b.order); if (g[0]) ask(g[0]); } redraw(); };
+  $('next').onclick = () => { r.offers = [{ cells: r.cuts.length ? [] : [0], want: null, price: null }]; r.at = 0; to('aim'); };
+},
+s_aim() {
+  const r = R(), o = r.offers[r.at], M = C.MINS[S.cfg.min];
+  app.innerHTML = head(r.at ? 'Second offer: whom is it for?' : 'Whom will you serve?') + `<p>Tap one group or several. Everyone you do not pick, you give up.</p><div id="st"></div>${UI.key(pid())}<div id="chk" aria-live="polite"></div>
+  <div class="row"><button class="go" id="next">Lock this target</button><button id="back">Cut again</button></div>`;
+  const draw = () => {
+    const g = inCells(o.cells), t = tally(g), n = t[0] + t[1] + t[2], spray = r.cuts.length === 0 || full(o.cells);
+    $('chk').innerHTML = !o.cells.length ? '<p class="note">No target yet.</p>' : `<div class="nums"><div><b>${g.length}</b>people in your target</div><div><b>${UI.money(g.length * C.REACH[r.cuts.length])}</b>a week to reach them, at ${per()} each</div><div><b>${n}</b>of them asked${S.cfg.hints && n ? ': ' + t.map((v, i) => v + ' ' + UI.L[i]).join(', ') : ''}</div></div>
+    <details ${S.mode === 'team' ? 'open' : ''}><summary>Is it a usable segment? Five questions to argue</summary><ul><li><b>Measurable:</b> can you count these people? Here, yes: ${g.length}.</li><li><b>Substantial:</b> ${M ? `a shop needs ${M} people or more. ${g.length >= M ? 'You have enough.' : '<span class="err">You are short.</span>'}` : 'are there enough of them to pay your weekly costs?'}</li><li><b>Accessible:</b> reaching each of them costs ${per()} here. Uncut it would be ₹2,500. Is the sharper target worth it?</li><li><b>Differentiable:</b> do they want something the other groups do not? ${n < 3 ? '<span class="err">You have asked only ' + n + ' of them.</span>' : ''}</li><li><b>Actionable:</b> can your brand really deliver what they want?</li></ul></details>${spray ? '<p><b>You have chosen everyone.</b> That is undifferentiated marketing: one promise for the whole crowd.</p>' : ''}`;
+    $('next').disabled = !o.cells.length;
+    stage.draw({ cuts: r.cuts, color: colour, dim: x => o.cells.length && !o.cells.includes(C.cellOf(x, r.cuts)), head: tallyText, picked: o.cells, onPerson: x => tap(C.cellOf(x, r.cuts)), onCell: tap }); save();
+  };
+  const tap = c => { o.cells = o.cells.includes(c) ? o.cells.filter(z => z !== c) : o.cells.concat(c).sort((a, b) => a - b); draw(); };
+  mount('st', { cuts: r.cuts, color: colour }); draw();
+  $('next').onclick = () => to('promise'); $('back').onclick = () => { if (r.at) { r.offers.length = 1; r.at = 0; } to('cut'); };
+},
+s_promise() {
+  const r = R(), o = r.offers[r.at], names = UI.planLine(r, r.at);
+  app.innerHTML = head('One promise, one price') + `<p>Your target: <b>${names}</b> (${inCells(o.cells).length} people).</p>
+  ${rivalCard()}<h3>Promise</h3><div class="pick" id="wq">${P().wants.map((w, i) => `<button data-w="${i}" aria-pressed="${o.want === i}">${UI.L[i]}: ${w}</button>`).join('')}</div>
+  <h3>Price</h3><div class="pick" id="pq">${P().prices.map((w, i) => `<button data-p="${i}" aria-pressed="${o.price === i}">${w}<small>earns ₹${C.MARGIN[i]},000 a week per buyer</small></button>`).join('')}</div>
+  <div id="be" aria-live="polite"></div>
+  ${r.at ? '' : `<div class="panel"><h3>Positioning statement</h3><p id="ps"></p><div class="cols"><div><label for="kind">What kind of product is it, in your customer’s words?</label><input type="text" id="kind" maxlength="60" value="${E(r.kind)}"></div><div><label for="why">Why should they believe you?</label><input type="text" id="why" maxlength="120" value="${E(r.why)}"></div></div><p class="note" style="margin:8px 0 0">The market does not read this, but it is marked out of 4 after the reveal and goes into your record. Avoid words any brand could use, such as “best” or “quality”.</p></div>`}
+  <div class="row"><button class="go" id="next">${S.mode === 'team' ? 'Lock the plan and get the team code' : 'Open the market'}</button>${twoOK() && !r.at && r.cuts.length ? '<button id="two">Add a second offer (₹90,000 a week)</button>' : ''}<button id="back">Change target</button></div>`;
+  const draw = () => {
+    app.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', o.want === +b.dataset.w)); app.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', o.price === +b.dataset.p));
+    const cost = inCells(o.cells).length * C.REACH[r.cuts.length] + (r.at ? C.SETUP2 : C.SETUP), need = o.price === null ? 0 : Math.ceil(cost / C.MARGIN[o.price]);
+    $('be').innerHTML = o.price === null ? '' : `<p>This offer costs ${UI.money(cost)} a week. At this price you need <b>${need} buyers</b> out of ${inCells(o.cells).length} to break even. Each figure on the mat stands for a batch of real customers, which is why one buyer is worth so much.</p>`;
+    if ($('ps')) $('ps').innerHTML = `For <b>${names}</b> customers, whose want is “<b>${o.want === null ? '…' : P().wants[o.want].toLowerCase()}</b>”, ${P().brand} is the <b>${E(r.kind) || '…'}</b> that delivers it, because <b>${E(r.why) || '…'}</b>.`;
+    const ok = o.want !== null && o.price !== null; $('next').disabled = !ok; if ($('two')) $('two').disabled = !ok; save();
+  };
+  draw(); on('[data-w]', b => { o.want = +b.dataset.w; draw(); }); on('[data-p]', b => { o.price = +b.dataset.p; draw(); });
+  ['kind', 'why'].forEach(k => { if ($(k)) $(k).oninput = e => { r[k] = e.target.value; draw(); }; });
+  $('back').onclick = () => to('aim'); if ($('two')) $('two').onclick = () => { r.offers.push({ cells: [], want: null, price: null }); r.at = 1; to('aim'); };
+  $('next').onclick = () => { r.over = Date.now(); to('done'); };
+},
+s_done() {
+  const r = R(), pl = plan(), code = C.planCode(S.cfg, S.round, S.mode === 'team' ? S.team : 0, pl, r.asked.length, r.guess), lastR = S.round === S.cfg.rounds;
+  const nextB = lastR ? '<button class="go" id="end">See your record</button>' : `<button class="go" id="nx">Start round 2</button>`;
+  if (S.mode === 'team' || !S.cfg.reveal) {
+    app.innerHTML = head(S.mode === 'team' ? 'Locked. This is your team code' : 'Locked. Hand this code in') + `<div class="code" id="code">${code}</div><div class="row"><button id="cp">Copy the code</button></div><p>${S.mode === 'team' ? 'Give it to ' + 'your teacher or whoever runs the market screen' + '. The market opens when every team’s code is in.' : 'Your teacher or host will open the market and show you the result.'} The code holds your cut, target, promise and price, and nothing about you.</p>
+    <div class="panel"><p><b>Target:</b> ${pl.offers.map((o, i) => UI.planLine(pl, i) + ', promise ' + UI.L[o.want] + ', ' + P().prices[o.price]).join('; ')}</p><p style="margin:0">While you wait: write down how many buyers you expect. Then name the team you think will aim at the same people.</p></div>
+    <div class="row">${nextB}${S.mode === 'team' && lastR ? '' : ''}</div>`;
+    $('cp').onclick = e => UI.copy(e.target, code);
+  } else {
+    const m = C.soloMarket(S.cfg, S.round, pl), t = m.teams[0], CF = { ...S.cfg, two: twoOK() ? 1 : 0 }, v = C.verdict(CF, S.round, pl, t), b = v.best, p = pid();
+    const everyone = C.best(S.cfg, S.round, c => c.length === 0), mass = v.driver < 0, G = GN(r.guess), D = mass ? '' : C.BASES[v.driver].name;
+    app.innerHTML = head(v.k) + `<p>${v.why}</p>
+    <div class="nums"><div><b>${UI.money(t.profit)}</b>profit a week</div><div><b>${t.buyers}</b>bought, of ${t.offers.reduce((s, o) => s + o.reach, 0)} reached</div><div><b>${v.fit}%</b>of your target wanted your promise</div></div>
+    <div class="pick" role="group" aria-label="Show"><button data-s="0" aria-pressed="true">Your cut</button>${mass || (r.cuts.length === 1 && v.cutRight) ? '' : `<button data-s="1" aria-pressed="false">Cut by ${D.toLowerCase()}</button>`}${r.cuts.length ? '<button data-s="2" aria-pressed="false">No cut</button>' : ''}</div><div id="st"></div>${UI.key(p)}<p class="note">Now you can see what everybody wanted. White outlines are your buyers.${rivalNow() ? ' People marked R bought from the rival.' : ''} Faded people bought nothing.</p>
+    <div class="panel"><h3>The story of this city</h3><p style="margin:0">${C.story(S.cfg, S.round)}</p></div>
+    <div class="cols"><section class="panel"><h3>Which fact really split them?</h3>${UI.bars(S.cfg, S.round, people)}<p class="note">Each bar shows how many people want what most of their own group wants.</p></section>
+    <section class="panel"><h3>What this round says</h3><ul>${mass ? `<li>You guessed <b>${G.toLowerCase()}</b>. ${r.guess === 5 ? 'You were right.' : 'It was <b>none of them</b>.'} Nearly everyone wanted ${UI.L[b.plan.offers[0].want]}.</li><li>Segmenting is a tool, not a duty. When wants barely differ and reach is affordable, one offer to all can win.</li>` : `<li>You guessed <b>${G.toLowerCase()}</b>. ${r.guess === v.driver ? 'You were right.' : 'It was <b>' + D.toLowerCase() + '</b>. ' + (r.guess === 5 ? 'People here do want different things.' : G + ' tells you who people are, but not what they want from this product.')}</li><li>${v.cutRight ? 'You found the useful cut.' : 'You did not cut by ' + D.toLowerCase() + ', so each of your groups held people who wanted different things.'}</li>`}${rivalNow() ? `<li>The rival kept ${Object.values(m.buys).filter(b => b.includes(1)).length} buyers. ${pl.offers.some(o => o.want === rivalNow().plan.offers[0].want) ? 'You made the same promise, so you had to be sharper or cheaper to win anyone over.' : 'You promised something else, so you did not have to fight it.'}</li>` : ''}<li>The best single promise to <b>everyone</b> would have ${everyone.profit < 0 ? 'lost ' + UI.money(-everyone.profit) : 'made ' + UI.money(everyone.profit)} a week.</li><li>Someone who could read every mind would have made <b>${UI.money(b.profit)}</b>: ${b.plan.offers.map((o, i) => `${UI.planLine(b.plan, i)}, promise ${UI.L[o.want]}, ${P().prices[o.price]}`).join('; and a second offer to ')}.</li></ul></section></div>
+    <section class="panel"><h3>Your positioning statement: <span id="pm"></span> of 4</h3><p>For <b>${UI.planLine(pl, 0)}</b> customers, whose want is “${P().wants[pl.offers[0].want].toLowerCase()}”, ${P().brand} is the ${E(r.kind) || '…'} that delivers it, because ${E(r.why) || '…'}.</p><ul id="pl"></ul><p><b>Could a rival print the same reason and be telling the truth?</b></p><div class="pick" role="group" aria-label="Could a rival say it"><button data-q="1">No, only we could</button><button data-q="0">Yes, they could</button></div><p class="note" style="margin:0">Three marks follow fixed rules and one is your own judgement. Rules can spot empty words, not a good idea. Read it to a classmate too.</p></section>
+    <div class="row">${nextB}</div>`;
+    const pos = () => { const M = posMarks(S.round, v.fit); $('pm').textContent = M.filter(x => x[0]).length; $('pl').innerHTML = M.map(x => `<li>${x[0] ? '<b>Yes.</b>' : '<b class="err">Not yet.</b>'} ${E(x[1])}</li>`).join(''); app.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', r.self === +b.dataset.q)); };
+    pos(); on('[data-q]', b => { r.self = +b.dataset.q; pos(); save(); });
+    const mine = x => (m.buys[x.id] || []).includes(0), theirs = x => (m.buys[x.id] || []).includes(1);
+    const opt = k => ({ cuts: k === 0 ? r.cuts : k === 1 ? [v.driver] : [], color: x => x.want[p], ring: mine, dim: x => !m.buys[x.id], label: x => mine(x) && theirs(x) ? '=' : theirs(x) ? 'R' : UI.L[x.want[p]], head: (c, g) => { const q = [0, 0, 0]; g.forEach(x => q[x.want[p]]++); return q.map((n, i) => n + UI.L[i]).join(' '); } });
+    mount('st', opt(0)); on('[data-s]', b => { app.querySelectorAll('[data-s]').forEach(z => z.setAttribute('aria-pressed', z === b)); stage.draw(opt(+b.dataset.s)); });
+  }
+  if ($('nx')) $('nx').onclick = () => { S.round = 2; arm(); to('guess'); }; if ($('end')) $('end').onclick = () => { S.view = 'record'; go(); scrollTo(0, 0); };
+},
+record() {
+  people = C.crowd(S.cfg); const rs = S.cfg.rounds === 2 ? [1, 2] : [1], see = S.mode === 'solo' && S.cfg.reveal, dr = C.drivers(S.cfg), same = S.cfg.p1 === S.cfg.p2;
+  const row = k => { const r = S.r[k], pl = plan(k), p = pid(k), sum = see ? C.solo(S.cfg, k, pl) : null, v = see ? C.verdict({ ...S.cfg, two: S.cfg.two && (S.code || k === 2) ? 1 : 0 }, k, pl, sum) : null; return { k, p, r, pl, code: C.planCode(S.cfg, k, S.mode === 'team' ? S.team : 0, pl, r.asked.length, r.guess), txt: [['Product', C.PRODUCTS[p].name], ['First guess', GN(r.guess)], ['Cut by', r.cuts.map(c => C.BASES[c].name).join(' and ') || 'Nothing'], ['People asked', r.asked.length], ['Target', pl.offers.map((o, i) => UI.planLine(pl, i)).join('; ')], ['Promise and price', pl.offers.map(o => C.PRODUCTS[p].wants[o.want] + ', ' + C.PRODUCTS[p].prices[o.price]).join('; ')], ['Positioning', (r.kind || '(kind of product not written)') + ', because ' + (r.why || '(reason not written)')], ...(see ? [['Positioning marks', posMarks(k, v.fit).filter(x => x[0]).length + ' of 4 (one is your own judgement)'], ['Result', v.k + ', ' + UI.money(sum.profit) + ' a week']] : [])] }; };
+  const D = rs.map(row), nm = p => dr[p] < 0 ? 'no fact at all, because nearly everyone wanted the same thing' : C.BASES[dr[p]].name.toLowerCase();
+  app.innerHTML = `<h2>${S.cfg.rounds === 2 && see && !same ? dr[S.cfg.p1] < 0 || dr[S.cfg.p2] < 0 ? 'Same people. One product needed a cut, one did not' : 'Same people, different product, different cut' : 'Your record'}</h2>${see && S.cfg.rounds === 2 && !same ? `<p>For the ${C.PRODUCTS[S.cfg.p1].name.toLowerCase()}, what split this crowd was <b>${nm(S.cfg.p1)}</b>. For the ${C.PRODUCTS[S.cfg.p2].name.toLowerCase()}, what split the same 120 people was <b>${nm(S.cfg.p2)}</b>. A segment is not a kind of person. It is a group who want the same thing <b>from one product</b>, so look again each time, and check that a cut is needed at all.</p>` : ''}
+  <div class="scroll"><table><thead><tr><th></th>${rs.map(k => `<th>Round ${k}</th>`).join('')}</tr></thead><tbody>${D[0].txt.map((x, i) => `<tr><th>${x[0]}</th>${D.map(d => `<td>${E(d.txt[i][1])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${S.pre ? `<div class="panel"><label for="post">The question again: ${ASK}</label><textarea id="post" maxlength="500">${E(S.post)}</textarea><p class="note" style="margin:6px 0 0">Before you played, you wrote: “${E(S.pre)}”</p></div>` : ''}<div class="panel"><label for="learn">What would you tell a friend who wants to segment “by age, obviously”?</label><textarea id="learn" maxlength="600">${E(S.learn)}</textarea></div>
+  <h3>${rs.length > 1 ? 'Codes' : 'Code'} for your teacher</h3>${D.map(d => `<div class="code" style="margin-bottom:8px">${d.code}</div>`).join('')}
+  <div class="row"><button class="go" id="cp">Copy the whole record</button>${S.code ? '' : '<button id="new">Play a new city</button>'}${S.mode === 'team' && !S.code ? '<button id="mk">Open the market screen</button>' : ''}<button class="plain" id="h">Finish</button></div>
+  ${S.code ? '' : '<p class="note">A new city has new people, new products and, usually, new cuts that matter. Now and then, no cut is the right answer.</p>'}
+  <details><summary>The ideas behind this simulation</summary><ul><li><b>Segmentation</b> divides a market into groups that respond differently. The bases here are demographic, geographic, psychographic and behavioural.</li><li><b>Targeting</b> chooses whom to serve: everyone (undifferentiated), several groups with separate offers (differentiated) or one group (concentrated).</li><li><b>Positioning</b> fixes one clear place for the offer in the target’s mind.</li><li>Income often tells you what people <b>can pay</b>. It says less about what they <b>want</b>.</li></ul><p class="note">Read more: W. R. Smith (1956), Product differentiation and market segmentation as alternative marketing strategies, Journal of Marketing 21(1). R. I. Haley (1968), Benefit segmentation, Journal of Marketing 32(3). D. Yankelovich and D. Meer (2006), Rediscovering market segmentation, Harvard Business Review 84(2).</p></details>`;
+  if ($('post')) $('post').oninput = e => { S.post = e.target.value; save(); };
+  $('learn').oninput = e => { S.learn = e.target.value; save(); };
+  $('cp').onclick = e => UI.copy(e.target, 'Cut the Crowd record, code ' + (S.code || C.classCode(S.cfg)) + (S.mode === 'team' ? ', team ' + S.team : '') + '\n' + D.map(d => '\nROUND ' + d.k + '\n' + d.txt.map(x => x[0] + ': ' + x[1]).join('\n') + '\nCode: ' + d.code).join('\n') + (S.pre ? '\n\nBefore: ' + S.pre + '\nAfter: ' + S.post : '') + '\n\nWhat I would tell a friend: ' + S.learn);
+  if ($('new')) $('new').onclick = () => { start(newCity(false), 'solo'); };
+  if ($('mk')) $('mk').onclick = () => { S.view = 'market'; go(); scrollTo(0, 0); };
+  $('h').onclick = () => { S = { ...blank(), plays: S.plays, room: S.room, cfg: S.code ? S.cfg : { ...C.DEF }, code: S.code, view: S.code ? 'class' : 'home' }; go(); scrollTo(0, 0); };
+}
+};
+function render() { stage && stage.stop(); stage = null; V[S.view](); $('ctx').textContent = S.code ? 'Class ' + S.code : 'Principles of Marketing: segmentation, targeting, positioning'; tick(); }
+function tick() { const r = R(), show = S.view === 'play' && r.end && r.step !== 'done'; if (!show) { $('clock').textContent = ''; return; } const s = Math.max(0, Math.ceil((r.end - Date.now()) / 1000)); $('clock').textContent = s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : 'Time is up. Lock your plan.'; $('clock').classList.toggle('out', s < 60); }
+setInterval(tick, 1000);
+const boot = d => { if (d && d.S) S = d.S; render(); };
+boot();
+}
+</script>
+</body></html>
