@@ -12,7 +12,11 @@ A new simulation is not finished until it has a catalogue entry (subjects, area,
 
 ## Reality cards
 
-One JSON file per card in `reality/cards/`, named by its id (`pul-0021.json`). Business moves only: no politics, no individuals beyond what a company says publicly, no buy or sell views. Every card needs a "where the fit breaks" line (`fit_limits`), at most three past parallels, three quiz items (the first one a `lens` question), and dated sources with https links. Write in our own words; quote at most one short line, with its source. Covers are drawn from `visual` (types `stat`, `bars`, `timeline`, `tree`), so no photos or logos are needed. Keep `verified_by` as `pending` until a second person has checked the facts against the sources.
+One JSON file per card in `reality/cards/`, named by its id (`pul-0021.json`). Business moves only: no politics, no individuals beyond what a company says publicly, no buy or sell views. Every card needs a "where the fit breaks" line (`fit_limits`), at most three past parallels, three quiz items (the first one a `lens` question), and dated sources with https links. Write in our own words; quote at most one short line, with its source. Covers are drawn from `visual` (types `stat`, `bars`, `timeline`, `tree`, or a theory drawing: `gap`, `dots`, `grid`, `split`, `join`), so no photos or logos are needed. Keep `verified_by` as `pending` until a second person has checked the facts against the sources.
+
+## On the Board
+
+A theory page becomes a board when `reality/boards/<theory>.json` exists: the theory's own diagram, facts pinned from a lead card, and empty boxes for what the news leaves out. The home is `reality/boards/`; `_week.json` picks the board of the week. Each board needs its own `action`, never shared with another board, drawn in `assets/js/boards.js`. The build stops if a pinned fact does not point at a card source (`src` is the card id and the source's position) or a board has fewer than two `empty` questions. It prints a note when a card still needs its second check or the lead move is over a year old. Boards are ungraded and keep nothing: a reload clears them. Do not name course cases or use publisher text on these public pages.
 
 ## Practice games
 

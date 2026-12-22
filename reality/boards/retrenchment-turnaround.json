@@ -1,0 +1,47 @@
+{
+  "theory": "retrenchment-turnaround",
+  "card": "PUL-0021",
+  "title": "Instamart is leaving some smaller cities. Is that a retreat or a trim?",
+  "blurb": "Weigh five facts and see which way the balance tips.",
+  "action": "balance",
+  "facts": [
+    "Leaving about 10 of 133 cities, by press reports",
+    "About 340 jobs cut in November",
+    "69 dark stores added, net, in the quarter before",
+    "Swiggy says the effect is not material",
+    "Quarterly loss down from ₹1,092 crore to ₹922 crore"
+  ],
+  "pins": [
+    {
+      "text": "Swiggy told the exchanges it is recalibrating in select smaller markets, and expects no material effect.",
+      "src": [
+        "PUL-0021",
+        1
+      ]
+    },
+    {
+      "text": "Reports put the exits at about 10 of 133 cities. Swiggy has not named them.",
+      "src": [
+        "PUL-0021",
+        2
+      ]
+    },
+    {
+      "text": "About 340 jobs went in November. The July to September loss was ₹922 crore, against ₹1,092 crore a year before.",
+      "src": [
+        "PUL-0021",
+        0
+      ]
+    }
+  ],
+  "empty": [
+    "How many orders a day does a small-town store need to break even?",
+    "Will Blinkit move into the cities Instamart leaves?",
+    "What would you need to see by June 2027 to call this a turnaround?"
+  ],
+  "limit": "Retrenchment theory describes firms that cut to survive. Instamart was adding stores overall just before this, so the label fits part of the firm and not the whole.",
+  "next": {
+    "text": "Choose where to pull back in Tint War",
+    "href": "simulations/sim-013-tint-war/"
+  }
+}

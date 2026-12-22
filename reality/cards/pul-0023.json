@@ -1,0 +1,110 @@
+{
+  "id": "PUL-0023",
+  "slug": "maruti-share-gap",
+  "title": "Maruti Suzuki's market share falls to 39.26%, against a 50% goal",
+  "company": "Maruti Suzuki",
+  "sector": "Cars",
+  "region": "India",
+  "move_date": "2026-04-16",
+  "move_type": "industry-data",
+  "subjects": [
+    "Strategy"
+  ],
+  "courses": [
+    {
+      "code": "DSC 16",
+      "name": "Business Strategies",
+      "programme": "BMS",
+      "semester": "VI",
+      "unit": 4
+    }
+  ],
+  "level": [
+    "UG"
+  ],
+  "theories": [
+    "strategic-gap",
+    "vision-mission"
+  ],
+  "summary_short": "Maruti Suzuki's share of India's passenger vehicle market fell to 39.26% in FY26, its lowest in 13 years and its third yearly fall in a row, on industry data. The company has not changed its aim of winning back a 50% share by FY31. That leaves a gap of about 10.7 percentage points.",
+  "body": [
+    "Maruti last held half the market in FY2018-19. Its parent, Suzuki, plans eight new models over five to six years, including several SUVs, and a mix of electric, hybrid, CNG and flex-fuel cars.",
+    "Gap analysis compares where a firm is heading with where it wants to be. If the share simply stayed at 39.26%, the gap in FY31 would be 10.7 points. The next step is to say which moves could close it, and by how much each."
+  ],
+  "fit_limits": "Gap analysis measures a shortfall. It takes the target as right, and cannot say whether half the market is still worth chasing now that there are more strong rivals.",
+  "parallels": [],
+  "classic_case": "Igor Ansoff's Corporate Strategy (1965), which set out gap analysis as a step in planning growth.",
+  "quote": null,
+  "quiz": [
+    {
+      "kind": "lens",
+      "q": "Comparing a 39.26% share with a 50% goal is an example of what?",
+      "options": [
+        "Strategic gap analysis",
+        "Porter's Diamond",
+        "Experience curve",
+        "Value chain analysis"
+      ],
+      "answer": 0,
+      "why": "Gap analysis compares expected results with the target and asks what will fill the difference."
+    },
+    {
+      "kind": "fact",
+      "q": "How large is the gap between the FY26 share and the goal?",
+      "options": [
+        "About 10.7 percentage points",
+        "About 5 percentage points",
+        "About 39 percentage points",
+        "About 50 percentage points"
+      ],
+      "answer": 0,
+      "why": "50 minus 39.26 is 10.74 percentage points."
+    },
+    {
+      "kind": "call",
+      "q": "Which move would not close this particular gap?",
+      "options": [
+        "Exporting more cars",
+        "Launching new SUVs in India",
+        "Winning first-time buyers in India",
+        "Selling more of today's models in India"
+      ],
+      "answer": 0,
+      "why": "The goal is a share of India's market. Exports raise sales but do not change that share."
+    }
+  ],
+  "visual": {
+    "type": "gap",
+    "data": {
+      "now": "39.26%",
+      "goal": "50%",
+      "value": "10.7",
+      "label": "points to fill by FY31"
+    },
+    "alt": "A wedge opening from 39.26% in FY26 to a 50% goal in FY31, a gap of 10.7 points."
+  },
+  "sources": [
+    {
+      "publisher": "NewsBytes",
+      "title": "Maruti Suzuki's market share falls to 13-year low",
+      "url": "https://www.newsbytesapp.com/news/auto/maruti-suzuki-s-market-share-hits-lowest-level-in-over-decade/story",
+      "date": "2026-04-16",
+      "kind": "news"
+    },
+    {
+      "publisher": "Autocar Professional",
+      "title": "Eight-SUV blitz: Maruti Suzuki's roadmap to reclaim 50% market share",
+      "url": "https://www.autocarpro.in/news/eight-suv-blitz-maruti-suzukis-roadmap-to-reclaim-50-market-share-129462",
+      "date": "2025-10-29",
+      "kind": "news"
+    }
+  ],
+  "links": {
+    "sims": [
+      "simulations/sim-014-review-cycle/"
+    ]
+  },
+  "status": "published",
+  "verified_by": "pending",
+  "verified_on": null
+}

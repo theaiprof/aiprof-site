@@ -6,7 +6,8 @@ Writes (all generated, do not edit by hand):
   pulse/data/practice.json       the practice games' content (from reality/practice.json plus every card question)
   pulse/covers/<id>.svg          cover image drawn from the card's own data (no photos, no logos)
   pulse/<slug>/index.html        one static page per card, for sharing, search engines and no-JS readers
-  pulse/theory/<slug>/index.html one page per theory, listing its cards
+  pulse/theory/<slug>/index.html one page per theory: its board if reality/boards/<theory>.json exists, then its cards
+  reality/boards/index.html      the On the Board home
   the crawlable card list inside pulse/index.html (between pulse:list markers)
   pulse/sw.js cache version
 It stops with an error if a card breaks the rules in check()."""
@@ -29,7 +30,24 @@ TYPES = {  # move_type: (label, cover colour)
     'restructure': ('Restructure', '#5E3F6E'), 'roadmap': ('Roadmap', '#8A4F0E'), 'pricing': ('Pricing move', '#A2452F'),
     'turnaround': ('Turnaround', '#7A3B2E'), 'alliance': ('Joint venture', '#1F6B71'), 'rebrand': ('Rebrand', '#434A86'),
     'supply-shock': ('Supply shock', '#8C2F39'), 'industry-data': ('Industry data', '#34495E'), 'operating-model': ('Operating model', '#4F5F22')}
-RESERVED = {'cards', 'covers', 'data', 'theory'}
+RESERVED = {'cards', 'covers', 'data', 'theory', 'boards'}
+VISUALS = ('stat', 'bars', 'timeline', 'tree', 'gap', 'dots', 'grid', 'split', 'join')
+BOARDS = {b['theory']: b for b in (json.load(open(f)) for f in sorted(glob.glob(P(SEC, 'boards', '[a-z]*.json'))))}
+WEEK = json.load(open(P(SEC, 'boards', '_week.json')))['theory']
+ACTIONS = {'strike', 'place', 'gap', 'balance', 'grid'}  # one mechanic per board; each lives in assets/js/boards.js
+GLYPHS = {  # small line drawing of each theory's own diagram, 48 x 32
+    'strategic-management-process': 'M10 16a14 10 0 1 1 28 0a14 10 0 1 1 -28 0M34 12l4 4l4-4', 'levels-of-strategy': 'M24 4L42 28H6ZM14 17H34M19 11H29',
+    'vision-mission': 'M6 26L42 6M42 6h-9M42 6v8M6 26h10', 'external-environment': 'M6 5h10v9h-10zM19 5h10v9h-10zM32 5h10v9h-10zM6 18h10v9h-10zM19 18h10v9h-10zM32 18h10v9h-10z',
+    'five-forces': 'M18 11h12v10h-12zM24 2v7M24 30v-7M6 16h10M42 16h-10', 'value-chain': 'M5 6h30l8 10l-8 10h-30zM5 14h36M12 14v12M20 14v12M28 14v12',
+    'core-competence': 'M24 29V5M24 20L12 10M24 20L36 10M14 29h20', 'porters-diamond': 'M24 3L42 16L24 29L6 16ZM24 3V29M6 16H42',
+    'generic-strategies': 'M8 4h32v24h-32zM24 4v12M8 16h32', 'offensive-defensive-moves': 'M5 16h15M14 10l6 6l-6 6M28 5v22M34 5c8 4 8 18 0 22',
+    'integration': 'M20 2h8v7h-8zM20 23h8v7h-8zM20 12.5h8v7h-8zM5 12.5h8v7h-8zM35 12.5h8v7h-8zM13 16h7M28 16h7M24 9v3.5M24 19.5v3.5',
+    'diversification': 'M8 16h8M16 16L30 6M16 16H30M16 16L30 26M32 6h8M32 16h8M32 26h8', 'international-expansion': 'M6 28h8v-6h8v-6h8v-6h8v-6',
+    'cage-distance': 'M5 16a6 6 0 1 1 12 0a6 6 0 1 1 -12 0M31 16a6 6 0 1 1 12 0a6 6 0 1 1 -12 0M19 8h10M18 13h12M18 19h12M19 24h10',
+    'retrenchment-turnaround': 'M5 6L20 24H27L43 8M43 8h-8M43 8v8', 'mergers-acquisitions': 'M8 16a10 10 0 1 1 20 0a10 10 0 1 1 -20 0M20 16a10 10 0 1 1 20 0a10 10 0 1 1 -20 0',
+    'strategic-gap': 'M6 20L42 4M6 20L42 28M42 4V28', 'bcg-matrix': 'M8 3h32v26h-32zM24 3v26M8 16h32', 'ge-matrix': 'M8 3h32v26h-32zM18.7 3v26M29.3 3v26M8 11.7h32M8 20.3h32',
+    'experience-curve': 'M6 4V28H42M9 6C12 20 22 24 41 25', 'structure-culture-leadership': 'M19 3h10v7h-10zM5 21h10v7h-10zM19 21h10v7h-10zM33 21h10v7h-10zM24 10v11M10 21v-5h28v5',
+    'functional-strategy': 'M6 4h36M6 9h36M10 9v19M19 9v19M29 9v19M38 9v19M6 28h36', 'strategic-control': 'M6 8h12v9h-12zM30 8h12v9h-12zM18 12.5h12M36 17v10H12V17M9 20l3-3l3 3'}
 REQUIRED = ['id', 'slug', 'title', 'company', 'sector', 'region', 'move_date', 'move_type', 'subjects', 'courses', 'level', 'theories',
             'summary_short', 'body', 'fit_limits', 'parallels', 'classic_case', 'quiz', 'visual', 'sources', 'links', 'status', 'verified_by']
 
@@ -63,7 +81,7 @@ def check():
         for h in c['links'].get('sims', []):
             if h not in SIMS: errs.append(f'{n}: unknown simulation {h}')
         v = c['visual']
-        if v['type'] not in ('stat', 'bars', 'timeline', 'tree') or not v.get('alt'): errs.append(f'{n}: visual needs a known type and alt text')
+        if v['type'] not in VISUALS or not v.get('alt'): errs.append(f'{n}: visual needs a known type and alt text')
     for t in THEORIES:
         x = PRACTICE.get(t)
         if not x: errs.append(f'practice.json: no practice items for {t}'); continue
@@ -80,6 +98,23 @@ def check():
         if len(pr) != 2 or any(t not in THEORIES for t in pr): errs.append(f'practice.json: bad odd_avoid pair {pr}')
     terms = [k['term'].lower() for x in PRACTICE.values() for k in x['keys']]
     if len(terms) != len(set(terms)): errs.append('practice.json: a keyword appears under two theories, which breaks Odd one out')
+    by, today, seen = {c['id']: c for c in CARDS}, datetime.date.today(), set()
+    for t in THEORIES:
+        if t not in GLYPHS: errs.append(f'{t}: needs a line drawing in GLYPHS')
+    if WEEK not in BOARDS: errs.append('boards/_week.json: that theory has no board')
+    for t, b in BOARDS.items():
+        n = f'board {t}'; lead = by.get(b.get('card'))
+        if t not in THEORIES: errs.append(f'{n}: unknown theory'); continue
+        if not lead or t not in lead['theories']: errs.append(f'{n}: its lead card must exist and carry this theory'); continue
+        if b['action'] not in ACTIONS or b['action'] in seen: errs.append(f'{n}: needs its own action, not shared with another board')
+        seen.add(b['action'])
+        if len(b['empty']) < 2: errs.append(f'{n}: needs at least two empty boxes')
+        if not b['pins'] or not b['limit'].strip(): errs.append(f'{n}: needs pinned facts and a limit')
+        for p in b['pins']:
+            cid, i = p.get('src', [None, 0])
+            if cid not in by or not 0 <= i < len(by[cid]['sources']): errs.append(f'{n}: every pinned fact must point at a card source')
+            elif by[cid]['verified_by'] == 'pending': print(f'  note: {n} uses {cid}, which still needs its second check')
+        if (today - datetime.date.fromisoformat(lead['move_date'])).days > 365: print(f'  note: {n} leads with a move over a year old')
     if errs: sys.exit('Pulse check failed:\n  ' + '\n  '.join(errs))
 
 def e(s): return html.escape(str(s), quote=True)
@@ -163,6 +198,26 @@ def cover(c):
                 out.append(f'<rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="64" rx="8" fill="#fff" fill-opacity=".14" stroke="#E39B2D" stroke-width="2"/>')
                 ly = y + (38 if len(lines) == 1 else 27)
                 out.append(f'<text text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="600" fill="#fff">{tspans(lines, round(x + bw / 2), ly, 23)}</text>')
+    elif v['type'] in ('gap', 'dots', 'grid', 'split', 'join'):  # drawn from the theory's own diagram
+        T = lambda x, y, s, t, a='start', f='#fff': out.append(f'<text x="{x}" y="{y}" text-anchor="{a}" font-family="{SERIF}" font-size="{s}" font-weight="700" fill="{f}">{e(t)}</text>')
+        S = lambda x, y, t, a='start': out.append(f'<text x="{x}" y="{y}" text-anchor="{a}" font-family="{SANS}" font-size="22" fill="#fff">{e(t)}</text>')
+        if v['type'] == 'gap':
+            out.append('<path d="M60 320L620 120V320Z" fill="#E39B2D"/><path d="M60 320H620" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M60 320L620 120" stroke="#fff" stroke-width="6" stroke-dasharray="2 17" stroke-linecap="round"/>')
+            T(400, 298, 78, d['value'], f='#17202A'); T(60, 362, 32, d['now']); T(640, 130, 40, d['goal']); S(190, 360, d['label'])
+        elif v['type'] == 'dots':
+            gone = {round(d['total'] * .73 + k * d['total'] * .027) for k in range(d['out'])}
+            out += [f'<circle cx="{54 + (i % 19) * 38.4:.1f}" cy="{96 + i // 19 * 34}" r="10.5" fill="{"none" if i in gone else "#F6F3EC"}" stroke="#F6F3EC" stroke-width="2.5"/>' for i in range(d['total'])]
+            T(42, 370, 44, d['value']); S(250, 368, d['label'])
+        elif v['type'] == 'grid':
+            out.append('<path d="M60 88H380V368H60ZM220 88V368M60 228H380" fill="none" stroke="#fff" stroke-width="5"/><path d="M404 210H480" stroke="#F3C67F" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="600" cy="190" r="82" fill="#F3C67F"/><g transform="rotate(24 600 190)" fill="none" stroke="#5E3F6E"><path d="M592 109V271M608 109V271" stroke-width="4"/><path d="M582 112V268M618 112V268" stroke-width="7" stroke-dasharray="4 9"/></g>')
+            T(600, 326, 42, d['value'], 'middle'); S(600, 362, d['label'], 'middle')
+        elif v['type'] == 'split':
+            out.append('<path d="M390 92H215A92 92 0 0 0 215 276H390V226A42 42 0 0 0 390 142Z" fill="#F6F3EC"/><path d="M410 92H585A92 92 0 0 1 585 276H410V226A42 42 0 0 0 410 142Z" fill="#E39B2D"/>')
+            T(255, 206, 62, d['a'], 'middle', '#17202A'); T(562, 206, 62, d['b'], 'middle', '#17202A'); T(400, 338, 42, d['value'], 'middle'); S(400, 372, d['label'], 'middle')
+        else:
+            out.append('<rect x="60" y="104" width="230" height="166" rx="8" fill="#F6F3EC"/><path d="M175 142V232M130 187H220" stroke="' + bg + '" stroke-width="20" stroke-linecap="round"/><path d="M314 187H392M367 162L392 187L367 212" fill="none" stroke="#F3C67F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
+            out += [f'<rect x="{420 + (i % 3) * 94}" y="{104 + i // 3 * 90}" width="80" height="76" rx="6" fill="#E39B2D"/>' for i in range(d['n'])]
+            T(60, 338, 44, d['value']); S(60, 372, d['label'])
     out.append('</svg>\n')
     return ''.join(out)
 
@@ -277,6 +332,51 @@ def theory_page(slug, cards):
     b.append(foot(3))
     return '\n'.join(b)
 
+BOARD_HEAD = lambda up: f'<link rel="stylesheet" href="{up}assets/boards.css">\n<script src="{up}assets/js/boards.js" defer></script>\n'
+def tabs(up, here):
+    t = [('', 'Cards'), ('boards/', 'On the Board')]
+    return '<nav class="bd-tabs" aria-label="Reality sections">' + ''.join(f'<a href="{up}reality/{h}"' + (' aria-current="page"' if n == here else '') + f'>{n}</a>' for h, n in t) + '</nav>'
+def glyph(t): return f'<svg viewBox="0 0 48 32" aria-hidden="true"><path d="{GLYPHS[t]}"/></svg>'
+
+def board_page(slug, cards):
+    t, b, up = THEORIES[slug], BOARDS[slug], '../../../'
+    by = {c['id']: c for c in CARDS}; lead = by[b['card']]
+    def pin(p):
+        cid, i = p['src']; s = by[cid]['sources'][i]
+        return f'<p>{e(p["text"])} <a href="{e(s["url"])}" rel="noopener" target="_blank">{e(s["publisher"])}, {e(fdate(s["date"]))}</a></p>'
+    pending = any(by[p['src'][0]]['verified_by'] == 'pending' for p in b['pins'])
+    data = json.dumps({k: v for k, v in b.items() if k in ('action', 'lead', 'parts', 'items', 'facts')}, ensure_ascii=False).replace('<', '\\u003c')
+    h = head(f'{t["name"]} on the board: {lead["company"]} — Reality, The AI Prof', f'{b["title"]} {b["blurb"]} {t["name"]}, DSC 16 Unit {t["unit"]}.', 3, BOARD_HEAD(up)).replace('class="pulse-doc"', 'class="pulse-doc bd-page"')
+    out = [h, '<main class="wrap bd-main">', f'<div class="bd-top"><p class="p-crumb"><a href="../../boards/">On the Board</a> · Unit {t["unit"]} · {e(t["name"])} · {e(fdate(lead["move_date"]))}</p>',
+           '<div class="bd-tools"><button type="button" id="bd-big" aria-pressed="false">Class view</button><button type="button" id="bd-printb">Print a blank one</button></div></div>',
+           f'<h1>{e(b["title"])}</h1>', f'<div class="bd-play" id="bd-play"><noscript>This board needs JavaScript. The facts and questions below work without it.</noscript></div>',
+           f'<script type="application/json" id="bd-data">{data}</script>', '<div class="bd-cols">',
+           '<section><h2>Pinned: what is reported</h2>' + ''.join(pin(p) for p in b['pins']) + ('<p class="bd-check">A second person has not checked these facts against their sources yet.</p>' if pending else '') + '</section>',
+           '<section class="bd-empty"><h2>Empty: argue it</h2>' + ''.join(f'<p>{e(x)}</p>' for x in b['empty']) + '</section>',
+           f'<section><h2>Where the theory stops</h2><p>{e(b["limit"])}</p><p>Next: <a href="{up}{b["next"]["href"]}">{e(b["next"]["text"])}</a></p></section>', '</div>',
+           f'<section class="bd-cards"><h2>{e(t["name"])}</h2><p style="margin:8px 0 14px">{e(t["line"])} <a href="../../?theory={slug}">Swipe these cards</a></p><ul class="p-list">']
+    for c in cards:
+        out.append(f'<li><a href="../../{c["slug"]}/"><img src="../../covers/{c["id"].lower()}.svg" alt="" width="160" height="90" loading="lazy"><span><b>{e(c["title"])}</b><br><span class="p-muted">{e(c["company"])} · {e(fdate(c["move_date"]))}</span></span></a></li>')
+    out.append('</ul></section>')
+    out.append(f'<div class="bd-blank" aria-hidden="true"><h2>{e(t["name"])}</h2><p>Team, company and date:</p>{glyph(slug)}<p>Pinned fact 1, source and date:</p><p>Pinned fact 2, source and date:</p><p>Pinned fact 3, source and date:</p><p>Empty: what the news does not say:</p><p>Where the theory stops:</p></div>')
+    out += ['</main>', foot(3)]
+    return '\n'.join(out)
+
+def boards_home(used):
+    up, wb, wt = '../../', BOARDS[WEEK], THEORIES[WEEK]
+    lead = next(c for c in CARDS if c['id'] == wb['card'])
+    def tile(t):
+        v, n = THEORIES[t], len(used.get(t, []))
+        note = '<span class="bd-live">Open board</span>' if t in BOARDS else f'{n} card{"" if n == 1 else "s"}'
+        return f'<a class="bd-tile" data-u="{v["unit"]}" href="../theory/{t}/">{glyph(t)}<b>{e(v["name"])}</b><small>Unit {v["unit"]} · {note}</small></a>'
+    order = sorted([t for t in THEORIES if t in used], key=lambda t: THEORIES[t]['unit'])
+    out = [head('On the Board: business news drawn on strategy theory — The AI Prof', 'Recent business moves pinned onto the diagram of each strategy theory. Work the board, then argue about what the news leaves out. Free, no login.', 2, BOARD_HEAD(up)),
+           '<main class="wrap bd-main">', tabs(up, 'On the Board'), '<div><h1>Business news, drawn on the theory it tests.</h1><p class="p-lede" style="margin-top:12px;max-width:36em">Facts are already pinned. You work the diagram, then argue about the boxes the news leaves empty.</p></div>',
+           f'<section class="bd-week" aria-label="Board of the week"><div><p class="bd-u">Unit {wt["unit"]} · {e(wt["name"])}</p><h2>{e(wb["title"])}</h2><p>{e(wb["blurb"])}</p><a class="cta" href="../theory/{WEEK}/">Open the board</a></div><img src="../covers/{lead["id"].lower()}.svg" alt="{e(lead["visual"]["alt"])}" width="800" height="450"></section>',
+           '<div class="bd-top"><h2>Every theory in DSC 16</h2><div class="bd-units" id="bd-units" role="group" aria-label="Filter by unit"><button type="button" data-u="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-u="{u}" aria-pressed="false">Unit {u}</button>' for u in (1, 2, 3, 4)) + '</div></div>',
+           f'<p class="p-muted">{len(BOARDS)} boards are open. The other theories show their cards for now.</p>', '<div class="bd-grid">' + ''.join(tile(t) for t in order) + '</div>', '</main>', foot(2)]
+    return '\n'.join(out)
+
 def static_list(cards):
     out = ['<!-- static list for crawlers and no-JS visitors; the swipe feed replaces it on load -->', '<ul class="p-list">']
     for c in cards:
@@ -325,7 +425,7 @@ def stamp_assets(ver):
     """Add ?v=<build> to the section's own CSS and JS so phones never pair new pages with an old cached stylesheet."""
     for f in glob.glob(P(SEC, 'index.html')) + glob.glob(P(SEC, '*', 'index.html')) + glob.glob(P(SEC, 'theory', '*', 'index.html')):
         s = open(f).read()
-        t = re.sub(r'(assets/(?:pulse\.css|js/pulse\.js|js/pulse-theme\.js|data/pulse-index\.js))(?:\?v=[0-9a-z]+)?"', r'\1?v=' + ver + '"', s)
+        t = re.sub(r'(assets/(?:pulse\.css|boards\.css|js/boards\.js|js/pulse\.js|js/pulse-theme\.js|data/pulse-index\.js))(?:\?v=[0-9a-z]+)?"', r'\1?v=' + ver + '"', s)
         if t != s: open(f, 'w').write(t)
 
 def main():
@@ -350,7 +450,8 @@ def main():
                     'type': c['move_type'], 'typeLabel': TYPES[c['move_type']][0], 'color': TYPES[c['move_type']][1], 'units': units(c), 'theories': c['theories'], 'subjects': c['subjects'],
                     'summary': c['summary_short'], 'alt': c['visual']['alt'], 'src': {'publisher': src['publisher'], 'date': src['date']}, 'nsrc': len(c['sources']),
                     'lens': {'q': lens['q'], 'options': lens['options'], 'answer': lens['answer'], 'why': lens['why']}})
-    for t, cs in used.items(): write(P(SEC, 'theory', t, 'index.html'), theory_page(t, cs))
+    for t, cs in used.items(): write(P(SEC, 'theory', t, 'index.html'), board_page(t, cs) if t in BOARDS else theory_page(t, cs))
+    write(P(SEC, 'boards', 'index.html'), boards_home(used))
     th = {k: {'name': v['name'], 'unit': v['unit']} for k, v in THEORIES.items() if k in used}
     data = json.dumps({'built': datetime.date.today().isoformat(), 'theories': th, 'types': {k: v[0] for k, v in TYPES.items()}, 'cards': idx}, ensure_ascii=False, separators=(',', ':'))
     write(P('assets', 'data', 'pulse-index.js'), '/* Generated by tools/build_pulse.py from pulse/cards/*.json. Do not edit by hand. */\nwindow.PULSE=' + data + ';\n')
@@ -363,12 +464,12 @@ def main():
     feed = P(SEC, 'index.html'); s = open(feed).read()
     s = re.sub(r'<!-- pulse:list:start -->.*?<!-- pulse:list:end -->', '<!-- pulse:list:start -->\n' + static_list(cards) + '\n<!-- pulse:list:end -->', s, count=1, flags=re.S)
     open(feed, 'w').write(s)
-    ver = hashlib.sha1(data.encode() + pdata.encode() + b''.join(open(f, 'rb').read() for f in [P('assets', 'js', 'pulse.js'), P('assets', 'pulse.css')] + sorted(glob.glob(P(SEC, 'covers', '*.svg'))))).hexdigest()[:10]
+    ver = hashlib.sha1(data.encode() + pdata.encode() + b''.join(open(f, 'rb').read() for f in [P('assets', 'js', 'pulse.js'), P('assets', 'pulse.css'), P('assets', 'boards.css'), P('assets', 'js', 'boards.js')] + sorted(glob.glob(P(SEC, 'covers', '*.svg'))))).hexdigest()[:10]
     sw = P(SEC, 'sw.js'); s = open(sw).read()
     open(sw, 'w').write(re.sub(r"var VERSION = '[^']*';", f"var VERSION = 'pulse-{ver}';", s, count=1))
     stamp_assets(ver)
     legacy_redirects(cards, used)
-    print(f'reality: {len(cards)} cards, {len(used)} theory pages, cache pulse-{ver}')
+    print(f'reality: {len(cards)} cards, {len(used)} theory pages, {len(BOARDS)} boards, cache pulse-{ver}')
 
 if __name__ == '__main__':
     main()
