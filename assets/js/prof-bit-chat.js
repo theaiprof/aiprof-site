@@ -13,7 +13,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function load(src, cb){ var s = document.createElement('script'); s.src = base + src; s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
   function ready(cb){ var n = 0; function done(){ if (++n === 2) cb(); }
-    if (window.AIPROF) done(); else load('assets/data/catalogue.js', done);
+    if (window.AIPROF) done(); else load('assets/data/catalogue.js?v=20261224', done);
     if (window.ProfBit) done(); else load('assets/js/prof-bit.js', done); }
 
   var GLOSS = [
@@ -342,6 +342,8 @@
       var said = raw.trim().split(/\s+/).length <= 4 ? raw.trim() : toks.join(' ');
       return [{text:(nlive ? 'Here ' + (nlive === 1 ? 'is 1 simulation' : 'are ' + nlive + ' simulations') + ' for “' + said + '”' + (nsoon ? ', plus ' + nsoon + ' coming soon' : '') : 'Nothing live yet for “' + said + '”, but this one is coming') + ':', sims:found.slice(0, 6).map(function(s){ return s.id; }), links:[['See them in the library', 'simulations/?q=' + encodeURIComponent(said)]]}, 'happy'];
     }
+    var u = C.unitAsk(raw);
+    if (u && (u.course || !u.rest.length)) return [{text:'No simulation for that unit yet. Requests help us decide what to build next.', links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + raw.trim())],['See what exists','simulations/']], chips:['Find a simulation','Marketing','Strategy']}, 'encourage'];
     if (subj) return [{text:'No ' + subj.k + ' simulation yet. It is on the list, and requests help us decide what to build next.', links:[['Request one','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + subj.k)],['See what exists','simulations/']], chips:['Find a simulation','Marketing','Finance']}, 'encourage'];
     return [{text:'I couldn’t match “' + raw.trim() + '” to a simulation or topic yet. Try one or two key words (pricing, quality, investing, positioning), pick a subject, or ask us to build it.', links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + raw.trim())]], chips:['Find a simulation','Marketing','Finance','Strategy']}, 'encourage'];
   }

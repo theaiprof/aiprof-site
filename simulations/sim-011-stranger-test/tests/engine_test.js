@@ -58,6 +58,16 @@ eq('70,000 one word', NS.wordCount('By 2040, 70,000 farm families earn a secure 
 eq('stuffing M4', (() => { const r = NS.readBox('We will not harm, hide, lock, delay pay, borrow, mislead or sell liquor.', true); return [r.read.map(f => f.code), r.greyed.map(f => f.code)]; })(), [['HARM', 'LOCK', 'ONTIME'], ['DEBT', 'HONEST', 'VICE']]);
 eq('R2b borrow', NS.readBox('We borrow to grow.', false).read.length, 0);
 eq('R2b without debt', NS.readBox('We grow without new debt.', false).read.map(f => f.code), ['DEBT']);
+const fam = (t, m4) => NS.readBox(t, m4).read.map(f => f.code);
+eq('R2c refused cheap', fam('We will not be cheap', true), []);
+eq('R2c cheapen is quality', fam('We will not cheapen milk', true), []);
+eq('R2c refused without We will not', fam('sell cheap milk', true), []);
+eq('R2c refused after or', fam('We will not delay payments or sell cheap milk', true).indexOf('VALUE'), -1);
+eq('R2c refused low price', fam('We never compete on low price', false), []);
+eq('R2c refused luxury', fam('Affordable milk, not a luxury', false), ['VALUE']);
+eq('R2c value kept', fam('Affordable milk for every family', false), ['VALUE']);
+eq('R2c double negative kept', fam('We will not stop being affordable', true), ['VALUE']);
+eq('R2c more than lowest kept', fam('We will not charge more than the lowest', true), ['VALUE']);
 eq('M1 listed', NS.readM1('We serve farmers, consumers and shareholders.').listed, true);
 eq('vision 2029 undated', NS.readVision('By 2029 the dairy of Maharashtra.').dated, false);
 if (CLASS) {

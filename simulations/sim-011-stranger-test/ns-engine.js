@@ -90,6 +90,7 @@
     }
     return out;
   }
+  function span(h) { var o = []; for (var k = 0; k < h.len; k++) o.push(h.i + k); return o; }
   function anyStem(list, toks) {
     for (var k = 0; k < list.length; k++) if (stemMatches(parseStem(list[k]), toks).length) return true;
     return false;
@@ -98,9 +99,25 @@
     return toks.some(function (t) { return REFUSAL.indexOf(t.w) >= 0 || /n't$/.test(t.w) || t.w.indexOf('avoid') === 0 || t.w.indexOf('refus') === 0; });
   }
 
-  // Families in one mission box (R2, R2b, R3). Returns {read:[...], greyed:[...]} each {code, pos, idx:[token indexes]}
+  // R2c: a price word the line refuses is not read ("We will not be cheap"), and "cheapen" is about
+  // quality, not price. LINK lists the words that may stand between the refusal and the price word.
+  var PRICE_FAMS = ['VALUE', 'PREMIUM'];
+  var LINK = ['be', 'become', 'becoming', 'being', 'sell', 'selling', 'go', 'going', 'turn', 'offer', 'make', 'compete', 'on', 'at', 'by', 'for', 'as', 'a', 'an', 'the', 'our', 'too', 'so', 'very', 'milk'];
+  function refusedAt(text, toks, i, isM4) {
+    for (var j = i - 1; j >= 0 && j >= i - 6; j--) {
+      var w = toks[j].w;
+      if (/[.;:!?]/.test(text.slice(toks[j].e, toks[j + 1].s))) return isM4;
+      if (hasRefusal([toks[j]])) return true;
+      if (w === 'or') return isM4 || hasRefusal(toks.slice(0, j));
+      if (LINK.indexOf(w) < 0) return false;
+    }
+    return isM4 && j < 0;
+  }
+
+  // Families in one mission box (R2, R2b, R2c, R3). Returns {read:[...], greyed:[...]} each {code, pos, idx:[token indexes]}
   function readBox(text, isM4) {
-    var toks = tokenize(text), found = [], refusal = isM4 || hasRefusal(toks);
+    var toks = tokenize(text), found = [], refused = [], refusal = isM4 || hasRefusal(toks);
+    text = String(text || '');
     FAM.forEach(function (f) {
       var hits = [];
       if (f.code === 'DAIRYONLY') {
@@ -115,6 +132,12 @@
         if (f.cond === 'farmer' && !anyStem(FARMER_WORDS, toks)) return;
         f.stems.forEach(function (st) { hits = hits.concat(stemMatches(st, toks)); });
       }
+      if (PRICE_FAMS.indexOf(f.code) >= 0) {
+        hits = hits.filter(function (h) { return toks[h.i].w.indexOf('cheapen') !== 0; });
+        var no = hits.filter(function (h) { return refusedAt(text, toks, h.i, isM4); });
+        hits = hits.filter(function (h) { return no.indexOf(h) < 0; });
+        if (no.length && !hits.length) refused.push({ code: f.code, pos: no[0].i, idx: flat(no.map(function (h) { return { idx: span(h) }; })), why: 'Not read: your line refuses this word.' });
+      }
       if (!hits.length) return;
       var pos = Math.min.apply(null, hits.map(function (h) { return h.i; }));
       var idx = []; hits.forEach(function (h) { for (var k = 0; k < h.len; k++) idx.push(h.i + k); });
@@ -122,7 +145,7 @@
       found.push({ code: f.code, pos: pos, idx: idx, actOnly: actOnly });
     });
     found.sort(function (a, b) { return a.pos - b.pos || FAM.indexOf(FAMBY[a.code]) - FAM.indexOf(FAMBY[b.code]); });
-    var read = [], greyed = [];
+    var read = [], greyed = refused;
     found.forEach(function (f) {
       if (f.actOnly && !refusal) { f.why = 'Not read: names the act, not a refusal'; greyed.push(f); return; }
       if (read.length >= 3) { f.why = 'Not read: a night manager acts on three rules a line, not ten.'; greyed.push(f); return; }

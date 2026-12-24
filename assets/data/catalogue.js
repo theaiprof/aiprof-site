@@ -80,42 +80,42 @@
      thumb:'assets/img/card-thumb-sim011.svg', thumbAlt:'Intended and built gauges side by side, from The Stranger Test simulation',
      summary:'Each team writes a vision and mission for an invented dairy group, then another team runs the company from that card alone. The gap between the company you meant and the company a stranger built shows what a mission is for. Solo mode, The Night Shift, plays one night a day.',
      teaches:['vision and mission','mission as a decision tool','corporate, business and functional levels','emergent strategy','strategic management process','delegation and policy'],
-     courses:['Business Strategies (DU DSC 16)','Strategic Management','Business Policy','Principles of Management: planning'],
+     courses:['Business Strategies (DU DSC 16), Unit 1','Strategic Management','Business Policy','Principles of Management: planning'],
      keywords:['vision','mission','mission statement','vision statement','strategic intent','levels of strategy','corporate level','business level','functional level','emergent strategy','deliberate strategy','mintzberg','strategic management process','delegation','policy','dairy','cooperative','board','bms','business strategies','dsc 16','classroom game','team game']},
     {id:'SIM-012', title:'Initiating Coverage', href:'simulations/sim-012-initiating-coverage/', play:'simulations/sim-012-initiating-coverage/fingerprints.html',
      subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo 15–25 min a file', players:'Class desks, or solo',
      thumb:'assets/img/card-thumb-sim012.svg', thumbAlt:'A five-rung profit ladder beside a value chain of boxes joined by strands, one cut, from Initiating Coverage',
      summary:'Desks of equity analysts rank five unnamed industries by profit, trace real news to the force it moves, tie wool between a real company’s value-chain facts, then defend the strand that invented rivals cannot copy. Solo mode, Fingerprints, deals a new file each time.',
      teaches:['Porter’s five forces','PESTEL and the macro environment','value chain and linkages','resources, capabilities and core competence','core rigidity','Porter’s Diamond'],
-     courses:['Business Strategies (DU DSC 16)','Strategic Management','Business Policy','Industry Analysis'],
+     courses:['Business Strategies (DU DSC 16), Unit 2','Strategic Management','Business Policy','Industry Analysis'],
      keywords:['five forces','porter','industry analysis','industry attractiveness','pestel','pest','macro environment','external environment','internal analysis','value chain','linkages','activity system','resources','capabilities','core competence','core rigidity','leonard barton','vrio','competitive advantage','porters diamond','diamond model','clusters','etop','equity research','analyst','bms','business strategies','dsc 16','classroom game','team game']},
     {id:'SIM-013', title:'Tint War', href:'simulations/sim-013-tint-war/', play:'simulations/sim-013-tint-war/eightquarters.html',
      subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo sheets of about 12 min', players:'Markets of two teams, or solo',
      thumb:'assets/img/card-thumb-sim013.svg', thumbAlt:'Two rows of face-up move cards in quarter lanes beside a U-shaped curve, from Tint War',
      summary:'Two invented paint companies fight a face-up war on a printed mat: one firm moves, the other replies, and a hidden prediction of the reply makes a move Prepared. They bid for a squeezed rival, rate CAGE distance for three real countries and commit one corporate move. Solo mode, Eight Quarters, has you draw what a move does over eight quarters.',
      teaches:['Porter’s generic strategies','offensive and defensive moves','growth, stability and renewal strategies','integration and diversification','international entry modes and CAGE distance','retrenchment and turnaround','introduction to M&A and the winner’s curse'],
-     courses:['Business Strategies (DU DSC 16)','Strategic Management','Business Policy','Competitive Strategy'],
+     courses:['Business Strategies (DU DSC 16), Unit 3','Strategic Management','Business Policy','Competitive Strategy'],
      keywords:['generic strategies','cost leadership','differentiation','focus','stuck in the middle','offensive moves','defensive moves','frontal attack','flank attack','guerrilla','bypass','pre-emptive','retaliation','fighting brand','signalling','price war','growth strategy','stability strategy','renewal','concentrated growth','product development','backward integration','forward integration','horizontal integration','diversification','related diversification','unrelated diversification','international strategy','multi domestic','franchising','licensing','joint venture','subsidiary','entry mode','cage','cage distance','ghemawat','retrenchment','turnaround','acquisition','mergers and acquisitions','m and a','winners curse','auction','valuation','paint','bms','business strategies','dsc 16','unit 3','classroom game','team game']},
     {id:'SIM-014', title:'Review Cycle', href:'simulations/sim-014-review-cycle/', play:'simulations/sim-014-review-cycle/earlywarning.html',
      subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo shifts of about 15 min', players:'6 Divisions and 4 to 9 Planning Cells, or solo',
      thumb:'assets/img/card-thumb-sim014.svg', thumbAlt:'A value bridge falling from aspiration to result beside five mandate cards, from Review Cycle',
      summary:'An invented Indian group holds its annual portfolio review. Planning Cells size the gap, read BCG under two market definitions and vote a mandate per business; Divisions with sealed agendas contest it; then every Cell buys sensors and triggers before a year of quarters plays out on the phones. Solo mode, Early Warning, has you watch a business month by month and raise the alarm only when something is really wrong.',
      teaches:['strategic gap analysis','portfolio analysis: BCG, GE, Hofer, ADL, experience curve','grand strategy selection matrix','behavioural considerations in strategic choice','functional strategies and their fit with mandates','structure, culture and leadership in implementation','strategic control and evaluation'],
-     courses:['Business Strategies (DU DSC 16)','Strategic Management','Business Policy','Corporate Strategy'],
+     courses:['Business Strategies (DU DSC 16), Unit 4','Strategic Management','Business Policy','Corporate Strategy'],
      keywords:['strategic analysis','strategic choice','gap analysis','strategic gap','portfolio analysis','bcg','bcg matrix','growth share matrix','question mark','cash cow','star','dog','ge matrix','ge nine cell','mckinsey matrix','hofer','product market evolution','adl','life cycle matrix','experience curve','grand strategy','grand strategy selection matrix','behavioural considerations','role of past strategy','internal politics','power','mandate','build','hold','harvest','divest','demerge','functional strategy','functional fit','structure','culture','leadership','strategy implementation','strategic control','premise control','implementation control','milestone','strategic surveillance','special alert','budget','mis','early warning','portfolio review','diversified group','conglomerate','bms','business strategies','dsc 16','unit 4','classroom game','team game']},
     {id:'SIM-015', title:'Trace', href:'simulations/sim-015-trace/', play:'simulations/sim-015-trace/play.html',
      subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], status:'New', runtime:'browser', minutes:'45–50 min in class; about 15 min alone', players:'Teams of 3 to 5, or solo',
      thumb:'assets/img/card-thumb-sim015.svg', thumbAlt:'A line travelling from an outer ring of forces, through one messenger, to the firm at the centre, from Trace',
      summary:'You are the new marketing manager, and messages keep arriving. Trace each one to the person who brought it and the bigger force behind it, then name the marketing philosophy behind four managers’ replies. In teams, everyone votes in secret before anyone argues.',
      teaches:['marketing environment','micro and macro environment','environmental scanning','marketing philosophies','holistic and societal marketing'],
-     courses:['Principles of Marketing (DU BMS DSC 6)','Principles of Marketing','Marketing Management'],
+     courses:['Principles of Marketing (DU BMS DSC 6), Unit 1','Principles of Marketing','Marketing Management'],
      keywords:['principles of marketing','marketing environment','micro environment','macro environment','demographic','economic','natural environment','technological','political legal','socio cultural','suppliers','intermediaries','publics','competitors','pestel','marketing philosophies','marketing concepts','company orientations','production concept','product concept','selling concept','marketing concept','societal marketing','holistic marketing','bms','bcom','ba programme','dsc 6','unit 1','classroom game','team game','solo']},
     {id:'SIM-016', title:'Cut the Crowd', href:'simulations/sim-016-cut-the-crowd/', play:'simulations/sim-016-cut-the-crowd/play.html',
      subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], status:'New', runtime:'browser', minutes:'about 50 min in class; about 15 min alone', players:'2 to 12 teams of 3 to 5, or solo',
      thumb:'assets/img/card-thumb-sim016.svg', thumbAlt:'A crowd of small figures on a green cutting mat, divided by two dashed cuts, with one group picked out, from Cut the Crowd',
      summary:'Cut a crowd of 120 people by facts such as age, income, area or outlook, ask a few of them what they want, then choose a target, one promise and one price. In round 2 the people stay the same and the product changes. In teams, every team sells to the same crowd at once.',
      teaches:['segmentation','bases for segmentation','targeting','positioning','positioning statement','undifferentiated and differentiated marketing'],
-     courses:['Principles of Marketing (DU BMS DSC 6)','Principles of Marketing','Marketing Management'],
+     courses:['Principles of Marketing (DU BMS DSC 6), Unit 2','Principles of Marketing','Marketing Management'],
      keywords:['principles of marketing','stp','segmentation','market segmentation','bases for segmentation','demographic segmentation','geographic segmentation','psychographic segmentation','behavioural segmentation','targeting','target market','positioning','positioning statement','differentiation','mass marketing','niche marketing','market research','sampling','pricing','bms','bcom','ba programme','dsc 6','unit 2','classroom game','team game','solo']},
     {id:'SIM-001', title:'Reality Engine', href:'simulations/', play:null,
      subjects:['Strategy','Finance'], area:'Business Strategy', level:['PG'], status:'Coming soon', runtime:'prompt', minutes:'', players:'Teams',
@@ -135,9 +135,30 @@
     s.hayAll = norm([s.title, s.summary, s.courses.join(' '), s.id, s.level.join(' '), s.players].join(' ')) + ' ' + s.hayKey;
   });
   function hit(hay, t){ return (' '+hay).indexOf(' '+t) >= 0; }
+  // "Business Strategies unit 1": a unit number is read from each sim's course line, never matched as a word.
+  var COURSES = [['business strateg','business strateg'], ['dsc 16','dsc 16'], ['principles of marketing','principles of marketing'], ['dsc 6','dsc 6'],
+    ['marketing of services','marketing of services'], ['services marketing','marketing of services'], ['dse 2','dse 2']];
+  var UNIT_FILLER = ' business strategies strategy principles marketing services service dsc dse 2 6 16 du bms bcom sem semester 6th vi paper syllabus unit units ';
+  function unitAsk(q){
+    var n = ' ' + norm(q) + ' ', m = n.match(/ units? ?([1-9]) /);
+    if (!m) return null;
+    var course = COURSES.filter(function(c){ return n.indexOf(' ' + c[0]) >= 0; })[0];
+    var rest = tokens(n.replace(m[0], ' ')).filter(function(t){ return UNIT_FILLER.indexOf(' ' + t + ' ') < 0; });
+    return {unit: +m[1], course: course ? course[1] : null, rest: rest};
+  }
+  function hasUnit(s, u){
+    return s.courses.some(function(c){
+      var k = norm(c), m = c.match(/Units? ([0-9][0-9, ]*)/);
+      return !!m && (!u.course || k.indexOf(u.course) >= 0) && m[1].split(',').map(Number).indexOf(u.unit) >= 0;
+    });
+  }
   function search(q, opt){
-    opt = opt || {}; var ts = tokens(q), out = [];
+    opt = opt || {}; var u = unitAsk(q), out = [];
+    // With a topic and no course ("pricing unit 3") the topic words decide.
+    if (u && !u.course && u.rest.length){ q = u.rest.join(' '); u = null; }
+    var ts = u ? [] : tokens(q);
     SIMS.forEach(function(s){
+      if (u && !hasUnit(s, u)) return;
       if (opt.subject && s.subjects.indexOf(opt.subject) < 0) return;
       if (opt.level && s.level.indexOf(opt.level) < 0) return;
       if (opt.runtime && s.runtime !== opt.runtime) return;
@@ -153,5 +174,5 @@
     out.sort(function(a,b){ return b.score - a.score || (a.s.status==='Coming soon') - (b.s.status==='Coming soon'); });
     return out.map(function(r){ return r.s; });
   }
-  window.AIPROF = {subjects:SUBJECTS, sims:SIMS, search:search, tokens:tokens, norm:norm};
+  window.AIPROF = {subjects:SUBJECTS, sims:SIMS, search:search, unitAsk:unitAsk, tokens:tokens, norm:norm};
 })();
