@@ -1,0 +1,24 @@
+{
+ "idea": "The marketing environment does not send you a memo. It shows up as a supplier's letter, a shopkeeper's complaint or a customer who stops calling, and your job is to work out what is behind it.",
+ "points": [
+  "<b>Marketing is wider than advertising.</b> Supply, packs, price, delivery and relationships are marketing decisions too.",
+  "<b>Micro actors carry the news; macro forces drive it.</b> An office that deals with your firm is a public. The law behind it is a macro force.",
+  "<b>Macro forces reach every rival.</b> What differs is how each firm answers, and the same force can be an opportunity.",
+  "<b>Goodwill is built before it is needed.</b> You cannot control a drought, but you can influence how a supplier treats you during one.",
+  "<b>A philosophy shows in behaviour.</b> Look at what a firm did, not at what it says it believes. Many firms run two or three at once.",
+  "<b>A service needs people, process and physical evidence</b> as well as the four Ps."
+ ],
+ "check": [
+  [
+   "A dairy gives money to a school and changes nothing about its milk. Is this societal marketing?",
+   "Not by itself. Societal marketing changes the offering so that it serves customers and society. An unrelated donation is image promotion."
+  ],
+  [
+   "When does the production concept make sense?",
+   "When demand is greater than supply and buyers mainly want the product to be available at a low cost."
+  ]
+ ],
+ "apply": "Ask a shopkeeper what changed this month. Write down who told them, and which larger force may be behind it.",
+ "retry": "Look back at one season. Which slip did you misread, and which words should have told you?",
+ "word": "0f5eae21697a35ca"
+}

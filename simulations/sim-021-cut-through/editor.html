@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Through: Editor's projector screen | The AI Prof</title>
+<meta name="description" content="The projector screen for Cut Through: the Launch Day clock, lens slots, Market Road order, timers and debrief prompts. The private Editor's pack loads from the teacher's laptop by file picker.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<style>
+/* Projector: near-black on warm white, 32 px minimum at 1080p, slot titles about 96 px, timers about 160 px (S10 10.2). */
+:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--amber:#E39B2D;--rule:#CFC8B8;--muted:#4A515C;--card:#fff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(20px,1.9vw,40px)/1.35 -apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+#strip{display:flex;justify-content:space-between;gap:1em;padding:.25em .8em;background:var(--ink);color:#fff;font-size:clamp(16px,1.2vw,28px);font-weight:700}
+#strip.late{background:var(--amber);color:var(--ink)}
+#stage{flex:1;padding:1.2vw 2.4vw;overflow:auto}
+h1{font-size:clamp(30px,3.4vw,72px);margin:0 0 .3em;line-height:1.1}
+h1.slot,h1.ttl{font-size:clamp(40px,5vw,110px)}
+h3{margin:.2em 0;font-size:1.05em}
+.sub{font-size:1em;margin:.3em 0}
+.big2{font-size:1.4em;font-weight:800}
+.small{font-size:clamp(18px,1.6vw,32px);color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:start}
+.timer #tm{display:block;font-size:clamp(70px,8.4vw,170px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.small-t #tm{font-size:clamp(60px,6vw,140px)}
+.tbar{height:.5em;background:#E4DFD3;border-radius:4px;overflow:hidden;max-width:20em}
+.tbar i{display:block;height:100%;background:var(--amber)}
+.media4{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+.media4>div,.rules li,.prep{background:var(--card);border:2px solid var(--rule);border-radius:6px;padding:.5em .7em}
+.media4 p{margin:.2em 0;font-size:.9em}
+.rules{list-style-position:inside;padding:0;margin:0;display:grid;gap:.35em;font-size:.88em}
+.lensrow{display:flex;gap:1vw;flex-wrap:wrap;margin:.3em 0 .6em}
+.lens{display:flex;align-items:center;gap:.4em;border:3px solid var(--ink);border-radius:40px;padding:.15em .7em .15em .15em;font-weight:800}
+.lens .lc{display:inline-flex;align-items:center;justify-content:center;width:1.8em;height:1.8em;border-radius:50%;border:3px solid var(--ink);font-size:1.1em}
+.lens.on{background:var(--ink);color:#fff}.lens.on .lc{border-color:#fff}
+.lens.off{opacity:.75;border-style:dashed}.lens.off .lw{font-weight:600}
+.runlist{margin:0;padding-left:1.2em;font-size:1em}
+.runlist li{display:flex;justify-content:space-between;gap:.5em;padding:.15em .4em;border-radius:4px}
+.runlist li.now{background:var(--ink);color:#fff}
+.runlist li.past{opacity:.5;text-decoration:line-through}
+.runlist .st{font-weight:800}
+.road{display:flex;flex-wrap:wrap;gap:.6vw;margin:.4em 0}
+.rt{flex:1 1 9em;min-width:8em;border:3px solid var(--ink);border-radius:6px;padding:.3em .5em;background:var(--card);font-weight:800;font-size:.9em}
+.rt b{display:inline-block;min-width:1.5em}
+.rt span{display:block;font-weight:500;font-size:.88em;color:var(--muted)}
+.rt.cl{border-style:dashed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:.6vw}
+.gt{font:inherit;font-size:.8em;text-align:left;border:3px solid var(--rule);background:var(--card);border-radius:6px;padding:.3em .5em;min-height:3.6em;cursor:pointer;display:flex;flex-direction:column;color:var(--ink)}
+.gt.set{border-color:var(--ink)}
+.gt em{font-style:normal;font-weight:800}
+.gt span{font-size:.92em;color:var(--muted)}
+.orders p{margin:.15em 0;font-size:.8em}
+.lt{border-collapse:collapse;width:100%;font-size:.85em;background:var(--card)}
+.lt th,.lt td{border:2px solid var(--rule);padding:.2em .4em;text-align:left}
+.news small{font-size:.5em;font-weight:600;color:var(--muted)}
+.newsl{font-size:1em;padding-left:1.3em}
+.newsl li{margin:.3em 0}
+.newsl li span{display:block;font-size:.75em;color:var(--muted)}
+.model{display:flex;flex-wrap:wrap;align-items:center;gap:.5vw}
+.mb{font:inherit;font-size:.85em;border:3px solid var(--ink);background:var(--card);border-radius:8px;padding:.4em .7em;cursor:pointer;max-width:19em;text-align:left;color:var(--ink)}
+.mb span{display:block;font-size:.92em;font-weight:500;margin-top:.2em}
+.mb.noise{border-style:dashed;flex-basis:100%;max-width:none}
+.arr{font-size:1.4em;font-weight:800}
+.silent{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:1vw}
+.sb{font:inherit;text-align:left;border:3px solid var(--ink);background:var(--card);border-radius:8px;padding:.5em .7em;cursor:pointer;color:var(--ink)}
+.sb b{font-size:1.2em}.sb small{display:block;color:var(--muted);font-size:.8em}
+.sb .facts{display:block;font-size:.8em;margin-top:.3em;font-weight:700}.sb em{display:block;font-size:.75em;margin-top:.2em}
+.close{font-size:1.3em;font-weight:800;margin-top:.6em}
+.needpack{border:3px dashed var(--ink);padding:1em;border-radius:8px;max-width:36em}
+.needpack button{font:inherit;font-size:.7em;min-height:44px;padding:0 1em;border:2px solid var(--ink);background:var(--card);border-radius:6px;cursor:pointer}
+/* P-0 is for the laptop, not the room: ordinary sizes. */
+.p0{font-size:18px;max-width:1100px}
+.p0 h1{font-size:30px}
+.p0 label{display:block;font-weight:700;margin:12px 0 4px}
+.p0 input[type=number],.p0 input[type=text]{font:inherit;padding:8px;min-height:44px;width:100%;max-width:16em;border:1.5px solid var(--muted);border-radius:4px}
+.p0 .lc4{display:flex;gap:10px;flex-wrap:wrap}.p0 .lc4 input{width:5em}
+.p0 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.p0 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.p0 button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);cursor:pointer}
+.p0 button.pri{background:var(--ledger);color:#fff;border-color:var(--ledger)}
+.p0 .small{font-size:16px}
+.p0 .prep{margin-top:16px}
+.ok{color:var(--ledger);font-weight:700}.bad{color:#9B2C2C;font-weight:700}
+#ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;background:#E9E4D8;border-top:2px solid var(--rule);font-size:16px}
+#ctl button{font:inherit;font-weight:700;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);cursor:pointer;color:var(--ink)}
+#ctl button.pri{background:var(--ledger);border-color:var(--ledger);color:#fff}
+#ctl button[aria-pressed="false"]{opacity:.6}
+#ctl button:disabled{opacity:.35}
+#ctl .hl{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#ctl .hl input[type=text]{font:inherit;min-height:40px;padding:4px 6px;width:15em;border:1.5px solid var(--muted);border-radius:4px}
+#ctl .ans{font-size:14px;white-space:nowrap}
+#overlay{position:fixed;inset:6vh 6vw auto 6vw;z-index:10;background:var(--ink);color:#fff;border:6px solid var(--amber);border-radius:12px;padding:1em 1.4em;font-size:clamp(28px,3.4vw,64px)}
+#overlay h2{font-size:1.3em;margin:.1em 0}
+#overlay .nk{margin:0;font-size:.55em;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);font-weight:800}
+#banner{position:fixed;left:0;right:0;bottom:64px;z-index:9;background:var(--ink);color:#fff;border-top:4px solid var(--amber);padding:.3em 1em;font-size:clamp(18px,1.6vw,34px)}
+.hidden{display:none!important}
+body.flash #stage{outline:12px solid var(--amber);outline-offset:-12px}
+@media (prefers-reduced-motion:reduce){body.flash #stage{outline-width:6px}}
+/* Wide projectors (16:9 and 16:10 at any size): the nine or ten recall rules, the model and the Silent Brands must fit above the control strip. */
+@media (min-aspect-ratio:3/2){.rules{font-size:.8em;gap:.25em}.rules li{padding:.3em .6em}h1{margin-bottom:.15em}.mb{padding:.25em .6em}.mb span{font-size:.8em}.silent{gap:.6vw}.sb{padding:.3em .6em}.close{margin-top:.3em}}
+@media (max-width:900px){.two,.media4,.p0 .grid2{grid-template-columns:1fr}}
+@media print{#ctl,#strip,#overlay,#banner{display:none!important}body{font-size:12pt}}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-021-cut-through/editor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Cut Through: Editor&#x27;s projector screen | The AI Prof">
+<meta property="og:description" content="The projector screen for Cut Through: the Launch Day clock, lens slots, Market Road order, timers and debrief prompts. The private Editor&#x27;s pack loads from the teacher&#x27;s laptop by file picker.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-021-cut-through/editor.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body data-scr="P0">
+<div id="strip" role="status"></div>
+<main id="stage" aria-live="polite"><p>Loading. This page needs JavaScript.</p></main>
+<div id="overlay" class="hidden" role="alert"></div>
+<div id="banner" class="hidden"></div>
+<nav id="ctl" aria-label="Editor controls"></nav>
+<script src="ct-engine.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

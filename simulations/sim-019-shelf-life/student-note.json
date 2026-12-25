@@ -1,0 +1,25 @@
+{
+ "idea": "Customers buy a benefit. The object, the box, the name and the service around it are all ways of delivering that benefit, and what they value changes as the market grows older.",
+ "points": [
+  "<b>Core, actual, augmented.</b> The benefit, the thing itself, and the services around it are three different layers.",
+  "<b>Features are easier to copy than a benefit that is understood well.</b>",
+  "<b>The class of a product depends on how it is bought.</b> The same item can be a shopping product for one buyer and an industrial one for another.",
+  "<b>A name has to work for years.</b> It should be protectable and leave room for what you may sell later.",
+  "<b>A label is a legal duty as well as a design.</b>",
+  "<b>Every item in a range adds cost</b> and may take sales from another item.",
+  "<b>Life cycles differ in shape.</b> Read the stage from sales and competition, not from a calendar."
+ ],
+ "check": [
+  [
+   "What is the core product of a pressure cooker?",
+   "A quick, safe meal, or time saved. The steel body is the actual product, and the warranty is part of the augmented product."
+  ],
+  [
+   "Out of 100 people, 60 say they would buy. Should you plan for 60 sales?",
+   "No. Saying yes costs nothing. Real sales also depend on awareness, availability, price and habit, so expect fewer."
+  ]
+ ],
+ "apply": "Pick up one packed product at home. List its three layers, then find the maker's name, net quantity and MRP on the label.",
+ "retry": "Look at your most common mix-up. Explain the difference in one line before you open the next box.",
+ "word": "e97469619c0d7aa7"
+}
