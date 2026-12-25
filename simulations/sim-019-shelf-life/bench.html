@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf Life: team bench</title>
+<meta name="description" content="The team phone for Shelf Life, a Principles of Marketing classroom game: a calculator and logbook for one product team. It holds no market data; every number arrives from the projector.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-019-shelf-life/bench.html">
+<link rel="stylesheet" href="sl.css">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-019-shelf-life/bench.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Shelf Life: team bench">
+<meta property="og:description" content="The team phone for Shelf Life, a Principles of Marketing classroom game: a calculator and logbook for one product team. It holds no market data; every number arrives from the projector.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-019-shelf-life/bench.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+<div class="mast"><div class="in">
+  <div><a class="wm" href="./">Shelf Life</a> <span class="ctx" id="ctx">· bench</span></div>
+  <div><button type="button" id="wordsBtn" aria-haspopup="dialog">Words</button></div>
+</div></div>
+<main id="app" aria-live="polite"></main>
+<footer>Shelf Life, SIM-019 · <a href="./">About this game</a> · Kalrav Devices is invented; all numbers are illustrative. This page keeps its notes on this phone only and sends nothing anywhere.</footer>
+<script src="sl-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SL = window.SL, KEY = 'shelflife.bench.v1', app = document.getElementById('app');
+  var STEPS = ['home', 'analysis', 'claim', 'build', 'name', 'pack', 'shelf', 'pulse1', 'calls1', 'readout1', 'changes2', 'rename', 'bulk', 'industrial',
+    'pulse2', 'calls2', 'readout2', 'changes3', 'mix', 'pulse3', 'calls3', 'readout3', 'changes4', 'fade', 'pulse4', 'calls4', 'readout4', 'life', 'card'];
+  var CORE_TEXT = {
+    WE: ['10 mm drivers and an in-line mic', 'Clear calls and music wherever I am, for very little money', 'Replaced free if it breaks within a year'],
+    TW: ['Bluetooth 5.3 and a 40-hour charging case', 'Music and calls all day, with no wire in my way', 'Doorstep replacement anywhere in India'],
+    KH: ['Free swap when your child outgrows it', '85 dB limiter chip', 'My child can listen as long as they like without harming their hearing'],
+    SW: ['1.8-inch screen with heart-rate and SpO2 sensors', 'Free strap replacement for two years', 'Know how active I am and never miss a call, without taking out my phone'],
+    HA: ['Join the family conversation again, without asking people to repeat', 'Free hearing check at a camp near you', 'Four-microphone amplifier with app tuning'],
+    RA: ['Fitted free at the fleet hub', 'Hear the route and the customer\u2019s call with both hands on the handle and traffic still in my ears', 'Open-ear bone-conduction drivers']
+  };
+  var CARD_FRONT = {
+    WE: 'Plant ready. Huge market (9,600 thousand units last year), but phones are dropping the jack. About 40 brands already.',
+    TW: 'One new assembly line. Small but tripling (40 thousand units last year). Every big brand will come in within two years.',
+    KH: 'Plant ready. Slow, steady rise (12 thousand units last year). Parents must trust a brand they have never heard of.',
+    SW: 'Sensors bought in. From nothing to 15 thousand units, sold out. Will people still wear one after the first year?',
+    HA: 'Audiologist partner needed. Very few buy any device (3 thousand units last year). People do not admit they need it.',
+    RA: 'One new mould. Riders are a fast-growing workforce (6 thousand units last year). Riders must still hear the traffic.'
+  };
+  var CLASS_HINT = {
+    Convenience: 'Convenience buyers want it cheap and easy to grab: think about basic quality or a value pack.',
+    Shopping: 'Buyers who compare want a reason to trust you: think about a longer warranty or a demo.',
+    Specialty: 'Buyers who ask for you by name expect the signature look and top service.',
+    Unsought: 'Buyers who do not know they need it must be shown it: think about a demo or camps.'
+  };
+  var WORDS = [
+    ['Margin per unit', 'What Kalrav keeps on each unit: price to Kalrav minus unit cost.'],
+    ['Contribution', 'Units sold times margin per unit: what sales bring in before yearly fixed costs.'],
+    ['Fixed cost', 'A cost paid every year whatever you sell, such as a service network or a helpline.'],
+    ['Break-even', 'The number of units whose margin just pays a cost, such as the Rs 50 lakh development cost.'],
+    ['Unit sale price', 'The price per gram, per ml, per kg or per unit, so buyers can compare packs. Needed on a pack of more than one unit.'],
+    ['Core product', 'The reason to buy, in the buyer\u2019s own words. A benefit, not a part.'],
+    ['Augmented product', 'What you promise around the product: warranty, replacement, service, help, credit.'],
+    ['Convenience product', 'Bought often, at the nearest shop, with little comparing.'],
+    ['Shopping product', 'Compared across shops or apps on quality, price and style before buying.'],
+    ['Specialty product', 'Asked for by name; buyers will wait or travel for it.'],
+    ['Unsought product', 'Buyers do not know they need it, or do not think of buying it, until someone shows them.'],
+    ['Accessory equipment', 'An industrial capital item that helps a business work, used for years (for example headsets for a call centre).'],
+    ['Component parts', 'Industrial materials and parts that become part of another firm\u2019s product.'],
+    ['Supplies', 'Industrial items used up in running a business, bought again and again.'],
+    ['Umbrella brand', 'One brand name across many products (also called a family brand).'],
+    ['Sub-brand', 'The parent brand name plus a new word for a new line.'],
+    ['Private label', 'A product made by one firm and sold under a retailer\u2019s or marketplace\u2019s own name.'],
+    ['Width', 'The number of product lines a company sells.'],
+    ['Length', 'The number of items across all product lines.'],
+    ['Depth', 'The number of versions (sizes, colours, packs) of one item.'],
+    ['Consistency', 'How closely the lines are related in use, plant and shops.'],
+    ['Cannibalisation', 'Sales a new item takes from your own existing product instead of from rivals.'],
+    ['Harvest', 'Keep selling a product but stop spending on it, to collect cash from loyal buyers.'],
+    ['Fad', 'A life cycle that booms fast and crashes fast.'],
+    ['Scalloped', 'A life cycle that dips and then rises again, because of a new use or a new market.']
+  ];
+
+  // ------------------------------------------------------------------ state
+  function fresh() {
+    return { v: 1, screen: 'home', phase: 0, team: null, idea: null, tests: 0, builds: [null, null, null, null], changes: [0, 0, 0, 0], draft: null,
+      name: null, brand: '', tries: [], lastCheck: null, packSaved: false, selfCheck: [], inspected: false, seized: false, shelfSaved: false,
+      pulse: { C: [null, null, null, null, null, null, null, null], B: [null, null, null, null, null, null, null, null] }, calls: {},
+      bulk: null, bulkCode: '', bulkCard: false, indAnswer: null, pl: null, plCode: '', items: [], mixSaved: false, fade: null, rename: null,
+      analysis: [], catchup: null, cardText: '' };
+  }
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || S.v !== 1) S = fresh();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: state lives in memory only */ } }
+  function go(step) { S.screen = step; var ix = STEPS.indexOf(step); if (ix > S.phase && !S.catchup) S.phase = ix; save(); render(); window.scrollTo(0, 0); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lakh(x) { var v = Math.round(x * 10) / 10; return v < 0 ? '<span class="loss">minus Rs ' + k1(Math.abs(v)) + ' lakh (loss)</span>' : 'Rs ' + k1(v) + ' lakh'; }
+  function rs(x) { return 'Rs ' + Math.round(x).toLocaleString('en-IN'); }
+  function k1(x) { return (Math.round(x * 10) / 10).toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function copyB(b) { return b ? { core: b.core, q: b.q, f: b.f.slice(), d: b.d, n: b.n, s: b.s.slice() } : null; }
+  function tileName(code) {
+    if (/^Q/.test(code)) return SL.QUAL[code].name; if (/^F/.test(code)) return SL.FEAT[code].name; if (/^D/.test(code)) return SL.DES[code].name;
+    if (/^N/.test(code)) return SL.PACK[code].name; if (/^S/.test(code)) return SL.SERV[code].name; return code;
+  }
+  function game() {
+    return { idea: S.idea, tests: S.tests, seized: S.seized, builds: S.builds, changes: S.changes, name: S.name || { np: 0 }, rename: S.rename,
+      bulk: S.bulk, pl: S.pl, items: S.mixSaved ? S.items : null, fade: S.fade };
+  }
+  function restoreCode() {
+    if (!S.idea) return '';
+    return SL.encodeState({ phase: S.phase, team: S.team, idea: S.idea, tests: S.tests, builds: S.builds, changes: S.changes, name: S.name, packSaved: S.packSaved,
+      seized: S.seized, inspected: S.inspected, bulk: S.bulk, pl: S.pl, mixSaved: S.mixSaved, items: S.items, fade: S.fade, brand: S.brand, rename: S.rename });
+  }
+  function codeBox() {
+    if (!S.idea) return '';
+    return '<details><summary>Restore code (write it on the Life Log)</summary><div><p class="restore">' + esc(restoreCode()) + '</p><p class="note">If this phone dies, open the bench on another phone, tap Restore and type this code. You will then type the Pulse rows again.</p></div></details>';
+  }
+  function progress() {
+    var ix = STEPS.indexOf(S.screen), out = '<div class="steps" aria-hidden="true">';
+    for (var i = 1; i < STEPS.length; i++) out += '<i class="' + (i < ix ? 'd' : i === ix ? 'n' : '') + '"></i>';
+    return out + '</div>';
+  }
+  function deskMsg(m) { var t = String(m || '').replace(/^(Easy to say|Distinctive|Clear): /, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function head(eye, title) { return progress() + '<p class="eyebrow">' + esc(eye) + '</p><h1>' + title + '</h1>'; }
+  function ctx() {
+    document.getElementById('ctx').textContent = '\u00b7 ' + (S.team ? 'Team ' + S.team : 'bench') + (S.idea ? ' \u00b7 ' + S.idea : '') + (S.brand ? ' \u00b7 ' + (S.rename ? S.rename.name : S.brand) : '');
+  }
+
+  // ------------------------------------------------------------------ screens
+  var R = {};
+  R.home = function () {
+    var going = S.idea && S.phase > 1;
+    var h = '<p class="eyebrow">T-0 Bench</p><h1>Shelf Life bench</h1><p>One phone per team. This phone is your team\u2019s calculator and logbook. The market numbers come from the projector; you type them in.</p>';
+    if (going) h += '<div class="alert">A game is saved on this phone: Team ' + esc(S.team) + ', idea ' + esc(S.idea) + '.</div><div class="stack"><button class="primary" data-a="resume">Carry on</button></div>';
+    h += '<label class="lbl" for="team">Team number (1 to 18)</label><input type="tel" inputmode="numeric" id="team" value="' + esc(S.team || '') + '" autocomplete="off">' +
+      '<p class="err" id="terr"></p><div class="stack"><button class="' + (going ? '' : 'primary') + '" data-a="new">New game</button><button data-a="restore">Restore (type an SL- code)</button><button class="quiet" data-a="how">How it works</button></div>' +
+      '<div id="rbox" class="hidden"><label class="lbl" for="rcode">Restore code</label><input type="text" class="code" id="rcode" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" id="rerr"></p><div class="row"><button class="primary" data-a="dorestore">Restore</button></div></div>' +
+      '<div id="how" class="hidden panel"><h3>How it works</h3><ol><li>Compare ideas, then tell the bench which idea you claimed.</li><li>Enter every tile you place on your Product Board. The bench shows price, cost and margin.</li><li>Check your brand name at the Name Desk, choose your pack, and enter the Shelf Check result.</li><li>Each act, type your idea\u2019s Pulse row from the projector, call the stage and the class, then read your two years aloud.</li><li>Make up to two tile changes per act, and answer each event card.</li><li>At the end the bench tells you where your box goes on the Life Shelf.</li></ol><p class="note">Nothing is sent anywhere. Profits stay on this phone. There is no ranking.</p></div>';
+    return h;
+  };
+  R.analysis = function () {
+    var h = head('Act 1 \u00b7 T-1 Idea Bin', 'Business analysis') + '<p>Type an idea code from your cards (WE, TW, KH, SW, HA or RA) to see its numbers at Standard quality, before any features.</p>' +
+      '<div class="row"><input type="text" class="code" id="acode" maxlength="2" style="max-width:8em" autocomplete="off" autocapitalize="characters" aria-label="Idea code"><button data-a="addidea">Add</button></div><p class="err" id="aerr"></p>';
+    if (S.analysis.length) {
+      S.analysis.forEach(function (i) { var a = SL.analysis(i); h += '<div class="panel"><h3>' + i + ' \u00b7 ' + esc(SL.IDEA_NAMES[i]) + '</h3><div class="totals"><div><span>Price to Kalrav</span><b>' + rs(a.p) + '</b></div><div><span>Unit cost</span><b>' + rs(a.u) + '</b></div><div><span>Margin per unit</span><b>' + rs(a.m) + '</b></div><div><span>Break-even</span><b>' + k1(a.be) + ' thousand</b></div></div></div>'; });
+      h += '<p class="note">Development cost is Rs 50 lakh for every idea. Break-even = Rs 50,00,000 divided by the margin per unit: the units you must sell just to pay for development. Then ask: is the market big enough, and is it growing?</p>';
+    }
+    return h + '<div class="stack"><button class="primary" data-a="toclaim">We have claimed an idea</button></div>';
+  };
+  R.claim = function () {
+    var h = head('Act 1 \u00b7 T-2 Claim', 'Which idea did you claim?') + '<div class="chips one">';
+    SL.IDEAS.forEach(function (i) { h += '<button class="chipb" data-a="idea" data-v="' + i + '" aria-pressed="' + (S.idea === i) + '"><b>' + i + '</b><small>' + esc(SL.IDEA_NAMES[i]) + '</small></button>'; });
+    h += '</div><p class="lbl">How many concept tests did you buy?</p><div class="seg">';
+    [0, 1, 2].forEach(function (n) { h += '<button data-a="tests" data-v="' + n + '" aria-pressed="' + (S.tests === n) + '">' + n + '</button>'; });
+    h += '</div><p class="note">Each concept test costs Rs 5 lakh, charged in Year 1.</p>';
+    if (S.idea) h += '<div class="panel"><h3>' + S.idea + ' \u00b7 ' + esc(SL.IDEA_NAMES[S.idea]) + '</h3><p>' + esc(CARD_FRONT[S.idea]) + '</p><p>Last year\u2019s category sales: <b>' + SL.C0[S.idea].toLocaleString('en-IN') + ' thousand units</b>.</p></div>';
+    return h + '<div class="stack"><button class="primary" data-a="confirmclaim"' + (S.idea ? '' : ' disabled') + '>Confirm</button><button class="quiet" data-a="back" data-v="analysis">Back</button></div>';
+  };
+  function buildEditor(b, withPack) {
+    var i = S.idea, h = '';
+    function chip(code, name, sub, on, act) { return '<button class="chipb" data-a="' + act + '" data-v="' + code + '" aria-pressed="' + !!on + '"><b>' + code + ' ' + esc(name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>'; }
+    h += '<div class="panel"><h3>Core: the reason to buy (choose one strip)</h3><div class="chips one">';
+    ['C1', 'C2', 'C3'].forEach(function (c, j) { h += chip(c, '', CORE_TEXT[i][j], b.core === c, 'core'); });
+    h += '</div></div><div class="panel"><h3>Actual: what they hold</h3><p class="lbl">Quality (one)</p><div class="chips">';
+    ['Q1', 'Q2', 'Q3'].forEach(function (q, j) { h += chip(q, SL.QUAL[q].name, 'Price to Kalrav ' + rs(SL.PB[i][j]), b.q === q, 'q'); });
+    h += '</div><p class="lbl">Features (up to three)</p><div class="chips">';
+    SL.FKEYS.forEach(function (f) { h += chip(f, SL.FEAT[f].name, 'Unit cost +Rs ' + SL.FEAT[f].cost, b.f.indexOf(f) >= 0, 'f'); });
+    h += '</div><p class="lbl">Design (one)</p><div class="chips">';
+    ['D1', 'D2', 'D3', 'D4'].forEach(function (d) { h += chip(d, SL.DES[d].name, '+Rs ' + SL.DES[d].cost, b.d === d, 'd'); });
+    h += '</div>';
+    if (withPack) {
+      h += '<p class="lbl">Pack (one)</p><div class="chips">';
+      ['N1', 'N2', 'N3', 'N4'].forEach(function (n) { h += chip(n, SL.PACK[n].name, '+Rs ' + SL.PACK[n].cost + (n === 'N4' ? ', price per unit 10% lower' : ''), b.n === n, 'n'); });
+      h += '</div>';
+    }
+    h += '</div><div class="panel"><h3>Augmented: what you promise around it</h3><p class="lbl">Services (up to four)</p><div class="chips">';
+    SL.SKEYS.forEach(function (s) { h += chip(s, SL.SERV[s].name, 'Rs ' + SL.SERV[s].cost + ' lakh a year', b.s.indexOf(s) >= 0, 's'); });
+    h += '</div></div><p class="err" id="berr" role="alert"></p>';
+    var t = SL.liveTotals(i, b);
+    h += '<div class="sticky-tot" aria-hidden="true"><span>Price <b>' + rs(t.p) + '</b></span><span>Margin <b>' + rs(t.m) + '</b></span><span>Fixed <b>Rs ' + t.F + ' lakh</b></span></div>';
+    h += '<div class="panel" aria-live="polite"><h3>Live totals</h3><div class="totals">' +
+      '<div><span>Price to Kalrav</span><b>' + rs(t.p) + '</b></div><div><span>Unit cost</span><b>' + rs(t.u) + '</b></div>' +
+      '<div><span>Margin per unit</span><b>' + rs(t.m) + '</b></div><div><span>Yearly fixed cost</span><b>Rs ' + t.F + ' lakh</b></div>' +
+      '<div style="grid-column:1/-1"><span>Units to pay for development and one year of services</span><b>' + (t.be == null ? 'never (no margin)' : k1(t.be) + ' thousand') + '</b></div></div>' +
+      (b.n ? '' : '<p class="note">The pack tile comes in Act 3 and adds Rs 8 to 30 to the unit cost.</p>') + '</div>';
+    return h;
+  }
+  function toggleTile(b, kind, v) {
+    var msg = '';
+    if (kind === 'core' || kind === 'q' || kind === 'd' || kind === 'n') b[kind] = v;
+    else if (kind === 'f') {
+      var ix = b.f.indexOf(v);
+      if (ix >= 0) b.f.splice(ix, 1); else if (b.f.length >= 3) msg = 'Three features is the limit.'; else { b.f.push(v); b.f.sort(); }
+    } else if (kind === 's') {
+      var jx = b.s.indexOf(v);
+      if (jx >= 0) b.s.splice(jx, 1);
+      else if (b.s.length >= 4) msg = 'Four services is the limit.';
+      else if ((v === 'S1' && b.s.indexOf('S2') >= 0) || (v === 'S2' && b.s.indexOf('S1') >= 0)) msg = 'S1 and S2 never go together: choose one warranty.';
+      else { b.s.push(v); b.s.sort(function (x, y) { return +x.slice(1) - +y.slice(1); }); }
+    }
+    return msg;
+  }
+  R.build = function () {
+    if (!S.draft) S.draft = copyB(S.builds[0]) || { core: null, q: null, f: [], d: null, n: null, s: [] };
+    return head('Act 2 \u00b7 T-3 Build', 'Enter each tile as it lands') + '<p>Every tile on the board must be on the bench, and every tile on the bench must be on the board.</p>' +
+      buildEditor(S.draft, false) + '<div class="stack"><button class="primary" data-a="savebuild">Save build</button><button class="quiet" data-a="back" data-v="claim">Back</button></div>' + codeBox();
+  };
+  R.name = function () {
+    var lc = S.lastCheck, n = S.tries.length;
+    var h = head('Act 3 \u00b7 T-4 Name Desk', 'Name your product') + '<p>The Name Desk checks your name the way a brand manager and the Trade Marks Registry would. Up to three tries.</p>' +
+      '<label class="lbl" for="bname">Brand name</label><input type="text" id="bname" maxlength="24" autocomplete="off" value="' + esc(lc ? lc.name : '') + '">' +
+      '<div class="row"><button data-a="checkname"' + (n >= 3 ? ' disabled' : '') + '>Check</button><span class="note">Tries used: ' + n + ' of 3</span></div><p class="err" id="nerr"></p>';
+    if (lc) {
+      h += '<div class="panel"><h3>' + esc(lc.name) + '</h3>' +
+        [['Easy to say', lc.easy, lc.msg.easy], ['Distinctive', lc.distinctive, lc.msg.distinctive], ['Clear of existing marks', lc.clear, lc.msg.clear]].map(function (r) {
+          return '<p><span class="chip ' + (r[1] ? 'good' : 'bad') + '">' + (r[1] ? 'Pass' : 'Fail') + '</span> <b>' + r[0] + '.</b> ' + esc(deskMsg(r[2])) + '</p>';
+        }).join('') +
+        '<p class="lbl">Is the name tied to one product type (like Buds, Watch, Kids)?</p><div class="seg"><button data-a="narrow" data-v="1" aria-pressed="' + !!S.narrowPick + '">Yes</button><button data-a="narrow" data-v="0" aria-pressed="' + !S.narrowPick + '">No</button></div>' +
+        '<label class="checkrow"><input type="checkbox" id="safe"' + (S.safeTick ? ' checked' : '') + '> <span>We said it aloud in every language our team speaks. It means nothing rude or sad.</span></label>' +
+        '<div class="stack"><button class="primary" data-a="usename">Use this name</button></div><p class="note">The name you save is final and goes on the box front. The phone cannot judge meaning or charm: that is your judgement.</p></div>';
+    }
+    if (n) h += '<p class="note">Tried: ' + S.tries.map(function (t) { return esc(t.name) + ' (passed ' + t.np + ' of 3 checks)'; }).join(', ') + '</p>';
+    return h + codeBox();
+  };
+  R.pack = function () {
+    var b = S.builds[0], h = head('Act 3 \u00b7 T-5 Pack and label', 'Choose your pack tile') + '<div class="chips">';
+    ['N1', 'N2', 'N3', 'N4'].forEach(function (n) { h += '<button class="chipb" data-a="pack" data-v="' + n + '" aria-pressed="' + (b.n === n) + '"><b>' + n + ' ' + esc(SL.PACK[n].name) + '</b><small>+Rs ' + SL.PACK[n].cost + (n === 'N4' ? '; two in one pack, price per unit 10% lower' : '') + '</small></button>'; });
+    h += '</div>';
+    if (b.n) {
+      var t = SL.liveTotals(S.idea, b);
+      h += '<p>With this pack: price to Kalrav <b>' + rs(t.p) + '</b>, unit cost <b>' + rs(t.u) + '</b>, margin <b>' + rs(t.m) + '</b>.</p>';
+    }
+    var lines = ['Name and full address of the manufacturer', 'Common or generic name of the product', 'Net quantity (by number: 1 N, 1 pair; a twin pack is 2 N)',
+      'Month and year of manufacture', 'MRP Rs ____ (incl. of all taxes)', 'Consumer care: office, address, telephone and email'];
+    if (b.n === 'N4') lines.push('Unit sale price (a twin pack holds more than one unit)');
+    h += '<div class="panel"><h3>Label self-check (not scored)</h3><p class="note">Label Officer: tick each line once it is on your back label.</p>';
+    lines.forEach(function (l, j) { h += '<label class="checkrow"><input type="checkbox" data-sc="' + j + '"' + (S.selfCheck[j] ? ' checked' : '') + '> <span>' + (j + 1) + '. ' + esc(l) + '</span></label>'; });
+    h += '</div>';
+    return h + '<div class="stack"><button class="primary" data-a="savepack"' + (b.n ? '' : ' disabled') + '>Save pack</button></div>' + codeBox();
+  };
+  R.shelf = function () {
+    var h = head('Shelf Check \u00b7 T-5', 'Shelf Check result') + '<p>Boxes go to the Shelf. The facilitator inspects a few at random. Enter your result when told.</p><div class="stack">' +
+      '<button data-a="shelf" data-v="none">Not inspected</button><button data-a="shelf" data-v="pass">Inspected and passed</button><button class="danger" data-a="shelf" data-v="seized">Inspected and seized</button></div>';
+    return h + codeBox();
+  };
+  function actOf(step) { return +step.slice(-1); }
+  function AL(a) { return 'Act 4' + 'abcd'.charAt(a - 1); }
+  R.pulse = function (a) {
+    var ta = 2 * a - 1, tb = 2 * a, last = ta === 1 ? SL.C0[S.idea] : S.pulse.C[ta - 2];
+    var h = head(AL(a) + ' \u00b7 T-6 Pulse', 'Read your row: ' + esc(SL.IDEA_NAMES[S.idea]) + ' (' + S.idea + ')') +
+      (S.catchup ? '<div class="alert">Restored game: type the Pulse row for Years ' + ta + ' and ' + tb + ' again. The facilitator can step back to that screen.</div>' : '') +
+      '<p>Pulse Taker reads the row off the projector. Last year on the row should be <b>' + (last == null ? '?' : last.toLocaleString('en-IN')) + '</b>.</p>' +
+      '<div class="grid2">' +
+      '<div><label class="lbl" for="ca">Year ' + ta + ' sales</label><input type="tel" inputmode="numeric" id="ca" autocomplete="off"></div>' +
+      '<div><label class="lbl" for="ba">Year ' + ta + ' rival brands</label><input type="tel" inputmode="numeric" id="ba" autocomplete="off"></div>' +
+      '<div><label class="lbl" for="cb">Year ' + tb + ' sales</label><input type="tel" inputmode="numeric" id="cb" autocomplete="off"></div>' +
+      '<div><label class="lbl" for="bb">Year ' + tb + ' rival brands</label><input type="tel" inputmode="numeric" id="bb" autocomplete="off"></div></div>' +
+      '<label class="lbl" for="ck">Check</label><input type="tel" inputmode="numeric" id="ck" maxlength="1" style="max-width:6em" autocomplete="off">' +
+      '<p class="note">Sales are in thousand units. Type numbers without commas.</p><p class="err" id="perr" role="alert"></p>' +
+      '<div class="stack"><button class="primary" data-a="enterpulse" data-v="' + a + '">Enter</button></div>';
+    return h + codeBox();
+  };
+  R.calls = function (a) {
+    var c = S.calls[a] || {}, tb = 2 * a;
+    var h = head(AL(a) + ' \u00b7 T-7 Calls', 'Call it before you look') + '<p class="lbl">What stage is your category in, in Year ' + tb + '?</p><div class="seg">';
+    SL.STAGES.forEach(function (s) { h += '<button data-a="callst" data-v="' + s + '" aria-pressed="' + (c.st === s) + '">' + SL.STAGE_NAME[s] + '</button>'; });
+    h += '</div><p class="lbl">How do buyers treat your product?</p><div class="seg">';
+    SL.CLASSES.forEach(function (s) { h += '<button data-a="callcl" data-v="' + s + '" aria-pressed="' + (c.cl === s) + '">' + s + '</button>'; });
+    h += '</div><p class="note">Both calls are recorded, not scored. Write them in the Life Log too.</p>';
+    return h + '<div class="stack"><button class="primary" data-a="showyears" data-v="' + a + '"' + (c.st && c.cl ? '' : ' disabled') + '>Show the years</button></div>';
+  };
+  function yearBlock(r) {
+    var h = '<div class="panel"><h3>Year ' + r.t + '</h3><dl class="ro">' +
+      '<dt>Units sold (own brand)</dt><dd>' + k1(r.own) + ' thousand</dd>' +
+      '<dt>Share of buyers who considered you</dt><dd>' + (Math.round(r.share * 1000) / 10).toFixed(1) + '%</dd>' +
+      '<dt>Margin per unit</dt><dd>' + rs(r.m) + '</dd>' +
+      '<dt>Contribution</dt><dd>' + lakh(r.contrib) + '</dd>' +
+      '<dt>Fixed cost (services)</dt><dd>Rs ' + r.F + ' lakh</dd>';
+    r.xs.forEach(function (x) { h += '<dt>One-off: ' + esc(x[0]) + '</dt><dd>Rs ' + x[1] + ' lakh</dd>'; });
+    if (r.K) h += '<dt>Bulk order</dt><dd>' + lakh(r.K) + '</dd>';
+    if (r.L) h += '<dt>Private label</dt><dd>' + lakh(r.L) + '</dd>';
+    r.items.forEach(function (it) { if (it.units > 0) h += '<dt>' + it.x + ' ' + esc(SL.ITEM_NAMES[it.x][S.idea]) + ' (' + k1(it.units) + ' thousand)</dt><dd>' + lakh(it.profit) + '</dd>'; });
+    if (r.Cx) h += '<dt>Cannibalised from your original</dt><dd>' + lakh(-r.Cx) + '</dd>';
+    h += '<dt><b>Profit</b></dt><dd>' + lakh(r.profit) + '</dd></dl></div>';
+    return h;
+  }
+  function events(r, g) {
+    var ev = [];
+    if (r.t === 1 && g.seized) ev.push('Your box was seized at the Shelf Check: no sales in Year 1, but you still paid development and services.');
+    if (r.t === 3 && r.lead) ev.push('A big rival copied your lead feature, ' + r.lead + ' ' + SL.FEAT[r.lead].name + ', at a lower price. ' +
+      (r.coreKind === 'B' ? 'Your core was a benefit, so buyers kept three quarters of that feature\u2019s appeal.' : 'Your core was a ' + SL.CORE_KIND_NAME[r.coreKind] + ', and features can be copied: you kept only half of that feature\u2019s appeal.'));
+    if (r.t === 3 && g.name.clearFail) ev.push('Legal notice: your name was too close to an existing mark. Rs 25 lakh and a new name.');
+    if (r.t === 3 && g.name.distinctFail && !g.rename) ev.push('Copycat names: rivals use the same descriptive words as your brand, so it stands out less.');
+    if (r.trip.cls === 'Unsought' && !(r.t === 1 && g.seized) && !hasSv(g, r.t, 'S6') && !hasSv(g, r.t, 'S9')) ev.push('Most buyers did not know they needed this, and nobody showed them (no demo, no camps). Sales were cut to 30%.');
+    if (r.t >= 7 && g.fade) {
+      if (g.fade.orig === 'H') ev.push('Harvest: the outer ring is gone' + (S.builds[3].s.indexOf('S1') >= 0 ? ' (only the 1-year warranty stays)' : '') + '. Fewer mainstream buyers, much lower fixed cost.');
+      if (g.fade.orig === 'D') ev.push('Dropped: the original is no longer made. Its versions stopped too; new lines carry on.');
+      if (g.fade.orig === 'R') ev.push('Revive: a new market or a new use. Sales multiplied by ' + SL.REVIVE[S.idea] + ' by Year 8' + (SL.REVIVE[S.idea] === 1 ? ': there were no new buyers to reach.' : '.'));
+    }
+    return ev.concat(r.events);
+  }
+  function hasSv(g, t, s) { var b = g.builds[Math.ceil(t / 2) - 1]; if (t >= 7 && g.fade && g.fade.orig === 'H') return s === 'S1' && b.s.indexOf('S1') >= 0; return b.s.indexOf(s) >= 0; }
+  R.readout = function (a) {
+    var g = game(), ys = SL.run(g, S.pulse, 2 * a), c = S.calls[a] || {};
+    var h = head(AL(a) + ' \u00b7 T-8 Readout', 'Years ' + (2 * a - 1) + ' and ' + 2 * a) + '<p class="note">Costing Clerk: read this aloud to your team.</p>';
+    ys.slice(2 * a - 2).forEach(function (r) {
+      h += yearBlock(r);
+    });
+    var r = ys[2 * a - 1];
+    h += '<div class="panel"><h3>Stage, Year ' + r.t + '</h3><p>The analysts\u2019 stage: <b>' + SL.STAGE_NAME[r.stage] + '</b> (sales ' + (r.g >= 0 ? '+' : '') + Math.round(r.g * 100) + '%, ' + r.B + ' rival brands)</p><p>Your call: <b>' + (c.st ? SL.STAGE_NAME[c.st] : 'not made') + '</b>' +
+      (c.st ? (c.st === r.stage ? ' <span class="chip good">same</span>' : ' <span class="chip amber">different</span>') : '') + '</p>' +
+      (c.st && c.st !== r.stage ? '<p class="note">Stage comes from the change since last year and the number of rivals, not from the size of the market.</p>' : '') + '</div>';
+    var tp = r.trip;
+    h += '<div class="panel"><h3>Shopping Trip, Year ' + r.t + '</h3><dl class="ro">' +
+      '<dt>Knew they wanted this kind of product before anyone told them</dt><dd>' + tp.aw + '%</dd>' +
+      '<dt>Shops or apps compared before buying</dt><dd>' + tp.cmp.toFixed(1) + '</dd>' +
+      '<dt>Asked for your brand by name and would wait</dt><dd>' + tp.ins + '%</dd></dl>' +
+      '<p>This reads as: <b>' + tp.cls + '</b>. Your call: <b>' + (c.cl || 'not made') + '</b>' + (c.cl ? (c.cl === tp.cls ? ' <span class="chip good">same</span>' : ' <span class="chip amber">different</span>') : '') + '</p>' +
+      (tp.match ? '<p class="okmsg">Your build fits how these buyers shop (extra appeal).</p>' : '<p>Your build does not fit how these buyers shop. ' + esc(CLASS_HINT[tp.cls]) + '</p>') + '</div>';
+    h += '<div class="panel"><h3>Rings</h3><p class="note">Where your appeal to buyers came from.</p>';
+    ys.slice(2 * a - 2).forEach(function (y) {
+      var rg = y.rings;
+      h += '<p class="lbl">Year ' + y.t + '</p><div class="rings" role="img" aria-label="Year ' + y.t + ': Core ' + rg.core + '%, Actual ' + rg.actual + '%, Augmented ' + rg.aug + '%"><i class="c" style="width:' + rg.core + '%"></i><i class="a" style="width:' + rg.actual + '%"></i><i class="g" style="width:' + rg.aug + '%"></i></div>' +
+        '<div class="key"><span class="c">Core ' + rg.core + '%</span><span class="a">Actual ' + rg.actual + '%</span><span class="g">Augmented ' + rg.aug + '%</span></div>' +
+        (rg.coreNegative ? '<p class="err">Your centre strip takes appeal away.</p>' : '');
+    });
+    h += '</div>';
+    var ev = []; ys.slice(2 * a - 2).forEach(function (y) { ev = ev.concat(events(y, g).map(function (e) { return 'Year ' + y.t + ': ' + e; })); });
+    if (ev.length) h += '<div class="panel"><h3>What happened</h3><ul>' + ev.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+    h += '<p class="big">' + lakh(r.lifetime) + '</p><p class="note">Lifetime profit so far. It adds the exact yearly figures, so it can differ by a few tenths from adding the rounded ones above.</p>';
+    var next = a < 4 ? 'changes' + (a + 1) : 'life';
+    return h + '<div class="stack"><button class="primary" data-a="go" data-v="' + next + '">Next</button></div>' + codeBox();
+  };
+  R.changes = function (a) {
+    var base = S.builds[a - 2];
+    if (!S.draft) S.draft = copyB(base);
+    var n = SL.countChanges(base, S.draft);
+    var h = head(AL(a - 1) + ' \u00b7 T-10 Changes', 'Up to two changes before Year ' + (2 * a - 1)) +
+      '<p>Changes this act: <b>' + n + ' of 2</b>. Each costs Rs 15 lakh and starts with Year ' + (2 * a - 1) + '. Adding, removing or swapping one tile is one change. Undo is free until you save. The name cannot change.</p>' +
+      (n > 2 ? '<p class="err">That is ' + n + ' changes. Two is the limit: undo one.</p>' : '') +
+      buildEditor(S.draft, true) + '<div class="stack"><button class="primary" data-a="savechanges" data-v="' + a + '"' + (n > 2 ? ' disabled' : '') + '>Save changes</button><button data-a="nochanges" data-v="' + a + '">No changes</button><button class="quiet" data-a="undo" data-v="' + a + '">Undo all</button></div>';
+    return h + codeBox();
+  };
+  R.rename = function () {
+    var lc = S.renameCheck;
+    var h = head('Act 4b \u00b7 Legal notice', 'Your name must change') + '<div class="alert bad">The owner of an existing mark sent a legal notice: your name ' + esc(S.brand) + ' is too close to theirs. It costs Rs 25 lakh in Year 3, and you need a new name from Year 3.</div>' +
+      '<label class="lbl" for="rname">New brand name</label><input type="text" id="rname" maxlength="24" autocomplete="off" value="' + esc(lc ? lc.name : '') + '"><div class="row"><button data-a="checkrename">Check</button></div><p class="err" id="rnerr"></p>';
+    if (lc) {
+      h += '<div class="panel">' + [['Easy to say', lc.easy, lc.msg.easy], ['Distinctive', lc.distinctive, lc.msg.distinctive], ['Clear of existing marks', lc.clear, lc.msg.clear]].map(function (r) {
+        return '<p><span class="chip ' + (r[1] ? 'good' : 'bad') + '">' + (r[1] ? 'Pass' : 'Fail') + '</span> <b>' + r[0] + '.</b> ' + esc(deskMsg(r[2])) + '</p>'; }).join('') +
+        (lc.clear ? '<div class="stack"><button class="primary" data-a="userename">Use this name from Year 3</button></div>' : '<p class="err">Choose a name that is clear of existing marks.</p>') + '</div>';
+    }
+    return h;
+  };
+  R.bulk = function () {
+    var bk = SL.BULK[S.idea], h = head('Act 4b \u00b7 T-9a Bulk order', 'Type the code on your Bulk Order card') +
+      '<div class="row"><input type="text" class="code" id="bcode" maxlength="5" style="max-width:9em" autocomplete="off" autocapitalize="characters" value="' + esc(S.bulkCode) + '" aria-label="Bulk Order card code"><button data-a="bulkcode">Show</button></div><p class="err" id="bkerr"></p>';
+    if (S.bulkCard) {
+      var b2 = S.builds[1], hasS10 = b2.s.indexOf('S10') >= 0;
+      h += '<div class="panel"><h3>Bulk order, Years 3 and 4</h3><dl class="ro"><dt>Buyer</dt><dd style="font-size:17px;text-align:left">' + esc(bk.buyer) + '</dd><dt>Units a year</dt><dd>' + bk.units + ' thousand</dd><dt>Price a unit</dt><dd>' + rs(bk.price) + '</dd></dl>' +
+        '<p>Needs: set-up and training (S10 Bulk set-up and training in your build).</p>' +
+        '<p class="note">Your build for Years 3 and 4 ' + (hasS10 ? 'has' : 'does not have') + ' S10.</p></div>';
+      if (S.bulkAsk) {
+        var can = S.changes[1] < 2 && b2.s.length < 4;
+        h += '<div class="alert">Your build has no S10 Bulk set-up tile. Add it now as a change, or accept as is.</div><div class="stack">' +
+          (can ? '<button class="primary" data-a="bulkadd">Add S10 now (one change, Rs 15 lakh)</button>' : '<p class="note">' + (S.changes[1] >= 2 ? 'You have used both changes for this act.' : 'You already have four services.') + '</p>') +
+          '<button data-a="bulkasis">Accept as is</button><button class="quiet" data-a="bulkdecide" data-v="D">Decline instead</button></div>';
+      } else {
+        h += '<div class="stack"><button class="primary" data-a="bulkdecide" data-v="A">Accept</button><button data-a="bulkdecide" data-v="D">Decline</button></div>';
+      }
+    }
+    return h + codeBox();
+  };
+  R.industrial = function () {
+    var bk = SL.BULK[S.idea], opts = [['CON', 'Consumer product'], ['MAT', 'Industrial: materials and parts'], ['CAP', 'Industrial: capital item (installation or accessory equipment)'], ['SUP', 'Industrial: supplies and services']];
+    var h = head('Act 4b \u00b7 T-9b Industrial', 'What is the product now?') + '<p>Bought by a <b>' + esc(bk.buyer.charAt(0).toLowerCase() + bk.buyer.slice(1)) + '</b> for use in its business. What is the product now' + (S.bulk === 'D' ? ' (even though you declined)' : '') + '?</p><div class="stack">';
+    opts.forEach(function (o) { h += '<button data-a="ind" data-v="' + o[0] + '" aria-pressed="' + (S.indAnswer === o[0]) + '"' + (S.indAnswer ? ' disabled' : '') + '>' + esc(o[1]) + '</button>'; });
+    h += '</div>';
+    if (S.indAnswer) {
+      var right = S.indAnswer === bk.cls;
+      h += '<div class="alert ' + (right ? 'good' : '') + '"><p><b>' + (right ? 'Right.' : 'Not quite.') + '</b> ' + esc(SL.IND_CLASS[bk.cls]) + '.</p><p>' + esc(SL.IND_WHY[S.idea]) + '</p></div>' +
+        '<div class="stack"><button class="primary" data-a="go" data-v="pulse2">Next: Pulse for Years 3 and 4</button></div>';
+    }
+    return h + codeBox();
+  };
+  R.mix = function () {
+    var h = head('Act 4c \u00b7 T-9c Mix', 'Grow the range') + '<p>Choose up to four item cards. X1 to X4 are versions of your original; X5 to X8 are new lines and each needs a brand type.</p><div class="chips one">';
+    var chosen = S.items.map(function (it) { return it.x; });
+    SL.XKEYS.forEach(function (x) {
+      var d = SL.ITEMS[x];
+      h += '<button class="chipb" data-a="item" data-v="' + x + '" aria-pressed="' + (chosen.indexOf(x) >= 0) + '"><b>' + x + ' ' + esc(SL.ITEM_NAMES[x][S.idea]) + '</b><small>' + esc(d.type) + ' \u00b7 Rs ' + d.fixed + ' lakh a year</small></button>';
+      var it = S.items.filter(function (y) { return y.x === x; })[0];
+      if (it && d.line) {
+        h += '<div class="seg" role="group" aria-label="Brand type for ' + x + '">' + ['U', 'S', 'N'].map(function (bt) {
+          return '<button data-a="bt" data-x="' + x + '" data-v="' + bt + '" aria-pressed="' + (it.bt === bt) + '">' + SL.BT_NAME[bt] + (bt === 'S' ? ' (Rs 10 lakh)' : bt === 'N' ? ' (Rs 30 lakh)' : ' (free)') + '</button>'; }).join('') + '</div>';
+      }
+    });
+    h += '</div><p class="err" id="mxerr" role="alert"></p>';
+    var mc = SL.mixCounts({ items: S.items, builds: S.builds });
+    h += '<div class="panel"><h3>Your mix</h3><div class="totals"><div><span>Width (lines)</span><b>' + mc.width + '</b></div><div><span>Length (all items)</span><b>' + mc.length + '</b></div><div><span>Depth of the original</span><b>' + mc.depth + '</b></div><div><span>Consistency</span><b style="font-size:17px">' + esc(mc.consistency) + '</b></div></div></div>';
+    if (S.idea === 'HA') h += '<div class="panel"><h3>Private label offer</h3><p>No marketplace wants HA yet, so there is no offer card.</p></div>';
+    else {
+      h += '<div class="panel"><h3>Private label offer</h3><p>Type the code on your offer card.</p><div class="row"><input type="text" class="code" id="plcode" maxlength="5" style="max-width:9em" autocomplete="off" autocapitalize="characters" value="' + esc(S.plCode) + '" aria-label="Private label card code"></div>' +
+        '<div class="seg"><button data-a="pl" data-v="A" aria-pressed="' + (S.pl === 'A') + '">Accept</button><button data-a="pl" data-v="D" aria-pressed="' + (S.pl === 'D') + '">Decline</button></div><p class="err" id="plerr"></p></div>';
+    }
+    return h + '<div class="stack"><button class="primary" data-a="savemix">Save mix</button></div>' + codeBox();
+  };
+  R.fade = function () {
+    if (!S.fadeDraft) { S.fadeDraft = { orig: null, items: {} }; }
+    var fd = S.fadeDraft, h = head('Act 4d \u00b7 T-9d Fade', 'Keep, harvest, drop or revive') +
+      '<p>Harvest: keep selling, stop spending on the outer ring (only a 1-year warranty stays). Drop: stop making it, Rs 5 lakh to clear stock. Revive (original only): a new market or a new use, Rs 40 lakh.</p>';
+    function rowB(key, label, opts) {
+      var cur = key === 'orig' ? fd.orig : fd.items[key];
+      return '<div class="panel"><h3>' + esc(label) + '</h3><div class="seg">' + opts.map(function (o) {
+        return '<button data-a="fadeset" data-x="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+    }
+    h += rowB('orig', 'Original: ' + (S.rename ? S.rename.name : S.brand) + ' (' + S.idea + ')', [['K', 'Keep'], ['H', 'Harvest'], ['D', 'Drop'], ['R', 'Revive']]);
+    S.items.forEach(function (it) { h += rowB(it.x, it.x + ' ' + SL.ITEM_NAMES[it.x][S.idea], [['K', 'Keep'], ['H', 'Harvest'], ['D', 'Drop']]); });
+    var done = fd.orig && S.items.every(function (it) { return fd.items[it.x]; });
+    return h + '<p class="note">Line Planner: put a Fade Card on the original and on every item.</p><div class="stack"><button class="primary" data-a="savefade"' + (done ? '' : ' disabled') + '>Save</button></div>' + codeBox();
+  };
+  function lifeSvg(ys) {
+    var W = 340, H = 210, pl = 34, pr = 34, pt = 14, pb = 30, cw = (W - pl - pr) / 8, maxU = 0, maxP = 1, minP = 0;
+    ys.forEach(function (r) { maxU = Math.max(maxU, r.ownBrand); maxP = Math.max(maxP, r.profit); minP = Math.min(minP, r.profit); });
+    maxU = maxU || 1;
+    var ih = H - pt - pb, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Life Strip: own-brand units and profit by year" style="max-width:520px;background:#fff;border:1px solid #D8D2C4">';
+    ys.forEach(function (r, i) {
+      var bh = ih * r.ownBrand / maxU, x = pl + i * cw + 4;
+      s += '<rect x="' + x + '" y="' + (pt + ih - bh) + '" width="' + (cw - 8) + '" height="' + bh + '" fill="#1E5A47"/>';
+      s += '<text x="' + (x + (cw - 8) / 2) + '" y="' + (H - 12) + '" font-size="16" text-anchor="middle" fill="#17202A">Y' + r.t + '</text>';
+    });
+    var span = maxP - minP || 1, pts = ys.map(function (r, i) { return (pl + i * cw + cw / 2) + ',' + (pt + ih * (maxP - r.profit) / span); }).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke="#E39B2D" stroke-width="3"/>';
+    ys.forEach(function (r, i) { s += '<circle cx="' + (pl + i * cw + cw / 2) + '" cy="' + (pt + ih * (maxP - r.profit) / span) + '" r="4" fill="#E39B2D" stroke="#17202A"/>'; });
+    var marks = [[3, 'C'], [5, 'M'], [7, 'F']];
+    marks.forEach(function (m) { var x = pl + (m[0] - 1) * cw; s += '<line x1="' + x + '" x2="' + x + '" y1="' + pt + '" y2="' + (pt + ih) + '" stroke="#545B66" stroke-dasharray="3 3"/>'; });
+    if (minP < 0) { var y0 = pt + ih * maxP / span; s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#9B2C2C"/>'; }
+    return s + '</svg>';
+  }
+  R.life = function () {
+    var g = game(), ys = SL.run(g, S.pulse, 8), lf = SL.lifeOf(g, ys);
+    var h = head('T-11 Life Strip', 'Eight years of ' + esc(S.rename ? S.rename.name : S.brand)) +
+      '<div class="strip">' + lifeSvg(ys) + '</div><div class="key"><span class="a">Own-brand units (bars)</span><span class="g">Profit (line)</span></div><p class="note">Dashed lines: Year 3 (clone and bulk order), Year 5 (mix), Year 7 (fade).</p>' +
+      '<details><summary>Life Strip as a table</summary><div><table><thead><tr><th>Year</th><th class="n">Own-brand units (thousand)</th><th class="n">Profit (Rs lakh)</th></tr></thead><tbody>' +
+      ys.map(function (r) { return '<tr><td>' + r.t + '</td><td class="n">' + k1(r.ownBrand) + '</td><td class="n">' + k1(r.profit) + '</td></tr>'; }).join('') + '</tbody></table></div></details>' +
+      '<div class="panel"><p>Lifetime profit: <b>' + lakh(lf.lifetime) + '</b></p><p>Your life shape: <b>' + esc(lf.shape) + '</b></p><p class="big">Your box goes in: ' + esc(lf.zone) + '</p>' +
+      '<p>Find the team that built the same idea. Stand your boxes side by side if you are in the same zone.</p></div>';
+    return h + '<div class="stack"><button class="primary" data-a="go" data-v="card">Next</button><button class="quiet" data-a="back" data-v="readout4">Back to the last readout (Rings bar)</button></div>' + codeBox();
+  };
+  R.card = function () {
+    var alive = !(S.fade && S.fade.orig === 'D');
+    var h = head('T-12 Box card', alive ? 'Write a birthday card' : 'Write an obituary') +
+      '<p>' + (alive ? 'Write a birthday card: what kept it alive?' : 'Write an obituary: what killed it?') + ' Two lines on the bottom flap of your box.</p>' +
+      '<label class="lbl" for="ctext">Draft here if you like (stays on this phone)</label><textarea id="ctext" maxlength="300">' + esc(S.cardText) + '</textarea>' +
+      '<p class="lbl">Restore code</p><p class="restore">' + esc(restoreCode()) + '</p>' +
+      '<div class="stack"><button class="primary" data-a="done">Done</button><button class="quiet" data-a="back" data-v="life">Back to the Life Strip</button><button class="danger" data-a="startagain">Start again (clears this phone)</button></div>';
+    return h;
+  };
+
+  // ------------------------------------------------------------------ render and events
+  function render() {
+    ctx();
+    var sc = S.screen, h;
+    if (/^pulse\d$/.test(sc)) h = R.pulse(actOf(sc));
+    else if (/^calls\d$/.test(sc)) h = R.calls(actOf(sc));
+    else if (/^readout\d$/.test(sc)) h = R.readout(actOf(sc));
+    else if (/^changes\d$/.test(sc)) h = R.changes(actOf(sc));
+    else h = (R[sc] || R.home)();
+    app.innerHTML = h;
+    var safe = document.getElementById('safe'); if (safe) safe.onchange = function () { S.safeTick = safe.checked; save(); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-sc]'), function (el) { el.onchange = function () { S.selfCheck[+el.getAttribute('data-sc')] = el.checked; save(); }; });
+    var ct = document.getElementById('ctext'); if (ct) ct.oninput = function () { S.cardText = ct.value; save(); };
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function err(id, m) { var el = document.getElementById(id); if (el) el.textContent = m; }
+  function intOk(s) { return /^\d{1,6}$/.test(s.replace(/[,\s]/g, '')); }
+  function num(s) { return parseInt(s.replace(/[,\s]/g, ''), 10); }
+  function afterPulse(a) {
+    if (S.catchup) {
+      var nxt = null;
+      for (var k = a + 1; k <= 4; k++) if (STEPS.indexOf('pulse' + k) < S.phase) { nxt = k; break; }
+      if (nxt) { S.screen = 'pulse' + nxt; save(); render(); return; }
+      S.catchup = null; S.screen = STEPS[S.phase]; save(); render(); return;
+    }
+    go('calls' + a);
+  }
+  var A = {
+    resume: function () { S.screen = STEPS[S.phase] || 'home'; save(); render(); },
+    new: function () {
+      var t = num(val('team') || '0');
+      if (!(t >= 1 && t <= 18)) { err('terr', 'Type your team number, 1 to 18.'); return; }
+      if (S.idea && S.phase > 1 && !confirm('Start a new game? The saved game on this phone will be cleared.')) return;
+      S = fresh(); S.team = t; S.phase = 1; go('analysis');
+    },
+    restore: function () { document.getElementById('rbox').classList.remove('hidden'); document.getElementById('rcode').focus(); },
+    how: function () { document.getElementById('how').classList.toggle('hidden'); },
+    dorestore: function () {
+      var d = SL.decodeState(val('rcode'));
+      if (!d || !d.idea) { err('rerr', 'That code did not read correctly. Check each character and the dots, and type it again.'); return; }
+      var n = fresh();
+      ['phase', 'team', 'idea', 'tests', 'builds', 'changes', 'name', 'packSaved', 'seized', 'inspected', 'bulk', 'pl', 'mixSaved', 'items', 'fade', 'brand', 'rename'].forEach(function (k) { n[k] = d[k]; });
+      n.shelfSaved = n.phase > STEPS.indexOf('shelf');
+      if (n.bulk) { n.bulkCode = 'BO-' + n.idea; n.bulkCard = true; }
+      S = n;
+      var first = null;
+      for (var k = 1; k <= 4; k++) if (STEPS.indexOf('pulse' + k) < S.phase) { first = k; break; }
+      if (first) { S.catchup = true; S.screen = 'pulse' + first; } else S.screen = STEPS[S.phase] || 'home';
+      save(); render();
+    },
+    addidea: function () {
+      var c = val('acode').toUpperCase();
+      if (SL.IDEAS.indexOf(c) < 0) { err('aerr', 'Idea codes are WE, TW, KH, SW, HA and RA.'); return; }
+      if (S.analysis.indexOf(c) < 0) S.analysis.push(c); save(); render();
+    },
+    toclaim: function () { go('claim'); },
+    idea: function (v) { if (S.idea !== v) { S.builds = [null, null, null, null]; S.draft = null; } S.idea = v; save(); render(); },
+    tests: function (v) { S.tests = +v; save(); render(); },
+    confirmclaim: function () { if (S.idea) go('build'); },
+    back: function (v) { S.screen = v; save(); render(); },
+    core: function (v) { toggleTile(S.draft, 'core', v); save(); render(); },
+    q: function (v) { toggleTile(S.draft, 'q', v); save(); render(); },
+    d: function (v) { toggleTile(S.draft, 'd', v); save(); render(); },
+    n: function (v) { toggleTile(S.draft, 'n', v); save(); render(); },
+    f: function (v) { var m = toggleTile(S.draft, 'f', v); save(); render(); if (m) err('berr', m); },
+    s: function (v) { var m = toggleTile(S.draft, 's', v); save(); render(); if (m) err('berr', m); },
+    savebuild: function () {
+      var m = SL.validate(S.draft, false); if (m) { err('berr', m); return; }
+      S.builds[0] = copyB(S.draft); S.draft = null; go('name');
+    },
+    checkname: function () {
+      var nm = val('bname');
+      if (!nm) { err('nerr', 'Type a name first.'); return; }
+      if (S.tries.length >= 3) return;
+      var r = SL.nameDesk(nm); S.lastCheck = r; S.narrowPick = r.narrow; S.safeTick = false;
+      S.tries.push({ name: r.name, np: r.np, easy: r.easy, distinctive: r.distinctive, clear: r.clear }); save(); render();
+    },
+    narrow: function (v) { S.narrowPick = v === '1'; save(); render(); },
+    usename: function () {
+      if (!S.safeTick) { alert('Say the name aloud in every language your team speaks, then tick the box.'); return; }
+      var r = S.lastCheck;
+      S.brand = r.name; S.name = { np: r.np, narrow: !!S.narrowPick, distinctFail: !r.distinctive, clearFail: !r.clear, saved: true };
+      go('pack');
+    },
+    pack: function (v) { S.builds[0].n = v; save(); render(); },
+    savepack: function () { if (!S.builds[0].n) return; S.packSaved = true; go('shelf'); },
+    shelf: function (v) {
+      if (v === 'seized' && !confirm('Your box was seized: Year 1 sales will be zero. Enter Seized?')) return;
+      S.inspected = v !== 'none'; S.seized = v === 'seized'; S.shelfSaved = true; go('pulse1');
+    },
+    enterpulse: function (v) {
+      var a = +v, f = ['ca', 'ba', 'cb', 'bb'].map(val), ck = val('ck');
+      if (!f.every(intOk) || !/^\d$/.test(ck)) { err('perr', 'Type all four numbers and the one-digit check.'); return; }
+      var n = f.map(num);
+      if (n[1] < 1 || n[3] < 1 || n[0] < 1 || n[2] < 1) { err('perr', 'Sales and rival brands are at least 1. Read the row again.'); return; }
+      if (SL.checkDigit(n[0], n[1], n[2], n[3]) !== +ck) { err('perr', 'That does not add up. Read the row again.'); return; }
+      S.pulse.C[2 * a - 2] = n[0]; S.pulse.B[2 * a - 2] = n[1]; S.pulse.C[2 * a - 1] = n[2]; S.pulse.B[2 * a - 1] = n[3];
+      save(); afterPulse(a);
+    },
+    callst: function (v) { var a = actOf(S.screen); S.calls[a] = S.calls[a] || {}; S.calls[a].st = v; save(); render(); },
+    callcl: function (v) { var a = actOf(S.screen); S.calls[a] = S.calls[a] || {}; S.calls[a].cl = v; save(); render(); },
+    showyears: function (v) { go('readout' + v); },
+    go: function (v) {
+      if (v === 'changes2' || v === 'changes3' || v === 'changes4') S.draft = null;
+      go(v);
+    },
+    undo: function (v) { S.draft = copyB(S.builds[+v - 2]); save(); render(); },
+    savechanges: function (v) {
+      var a = +v, base = S.builds[a - 2], m = SL.validate(S.draft, true);
+      if (m) { err('berr', m); return; }
+      var n = SL.countChanges(base, S.draft); if (n > 2) return;
+      S.builds[a - 1] = copyB(S.draft); S.changes[a - 1] = n; S.draft = null;
+      go(a === 2 ? (S.name.clearFail && !S.rename ? 'rename' : 'bulk') : a === 3 ? 'mix' : 'fade');
+    },
+    nochanges: function (v) {
+      var a = +v; S.builds[a - 1] = copyB(S.builds[a - 2]); S.changes[a - 1] = 0; S.draft = null;
+      go(a === 2 ? (S.name.clearFail && !S.rename ? 'rename' : 'bulk') : a === 3 ? 'mix' : 'fade');
+    },
+    checkrename: function () {
+      var nm = val('rname'); if (!nm) { err('rnerr', 'Type a name first.'); return; }
+      S.renameCheck = SL.nameDesk(nm); save(); render();
+    },
+    userename: function () {
+      var r = S.renameCheck; if (!r || !r.clear) return;
+      S.rename = { name: r.name, np: r.np, narrow: r.narrow, distinctFail: !r.distinctive }; go('bulk');
+    },
+    bulkcode: function () {
+      var c = val('bcode').toUpperCase().replace(/\s/g, '');
+      if (!/^BO-?[A-Z]{2}$/.test(c)) { err('bkerr', 'Bulk Order codes look like BO-TW.'); return; }
+      if (c.replace('-', '').slice(2) !== S.idea) { err('bkerr', 'That card is for another idea. Take the Bulk Order card for ' + S.idea + '.'); return; }
+      S.bulkCode = 'BO-' + S.idea; S.bulkCard = true; save(); render();
+    },
+    bulkdecide: function (v) {
+      if (v === 'A' && S.builds[1].s.indexOf('S10') < 0 && !S.bulkAsk) { S.bulkAsk = true; save(); render(); return; }
+      S.bulk = v; S.bulkAsk = false; go('industrial');
+    },
+    bulkadd: function () {
+      var b = S.builds[1]; b.s.push('S10'); S.changes[1] += 1; S.bulk = 'A'; S.bulkAsk = false; go('industrial');
+    },
+    bulkasis: function () { S.bulk = 'A'; S.bulkAsk = false; go('industrial'); },
+    ind: function (v) { S.indAnswer = v; save(); render(); },
+    item: function (v) {
+      var ix = -1; S.items.forEach(function (it, j) { if (it.x === v) ix = j; });
+      if (ix >= 0) S.items.splice(ix, 1);
+      else if (S.items.length >= 4) { save(); render(); err('mxerr', 'Four items is the limit.'); return; }
+      else { var it = { x: v }; if (SL.ITEMS[v].line) it.bt = null; S.items.push(it); S.items.sort(function (p, q) { return p.x < q.x ? -1 : 1; }); }
+      save(); render();
+    },
+    bt: function (v, el) { var x = el.getAttribute('data-x'); S.items.forEach(function (it) { if (it.x === x) it.bt = v; }); save(); render(); },
+    pl: function (v) { S.plCode = val('plcode').toUpperCase(); S.pl = v; save(); render(); },
+    savemix: function () {
+      var miss = S.items.filter(function (it) { return SL.ITEMS[it.x].line && !it.bt; });
+      if (miss.length) { err('mxerr', 'Choose a brand type for ' + miss.map(function (m) { return m.x; }).join(' and ') + '.'); return; }
+      if (S.idea !== 'HA') {
+        var c = val('plcode').toUpperCase().replace(/\s/g, '');
+        if (!S.pl) { err('plerr', 'Accept or decline the private label offer.'); return; }
+        if (S.pl === 'A') {
+          if (!/^PL-?[A-Z]{2}$/.test(c)) { err('plerr', 'Type the code on your offer card (like PL-TW) to accept it.'); return; }
+          if (c.replace('-', '').slice(2) !== S.idea) { err('plerr', 'That offer card is for another idea.'); return; }
+        }
+        S.plCode = c;
+      } else S.pl = null;
+      S.mixSaved = true; go('pulse3');
+    },
+    fadeset: function (v, el) { var x = el.getAttribute('data-x'); if (x === 'orig') S.fadeDraft.orig = v; else S.fadeDraft.items[x] = v; save(); render(); },
+    savefade: function () {
+      var fd = S.fadeDraft; if (!fd.orig) return;
+      if (fd.orig === 'D' && !confirm('Drop the original? Its versions (X1 to X4) stop too. New lines carry on.')) return;
+      S.fade = { orig: fd.orig, items: fd.items }; S.fadeDraft = null; go('pulse4');
+    },
+    done: function () { alert('Place your box on the Life Shelf where the bench said. Keep this page open for the debrief if you like.'); },
+    startagain: function () { if (!confirm('Clear this phone and start again? Write down the restore code first if you need it.')) return; S = fresh(); save(); render(); }
+  };
+  app.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+    var f = A[el.getAttribute('data-a')]; if (f) f(el.getAttribute('data-v'), el);
+  });
+  app.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    var id = e.target.id;
+    var map = { acode: 'addidea', bname: 'checkname', rname: 'checkrename', bcode: 'bulkcode', rcode: 'dorestore', team: 'new' };
+    if (map[id]) { e.preventDefault(); A[map[id]](); }
+  });
+  // glossary dialog
+  document.getElementById('wordsBtn').onclick = function () {
+    var w = document.getElementById('words');
+    if (w) { w.remove(); return; }
+    var d = document.createElement('div'); d.id = 'words'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Words');
+    d.style.cssText = 'position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:20;padding:16px';
+    d.innerHTML = '<div style="max-width:760px;margin:0 auto"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Words</h2><button id="wclose">Close</button></div><dl>' +
+      WORDS.map(function (w) { return '<dt style="font-weight:800;margin-top:10px">' + esc(w[0]) + '</dt><dd style="margin:2px 0 0">' + esc(w[1]) + '</dd>'; }).join('') + '</dl></div>';
+    document.body.appendChild(d); document.getElementById('wclose').focus();
+    document.getElementById('wclose').onclick = function () { d.remove(); document.getElementById('wordsBtn').focus(); };
+  };
+  render();
+})();
+</script>
+</body>
+</html>

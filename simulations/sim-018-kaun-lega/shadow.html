@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow: follow one buyer through one purchase (Kaun Lega? solo) | The AI Prof</title>
+<meta name="description" content="Shadow, the solo mode of Kaun Lega?: follow one Indian buyer through one purchase, place each moment on the stages of the buying decision process, forecast the next move, find the cultural, social, personal and psychological influences, and name what really decided it. Free, no login, nothing sent anywhere.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="kl.css">
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-018-kaun-lega/shadow.html">
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-018-kaun-lega/shadow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Shadow: follow one buyer through one purchase (Kaun Lega? solo) | The AI Prof">
+<meta property="og:description" content="Shadow, the solo mode of Kaun Lega?: follow one Indian buyer through one purchase, place each moment on the stages of the buying decision process, forecast the next move, find the cultural, social, personal and psychological influences, and name what really decided it. Free, no login, nothing sent anywhere.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-018-kaun-lega/shadow.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Shadow: follow one buyer through one purchase (Kaun Lega? solo) | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-018-kaun-lega/shadow.html", "description": "Shadow, the solo mode of Kaun Lega?: follow one Indian buyer through one purchase, place each moment on the stages of the buying decision process, forecast the next move, find the cultural, social, personal and psychological influences, and name what really decided it. Free, no login, nothing sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Shadow: follow one buyer through one purchase (Kaun Lega? solo) | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-018-kaun-lega/shadow.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="bar"><div class="in"><a class="wm" href="./">Kaun Lega? Shadow</a><span class="ctx" id="ctx"></span><button type="button" id="homeBtn">Home</button></div></header>
+<main id="app" aria-live="polite"></main>
+<footer>Shadow is the solo mode of <a href="./">Kaun Lega?</a> (SIM-018). Every buyer is invented. Scores stay on this phone and count for nothing outside it.</footer>
+<script src="shadow-bank.js"></script>
+<script src="shadow-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = SHADOW_BANK, S = SH, KEY = 'shadow.v1';
+  var app = document.getElementById('app');
+  var st = load();
+
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!s || !s.code || !/^SH-[2-9A-HJKMNP-TV-Z]{4}$/.test(s.code)) { s = S.emptyState(S.newCode()); }
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function J(id) { return B.filter(function (x) { return x.id === id; })[0]; }
+  function nextN() { return st.plays.length + 1; }
+  // Away from home, one history entry lets the phone's Back button return home (the play is saved) instead of leaving.
+  function show(h, isHome) {
+    if (!isHome) { try { if (!history.state || history.state.sh !== 'in') history.pushState({ sh: 'in' }, ''); } catch (e) {} }
+    app.innerHTML = h; window.scrollTo(0, 0); var t = app.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+  document.getElementById('homeBtn').addEventListener('click', function () { home(); });
+  function ctx(t) { document.getElementById('ctx').textContent = t || st.code; }
+
+  // ------------------------------------------------------------ home, record, carry
+  function home() {
+    try { if (history.state && history.state.sh === 'in') { history.back(); return; } } catch (e) {}
+    ctx(st.code); var t = S.totals(st), p = t.plays, cur = st.cur;
+    var h = '<h1>Shadow. Follow one buyer through one purchase.</h1>' +
+      '<p>You are a consumer researcher. Each play follows two buyers, from the first itch to three months after buying. Place each moment on the stages of the buying decision process, forecast what happens next, find the four influences, and name what really decided it.</p>' +
+      '<div class="card"><p class="lbl" style="margin-top:0">Visitor code</p><p class="big" style="font-size:1.8rem;font-family:ui-monospace,monospace">' + esc(st.code) + '</p>' +
+      '<p>Plays done: <strong>' + p + '</strong></p><div class="kv">' +
+      '<span>Stages placed</span><span class="v">' + t.stageRight + ' of ' + p * 12 + '</span><span>Forecasts</span><span class="v">' + t.forecastRight + ' of ' + p * 2 + '</span>' +
+      '<span>Influences found</span><span class="v">' + t.influenceRight + ' of ' + p * 8 + '</span><span>Said vs did</span><span class="v">' + t.saidRight + ' of ' + p * 2 + '</span>' +
+      '<span>Same segment</span><span class="v">' + t.segRight + ' of ' + p * 2 + '</span></div></div><div class="stack">';
+    if (cur) h += '<button type="button" class="primary" data-a="resume">' + (cur.replay ? 'Continue the replay of play ' + cur.n : 'Continue play ' + cur.n) + '</button><button type="button" class="quiet" data-a="abandon">Drop the unfinished play</button>';
+    else h += '<button type="button" class="primary" data-a="start">Start play ' + nextN() + '</button>';
+    h += '<button type="button" data-a="record">Record</button><button type="button" data-a="carry">Carry code</button><button type="button" data-a="how">How it works</button></div>';
+    show(h, true);
+  }
+  function how() {
+    ctx('How it works');
+    var st5 = S.STAGES.map(function (k) { return '<li><strong>' + S.STAGE_NAMES[k] + '</strong>: ' + esc(S.STAGE_HINTS[k]) + '.</li>'; }).join('');
+    var f4 = S.FACTORS.map(function (k) { return '<li><strong>' + S.FACTOR_NAMES[k] + '</strong>: ' + esc(S.FACTOR_MEANINGS[k]) + '.</li>'; }).join('');
+    show('<h1>How Shadow works</h1><p>A play is two journeys, about 10 to 15 minutes. Each journey has six moments in time order.</p>' +
+      '<div class="card"><h2>The stage track</h2><p>At each moment, place the buyer on one of five stages. The buyer can go back (a loop) or jump a stage (a habit or a custom), so the track draws the real shape of the journey.</p><ul>' + st5 + '</ul></div>' +
+      '<div class="card"><h2>Four influences</h2><p>After the sixth moment, find the moment that shows each influence most clearly, or say it is not in this story.</p><ul>' + f4 + '</ul></div>' +
+      '<div class="card"><h2>Points</h2><p>Stage right 2 per moment. Forecast 3. Each influence 1. Said vs did 3. Same segment 3. A journey is out of 25, a play out of 50. No best score is kept and nothing is ranked.</p></div>' +
+      '<div class="stack"><button type="button" class="primary" data-a="home">Back</button></div>');
+  }
+  function record() {
+    ctx('Record');
+    var h = '<h1>Your record on this phone</h1>';
+    if (!st.plays.length) h += '<p>No plays yet.</p>';
+    else {
+      st.plays.forEach(function (p) {
+        h += '<div class="card" style="padding:12px"><div class="kv"><span><strong>Play ' + p.n + '</strong> &middot; ' + esc(p.date) + '</span><span class="v">' + p.score + ' of 50</span></div>' +
+          '<p class="note" style="margin:.3rem 0">' + p.journeys.map(function (id) { return esc(J(id).title); }).join('; ') + '</p><button type="button" class="quiet" data-replay="' + p.n + '" aria-label="Replay play ' + p.n + '">Replay</button></div>';
+      });
+      h += '<p class="note">A replay uses the same buyers and does not change your record.</p>';
+    }
+    h += '<h2>Stages placed right</h2><table>';
+    S.STAGES.forEach(function (k) { var x = st.stageTally[k]; h += '<tr><td>' + S.STAGE_NAMES[k] + '</td><td class="n">' + x[0] + ' of ' + x[1] + '</td></tr>'; });
+    h += '</table><h2>Influences found</h2><table>';
+    S.FACTORS.forEach(function (k) { var x = st.factorTally[k]; h += '<tr><td>' + S.FACTOR_NAMES[k] + '</td><td class="n">' + x[0] + ' of ' + x[1] + '</td></tr>'; });
+    h += '</table>';
+    var w = S.weakest(st);
+    h += '<p>' + (w ? 'Your weakest stage so far: <strong>' + S.STAGE_NAMES[w.stage] + '</strong> (placed right ' + w.right + ' of ' + w.seen + '). Look for: ' + esc(S.STAGE_HINTS[w.stage]) + '.' : 'No weak stage yet. Keep shadowing.') + '</p>';
+    h += '<div class="stack"><button type="button" class="quiet" data-a="home">Back</button><button type="button" class="danger" data-a="reset">Reset this phone</button></div>';
+    show(h);
+  }
+  function carry(msg) {
+    ctx('Carry code');
+    var code = S.carryEncode(S.totals(st));
+    show('<h1>Carry code</h1><p>This code rebuilds your home-screen counts on another phone. Your history and the per-stage tables stay here.</p>' +
+      '<p class="codeshow" style="font-size:28px">' + esc(code) + '</p><div class="stack"><button type="button" data-a="copy" data-code="' + code + '">Copy</button></div>' +
+      '<h2 style="margin-top:20px">Enter a code from another phone</h2><label class="lbl" for="cc">Carry code</label><input type="text" id="cc" class="code" autocomplete="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX">' +
+      '<p class="err" id="ccerr" role="alert">' + (msg || '') + '</p><div class="stack"><button type="button" class="primary" data-a="ccgo">Use this code</button><button type="button" class="quiet" data-a="home">Back</button></div>');
+  }
+
+  // ------------------------------------------------------------ a play
+  function startPlay(n, replay) {
+    var deal = S.dealPlay(st.code, B, n);
+    st.cur = { n: n, replay: !!replay, deal: deal, ji: 0, step: 'meet', k: 0, sel: null, ans: freshAns(), res: [] };
+    save(); stepView();
+  }
+  function freshAns() { return { stages: [], forecast: null, influence: {}, said: null, same: null }; }
+  function track(j, a, upto, sel, reveal) {
+    // upto: number of moments already keyed (dots drawn on keyed stations). sel: station picked for moment upto+1.
+    var pts = [], h = '<div class="track" role="group" aria-label="Stage track">';
+    S.STAGES.forEach(function (k, i) {
+      var slots = '';
+      for (var m = 1; m <= 6; m++) {
+        var dot = '';
+        if (m <= upto && j.moments[m - 1].stage === k) { dot = '<span class="dot" aria-hidden="true">' + m + '</span>'; pts.push([m, i]); }
+        else if (m === upto + 1 && sel === k && !reveal) dot = '<span class="dot now" aria-hidden="true">' + m + '</span>';
+        slots += '<span>' + dot + '</span>';
+      }
+      var cls = 'station';
+      if (reveal) { if (j.moments[upto - 1].stage === k) cls += ' key'; else if (a.stages[upto - 1] === k) cls += ' miss'; }
+      var lab = S.STAGE_NAMES[k] + (sel === k && !reveal ? ' (marker here)' : '');
+      h += '<button type="button" class="' + cls + '" data-st="' + k + '" aria-pressed="' + (sel === k && !reveal) + '" aria-label="' + lab + '"' + (reveal ? ' disabled style="opacity:1;cursor:default"' : '') + '><span>' + S.STAGE_NAMES[k] + '</span><span class="slots">' + slots + '</span></button>';
+    });
+    pts.sort(function (x, y) { return x[0] - y[0]; });
+    var line = '';
+    if (pts.length > 1) line = pts.map(function (p) { return (44 + (p[0] - 0.5) / 6 * 56).toFixed(2) + ',' + (p[1] * 64 + 28); }).join(' ');
+    h += '<svg class="path" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true">' + (line ? '<polyline points="' + line + '" fill="none" stroke="#17202A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/>' : '') + '</svg></div>';
+    return h;
+  }
+  function head(c, j) { return '<p class="eyebrow">' + (c.replay ? 'Replay of play ' : 'Play ') + c.n + ' &middot; Journey ' + (c.ji + 1) + ' of 2</p>'; }
+  function opts(perm, list, name, chosen, keyIdx, reveal) {
+    return '<div class="stack" role="group" aria-label="' + name + '">' + perm.map(function (oi, pos) {
+      var cls = 'opt', pressed = chosen === oi;
+      if (reveal) { if (oi === keyIdx) cls += ' right'; else if (pressed) cls += ' wrong'; }
+      return '<button type="button" class="' + cls + '" data-o="' + oi + '" aria-pressed="' + pressed + '"' + (reveal ? ' disabled style="opacity:1"' : '') + '><span class="badge" aria-hidden="true">' + String.fromCharCode(97 + pos) + '</span><span>' + esc(list[oi]) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function stepView() {
+    var c = st.cur; if (!c) return home();
+    var d = c.deal[c.ji], j = J(d.id), a = c.ans;
+    ctx(c.replay ? 'Replay' : 'Play ' + c.n);
+    var h = head(c, j);
+    if (c.step === 'meet') {
+      h += '<h1>' + esc(j.title) + (j.city ? ' <span class="note">(' + esc(j.city) + ')</span>' : '') + '</h1><p><strong>Buyer:</strong> ' + esc(j.buyer) + '.<br><strong>Buying:</strong> ' + esc(j.product) + '.</p>' +
+        '<p>Ask them why, and they say:</p><div class="bubble">' + esc(j.says.replace(/^[^:]+ says: /, '')) + '</div><p class="note">Remember this. You will check it at the end.</p>' +
+        '<div class="stack"><button type="button" class="primary" data-a="go-moment">Start</button></div>';
+    } else if (c.step === 'moment') {
+      var k = c.k, m = j.moments[k];
+      if (k === 3) {
+        var fr = a.forecast === j.forecast.key;
+        h += '<div class="card ' + (fr ? 'green' : 'mari') + '"><p class="mark ' + (fr ? 'ok' : 'no') + '">Your forecast: ' + (fr ? 'right, 3 points.' : 'not this time.') + '</p><p>You said: ' + esc(j.forecast.options[a.forecast]) + '.</p></div>' +
+          '<h1>What happened: moment 4 of 6</h1>';
+      } else h += '<h1>Moment ' + (k + 1) + ' of 6</h1>';
+      h += '<p class="statement">' + esc(m.text) + '</p><p>Where is the buyer now? Tap a stage, then Check.</p>' + track(j, a, k, c.sel, false) +
+        '<div class="stack"><button type="button" class="primary" data-a="check-stage"' + (c.sel ? '' : ' disabled') + '>Check</button></div>';
+    } else if (c.step === 'stagefb') {
+      var k2 = c.k, m2 = j.moments[k2], ok = a.stages[k2] === m2.stage;
+      h += '<h1>Moment ' + (k2 + 1) + ': ' + (ok ? 'right' : 'not quite') + '</h1><p class="statement">' + esc(m2.text) + '</p>' +
+        '<div class="card ' + (ok ? 'green' : 'mari') + '"><p class="mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Right: 2 points.' : 'You placed it at ' + S.STAGE_NAMES[a.stages[k2]].toLowerCase() + '.') + '</p>' +
+        '<p><strong>' + S.STAGE_NAMES[m2.stage] + '</strong>: ' + esc(S.STAGE_HINTS[m2.stage]) + '.</p></div>' + track(j, a, k2 + 1, null, true) +
+        '<div class="stack"><button type="button" class="primary" data-a="after-stage">' + (k2 === 2 ? 'Next: forecast' : k2 === 5 ? 'Next: four influences' : 'Next moment') + '</button></div>';
+    } else if (c.step === 'forecast') {
+      h += '<h1>Forecast</h1><p class="statement">' + esc(j.forecast.setup) + '</p>' + opts(d.forecast, j.forecast.options, 'Forecast', a.forecast, j.forecast.key, false) +
+        '<div class="stack"><button type="button" class="primary" data-a="lock"' + (a.forecast === null ? ' disabled' : '') + '>Lock my guess</button></div>';
+    } else if (c.step === 'influence' || c.step === 'inflfb') {
+      var rev = c.step === 'inflfb', r = rev ? S.scoreJourney(j, fillStages(a, j)) : null;
+      h += '<h1>Four influences</h1><p>Which moment shows each influence most clearly?</p><ol class="card" style="padding-left:2.2em">' + j.moments.map(function (mm) { return '<li style="margin:.3em 0">' + esc(mm.text) + '</li>'; }).join('') + '</ol>';
+      S.FACTORS.forEach(function (f) {
+        var pick = a.influence[f];
+        h += '<div class="inf" role="group" aria-label="' + S.FACTOR_NAMES[f] + '"><p style="margin:0"><strong>' + S.FACTOR_NAMES[f] + '</strong> <span class="note">' + esc(S.FACTOR_MEANINGS[f]) + '</span>' +
+          (rev ? ' <span class="mark ' + (r.influenceMarks[f] ? 'ok">right' : 'no">not this one') + '</span>' : '') + '</p><div class="opts">';
+        for (var x = 1; x <= 7; x++) {
+          var v = x === 7 ? 0 : x, lab = x === 7 ? 'Not in this story' : String(x);
+          h += '<button type="button" data-inf="' + f + '" data-v="' + v + '" aria-pressed="' + (pick === v) + '" aria-label="' + S.FACTOR_NAMES[f] + ': ' + (x === 7 ? 'not in this story' : 'moment ' + x) + '"' + (rev ? ' disabled style="opacity:1"' : '') + '>' + lab + '</button>';
+        }
+        h += '</div></div>';
+      });
+      if (!rev) h += '<div class="stack"><button type="button" class="primary" data-a="check-inf"' + (S.FACTORS.every(function (f) { return a.influence[f] !== undefined; }) ? '' : ' disabled') + '>Check</button></div>';
+      else {
+        h += '<div class="card"><p class="score">' + r.influenceRight + ' of 4 right</p>' + j.moments.map(function (mm, i) { return '<p><strong>' + (i + 1) + ' ' + S.FACTOR_NAMES[mm.factor] + '</strong>: ' + esc(mm.why) + '</p>'; }).join('') +
+          S.FACTORS.filter(function (f) { return !S.factorPresent(j, f); }).map(function (f) { return '<p class="note">' + S.FACTOR_NAMES[f] + ' is not in this story.</p>'; }).join('') + '</div>' +
+          '<div class="stack"><button type="button" class="primary" data-a="go-said">Next: said vs did</button></div>';
+      }
+    } else if (c.step === 'said' || c.step === 'saidfb') {
+      var rv = c.step === 'saidfb';
+      h += '<h1>Said vs did</h1><div class="bubble">' + esc(j.says.replace(/^[^:]+ says: /, '')) + '</div><p><strong>What really decided it?</strong></p>' + opts(d.said, j.said.options, 'What really decided it', a.said, j.said.key, rv);
+      if (!rv) h += '<div class="stack"><button type="button" class="primary" data-a="check-said"' + (a.said === null ? ' disabled' : '') + '>Check</button></div>';
+      else {
+        var sr = a.said === j.said.key;
+        h += '<div class="card ' + (sr ? 'green' : 'mari') + '"><p class="mark ' + (sr ? 'ok">Right: 3 points.' : 'no">Not this one.') + '</p><p><strong>Said:</strong> ' + esc(j.says.replace(/^[^:]+ says: /, '')) + '<br><strong>Did:</strong> ' + esc(j.said.options[j.said.key]) + '.</p><p>' + esc(j.said.why) + '</p></div>' +
+          '<div class="stack"><button type="button" class="primary" data-a="go-same">Next: same segment</button></div>';
+      }
+    } else if (c.step === 'same' || c.step === 'samefb') {
+      var rs = c.step === 'samefb';
+      h += '<h1>Same segment</h1><p>Who else belongs in ' + esc(j.who) + '\u2019s segment? Pick the person who wants the same thing.</p>' + opts(d.same, j.same.options, 'Same segment', a.same, j.same.key, rs);
+      if (!rs) h += '<div class="stack"><button type="button" class="primary" data-a="check-same"' + (a.same === null ? ' disabled' : '') + '>Check</button></div>';
+      else {
+        var gr = a.same === j.same.key;
+        h += '<div class="card ' + (gr ? 'green' : 'mari') + '"><p class="mark ' + (gr ? 'ok">Right: 3 points.' : 'no">Not this one.') + '</p><p>' + esc(j.who) + ' wants: <strong>' + esc(j.same.need) + '</strong>.</p><p>' + esc(j.same.why) + ' Looking alike on age or job does not make a segment; wanting the same thing does.</p></div>' +
+          '<div class="stack"><button type="button" class="primary" data-a="go-map">See the journey map</button></div>';
+      }
+    } else if (c.step === 'map') {
+      var r2 = c.res[c.ji], notes = S.trackNotes(j);
+      h += '<h1>Journey map: ' + esc(j.title) + '</h1><p class="score">Journey score: ' + r2.score + ' of 25</p>' + track(j, a, 6, null, false).replace(/<button /g, '<button disabled style="opacity:1;cursor:default" ') +
+        '<ol class="card" style="padding-left:2.2em">' + j.moments.map(function (mm, i) { return '<li style="margin:.4em 0"><strong>' + S.STAGE_NAMES[mm.stage] + '</strong>, ' + S.FACTOR_NAMES[mm.factor].toLowerCase() + (notes[i] ? ' <span class="chip" style="font-size:16px">' + esc(notes[i]) + '</span>' : '') + (r2.stageMarks[i] ? '' : ' <span class="mark no">(you: ' + S.STAGE_NAMES[a.stages[i]].toLowerCase() + ')</span>') + '<br><span class="note">' + esc(mm.text) + '</span></li>'; }).join('') + '</ol>' +
+        '<div class="grid2"><div class="card"><p class="lbl" style="margin-top:0">Said</p><p>' + esc(j.says.replace(/^[^:]+ says: /, '')) + '</p></div><div class="card green"><p class="lbl" style="margin-top:0">Did</p><p>' + esc(j.said.options[j.said.key]) + '</p></div></div>' +
+        '<div class="stack"><button type="button" class="primary" data-a="after-map">' + (c.ji === 0 ? 'Next journey' : 'Play summary') + '</button></div>';
+    } else if (c.step === 'summary') return summary();
+    show(h);
+  }
+  function fillStages(a, j) { var x = JSON.parse(JSON.stringify(a)); for (var i = 0; i < 6; i++) if (!x.stages[i]) x.stages[i] = '-'; if (x.forecast === null) x.forecast = -1; if (x.said === null) x.said = -1; if (x.same === null) x.same = -1; return x; }
+  function summary() {
+    var c = st.cur, r = c.res, tot = function (k) { return r[0][k] + r[1][k]; };
+    var h = '<p class="eyebrow">' + (c.replay ? 'Replay of play ' : 'Play ') + c.n + '</p><h1>Play summary</h1><p class="big">' + (r[0].score + r[1].score) + ' <span style="font-size:1.2rem">of 50</span></p>' +
+      '<div class="card"><div class="kv">' + c.deal.map(function (d, i) { return '<span>' + esc(J(d.id).title) + '</span><span class="v">' + r[i].score + ' of 25</span>'; }).join('') + '</div></div>' +
+      '<div class="card"><div class="kv"><span>Stages placed</span><span class="v">' + tot('stageRight') + ' of 12</span><span>Forecasts</span><span class="v">' + tot('forecastRight') + ' of 2</span><span>Influences</span><span class="v">' + tot('influenceRight') + ' of 8</span><span>Said vs did</span><span class="v">' + tot('saidRight') + ' of 2</span><span>Same segment</span><span class="v">' + tot('segRight') + ' of 2</span></div></div>';
+    var w = S.weakest(st);
+    h += '<p>' + (w ? 'Your weakest stage so far: <strong>' + S.STAGE_NAMES[w.stage] + '</strong> (placed right ' + w.right + ' of ' + w.seen + '). Look for: ' + esc(S.STAGE_HINTS[w.stage]) + '.' : 'No weak stage yet. Keep shadowing.') + '</p>' +
+      (c.replay ? '<p class="note">This was a replay, so your record did not change.</p>' : '') +
+      '<div class="stack"><button type="button" class="primary" data-a="next-play">Next play</button><button type="button" data-a="record">Record</button><button type="button" class="quiet" data-a="home-end">Home</button></div>';
+    show(h);
+  }
+
+  // ------------------------------------------------------------ events
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var c = st.cur, a = c && c.ans, d = c && c.deal[c.ji], j = d && J(d.id);
+    if (b.dataset.replay) { startPlay(+b.dataset.replay, true); return; }
+    if (b.dataset.st && c && c.step === 'moment') { c.sel = b.dataset.st; save(); stepView(); return; }
+    if (b.dataset.o !== undefined && c) {
+      var o = +b.dataset.o;
+      if (c.step === 'forecast') a.forecast = o; else if (c.step === 'said') a.said = o; else if (c.step === 'same') a.same = o; else return;
+      save(); stepView(); return;
+    }
+    if (b.dataset.inf && c && c.step === 'influence') { a.influence[b.dataset.inf] = +b.dataset.v; save(); stepView(); return; }
+    switch (b.dataset.a) {
+      case 'home': home(); break;
+      case 'how': how(); break;
+      case 'record': record(); break;
+      case 'carry': carry(); break;
+      case 'start': startPlay(nextN(), false); break;
+      case 'resume': stepView(); break;
+      case 'abandon': if (confirm('Drop the unfinished play? It will not count.')) { st.cur = null; save(); home(); } break;
+      case 'reset': if (confirm('Reset this phone? Your record and visitor code are deleted.')) { try { localStorage.removeItem(KEY); } catch (er) {} st = load(); save(); home(); } break;
+      case 'copy': try { navigator.clipboard.writeText(b.dataset.code); b.textContent = 'Copied'; } catch (er) { b.textContent = 'Copy it by hand'; } break;
+      case 'ccgo':
+        var r = S.carryDecode(document.getElementById('cc').value);
+        if (!r.ok) { document.getElementById('ccerr').textContent = r.err; return; }
+        if (!confirm('Set the counts on this phone to the ones in this code?')) return;
+        st.carry = r.t; st.countFrom = st.plays.length; save(); home(); break;
+      case 'go-moment': c.step = 'moment'; c.k = 0; c.sel = null; save(); stepView(); break;
+      case 'check-stage': a.stages[c.k] = c.sel; c.step = 'stagefb'; save(); stepView(); break;
+      case 'after-stage':
+        if (c.k === 2) { c.step = 'forecast'; }
+        else if (c.k === 5) { c.step = 'influence'; }
+        else { c.k++; c.step = 'moment'; c.sel = j.moments[c.k - 1].stage; }
+        save(); stepView(); break;
+      case 'lock': c.step = 'moment'; c.k = 3; c.sel = j.moments[2].stage; save(); stepView(); break;
+      case 'check-inf': c.step = 'inflfb'; save(); stepView(); break;
+      case 'go-said': c.step = 'said'; save(); stepView(); break;
+      case 'check-said': c.step = 'saidfb'; save(); stepView(); break;
+      case 'go-same': c.step = 'same'; save(); stepView(); break;
+      case 'check-same': c.res[c.ji] = S.scoreJourney(j, a); c.step = 'samefb'; save(); stepView(); break;
+      case 'go-map': c.step = 'map'; save(); stepView(); break;
+      case 'after-map':
+        if (c.ji === 0) { c.ji = 1; c.ans = freshAns(); c.step = 'meet'; c.k = 0; c.sel = null; save(); stepView(); }
+        else {
+          if (!c.replay && !c.counted) { S.addPlay(st, B, c.n, c.deal, c.res, new Date().toISOString().slice(0, 10)); c.counted = true; }
+          c.step = 'summary'; save(); summary();
+        }
+        break;
+      case 'next-play': st.cur = null; save(); startPlay(nextN(), false); break;
+      case 'home-end': st.cur = null; save(); home(); break;
+    }
+  });
+  save();
+  if (st.cur && st.cur.step === 'summary') summary(); else if (st.cur) stepView(); else home();
+  window.addEventListener('popstate', function () { home(); });
+})();
+</script>
+</body>
+</html>

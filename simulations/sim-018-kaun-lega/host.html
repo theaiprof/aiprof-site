@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaun Lega? Host screen | The AI Prof</title>
+<meta name="description" content="Projector and laptop screen for Kaun Lega?, a Principles of Marketing classroom game. Loads the facilitator's private pack from the laptop with a file picker. Nothing is sent anywhere.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="kl.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden}
+body.proj #ctl,body.proj #ctlTab{display:none!important}
+#stage{position:relative;height:100vh;overflow:hidden;font-size:max(18px,1.6vw);background:var(--paper)}
+body.ctl-open #stage{height:calc(100vh - var(--ctlh,120px))}
+body.hc #stage{background:#fff}
+body.hc #stage .tile,body.hc #stage .panel{background:#fff;border-color:#000}
+.scr{height:100%;display:flex;flex-direction:column;padding:2vh 3vw 2vh;gap:1.2vh}
+.scr.compact{padding:1vh 1.5vw;gap:.6vh}
+.strap{margin:0;font-size:.85em}
+.scr h1{font-size:2.4em;margin:0}
+.scr h2{font-size:1.5em;margin:0}
+.scr .sub{font-size:1.1em;color:var(--muted);margin:0}
+.scr .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:1vh}
+.scr .k{font-size:.75em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ledger)}
+.timer{font-size:clamp(56px,12vh,96px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;font-family:ui-monospace,Menlo,Consolas,monospace}
+.timer.low{color:var(--bad)}
+.cols{display:flex;gap:3vw;align-items:center;flex:1;min-height:0}
+.cols>*{flex:1}
+.qs p{margin:.3em 0;font-size:var(--qf,40px);line-height:1.35}
+.qs b{display:inline-block;width:1.4em;color:var(--ledger)}
+.ring{width:22vh;height:22vh}
+.move{font-size:72px;font-weight:900;color:var(--bad);letter-spacing:.1em}
+.count{font-size:120px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.panel{background:#fff;border:2px solid var(--rule);border-radius:12px;padding:1.2vh 1.4vw}
+.facts p{margin:.25em 0}
+.gridwrap{flex:1;min-height:0;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;gap:.6vh .8vw}
+.wall{font-weight:900;letter-spacing:.06em;color:var(--ledger);font-size:.75em;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
+.wall.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.wall.v.r{transform:none}
+.wall.bot{grid-column:1/4;display:flex;justify-content:space-between;padding:0 2vw}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:.5vh .4vw;min-height:0}
+.tile{background:#fff;border:2px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;line-height:1.05}
+.tile .no{font-size:var(--fn,48px);font-weight:900;font-variant-numeric:tabular-nums}
+.tile .out{font-size:var(--fo,40px);font-weight:800}
+.tile .sm{font-size:calc(var(--fl,40px)*.45);font-weight:700;color:var(--muted);line-height:1}
+.tile.has-sm .no{font-size:calc(var(--fn,48px)*.88)}
+.tile.buy{border-color:var(--ledger);background:var(--good-bg)}
+.tile.grey{opacity:.35}
+.tile.mis{border-color:var(--bad);background:var(--bad-bg)}
+.tile.del{border-color:var(--ledger);border-width:4px}
+.tile .out.long{font-size:calc(var(--fl,40px)*.48);line-height:1.1;padding:0 4px}
+.tile.hl{border-color:var(--marigold);border-width:5px;background:var(--mari-soft)}
+.lines4{display:grid;grid-template-columns:1fr 1fr;gap:.3vh 2vw;font-size:.8em}
+.segcard{display:flex;gap:3vw;flex:1;min-height:0}
+.segletter{font-size:5em;font-weight:900;color:var(--ledger);line-height:1}
+.badges{font-size:1.4em;font-weight:800;font-variant-numeric:tabular-nums;word-spacing:.35em}
+.spread{display:flex;flex-wrap:wrap;gap:.5em}
+.spread span{background:#fff;border:2px solid var(--rule);border-radius:8px;padding:.15em .5em;font-size:.85em}
+.qrbox{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh}
+.qrbox .q{height:min(64vh,90vw);aspect-ratio:1}
+.qrbox .q svg{width:100%;height:100%;display:block}
+.qrbox .tm{font-size:80px;font-weight:900}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:.8vw;flex:1;min-height:0}
+.map .panel{display:flex;flex-direction:column;gap:.4em;font-size:.8em;overflow:hidden}
+.map .nm{font-weight:900;font-size:1.05em;color:var(--ledger)}
+.foot{font-size:1em;font-weight:800;background:var(--mari-soft);border-radius:10px;padding:.5em .8em}
+.sr2 .row2{display:grid;grid-template-columns:13em 1fr;gap:.6vw;align-items:center;margin:.35em 0}
+.sr2 .bar2{display:grid;grid-template-columns:7em 1fr 2.2em;gap:.5em;align-items:center;font-size:.85em}
+.sr2 .t{height:1em;background:var(--soft);border-radius:4px;overflow:hidden}
+.sr2 .t i{display:block;height:100%;background:var(--ledger)}
+.sr2 .t i.said{background:var(--marigold)}
+.chainrow{display:flex;gap:1vw;align-items:stretch;flex:1;min-height:0;font-size:min(1em,1.3vw)}
+.chainrow .panel{overflow-wrap:normal}
+.chainrow .panel{flex:1;display:flex;flex-direction:column;gap:.4em}
+.chainrow .stg{font-weight:900;color:var(--ledger)}
+.chainrow .cnt{font-size:2em;font-weight:900;font-variant-numeric:tabular-nums}
+.chainrow .arrow{flex:0 0 auto;display:flex;align-items:center;font-size:2em;color:var(--muted)}
+.chainrow .before{border-style:dashed;flex:.8}
+.defs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;font-size:.8em}
+.dtable{width:100%;border-collapse:collapse;font-size:.85em;background:#fff}
+.dtable td,.dtable th{border:2px solid var(--rule);padding:.3em .5em;text-align:left}
+.cases p{font-size:1em;margin:.4em 0}
+.flash{animation:fl 1s ease-out}
+@keyframes fl{0%{background:var(--bad-bg)}100%{background:transparent}}
+/* controls */
+#ctl{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--ledger);padding:8px 12px;font-size:16px;z-index:20;max-height:60vh;overflow:auto}
+#ctl .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ctl button,#ctl select,#ctl input[type=text],#ctl input[type=number]{min-height:44px;font-size:16px}
+#ctl select{width:auto;padding:6px}
+#ctl .nm{font-weight:800;margin-right:8px}
+#ctl .msg{font-weight:700}
+#ctlTab{position:fixed;right:8px;bottom:8px;z-index:21;opacity:.35}
+#ctlTab:hover,#ctlTab:focus{opacity:1}
+body.ctl-open #ctlTab{display:none}
+#lap{position:fixed;inset:0;background:rgba(23,32,42,.55);z-index:30;overflow:auto;padding:16px}
+#lap .card{max-width:820px;margin:0 auto 16px;font-size:17px}
+#lap h2{font-size:1.3rem}
+.p0{max-width:760px;margin:0 auto;font-size:17px;overflow:auto;height:100%;padding:16px}
+.p0 label{display:block;font-weight:700;margin-top:10px}
+.p0 input[type=number]{width:8em;font-size:18px;min-height:48px;padding:6px}
+#printArea{display:none}
+@media print{
+  body{overflow:visible;height:auto}
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-018-kaun-lega/host.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Kaun Lega? Host screen | The AI Prof">
+<meta property="og:description" content="Projector and laptop screen for Kaun Lega?, a Principles of Marketing classroom game. Loads the facilitator&#x27;s private pack from the laptop with a file picker. Nothing is sent anywhere.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-018-kaun-lega/host.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Kaun Lega? Host screen | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-018-kaun-lega/host.html", "description": "Projector and laptop screen for Kaun Lega?, a Principles of Marketing classroom game. Loads the facilitator's private pack from the laptop with a file picker. Nothing is sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Kaun Lega? Host screen | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-018-kaun-lega/host.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div id="stage" aria-live="polite"></div>
+<div id="ctl" role="region" aria-label="Host controls (laptop)"></div>
+<button type="button" id="ctlTab" class="solid">Controls</button>
+<div id="lap" class="hidden" role="dialog" aria-modal="true" aria-label="Laptop only"></div>
+<div id="printArea"></div>
+<script src="kl-labels.js"></script>
+<script src="kl-engine.js"></script>
+<script src="kl-print.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = KLL, E = KL, KEY = 'kaunlega.host.v1', PKEY = 'kaunlega.host.v1.pack';
+  var stage = document.getElementById('stage'), ctl = document.getElementById('ctl'), lap = document.getElementById('lap');
+  var PROJ = location.hash === '#projector';
+  var bc = null; try { bc = new BroadcastChannel('kaunlega-host'); } catch (e) {}
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  // ------------------------------------------------------------ projector window mode
+  if (PROJ) {
+    document.body.classList.add('proj');
+    stage.innerHTML = '<div class="scr"><h1>Kaun Lega?</h1><p class="sub">Projector window. Waiting for the Host window.</p></div>';
+    var onMsg = function (d) { if (!d || d.t !== 'view') return; stage.innerHTML = d.html; document.body.classList.toggle('hc', !!d.hc); fit(); };
+    if (bc) { bc.onmessage = function (ev) { onMsg(ev.data); }; bc.postMessage({ t: 'hello' }); }
+    else window.addEventListener('storage', function (ev) { if (ev.key === 'kaunlega.host.view' && ev.newValue) { try { onMsg(JSON.parse(ev.newValue)); } catch (e) {} } });
+    if (!bc) { try { var last = localStorage.getItem('kaunlega.host.view'); if (last) onMsg(JSON.parse(last)); } catch (e) {} }
+    window.addEventListener('resize', fit);
+    return;
+  }
+
+  // ------------------------------------------------------------ state
+  var ORDER = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16', 'P17', 'P18', 'P18b', 'P19', 'P20', 'P21'];
+  var NAMES = { P0: 'Load', P1: 'Title', P2: 'Read your card', P3: 'Same factory', P4: 'Field rules', P5: 'Shift 1', P6: 'Swap', P7: 'Shift 2', P8: 'Show of hands',
+    P9: 'Decide', P10: 'Codes coming in', P11: 'Prediction', P12: 'Purchase walk', P13: 'Three months later', P14: 'True segments', P15: 'Results',
+    P16: 'Segment map', P17: 'Stated vs real', P18: 'The buying chain', P18b: 'Factor check', P19: 'Positioning diagnosis', P20: 'Real cases', P21: 'Close' };
+  var TIMED = { P2: 120, P5: 360, P6: 30, P7: 360, P9: 450, P10: 150, P11: 30 };
+  var pack = null, st = null, cards = [], res = null;
+  var timer = { screen: '', left: 0, running: false, last: 0, chimed: 0 };
+  var carousel = { t: 1, paused: false, last: 0 }, chimeOn = true, flashUntil = 0, testing = null;
+
+  function fresh() { return { N: 60, teams: 12, skip: [], twinFirst: false, dealt: false, screen: 'P0', plans: {}, hands: [], handsCur: null, ran: false, seg: 0, fline: 'E', frev: false, moreCases: false, codesOpen: false, hc: false }; }
+  function save() { if (!pack) return; try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function savePack() { try { sessionStorage.setItem(PKEY, JSON.stringify(pack)); } catch (e) {} }
+  function loadSaved() {
+    try { var s = JSON.parse(sessionStorage.getItem(KEY) || 'null'), p = JSON.parse(sessionStorage.getItem(PKEY) || 'null'); return s && p ? { s: s, p: p } : null; } catch (e) { return null; }
+  }
+  function validPack(p) { return p && p.pack === 'kaunlega' && Array.isArray(p.personas) && p.personas.length === 30 && Array.isArray(p.twins) && p.twins.length === 60 && p.segments; }
+  function redeal() { cards = pack && st.dealt ? E.deal(pack, st.N, { skip: st.skip, twinFirst: st.twinFirst }) : []; res = null; }
+  function plans() {
+    var out = [];
+    Object.keys(st.plans).forEach(function (t) { if (+t <= st.teams) { var d = E.decodePlan(st.plans[t]); if (d.ok) out.push(d.plan); } });
+    return out;
+  }
+  function getRes() { if (!res && st.ran) res = E.run(cards, plans()); return res; }
+
+  // ------------------------------------------------------------ screens
+  var V = {};
+  function scr(k, title, body, sub) { var kk = k.split(' '); return '<div class="scr' + (kk[1] ? ' ' + kk[1] : '') + '" data-s="' + kk[0] + '">' + (title ? '<h1>' + title + '</h1>' : '') + (sub ? '<p class="sub">' + sub + '</p>' : '') + '<div class="body">' + body + '</div></div>'; }
+  function timerHTML(s) { var left = timer.screen === s ? timer.left : TIMED[s]; return '<div class="timer' + (left <= 30 && timer.running ? ' low' : '') + '">' + mmss(left) + '</div>'; }
+  V.P0 = function () {
+    if (!pack) return scr('P0', 'Kaun Lega?', '<p>Load the private pack on the laptop to begin.</p>', 'The room is the market.');
+    return scr('P0', 'Kaun Lega?', '<p>Pack loaded. ' + (st.dealt ? 'Dealt ' + cards.length + ' cards.' : 'Not dealt yet.') + '</p><p class="sub">Use the controls below. Press Next for the title screen when students arrive.</p>', 'The room is the market.');
+  };
+  V.P1 = function () {
+    return scr('P1', '', '<div style="margin:auto;text-align:center"><p class="k" style="font-size:1em">Principles of Marketing &middot; Unit 2</p><h1 style="font-size:4.2em">Kaun Lega?</h1><h2 style="font-size:1.8em">The room is the market.</h2>' +
+      '<p style="font-size:1.3em;margin-top:1em">Same scooter. Same price. ' + st.teams + ' badges. Who will buy?</p><p class="sub" style="margin-top:2em">All people and numbers are invented and illustrative.</p></div>');
+  };
+  V.P2 = function () {
+    return scr('P2', 'Read your card', '<div class="cols"><div><p style="font-size:1.4em">Read the inside of your card.<br>Learn your six answers.<br><strong>Show nobody.</strong></p><p class="sub">Stand the badge up on your desk, badge facing out.</p></div><div style="text-align:center">' + timerHTML('P2') + '</div></div>');
+  };
+  V.P3 = function () {
+    var f = L.FACTS.map(function (x) { return '<p><strong>F' + x.f + '</strong> ' + esc(x.text) + '</p>'; }).join('');
+    return scr('P3', 'Same factory: the Pavikar Ek', '<div class="panel facts" style="font-size:.95em">' + f + '</div><p class="foot">Every team sells this scooter at the same price. You choose only whom you serve and what you stand for.</p>', 'A contract factory in Mandideep makes it. Every team sells it under its own badge. All facts are illustrative.');
+  };
+  V.P4 = function () {
+    var steps = ['Read the badge', '"May I look?" (10 s)', 'Ask TWO questions, by letter', 'Write one strip', 'Chime: move on'];
+    var drw = '<div style="display:flex;gap:1vw;align-items:center;flex-wrap:wrap">' + steps.map(function (s, i) { return '<span class="panel" style="font-weight:800">' + (i + 1) + '. ' + s + '</span>'; }).join('<span style="font-size:1.5em">&rarr;</span>') + '</div>';
+    var rules = ['F1 Interview only people from other teams.', 'F2 One visit = one chime (75 seconds). Never the same person twice in a shift.', 'F3 You may always read the badge.', 'F4 "May I look?": the Consumer turns the tent for 10 seconds.',
+      'F5 Two questions per visit, from A to F, by letter.', 'F6 Consumers answer only from that line of their card.', 'F7 Any other question: "That is not on my card." It uses one of your two.', 'F8 Nobody shows the inside of a card, ever.', 'F9 One strip per visit: badge, look, letters, answers, stage and factor ticks.'];
+    return scr('P4', 'Field rules', drw + '<div class="panel" style="font-size:.85em">' + rules.map(function (r) { return '<p style="margin:.15em 0">' + esc(r) + '</p>'; }).join('') + '</div>', 'Odd seats go out first. Consumers: answer honestly from your card, add nothing.');
+  };
+  function shift(k, who) {
+    var total = TIMED[k], left = timer.screen === k ? timer.left : total, el = total - left;
+    var into = el % 75, frac = into / 75;
+    var R = 45, C = 2 * Math.PI * R;
+    var ring = reduced ? '<div class="count" style="font-size:80px">' + Math.floor(75 - into) + ' s</div><p class="sub">left in this visit</p>'
+      : '<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Visit clock"><circle cx="50" cy="50" r="' + R + '" fill="none" stroke="#EDE9DF" stroke-width="10"/><circle cx="50" cy="50" r="' + R + '" fill="none" stroke="#1E5A47" stroke-width="10" stroke-dasharray="' + (C * frac).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#17202A">' + Math.floor(75 - into) + '</text></svg>';
+    var qs = 'ABCDEF'.split('').map(function (q) { return '<p><b>' + q + '</b>' + esc(L.QUESTIONS[q]) + '</p>'; }).join('');
+    var mv = Date.now() < flashUntil ? '<div class="move">MOVE</div>' : '<div class="move" style="visibility:hidden">MOVE</div>';
+    return scr(k, (k === 'P5' ? 'Shift 1' : 'Shift 2') + ': ' + who + ' seats out', '<div class="cols"><div class="qs">' + qs + '</div><div style="flex:0 0 auto;text-align:center">' + timerHTML(k) + ring + mv + '</div></div>', 'Two questions per visit. Move at the chime. Talk only to other teams.');
+  }
+  V.P5 = function () { return shift('P5', 'odd'); };
+  V.P6 = function () { return scr('P6', 'Swap', '<div class="cols"><p style="font-size:2em">Odd seats home.<br>Even seats out.</p><div style="text-align:center">' + timerHTML('P6') + '</div></div>', 'Odd seats: hand your strips to seat 4.'); };
+  V.P7 = function () { return shift('P7', 'even'); };
+  V.P8 = function () {
+    var cur = st.handsCur, head = '<p class="sub">Each team asks one question about a fact you can see or list. Hands up for 3 seconds.</p>';
+    var big = '';
+    if (cur) {
+      var Vv = L.VARS[cur.v - 1];
+      big = '<div class="panel"><p class="k">Team ' + cur.team + '</p><p style="font-size:1.5em;margin:.2em 0">Hands up if your card says: <strong>' + esc(Vv.name) + ': ' + esc(Vv.values[cur.val - 1].toLowerCase()) + '</strong></p>' +
+        (cur.counted ? '<p class="count">' + cur.count + ' of ' + cur.of + ' (' + cur.pct + '%)</p>' : '<p class="count" style="color:var(--muted)">?</p>') + '</div>';
+    } else big = '<div class="panel"><p style="font-size:1.4em">Poll Takers: be ready to read your slip.</p></div>';
+    var rows = st.hands.slice().reverse().map(function (h) { /* newest question first, so it stays in view */ var Vv = L.VARS[h.v - 1]; return '<tr><td>' + h.team + '</td><td>' + esc(Vv.name + ': ' + Vv.values[h.val - 1]) + '</td><td class="n">' + h.count + '</td><td class="n">' + h.pct + '%</td></tr>'; }).join('');
+    var tbl = st.hands.length ? '<table class="dtable"><tr><th>Team</th><th>Question</th><th class="n">Count</th><th class="n">%</th></tr>' + rows + '</table>' : '';
+    return scr('P8', 'Show of hands', big + '<div style="overflow:auto;flex:1;min-height:0">' + tbl + '</div>', head);
+  };
+  V.P9 = function () {
+    return scr('P9', 'Decide', '<div class="cols"><div><div class="statement" style="font-size:1.25em">For <u>[target]</u>, <u>[our badge]</u> is the electric scooter that <u>[claim]</u> because <u>[proof]</u>.</div>' +
+      '<p style="font-size:1.1em"><strong>1.</strong> Sort your strips: who wants the same thing?<br><strong>2.</strong> Choose whom you serve (up to three conditions).<br><strong>3.</strong> Write your position: claims, one proof, one basis. Build it on the phone.</p></div><div style="flex:0 0 auto;text-align:center">' + timerHTML('P9') + '</div></div>',
+      'Seats 4 to 6 tear and sort strips. Seats 1 to 3 read the show-of-hands table and the Client Brief.');
+  };
+  V.P10 = function () {
+    var inn = [], miss = [];
+    for (var t = 1; t <= st.teams; t++) (st.plans[t] ? inn : miss).push(t);
+    return scr('P10', 'Codes coming in', '<div class="cols"><div><p class="count">' + inn.length + ' of ' + st.teams + '</p><p style="font-size:1.4em">' + (miss.length ? 'Waiting for: ' + miss.join(', ') : 'All codes are in.') + '</p></div><div style="flex:0 0 auto;text-align:center">' + timerHTML('P10') + '</div></div>',
+      'Code Keepers: queue at the laptop and type your code. Everyone else: write "We predict __ buyers".');
+  };
+  V.P11 = function () {
+    return scr('P11', 'Prediction', '<div class="cols"><p style="font-size:2em">Write your predicted number of buyers now.<br>The room is about to move.</p><div style="flex:0 0 auto;text-align:center">' + timerHTML('P11') + '</div></div>');
+  };
+  function grid(kind) {
+    var r = getRes(); if (!r) return '<p>Run the market first.</p>';
+    var rows = Math.ceil(cards.length / 10), t = '';
+    r.outcomes.forEach(function (o, i) {
+      var c = cards[i], cls = 'tile', out = '', sm = '';
+      if (kind === 'walk') {
+        if (o.outcome === 'BOUGHT') { cls += ' buy'; out = 'T' + o.team; }
+        else { out = L.OUTCOME_TILE[o.outcome]; if (o.outcome === 'NOTYET' || o.outcome === 'FAMILY') sm = 'liked T' + o.liked; }
+      } else if (kind === 'post') {
+        if (o.outcome !== 'BOUGHT') { cls += ' grey'; out = '&nbsp;'; }
+        else if (o.post === 'MISLED') { cls += ' mis'; out = 'MISLED: ' + esc(o.misledClaim); }
+        else { if (o.post === 'DELIGHTED') cls += ' del'; out = o.post; }
+      } else if (kind === 'seg') {
+        if (c.seg === E.SEGS[st.seg]) cls += ' hl'; else cls += ' grey';
+      } else if (kind === 'fac') {
+        var f = c.factors[st.fline]; out = f === '-' ? 'Any' : f;
+      }
+      var long = kind === 'post' && o.post === 'MISLED';
+      t += '<div class="' + cls + (sm ? ' has-sm' : '') + '"><span class="no">' + c.badge + '</span>' + (out ? '<span class="out' + (long ? ' long' : '') + '">' + out + '</span>' : '') + (sm ? '<span class="sm">' + sm + '</span>' : '') + '</div>';
+    });
+    if (kind === 'walk') {
+      return '<div class="gridwrap"><div class="wall v">Window: Not yet</div><div class="grid" data-rows="' + rows + '" style="grid-template-rows:repeat(' + rows + ',1fr)">' + t + '</div><div class="wall v r">Side wall: Family said no</div>' +
+        '<div class="wall bot"><span>Back wall: Kept the old scooter (OLD)</span><span>Corner: Never heard of you (NO TEAM)</span></div></div>';
+    }
+    return '<div class="gridwrap" style="grid-template-columns:1fr"><div class="grid" data-rows="' + rows + '" style="grid-template-rows:repeat(' + rows + ',1fr)">' + t + '</div></div>';
+  }
+  V.P12 = function () { return scr('P12 compact', '', '<p class="strap"><b>Purchase walk: find your badge.</b> A team number: stand behind that team\u2019s tent. OLD: back wall. FAMILY: side wall. NOT YET: window. NO TEAM: corner.</p>' + grid('walk')); };
+  V.P13 = function () {
+    return scr('P13 compact', '', '<p class="strap"><b>Three months later.</b> Find your badge. Misled first: read your line out loud.</p>' + grid('post') + '<div class="lines4"><span><b>DELIGHTED</b>: raise both thumbs.</span><span><b>SATISFIED</b>: nod.</span><span><b>DISAPPOINTED</b>: "It is not what I needed, but nobody promised me it would be."</span><span><b>MISLED</b>: "You promised me [the claim on your tile]. It did not do that for me. I am telling everyone in my lane."</span></div>');
+  };
+  V.P14 = function () {
+    var r = getRes(); if (!r) return scr('P14', 'True segments', '<p>Run the market first.</p>');
+    var s = E.SEGS[st.seg], sg = pack.segments[s], m = E.segmentMap(r)[st.seg];
+    var ages = L.VARS[0].values.map(function (v, i) { return '<span>' + v + ': ' + m.ages[i] + '</span>'; }).join('');
+    var gen = '<span>Women: ' + m.gender[0] + '</span><span>Men: ' + m.gender[1] + '</span>';
+    var town = '<span>Bhopal city: ' + m.town[0] + '</span><span>Small town: ' + m.town[1] + '</span><span>Village: ' + m.town[2] + '</span>';
+    return scr('P14', '', '<div class="segcard"><div style="flex:0 0 auto"><div class="segletter">' + s + '</div><p class="sub">' + (st.seg + 1) + ' of 6</p></div><div style="flex:1;display:flex;flex-direction:column;gap:1.2vh">' +
+      '<h1>' + esc(sg.name) + '</h1><p style="font-size:1.3em"><strong>What they want most:</strong> ' + esc(sg.want) + '.</p><p class="k">Badges (' + m.count + ')</p><p class="badges">' + (m.badges.join(' ') || 'none dealt') + '</p>' +
+      '<div class="spread">' + ages + '</div><div class="spread">' + gen + '</div><div class="spread">' + town + '</div></div></div>' +
+      '<p class="foot">Hands up if your badge is on the screen.</p>');
+  };
+  function teamUrl() {
+    if (/^https?:/.test(location.protocol)) return location.href.split('#')[0].split('?')[0].replace(/host\.html$/, '') + 'team.html';
+    return 'https://aiprof.org.in/simulations/sim-018-kaun-lega/team.html';
+  }
+  function qrFor(t) { var r = getRes(); var tr = E.teamResult(r, t); return { tr: tr, url: teamUrl() + '#r=' + tr.payload }; }
+  V.P15 = function () {
+    if (!getRes()) return scr('P15', 'Results', '<p>Run the market first.</p>');
+    var q = qrFor(carousel.t), svg;
+    try { svg = QR.svg(q.url, { ecl: 'M', label: 'Results code for Team ' + carousel.t }); } catch (e) { svg = '<p>QR could not be drawn.</p>'; }
+    return scr('P15', '', '<div class="qrbox"><div class="q">' + svg + '</div><div class="tm">Team ' + carousel.t + '</div><p class="sub">Code Keepers: scan your team\u2019s code. Keep your result to your team for now.</p></div>');
+  };
+  V.P16 = function () {
+    var r = getRes(); if (!r) return scr('P16', 'Segment map', '<p>Run the market first.</p>');
+    var mp = E.segmentMap(r), html = '<div class="map">';
+    mp.forEach(function (m) {
+      var sg = pack.segments[m.seg];
+      html += '<div class="panel"><span class="nm">' + m.seg + ' ' + esc(sg.name) + '</span><span><strong>' + m.count + '</strong> in this room (' + Math.round(100 * m.share) + '%)</span><span>' + esc(sg.want) + '</span>' +
+        '<span class="sub">Ages: ' + m.ages.join(' / ') + '<br>Women ' + m.gender[0] + ', men ' + m.gender[1] + '<br>City ' + m.town[0] + ', town ' + m.town[1] + ', village ' + m.town[2] + '</span>' +
+        '<span><strong>Crowding:</strong> ' + (m.crowd.length ? 'Teams ' + m.crowd.join(', ') : 'nobody went for them') + '</span></div>';
+    });
+    html += '</div><p class="foot">Best split with demographics alone: ' + Math.round(100 * E.bestDemographic(cards)) + '%. With what people want: ' + Math.round(100 * E.purity(cards, 10)) + '%.</p>';
+    return scr('P16', 'Segment map: six kinds of buyer', html, 'Ages are 18 to 25 / 26 to 40 / 41 to 60 / 61 and over. Crowding: teams whose target took in at least a third of the segment.');
+  };
+  V.P17 = function () {
+    var sr = E.statedReal(cards), mx = Math.max.apply(null, sr.stated.concat(sr.real).concat([1])), h = '<div class="sr2">';
+    L.BENEFITS.forEach(function (b, i) {
+      h += '<div class="row2"><strong>' + esc(b.label) + '</strong><div><div class="bar2"><span>Said (A)</span><span class="t"><i class="said" style="width:' + (100 * sr.stated[i] / mx) + '%"></i></span><b>' + sr.stated[i] + '</b></div>' +
+        '<div class="bar2"><span>Really (D)</span><span class="t"><i style="width:' + (100 * sr.real[i] / mx) + '%"></i></span><b>' + sr.real[i] + '</b></div></div></div>';
+    });
+    return scr('P17', 'What people said, and what they really choose on', h + '</div>', 'Said: the answer to question A, why would you buy. Really: what they choose on (question D and the engine).');
+  };
+  V.P18 = function () {
+    var r = getRes(); if (!r) return scr('P18', 'The buying chain', '<p>Run the market first.</p>');
+    var c = E.chain(r);
+    function box(stg, cnt, note) { return '<div class="panel"><span class="stg">' + stg + '</span>' + (cnt === null ? '' : '<span class="cnt">' + cnt + '</span>') + '<span class="sub">' + note + '</span></div>'; }
+    var arrow = '<div class="arrow">&rarr;</div>';
+    var h = '<div class="chainrow"><div class="panel before"><span class="stg">Never heard of you</span><span class="cnt">' + c.UNREACHED + '</span><span class="sub">Not a stage: never reached.</span></div>' +
+      box('1 Problem recognition', c.NOTYET, 'Not yet (the window)') + arrow + box('2 Information search', null, 'Their cards: WhatsApp groups, mechanics, reels, the school gate') + arrow +
+      box('3 Evaluation of alternatives', c.OLD, 'Kept the old scooter (the back wall)') + arrow + box('4 Purchase decision', c.FAMILY, 'Family said no (the side wall)') + arrow +
+      '<div class="panel"><span class="stg">5 Post-purchase</span><span>Delighted <b>' + c.DELIGHTED + '</b></span><span>Satisfied <b>' + c.SATISFIED + '</b></span><span>Disappointed <b>' + c.DISAPPOINTED + '</b></span><span>Misled <b>' + c.MISLED + '</b></span></div></div>';
+    return scr('P18', 'The buying chain', h, c.BOUGHT + ' bought. Every wall is a stage where a sale was lost.');
+  };
+  V.P18b = function () {
+    var line = st.fline, defs = '<div class="defs">' + ['Cu', 'So', 'Pe', 'Ps'].map(function (k, i) { return '<div class="panel"><b>' + (i + 1) + ' ' + L.FACTORS[k].name + '</b><br>' + esc(L.FACTORS[k].meaning) + '</div>'; }).join('') + '</div>';
+    var q = line === 'E' ? 'Look at line E on your card (who else has a say).' : 'Look at line F on your card (when will you buy, and what would you regret).';
+    if (!st.frev) return scr('P18b', 'Factor check: line ' + line, '<p style="font-size:1.6em">' + q + '</p><p style="font-size:1.4em">Hold up <b>1</b> finger for Cultural, <b>2</b> Social, <b>3</b> Personal, <b>4</b> Psychological.</p><div style="flex:1"></div>' + defs, 'Round ' + (line === 'E' ? 1 : 2) + ' of 2. 30 seconds.');
+    var fc = E.factorCounts(cards, line);
+    var counts = 'Cultural ' + fc.Cu + ' &middot; Social ' + fc.So + ' &middot; Personal ' + fc.Pe + ' &middot; Psychological ' + fc.Ps + (fc['-'] ? ' &middot; Any ' + fc['-'] : '');
+    return scr('P18b compact', '', '<p class="strap"><b>Factor check, line ' + line + ': the key.</b> Find your badge. Were you right?</p>' + grid('fac') + '<p class="foot">' + counts + '</p>' + defs, 'Find your badge. Were you right? Cu cultural, So social, Pe personal, Ps psychological.');
+  };
+  V.P19 = function () {
+    var r = getRes(); if (!r) return scr('P19', 'Positioning diagnosis', '<p>Run the market first.</p>');
+    var h = '<div style="overflow:auto;flex:1;min-height:0"><table class="dtable"><tr><th>Team</th><th>Basis</th><th>Claims</th><th>Proof</th><th>Diagnosis</th></tr>';
+    for (var t = 1; t <= st.teams; t++) {
+      var p = r.plans[t];
+      if (!p) { h += '<tr><td>' + t + '</td><td colspan="3">No plan in the market</td><td>&nbsp;</td></tr>'; continue; }
+      var tr = E.teamResult(r, t);
+      h += '<tr><td>' + t + '</td><td>' + esc(L.basisInfo(p.basis).words) + '</td><td>' + p.claims.map(function (b) { return esc(L.BENEFITS[b - 1].label); }).join('; ') + '</td><td>F' + p.proof + '</td><td><b>' + L.DIAG[tr.diag].name + '</b></td></tr>';
+    }
+    h += '</table></div><p class="sub">Clear &middot; Over-positioned: three claims &middot; Confused: claims that pull apart &middot; Doubtful: no proof for the first claim &middot; Under-positioned: the first claim is not what most of the target wants.</p>';
+    return scr('P19', 'What each team stood for', h);
+  };
+  var CASES = [
+    ['Hero Super Splendor (2022)', 'led with a fact the buyer can check: "best-in-segment" 60 to 68 kmpl. Attribute positioning, like a 25 paise a km proof.'],
+    ['TVS Jupiter', 'has stood for one idea, "Zyada ka Fayda", that holds comfort, convenience, mileage and space together. One umbrella idea is not a list of claims.'],
+    ['Bajaj Chetak electric (2019)', 'tied a new technology to an old trusted name to calm the fear of something new. You saw sceptics needing proof.'],
+    ['Zomato\u2019s EV target', ': the riders are a big, eager segment, but in November 2026 the company said its 2030 all-electric target "doesn\u2019t look feasible". You saw the riders misled.'],
+    ['Battery safety rules (2022)', ': after electric two-wheeler fires, the government tightened the battery standard AIS-156. Fear is a perception, and it decides. You saw it in the cards that feared fires.'],
+    ['Festive buying (FADA, 2026)', ': in the 42 days from Navratri to 15 days after Dhanteras, dealers retailed 43,13,276 two-wheelers. You saw it in the Dhanteras and Navratri cards and at the window.']
+  ];
+  V.P20 = function () {
+    var list = st.moreCases ? CASES.slice(2) : CASES.slice(0, 4);
+    return scr('P20', 'Real India, same lessons', '<div class="cases">' + list.map(function (c) { return '<p><strong>' + esc(c[0]) + '</strong>' + (c[1].charAt(0) === ':' ? '' : ' ') + esc(c[1]) + '</p>'; }).join('') + '</div>', 'Sources are on the real-cases sheet you take home.');
+  };
+  V.P21 = function () {
+    return scr('P21', '', '<div style="margin:auto;text-align:center;max-width:80%"><h1 style="font-size:2.6em">Segment by what people want.<br>Describe them by who they are.<br>Promise only what you can keep.</h1>' +
+      '<p style="font-size:1.3em;margin-top:1.5em" class="panel">Exit line, on the back of your sheet: Name one person from your card or your fieldwork who looked like your target but was not. What did they really want?</p></div>');
+  };
+
+  // ------------------------------------------------------------ controls (laptop only)
+  var C = {};
+  function nav() { return '<button type="button" data-a="prev">&larr; Prev</button><button type="button" class="solid" data-a="next">Next &rarr;</button>'; }
+  function common() { return '<button type="button" data-a="lap">Laptop panel</button><button type="button" data-a="proj">Projector window</button><button type="button" data-a="hc" aria-pressed="' + st.hc + '">High contrast</button><button type="button" class="quiet" data-a="hide">Hide controls (H)</button>'; }
+  function timerCtl() { return '<button type="button" class="primary" data-a="tgo">' + (timer.running ? 'Pause' : 'Start') + ' timer</button><button type="button" data-a="treset">Reset</button>'; }
+  C.P0 = function () {
+    var saved = loadSaved();
+    var h = '<div class="r"><span class="nm">P-0 Load</span>';
+    h += '<label>Private pack <input type="file" id="pf" accept=".json,application/json"></label>';
+    if (saved && !pack) h += '<button type="button" data-a="restore">Restore session</button>';
+    h += '</div><div id="pmsg" class="msg" role="status">' + (pack ? 'Kaun Lega? pack v' + pack.version + ' loaded. 30 personas, 90 badges.' : 'Load kaun-lega-facilitator-pack.json from this laptop. It never leaves the laptop.') + '</div>';
+    if (pack) {
+      h += '<div class="r"><label>Class size N <input type="number" id="nN" min="30" max="90" value="' + st.N + '" style="width:6em"></label><label>Teams <input type="number" id="nT" min="6" max="18" value="' + st.teams + '" style="width:5em"></label>' +
+        '<label>Skip badges <input type="text" id="nS" value="' + st.skip.join(', ') + '" placeholder="e.g. 7, 23" style="width:9em"></label><label><input type="checkbox" id="nW"' + (st.twinFirst ? ' checked' : '') + '> Twin first</label>' +
+        '<button type="button" class="primary" data-a="deal">Deal</button><button type="button" data-a="print"' + (st.dealt ? '' : ' disabled') + '>Print Consumer Cards</button><button type="button" data-a="test"' + (testing ? ' disabled' : '') + '>Test run</button><button type="button" class="danger" data-a="new">New session</button></div>';
+      if (st.dealt) { var sc = E.segCounts(cards); h += '<p class="msg">Laptop only. Deck: cards 1 to ' + st.N + (st.skip.length ? ' (skipping ' + st.skip.join(', ') + ')' : '') + ', ' + cards.length + ' dealt' + (st.twinFirst ? ', twin first' : '') + '. Segment mix: A ' + sc.A + ', B ' + sc.B + ', C ' + sc.C + ', D ' + sc.D + ', E ' + sc.E + ', F ' + sc.F + '.</p>'; }
+    }
+    h += '<div class="r">' + (pack && st.dealt ? '<button type="button" class="solid" data-a="next">Next: title &rarr;</button>' : '') + common() + '</div>';
+    return h;
+  };
+  C.P8 = function () {
+    var cur = st.handsSel || st.handsCur || { team: 1, v: 1, val: 1 }, tmax = Math.min(st.teams, 12);
+    var tsel = '<select id="hT" aria-label="Team">'; for (var t = 1; t <= tmax; t++) tsel += '<option value="' + t + '"' + (cur.team === t ? ' selected' : '') + '>Team ' + t + '</option>'; tsel += '</select>';
+    var vsel = '<select id="hV" aria-label="Variable">'; for (var v = 1; v <= 8; v++) vsel += '<option value="' + v + '"' + (cur.v === v ? ' selected' : '') + '>' + esc(L.VARS[v - 1].name) + '</option>'; vsel += '</select>';
+    var lsel = '<select id="hL" aria-label="Value">'; L.VARS[cur.v - 1].values.forEach(function (lab, i) { lsel += '<option value="' + (i + 1) + '"' + (cur.val === i + 1 ? ' selected' : '') + '>' + esc(lab) + '</option>'; }); lsel += '</select>';
+    return '<div class="r"><span class="nm">P-8 Show of hands</span>' + tsel + vsel + lsel + '<button type="button" data-a="hshow">Show question</button><button type="button" class="primary" data-a="hcount">Count</button><button type="button" data-a="hpass">Pass</button><span class="msg" id="hmsg" role="status"></span></div>' +
+      (st.teams > 12 ? '<p class="note">Teams 13 and up share the question of team (n minus 12).</p>' : '') + '<div class="r">' + nav() + common() + '</div>';
+  };
+  C.P9 = function () { return '<div class="r"><span class="nm">P-9 Decide</span>' + timerCtl() + '<button type="button" data-a="codes">' + (codesOpen() ? 'Code entry (laptop panel)' : 'Open code entry now') + '</button><span class="note">Code entry opens by itself at 2:30 left (27:00).</span></div><div class="r">' + nav() + common() + '</div>'; };
+  C.P10 = function () { return '<div class="r"><span class="nm">P-10 Codes coming in</span>' + timerCtl() + '<button type="button" class="primary" data-a="codes">Type a code (laptop panel)</button></div><div class="r">' + nav() + common() + '</div>'; };
+  C.P11 = function () { return '<div class="r"><span class="nm">P-11 Prediction</span>' + timerCtl() + '<button type="button" class="primary" data-a="run">Run the market</button><span class="msg">' + Object.keys(st.plans).filter(function (t) { return +t <= st.teams; }).length + ' of ' + st.teams + ' teams have a plan.</span></div><div class="r">' + nav() + common() + '</div>'; };
+  C.P14 = function () { return '<div class="r"><span class="nm">P-14 True segments</span><button type="button" data-a="segprev">&larr; Segment</button><span class="msg">Segment ' + E.SEGS[st.seg] + '</span><button type="button" class="solid" data-a="segnext">Segment &rarr;</button><button type="button" data-a="next">Back to seats &rarr;</button></div><div class="r"><button type="button" data-a="prev">&larr; Prev</button>' + common() + '</div>'; };
+  C.P15 = function () {
+    var sel = '<select id="qT" aria-label="Team">'; for (var t = 1; t <= st.teams; t++) sel += '<option value="' + t + '"' + (carousel.t === t ? ' selected' : '') + '>Team ' + t + '</option>'; sel += '</select>';
+    return '<div class="r"><span class="nm">P-15 Results</span><button type="button" class="primary" data-a="qpause">' + (carousel.paused || reduced ? 'Play carousel' : 'Pause on this team') + '</button><button type="button" data-a="qnext">Show the following team</button>' + sel + '<button type="button" data-a="qlap">Show team on laptop only</button></div><div class="r">' + nav() + common() + '</div>';
+  };
+  C.P18b = function () { return '<div class="r"><span class="nm">P-18b Factor check</span><button type="button" data-a="fE" aria-pressed="' + (st.fline === 'E') + '">Line E</button><button type="button" data-a="fF" aria-pressed="' + (st.fline === 'F') + '">Line F</button><button type="button" class="primary" data-a="frev">' + (st.frev ? 'Hide key' : 'Reveal') + '</button></div><div class="r">' + nav() + common() + '</div>'; };
+  C.P20 = function () { return '<div class="r"><span class="nm">P-20 Real cases</span><button type="button" data-a="cases">' + (st.moreCases ? 'Show the first four' : 'Show the other two') + '</button></div><div class="r">' + nav() + common() + '</div>'; };
+  function ctlFor(s) {
+    if (C[s]) return C[s]();
+    return '<div class="r"><span class="nm">' + s.replace('P', 'P-') + ' ' + NAMES[s] + '</span>' + (TIMED[s] ? timerCtl() : '') + ((s === 'P5' || s === 'P7') ? '<button type="button" data-a="chime" aria-pressed="' + chimeOn + '">Chime ' + (chimeOn ? 'on' : 'off') + '</button>' : '') + '</div><div class="r">' + nav() + common() + '</div>';
+  }
+  function codesOpen() { return st.codesOpen || st.screen === 'P10' || (st.screen === 'P9' && timer.screen === 'P9' && timer.left <= 150); }
+
+  // ------------------------------------------------------------ render
+  function render(full) {
+    if (!pack && st.screen !== 'P0') st.screen = 'P0';
+    if (pack && !st.dealt && ORDER.indexOf(st.screen) > 0) st.screen = 'P0';
+    if (timer.screen !== st.screen) { timer = { screen: st.screen, left: TIMED[st.screen] || 0, running: false, last: 0, chimed: 0 }; }
+    stage.innerHTML = (V[st.screen] || V.P0)();
+    fit();
+    publish();
+    if (full !== false) { ctl.innerHTML = ctlFor(st.screen); sizeCtl(); }
+    save();
+  }
+  function publish() {
+    var msg = { t: 'view', html: stage.innerHTML, hc: st.hc };
+    if (bc) { try { bc.postMessage(msg); } catch (e) {} return; }
+    try { localStorage.setItem('kaunlega.host.view', JSON.stringify(msg)); } catch (e) {}
+  }
+  if (bc) bc.onmessage = function (ev) { if (ev.data && ev.data.t === 'hello') publish(); };
+  function sizeCtl() { document.documentElement.style.setProperty('--ctlh', ctl.offsetHeight + 'px'); document.body.classList.toggle('ctl-open', !ctl.classList.contains('hidden')); fit(); }
+  function go(s) { if (ORDER.indexOf(s) < 0) return; st.screen = s; if (s === 'P18b') st.frev = false; if (s === 'P15') { carousel.t = 1; carousel.last = Date.now(); carousel.paused = false; } render(); }
+  function step(d) { var i = ORDER.indexOf(st.screen) + d; if (i >= 0 && i < ORDER.length) go(ORDER[i]); }
+
+  // ------------------------------------------------------------ laptop panel
+  function lapOpen(kind, arg) {
+    lap.classList.remove('hidden');
+    var h = '<div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">Laptop only</h2><button type="button" data-l="close" class="solid">Close</button></div><p class="note">Keep this panel off the projector (use the Projector window, or freeze the projector first).</p></div>';
+    if (kind === 'team') h += teamPanel(arg);
+    else h += codePanel();
+    lap.innerHTML = h;
+    var f = lap.querySelector('#codeIn'); if (f) f.focus();
+  }
+  function codePanel() {
+    var h = '<div class="card"><h2>Type a plan code</h2>' + (codesOpen() ? '' : '<p class="err">Codes are accepted from 27:00 (2:30 left on Decide). You can still type one now.</p>') +
+      '<label class="lbl" for="codeIn">Plan code (10 characters)</label><input type="text" id="codeIn" class="code" autocomplete="off" spellcheck="false" maxlength="13" placeholder="XXXXX-XXXXX">' +
+      '<div class="row"><button type="button" class="primary" data-l="add">Add code</button><span id="cmsg" class="msg" role="status"></span></div></div>';
+    h += '<div class="card"><h2>Teams</h2><table><tr><th>Team</th><th>Plan</th><th></th></tr>';
+    for (var t = 1; t <= st.teams; t++) {
+      var d = st.plans[t] ? E.decodePlan(st.plans[t]) : null;
+      h += '<tr><td>' + t + (d ? ' &#10003;' : '') + '</td><td>' + (d ? esc(d.code) + '<br><span class="note">' + esc(E.statement(d.plan)) + ' Basis: ' + esc(L.basisInfo(d.plan.basis).words) + '.</span>' : '<span class="note">no code yet</span>') + '</td><td>' + (d ? '<button type="button" class="quiet" data-l="rm" data-t="' + t + '">Remove</button>' : '') + '</td></tr>';
+    }
+    h += '</table></div>';
+    h += '<div class="card"><h2>Enter a plan from paper</h2><p class="note">For a team with no phone: copy side 2 of its sheet.</p>' + paperForm() + '<div class="row"><button type="button" class="primary" data-l="paper">Save this plan</button><span id="pmsg2" class="msg" role="status"></span></div></div>';
+    return h;
+  }
+  function sel(id, opts, lab) { return '<label class="lbl" for="' + id + '">' + lab + '</label><select id="' + id + '">' + opts + '</select>'; }
+  function paperForm() {
+    var t = ''; for (var i = 1; i <= st.teams; i++) t += '<option value="' + i + '">Team ' + i + '</option>';
+    var cond = '<option value="0">(none)</option>';
+    L.VARS.forEach(function (V) { V.values.forEach(function (lab, k) { cond += '<option value="' + E.condIndex(V.v, k + 1) + '">' + esc(V.name + ': ' + lab) + '</option>'; }); });
+    var est = ''; for (i = 0; i <= 100; i += 5) est += '<option value="' + i + '"' + (i === 20 ? ' selected' : '') + '>' + i + '%</option>';
+    var cl = '<option value="0">(none)</option>' + L.BENEFITS.map(function (b) { return '<option value="' + b.b + '">' + esc(b.label) + '</option>'; }).join('');
+    var pf = L.FACTS.map(function (f) { return '<option value="' + f.f + '">F' + f.f + ' ' + esc(f.short) + '</option>'; }).join('');
+    var bs = ''; for (i = 0; i <= 13; i++) bs += '<option value="' + i + '">' + esc(L.basisInfo(i).words) + '</option>';
+    return '<div class="grid2">' + sel('ppT', t, 'Team') + sel('ppE', est, 'Size estimate') + sel('ppC1', cond, 'Condition 1') + sel('ppC2', cond, 'Condition 2') + sel('ppC3', cond, 'Condition 3') +
+      sel('ppK1', cl, 'Claim 1') + sel('ppK2', cl, 'Claim 2') + sel('ppK3', cl, 'Claim 3') + sel('ppP', pf, 'Proof') + sel('ppB', bs, 'Basis') + '</div>';
+  }
+  function teamPanel(t) {
+    var r = getRes(); if (!r) return '<div class="card"><p>Run the market first.</p></div>';
+    var q = qrFor(t), x = q.tr, S = E.SEGS, svg = '';
+    try { svg = QR.svg(q.url, { ecl: 'M', label: 'Results code for Team ' + t }); } catch (e) {}
+    var pct = function (a, b) { return b ? Math.round(100 * a / b) : 0; };
+    return '<div class="card"><h2>Team ' + t + ' result</h2><div style="max-width:260px">' + svg + '</div>' +
+      (x.noPlan ? '<p class="err">No plan in the market: it reached no one.</p>' : '') +
+      '<div class="kv"><span>(a) Target</span><span class="v">' + x.size + ' of ' + x.N + ' (' + pct(x.size, x.N) + '%), estimate ' + x.est + '%</span>' +
+      '<span>(b) Reached</span><span class="v">' + x.reached + ' of ' + x.size + '</span><span>(c) Purity</span><span class="v">' + pct(x.modalCount, x.size) + '% Segment ' + S[x.modal] + '</span>' +
+      '<span>(d) Crowding</span><span class="v">' + pct(x.crowd, x.size) + '%</span><span>(e) You / rival / old / family / not yet</span><span class="v">' + [x.you, x.rival, x.old, x.family, x.notyet].join(' / ') + '</span>' +
+      '<span>(f) Buyers by segment</span><span class="v">' + S.map(function (s, i) { return s + x.buyers[i]; }).join(' ') + '</span>' +
+      '<span>(g) Delighted / satisfied / disappointed / misled</span><span class="v">' + [x.delighted, x.satisfied, x.disappointed, x.misled].join(' / ') + '</span>' +
+      '<span>(h) Said mileage / really running cost</span><span class="v">' + x.statedB1 + ' / ' + x.realB1 + '</span><span>(i) Diagnosis</span><span class="v">' + L.DIAG[x.diag].name + '</span>' +
+      '<span>Family vetoes</span><span class="v">' + x.vetoes + '</span></div></div>';
+  }
+  function addCode(code) {
+    var d = E.decodePlan(code), m = lap.querySelector('#cmsg');
+    if (!d.ok) { m.className = 'err'; m.textContent = d.err; return; }
+    var t = d.plan.team;
+    if (t > st.teams) { m.className = 'err'; m.textContent = 'Team ' + t + ' is not in this session (' + st.teams + ' teams). Check the team number on the phone.'; return; }
+    if (st.plans[t] && st.plans[t] !== d.code && !confirm('Replace Team ' + t + '\u2019s plan?')) { m.className = 'msg'; m.textContent = 'Kept the old plan for Team ' + t + '.'; return; }
+    st.plans[t] = d.code; st.ran = false; res = null; save();
+    lapOpen('codes');
+    var m2 = lap.querySelector('#cmsg'); m2.className = 'okmsg'; m2.textContent = 'Team ' + t + ' is in the market.';
+    render();
+  }
+  lap.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var a = b.dataset.l;
+    if (a === 'close') { lap.classList.add('hidden'); return; }
+    if (a === 'add') { addCode(lap.querySelector('#codeIn').value); return; }
+    if (a === 'rm') { if (confirm('Remove Team ' + b.dataset.t + '\u2019s plan?')) { delete st.plans[b.dataset.t]; st.ran = false; res = null; save(); lapOpen('codes'); render(); } return; }
+    if (a === 'paper') {
+      var g = function (id) { return +lap.querySelector('#' + id).value; };
+      var cond = [g('ppC1'), g('ppC2'), g('ppC3')].filter(Boolean), claims = [g('ppK1'), g('ppK2'), g('ppK3')].filter(Boolean);
+      var p = { team: g('ppT'), cond: cond, est: g('ppE'), claims: claims, proof: g('ppP'), basis: g('ppB') }, err = E.planProblem(p);
+      var pm = lap.querySelector('#pmsg2');
+      if (err) { pm.className = 'err'; pm.textContent = err; return; }
+      lap.querySelector('#codeIn').value = E.encodePlan(p); addCode(E.encodePlan(p)); return;
+    }
+  });
+  lap.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'codeIn') addCode(e.target.value); if (e.key === 'Escape') lap.classList.add('hidden'); });
+
+  // ------------------------------------------------------------ control actions
+  ctl.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var a = b.dataset.a;
+    switch (a) {
+      case 'prev': step(-1); break;
+      case 'next': step(1); break;
+      case 'lap': lapOpen(st.screen === 'P15' ? 'team' : 'codes', carousel.t); break;
+      case 'codes': st.codesOpen = true; save(); lapOpen('codes'); break;
+      case 'proj': window.open(location.href.split('#')[0] + '#projector', 'kaunlega-projector', 'width=1280,height=720'); setTimeout(publish, 800); break;
+      case 'hc': st.hc = !st.hc; document.body.classList.toggle('hc', st.hc); render(); break;
+      case 'hide': hideCtl(true); break;
+      case 'tgo': timer.running = !timer.running; timer.last = Date.now(); ctl.innerHTML = ctlFor(st.screen); sizeCtl(); break;
+      case 'treset': timer.left = TIMED[st.screen]; timer.running = false; timer.chimed = 0; render(); break;
+      case 'chime': chimeOn = !chimeOn; ctl.innerHTML = ctlFor(st.screen); break;
+      case 'restore': restore(); break;
+      case 'deal': deal(); break;
+      case 'new': if (confirm('Start a new session? Plans, show of hands and results on this laptop are cleared.')) { var keep = st.hc; st = fresh(); st.hc = keep; try { localStorage.removeItem('kaunlega.host.view'); } catch (er) {} redeal(); render(); } break;
+      case 'print': printCards(); break;
+      case 'test': testRun(); break;
+      case 'hshow': case 'hcount': case 'hpass': hands(a); break;
+      case 'run': runMarket(); break;
+      case 'segprev': st.seg = (st.seg + 5) % 6; render(); break;
+      case 'segnext': st.seg = (st.seg + 1) % 6; render(); break;
+      case 'qpause': carousel.paused = !carousel.paused; carousel.last = Date.now(); ctl.innerHTML = ctlFor('P15'); break;
+      case 'qnext': carousel.t = carousel.t % st.teams + 1; carousel.last = Date.now(); render(); break;
+      case 'qlap': lapOpen('team', +ctl.querySelector('#qT').value); break;
+      case 'fE': st.fline = 'E'; st.frev = false; render(); break;
+      case 'fF': st.fline = 'F'; st.frev = false; render(); break;
+      case 'frev': st.frev = !st.frev; render(); break;
+      case 'cases': st.moreCases = !st.moreCases; render(); break;
+    }
+  });
+  ctl.addEventListener('change', function (e) {
+    if (e.target.id === 'pf') loadFile(e.target.files[0]);
+    if (e.target.id === 'hV') { var c = readHands(); st.handsSel = { team: c.team, v: c.v, val: 1 }; ctl.innerHTML = C.P8(); sizeCtl(); }
+    if (e.target.id === 'hT' || e.target.id === 'hL') { st.handsSel = readHands(); }
+    if (e.target.id === 'qT') { carousel.t = +e.target.value; carousel.paused = true; carousel.last = Date.now(); render(); }
+    if (e.target.id === 'nN') { var n = +e.target.value; if (n >= 30 && n <= 90) ctl.querySelector('#nT').value = n <= 75 ? Math.round(n / 5) : 15; }
+  });
+  function readHands() { return { team: +ctl.querySelector('#hT').value, v: +ctl.querySelector('#hV').value, val: +(ctl.querySelector('#hL') ? ctl.querySelector('#hL').value : 1) }; }
+  function hands(a) {
+    var c = readHands(), m = ctl.querySelector('#hmsg');
+    if (a === 'hpass') { st.handsCur = null; m.textContent = 'Team ' + c.team + ' passed.'; advanceTeam(c.team); render(); return; }
+    var dup = st.hands.filter(function (h) { return h.v === c.v && h.val === c.val && h.team !== c.team; })[0];
+    if (dup && a === 'hcount') { m.className = 'err'; m.textContent = 'Already asked by Team ' + dup.team + '. Ask the team to pick another, or pass.'; return; }
+    if (a === 'hshow') { st.handsCur = { team: c.team, v: c.v, val: c.val, counted: false }; render(false); m.textContent = 'Shown. Press Count when hands are up.'; return; }
+    var sh = E.showOfHands(cards, c.v, c.val);
+    st.handsCur = { team: c.team, v: c.v, val: c.val, counted: true, count: sh.count, of: sh.of, pct: sh.pct };
+    st.hands = st.hands.filter(function (h) { return h.team !== c.team; }).concat([{ team: c.team, v: c.v, val: c.val, count: sh.count, of: sh.of, pct: sh.pct }]).sort(function (x, y) { return x.team - y.team; });
+    render(false); advanceTeam(c.team);
+  }
+  function advanceTeam(t) { var s = ctl.querySelector('#hT'), nt = t < Math.min(st.teams, 12) ? t + 1 : t; if (s) s.value = nt; st.handsSel = readHands(); save(); }
+  function runMarket() {
+    if (!Object.keys(st.plans).length && !confirm('No team has a plan yet. Run the market anyway? Every card will be NO TEAM.')) return;
+    st.ran = true; res = null; carousel.t = 1; go('P12');
+  }
+  function deal() {
+    var n = +ctl.querySelector('#nN').value, t = +ctl.querySelector('#nT').value, m = document.getElementById('pmsg');
+    if (!(n >= 30 && n <= 90)) { m.className = 'err'; m.textContent = 'Class size must be 30 to 90.'; return; }
+    if (!(t >= 6 && t <= 18)) { m.className = 'err'; m.textContent = 'Teams must be 6 to 18.'; return; }
+    var skip = ctl.querySelector('#nS').value.split(/[^0-9]+/).filter(Boolean).map(Number).filter(function (b) { return b >= 1 && b <= n; });
+    if (st.dealt && Object.keys(st.plans).length && !confirm('Deal again? The plans already typed are kept; the results are cleared.')) return;
+    st.N = n; st.teams = t; st.skip = skip.filter(function (b, i) { return skip.indexOf(b) === i; }).sort(function (a, b) { return a - b; });
+    st.twinFirst = ctl.querySelector('#nW').checked; st.dealt = true; st.ran = false; st.hands = []; st.handsCur = null;
+    redeal(); render();
+  }
+  function loadFile(f) {
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var p = null; try { p = JSON.parse(rd.result); } catch (e) {}
+      var m = document.getElementById('pmsg');
+      if (!validPack(p)) { m.className = 'err'; m.textContent = 'That file is not the Kaun Lega? pack. Choose kaun-lega-facilitator-pack.json.'; return; }
+      pack = p; savePack(); if (!st) st = fresh(); redeal(); render();
+    };
+    rd.readAsText(f);
+  }
+  function restore() { var s = loadSaved(); if (!s) return; pack = s.p; st = s.s; document.body.classList.toggle('hc', !!st.hc); redeal(); render(); }
+  function printCards() {
+    var area = document.getElementById('printArea');
+    area.innerHTML = '<style>' + KLP.css + '</style>' + cards.map(KLP.cardHTML).join('');
+    document.body.classList.add('printing');
+    var done = function () { document.body.classList.remove('printing'); area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(function () { if (document.body.classList.contains('printing') && !window.matchMedia('print').matches) done(); }, 1500);
+  }
+  function testRun() {
+    if (!st.dealt) { alert('Press Deal first.'); return; }
+    if (st.teams < 6) return;
+    var snap = JSON.stringify(st);
+    st.plans = {}; E.TEST_PLANS.forEach(function (p) { st.plans[p.team] = E.encodePlan(p); });
+    st.ran = true; res = null;
+    var list = ORDER.slice(1), i = 0;
+    testing = setInterval(function () {
+      if (i >= list.length) { clearInterval(testing); testing = null; st = JSON.parse(snap); redeal(); st.screen = 'P0'; render(); alert('Test run finished: every screen shown with 6 test plans. Your session is as it was.'); return; }
+      st.screen = list[i++]; if (st.screen === 'P18b') st.frev = true; render();
+    }, 3000);
+    st.screen = 'P0'; render();
+  }
+
+  // ------------------------------------------------------------ timers, carousel, chime
+  var actx = null;
+  function chime() {
+    if (!chimeOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.18].forEach(function (d, k) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.frequency.value = k ? 660 : 880; o.connect(g); g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001, actx.currentTime + d); g.gain.exponentialRampToValueAtTime(0.4, actx.currentTime + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d + 0.6);
+        o.start(actx.currentTime + d); o.stop(actx.currentTime + d + 0.65);
+      });
+    } catch (e) {}
+  }
+  setInterval(function () {
+    var now = Date.now();
+    if (timer.running && timer.screen === st.screen) {
+      timer.left -= (now - timer.last) / 1000; timer.last = now;
+      if ((st.screen === 'P5' || st.screen === 'P7')) {
+        var visits = Math.floor((TIMED[st.screen] - timer.left) / 75);
+        if (visits > timer.chimed) { timer.chimed = visits; chime(); flashUntil = now + 2500; }
+      }
+      if (timer.left <= 0) { timer.left = 0; timer.running = false; chime(); ctl.innerHTML = ctlFor(st.screen); sizeCtl(); }
+      if (st.screen === 'P9' && timer.left <= 150 && !st.codesOpen) { st.codesOpen = true; ctl.innerHTML = ctlFor('P9'); sizeCtl(); }
+      render(false);
+    } else if (st && st.screen === 'P15' && !carousel.paused && !reduced && !testing && getRes()) {
+      if (now - carousel.last >= 6000) { carousel.last = now; carousel.t = carousel.t % st.teams + 1; render(false); var s = ctl.querySelector('#qT'); if (s) s.value = carousel.t; }
+    } else if (flashUntil && now > flashUntil && (st.screen === 'P5' || st.screen === 'P7')) { flashUntil = 0; render(false); }
+  }, 250);
+
+  // ------------------------------------------------------------ layout helpers
+  function hideCtl(h) { ctl.classList.toggle('hidden', h); sizeCtl(); }
+  document.getElementById('ctlTab').addEventListener('click', function () { hideCtl(false); });
+  document.addEventListener('keydown', function (e) {
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || !lap.classList.contains('hidden')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') step(1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') step(-1);
+    else if (e.key === 'h' || e.key === 'H') hideCtl(!ctl.classList.contains('hidden'));
+    else if (e.key === ' ' && TIMED[st.screen]) { e.preventDefault(); timer.running = !timer.running; timer.last = Date.now(); ctl.innerHTML = ctlFor(st.screen); sizeCtl(); }
+  });
+  window.addEventListener('resize', function () { sizeCtl(); });
+
+  st = fresh();
+  var saved = loadSaved();
+  render();
+  if (saved) { var m = document.getElementById('pmsg'); if (m) m.textContent = 'A session from earlier is saved on this laptop. Press Restore session, or load the pack to start a new one.'; }
+})();
+function fit() {
+  var gs = document.querySelectorAll('#stage .grid[data-rows]');
+  for (var i = 0; i < gs.length; i++) {
+    var g = gs[i], rows = +g.getAttribute('data-rows'), rh = (g.clientHeight - (rows - 1) * 6) / rows;
+    g.style.setProperty('--fn', Math.max(14, Math.min(48, rh * 0.5)) + 'px');
+    var cw = (g.clientWidth - 9 * 8) / 10; // ten columns; the longest word on a tile is DELIGHTED or SATISFIED (9 letters)
+    g.style.setProperty('--fo', Math.max(12, Math.min(40, rh * 0.34, cw / 6.4)) + 'px');
+    g.style.setProperty('--fl', Math.max(12, Math.min(40, rh * 0.34)) + 'px'); // wrapped lines (misled claim, liked Tn) need no width cap
+  }
+  // shift questions (P-5, P-7): shrink until the six questions fit above the controls
+  var qs = document.querySelector('#stage .qs');
+  if (qs) {
+    var box = qs.parentNode, f = 40;
+    qs.style.setProperty('--qf', f + 'px');
+    while (f > 18 && qs.offsetHeight > box.clientHeight) { f -= 2; qs.style.setProperty('--qf', f + 'px'); }
+  }
+  // P-16 segment cards: shrink together until no card hides its crowding line
+  var mp = document.querySelector('#stage .map');
+  if (mp) {
+    var pn = mp.querySelectorAll('.panel'), me = 0.8, over = function () { for (var q = 0; q < pn.length; q++) if (pn[q].scrollHeight > pn[q].clientHeight + 1) return true; return false; };
+    for (var q0 = 0; q0 < pn.length; q0++) pn[q0].style.fontSize = me + 'em';
+    while (me > 0.55 && over()) { me = Math.round((me - 0.05) * 100) / 100; for (var q1 = 0; q1 < pn.length; q1++) pn[q1].style.fontSize = me + 'em'; }
+  }
+  // tables (P-8 questions asked, P-19 with up to 18 teams): shrink so every row shows on the projector, which cannot scroll
+  var ts = document.querySelectorAll('#stage .dtable');
+  for (var j = 0; j < ts.length; j++) {
+    var tb = ts[j], em = 0.85;
+    tb.style.fontSize = em + 'em';
+    while (em > 0.5 && tb.offsetHeight > tb.parentNode.clientHeight) { em = Math.round((em - 0.05) * 100) / 100; tb.style.fontSize = em + 'em'; }
+  }
+}
+</script>
+</body>
+</html>

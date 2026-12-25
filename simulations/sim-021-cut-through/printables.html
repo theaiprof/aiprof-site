@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Through: printables | The AI Prof</title>
+<meta name="description" content="Printables for Cut Through: brief cards with QR codes in deal order for your class size, Intent cards, ad sheets, lens strips, category sheets, tool menu, objection cards, Touch 2 kits, clutter cards, ladder strips, tally sheet, recall chits and the real-cases sheet. A4, black and white.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ct.css">
+<style>
+.ctlbar{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctlbar label{font-weight:700;font-size:1rem;display:flex;flex-direction:column;gap:2px}
+.ctlbar select{width:auto;min-width:8em}
+.a4{background:#fff;color:#17202A;border:1px solid var(--rule);margin:16px auto;padding:10mm;width:100%;max-width:210mm;font-size:12pt;line-height:1.35;overflow:hidden}
+.a4 h2{font-size:16pt;margin:0 0 6px;border:none;padding:0}
+.a4 h3{font-size:13pt;margin:8px 0 4px}
+.fmt{font-size:10pt;font-weight:800;color:var(--ledger);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+.foot{font-size:9pt;color:#545C69;border-top:1px solid #BBB4A6;margin-top:8px;padding-top:4px}
+.half{border:1.5px dashed #17202A;padding:6mm;margin:0 0 6mm;position:relative;break-inside:avoid}
+.half:last-child{margin-bottom:0}
+.cut{font-size:9pt;color:#545C69}
+.line{display:inline-block;min-width:10em;border-bottom:1px solid #17202A;height:1.2em;vertical-align:bottom}
+.wline{display:block;border-bottom:1px solid #17202A;height:1.6em}
+.tick{display:inline-block;width:1.1em;height:1.1em;border:1.5px solid #17202A;vertical-align:middle;margin:0 4px 0 10px}
+.brief .bn{font-size:30pt;font-weight:900;line-height:1.05;margin:0}
+.brief .qr{float:right;width:38mm;margin:0 0 4px 8px;text-align:center;font-size:11pt}
+.brief .qr svg{width:38mm;height:38mm;display:block}
+.brief ul{margin:4px 0;padding-left:1.1em;font-size:12.5pt}
+.brief table{font-size:12pt}
+.brief td,.brief th{border:1px solid #BBB4A6;padding:3px 5px}
+.strips{display:grid;grid-template-columns:1fr;gap:0}
+.strip8{border:1.5px dashed #17202A;border-bottom:none;padding:1.5mm 3mm;display:grid;grid-template-columns:14mm 1fr;gap:3mm;align-items:center;font-size:14pt;line-height:1.15;height:32.5mm;overflow:hidden}
+.strip8:last-child{border-bottom:1.5px dashed #17202A}
+.strip8 .L{font-size:36pt;font-weight:900;text-align:center}
+.strip8 small{display:block;font-size:14pt;font-weight:600}
+.rules8{border:1.5px dashed #17202A;padding:5mm;font-size:13pt;margin-bottom:6mm}
+.rules8 ol{margin:4px 0 0;padding-left:1.3em}
+.cat{display:flex;flex-direction:column;min-height:250mm}
+.cat .hd{font-size:clamp(28pt,10vw,72pt);font-weight:900;line-height:1;margin:0 0 6mm;text-align:center}
+.cat .hf{flex:1;border-top:3px solid #17202A;padding-top:3mm;font-size:16pt;font-weight:800}
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.obj div{border:1.5px dashed #17202A;min-height:80mm;padding:6mm;font-size:16pt;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid2p{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.grid2p>div{border:1.5px dashed #17202A;padding:5mm;font-size:12pt;min-height:80mm}
+.clutter{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:170mm}
+.clutter .cn{font-size:clamp(28pt,9vw,64pt);font-weight:900;line-height:1.05}
+.clutter .cl{font-size:clamp(18pt,5vw,36pt);font-weight:700;margin-top:4mm}
+.clutter svg{width:60mm;height:60mm;fill:none;stroke:#17202A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ladder{border:1.5px dashed #17202A;padding:5mm;margin-bottom:6mm;font-size:13pt}
+.ladder .bx{display:flex;flex-wrap:wrap;gap:3mm;align-items:center;margin:4mm 0}
+.ladder .bx span{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:11pt}
+.ladder .bx i{display:block;width:40mm;max-width:16vw;height:40mm;max-height:16vw;border:2.5px solid #17202A;margin-top:2px}
+.chits{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.chits div{border:1.5px dashed #17202A;padding:3mm 4mm;font-size:14pt;height:60mm;overflow:hidden;line-height:1.45}
+.chits .line{min-width:6em}
+.chits.k2 div{height:118mm;font-size:16pt}
+.cases{font-size:10.5pt;line-height:1.28}
+.cases p{margin:3px 0}
+#cases-sources p{font-size:10pt;word-break:break-word;overflow-wrap:anywhere}
+body.lp .strip8,body.lp .brief ul,body.lp .brief table,body.lp .ladder{font-size:24pt}
+body.lp .ladder+.ladder{break-before:page}
+body.lp .brief.half{padding:3mm 4mm}body.lp .brief ul{margin:2px 0;line-height:1.22}body.lp .brief li{margin:0 0 2px}
+body.lp .strip8{grid-template-columns:22mm 1fr;height:auto;min-height:62mm}
+@media (max-width:600px){.a4{padding:4mm;font-size:11pt}.grid2p,.obj,.chits{grid-template-columns:1fr}.rules8 ol{columns:1}.strip8{font-size:12pt}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  .pg header.top,.ctlbar,.noprint,footer{display:none!important}
+  main{max-width:none;padding:0;margin:0}
+  .a4{border:none;margin:0;padding:0;max-width:none;break-after:page;font-size:12pt}
+  .a4:last-child{break-after:auto}
+  .cat .hd{font-size:72pt}
+  .clutter .cn{font-size:64pt}.clutter .cl{font-size:36pt}
+  .grid2p,.obj,.chits{grid-template-columns:1fr 1fr}
+}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-021-cut-through/printables.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Cut Through: printables | The AI Prof">
+<meta property="og:description" content="Printables for Cut Through: brief cards with QR codes in deal order for your class size, Intent cards, ad sheets, lens strips, category sheets, tool menu, objection cards, Touch 2 kits, clutter cards, ladder strips, tally sheet, recall chits and the real-cases sheet. A4, black and white.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-021-cut-through/printables.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Cut Through: printables | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-021-cut-through/printables.html", "description": "Printables for Cut Through: brief cards with QR codes in deal order for your class size, Intent cards, ad sheets, lens strips, category sheets, tool menu, objection cards, Touch 2 kits, clutter cards, ladder strips, tally sheet, recall chits and the real-cases sheet. A4, black and white.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Cut Through: printables | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-021-cut-through/printables.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body class="pg">
+<header class="top noprint">
+  <a class="wm2" href="../../">The AI Prof</a>
+  <p class="meta"><a href="../">Simulations</a> / <a href="./">Cut Through</a> / Printables</p>
+  <h1>Printables: Cut Through</h1>
+  <p>Everything students hold that may be public, A4, black and white. Choose your class size: the briefs print in deal order for that many teams and the lens strips in the right mix. Each item starts on a new page. The Editor's private print pack (noise deck, bulletin, rewrite guide, debrief reveal, keys) comes from the site owner: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a>.</p>
+</header>
+<main>
+<div class="ctlbar noprint">
+  <label>Class size<select id="cs"><option>30</option><option>45</option><option selected>60</option><option>75</option><option>90</option></select></label>
+  <label>Large print (24 pt strips, briefs and ladders)<select id="lp"><option value="0">Off</option><option value="1">On</option></select></label>
+  <button type="button" class="primary" onclick="window.print()">Print</button>
+  <p class="note" id="sum" style="margin:0;flex-basis:100%"></p>
+</div>
+<nav class="toc noprint" aria-label="Printables"><a href="#briefs">Briefs</a> · <a href="#intent">Intent card</a> · <a href="#ad">Ad sheet</a> · <a href="#lens">Lens strips</a> · <a href="#cats">Category sheets</a> · <a href="#tools">Tool menu</a> · <a href="#obj">Objection cards</a> · <a href="#kits">Touch 2 kits</a> · <a href="#clutter">Clutter cards</a> · <a href="#ladder">Ladder strips</a> · <a href="#tally">Tally sheet</a> · <a href="#chits">Recall chits</a> · <a href="#cases">Real cases</a></nav>
+<div id="briefs"></div>
+<div id="intent"></div>
+<div id="ad"></div>
+<div id="lens"></div>
+<div id="cats"></div>
+<div id="tools"></div>
+<div id="obj"></div>
+<div id="kits"></div>
+<div id="clutter"></div>
+<div id="ladder"></div>
+<div id="tally"></div>
+<div id="chits"></div>
+<section class="a4 cases" id="cases">
+<p class="fmt">Real-cases sheet, one A4, hand out at 55:30</p>
+<h2>Cut Through: what really happens in India</h2>
+<p>Six real cases tied to moments in today's game. All sources accessed 19 December 2026. "Single source" means the fact was found in only one reputable source; treat it with care.</p>
+<p><b>1. Changing the medium, not just the language: HUL's Kan Khajura Tesan (rural + digital).</b> <i>Game moment: the radio slot and the lens strips that decide which media reach you.</i> In Bihar, one of India's most "media dark" states, TV and print reached only about 20% of people, while mobile phones reached far more. Hindustan Unilever piloted Kan Khajura Tesan in Bihar around 2013: a listener gives a missed call to a toll-free number and is called back with about 18 minutes of free entertainment (songs, jokes, a host) with HUL ad spots in between. It reported more than 11 million subscribers by 2014. The Drum reported that it ran in Bihar and Jharkhand and reached 60% of non-TV households there.</p>
+<p><b>2. Public relations in a crisis: Cadbury, 2003.</b> <i>Game moment: a worry in the news, and the press note that answers it.</i> In October 2003 the Maharashtra FDA reported insects in Cadbury Dairy Milk bars in Mumbai, at the peak of the festival season; sales fell nearly 45% at that peak. Cadbury's response, called Project Vishwas, reached over 1,90,000 retailers and invited media, parents and students to see its factories; it moved to sealed metallic poly-flow packaging (heat-sealing machines costing over ₹15 crore), raised ad spending, and signed Amitabh Bachchan as brand ambassador. Demand returned to normal in about six months.</p>
+<p><b>3. Social marketing sells a behaviour: Pulse Polio.</b> <i>Game moment: the helmet campaign (category 3).</i> The "product" was a behaviour: bring every child under five for polio drops, at home, school, a booth or in transit (bus terminals, railway stations). On Polio Ravivar, close to 7,00,000 booths ran; community and religious leaders helped reach unimmunised clusters. India's last wild polio case was in Howrah, West Bengal, on 13 January 2011, and WHO certified the South-East Asia Region polio-free on 27 March 2014.</p>
+<p><b>4. Digital makes personal messages possible at scale: #NotJustACadburyAd.</b> <i>Game moment: direct marketing chits addressed by name; reels.</i> For Diwali 2020 and again in 2021, Cadbury (Mondelez India, with Ogilvy and Wavemaker) used machine learning to recreate Shah Rukh Khan in ads that named small neighbourhood stores, shown to people near each store. More than 2,000 stores took part, 130,000 ads were created, and the ads drew 94 million views on YouTube and Facebook.</p>
+<p><b>5. Sustainable claims must be specific and provable.</b> <i>Game moment: the Editor spikes "eco-friendly"; the refill brief (category 4).</i> The Advertising Standards Council of India released guidelines for ads making environmental or green claims on 18 January 2024, effective 15 February 2024: absolute claims such as "eco-friendly" or "sustainable" must be backed by robust data or credible accreditation, and cannot be diluted by a disclaimer, QR code or website link. On 15 October 2024 the Central Consumer Protection Authority issued the Guidelines for Prevention and Regulation of Greenwashing or Misleading Environmental Claims, 2024.</p>
+<p><b>6. Personal selling in the villages: HUL Project Shakti; and who is online in rural India.</b> <i>Game moment: personal selling at a table; the village young mother who watches reels.</i> HUL says more than 2,00,000 women have worked as independent micro-entrepreneurs ("Shakti Ammas") selling essential products in their communities over two decades. Separately, the IAMAI-Kantar report counted 488 million active internet users in rural India against 397 million in urban India in 2024; 57% of users prefer content in regional languages, and women are 47% of rural internet users.</p>
+<p><i>Sources, dates and single-source notes are on the back of this sheet.</i></p>
+<p class="foot">Cut Through, aiprof.org.in. Invented town and brands; numbers illustrative. Real cases summarised from the sources named.</p>
+</section>
+<section class="a4 cases" id="cases-sources">
+<p class="fmt">Real-cases sheet, back</p>
+<h2>Sources</h2>
+<p><b>1.</b> Business Standard, 1 Sep 2014, https://www.business-standard.com/article/management/when-the-medium-is-the-message-114083100606_1.html ; The Drum, 3 Jun 2014, https://www.thedrum.com/news/2014/06/03/unilever-s-indian-mobile-entertainment-channel-reaches-60-non-tv-households . Subscriber figure and the 20% figure: single source (Business Standard).</p>
+<p><b>2.</b> BW Businessworld, https://businessworld.in/article/when-crisis-led-to-consumer-safety-the-story-of-cadbury-304560 . Single source; it presents the company's account. (Business Standard, 30 Oct 2004, also covers the comeback: https://business-standard.com/article/beyond-business/a-sweet-comeback-104103001049_1.html , not used for figures.)</p>
+<p><b>3.</b> WHO India feature, https://www.who.int/india/news/feature-stories/detail/a-push-to-vaccinate-every-child-everywhere-ended-polio-in-india ; WHO SEARO, 27 Mar 2014, https://www.who.int/southeastasia/news/detail/27-03-2014-who-south-east-asia-region-certified-polio-free .</p>
+<p><b>4.</b> WPP case study, https://www.wpp.com/en/case-studies/ogilvy-and-wavemaker-notjustacadburyad . Figures single source (WPP is the agency group's own case; it does not say which year's edition they cover). Years: Business Insider India, https://www.businessinsider.in/advertising/brands/news/ever-thought-shahrukh-khan-could-endorse-your-neighbourhood-store-heres-how-cadbury-india-is-making-it-possible/articleshow/87250510.cms (page undated).</p>
+<p><b>5.</b> ASCI press release, https://www.ascionline.in/wp-content/uploads/2024/01/PR-Guidelines-for-Enviormental-Green-Claims-Final.pdf ; KPMG India note, Dec 2024, https://kpmg.com/in/en/insights/2024/12/firstnotes-guidelines-to-regulate-greenwashing-and-misleading-environmental-claims.html .</p>
+<p><b>6.</b> HUL, 5 Mar 2026, https://www.hul.co.in/news/news-search/2026/creating-opportunities-for-women-in-our-value-chain/ (single source, company's own page); Business Today, 16 Jan 2025, https://www.businesstoday.in/technology/news/story/indias-internet-revolution-key-insights-from-kantar-and-iamai-report-461043-2025-01-16 .</p>
+<p><i>Also on your brief card:</i> the Motor Vehicles Act, section 129 (as substituted in 2019), requires every person above four years of age "driving or riding or being carried on a motorcycle" to wear protective headgear, so pillion riders too; a Sikh wearing a turban is exempt. Statute text: https://lawx.in/acts/section/46/465/4417 (legal aggregator; not checked on India Code).</p>
+<p class="foot">Cut Through, aiprof.org.in. All sources accessed 19 December 2026.</p>
+</section>
+</main>
+<footer>The AI Prof · aiprof.org.in · No accounts, no analytics.</footer>
+<script src="ct-engine.js"></script>
+<script src="ts-bank.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CT = window.CT, B = window.TSBANK;
+  var FOOT = '<p class="foot">Cut Through, aiprof.org.in. Invented town and brands; numbers illustrative.</p>';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function page(fmt, body, cls) { return '<section class="a4' + (cls ? ' ' + cls : '') + '"><p class="fmt">' + fmt + '</p>' + body + FOOT + '</section>'; }
+  var FACTS = {
+    1: { title: 'Mosquito repellent cream, ₹5 sachet', facts: ['Cream with neem and lemongrass oil. One sachet covers the arms, legs and neck of one adult for one night.', '₹5 a sachet. Sold at village kiranas and the Thursday haat.', 'Protects for about 8 hours (as per pack).', 'For children above 2 years, as per pack directions.', 'Why people need it: power cuts at night stop electric repellents; coils smoke inside a closed room.', 'Main buyers: mothers and farmers in the villages around Bhoomipur.'], offer: 'a free sample sachet; or 2 sachets for ₹8 this week.' },
+    2: { title: '20-minute delivery app', facts: ['Groceries, medicines and stationery delivered inside Bhoomipur town (5 km).', 'Order on the app or by WhatsApp. Pay by UPI or cash.', 'About 600 items from 3 small stores in town.', 'Delivery fee ₹15; free on orders above ₹199.', 'Main users: college students and town families. Shopkeepers in town worry it takes their customers.'], offer: 'free delivery on your first order; or ₹20 off on orders above ₹199.' },
+    3: { title: 'Helmet for pillion riders (a behaviour campaign)', facts: ['The behaviour you want: pillion riders wear a helmet on every ride, even a two-minute ride to the market.', 'Illustrative district figure: 4 of every 10 people killed on two-wheelers in the district were riding pillion.', 'Why pillions do not wear one: "only a short ride", "my hair gets spoiled", "it is hot", "we have only one helmet".', 'The law (Motor Vehicles Act, section 129): everyone above 4 years of age riding or being carried on a two-wheeler must wear a helmet, so pillion riders too. (The law exempts a Sikh wearing a turban.)', 'Main audience: young pillion riders in town and village families who ride three on a bike.'], offer: '3A free strap check; 3B pledge badge; 3C ₹100 off a second helmet.' },
+    4: { title: 'Detergent and dish-liquid refill station', facts: ['Bring your empty bottle to the refill station at 40 kiranas in Bhoomipur. Liquid detergent and dish liquid, filled by weight.', 'A 500 ml refill costs ₹15 less than a new 500 ml bottle.', 'Each refill skips one new plastic bottle (about 25 g of plastic).', 'Sealed cans from the factory; the station nozzle is cleaned daily.', 'Main buyers: town families and shopkeepers.'], offer: '₹5 off your first refill; or a free 500 ml bottle with your second refill.' },
+    5: { title: 'Power-saving ceiling fan', facts: ['A BLDC ceiling fan. Uses about 28 watts at full speed; an ordinary fan uses about 75 watts.', 'At 12 hours a day and ₹7 a unit, it saves about ₹1,400 a year.', 'Runs about 2.5 times longer on the same inverter battery during a power cut.', 'Price ₹2,999 (an ordinary fan is about ₹1,700). Remote control.', 'Sold at 12 electrical shops in Bhoomipur and the block towns.', 'Main buyers: shopkeepers and farming families with inverters.'], offer: '₹300 off when you exchange an old fan; or a free home demo.' }
+  };
+  var OWN = { '1A': 'No smell.', '1B': 'Protects for about 10 hours, not 8.', '1C': 'Two sachets for ₹9.', '2A': 'Delivery in 20 minutes.', '2B': 'Delivery in 15 minutes, but about 300 items only.', '2C': '25 minutes. You can order by speaking in Hindi.',
+    '3A': 'Fines apply to pillion riders too. Free helmet strap check at Ghanta Ghar chowk every Sunday.', '3B': 'Students run a "Peeche bhi helmet" pledge drive at the college gate.', '3C': 'An ISI-marked light helmet for pillions at ₹699.',
+    '4A': 'Detergent and dish liquid at every station.', '4B': '₹5 back for every empty bottle you return.', '4C': 'A free steel bottle after 3 refills.', '5A': '28 watts, remote included.', '5B': '26 watts, no remote, ₹2,799.', '5C': 'Almost silent, 32 watts, 3-year warranty, ₹2,899.' };
+  function briefCard(t) {
+    var code = CT.brandAt(t - 1), b = CT.BRANDS[code], cat = CT.catOf(code), f = FACTS[cat];
+    var url = 'https://aiprof.org.in/simulations/sim-021-cut-through/team.html#b=' + code;
+    var rivals = CT.DEAL.filter(function (c) { return CT.catOf(c) === cat; });
+    var front = '<div class="half brief"><div class="qr">' + QR.svg(url, { ecl: 'M', label: 'QR code for the team phone page, brand ' + code }) + 'Team phone: scan me</div>' +
+      '<p class="cut">Team ' + t + ' \u00B7 Brief ' + code + ' \u00B7 Category ' + cat + '</p><p class="bn">' + esc(b.name) + (b.hi ? ' <span lang="hi">(' + b.hi + ')</span>' : '') + '</p>' +
+      '<h3>' + esc(f.title) + '</h3><p><b>Fact sheet</b> (all brands in this category; illustrative). Every claim you make must come from this card.</p><ul>' + f.facts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    var back = '<div class="half brief"><p class="cut">Team ' + t + ' \u00B7 Brief ' + code + ' \u00B7 ' + esc(b.name) + '</p>' +
+      '<table><tr><th>Brand</th><th>Own line</th></tr>' + rivals.map(function (c) { return '<tr' + (c === code ? ' style="font-weight:800"' : '') + '><td>' + c + ' ' + esc(CT.BRANDS[c].name) + (CT.BRANDS[c].hi ? ' (' + CT.BRANDS[c].hi + ')' : '') + (c === code ? ' (you)' : '') + '</td><td>' + esc(OWN[c]) + '</td></tr>'; }).join('') + '</table>' +
+      '<p><b>Offer menu</b> (only for sales promotion in Touch 2): ' + esc(f.offer) + '</p></div>';
+    // Large print: at 24 pt one brief cannot fit one A4, so it prints as a front and a back sheet.
+    if (lpOn()) return [front + '</div>', back];
+    return front + back.replace(/^<div class="half brief"><p class="cut">[^]*?<\/p>/, '');
+  }
+  function lpOn() { return document.getElementById('lp').value === '1'; }
+  var LENSES = [
+    ['T', 'Town student, 19.', 'You read English and Hindi. Phone in hand all day, earphones in the morning.', 'Radio: NO (fingers in ears). Market Road hoardings: YES. Haat: NO (stay seated). Reels: YES.'],
+    ['S', 'Town shopkeeper, 45 (Gupta ji).', 'You read Hindi and short English words; three or more English words in a row you skip. Busy at the counter in the evening.', 'Radio: YES. Market Road hoardings: YES. Haat: NO (stay seated). Reels: NO (eyes closed).'],
+    ['F', 'Village farmer, 40 (Ramvati / Ramesh).', 'You read Hindi slowly. No English. You understand pictures and numbers. The family phone is for calls.', 'Radio: YES. Market Road hoardings: YES, but only pictures, numbers and Hindi. Haat: YES (walk). Reels: NO (eyes closed).'],
+    ['M', 'Village young mother, 24 (Sunita).', 'You read Hindi; no English. You watch short videos on your phone in the evening. Mornings are for the children.', 'Radio: NO (fingers in ears). Market Road hoardings: YES, but only pictures, numbers and Hindi. Haat: YES (walk). Reels: YES.']];
+  var RULES = ['One sticky = one ad you remember. Up to 3. Fewer is fine. Zero is fine.', 'Top-left corner: your lens letter (T, S, F, M).', 'Line 1: the brand or sender. If you do not know, write "?".', 'Line 2: what it said, in your own words.', 'Line 3: what it asked you to do. If nothing, write "?".', 'Only ads your lens received. If your fingers were in your ears for the radio, you heard nothing.', 'Village lenses (F, M): write only what pictures, numbers and Hindi words told you. If the idea was in English words only, write what the picture told you, or "?".', 'Never write about your own brand.', 'Stick on the category sheet (1 Mosquito cream, 2 Delivery app, 3 Helmet, 4 Refill, 5 Fan). Not sure of the category: "No idea whose it was".'];
+
+  function render() {
+    var C = +document.getElementById('cs').value, N = CT.teamCount(C), lc = CT.lensCounts(C), lp = document.getElementById('lp').value === '1';
+    document.body.classList.toggle('lp', lp);
+    document.getElementById('sum').textContent = 'Class ' + C + ': ' + N + ' teams (briefs ' + CT.DEAL.slice(0, N).join(' ') + '); lens strips T ' + lc.T + ', S ' + lc.S + ', F ' + lc.F + ', M ' + lc.M + '. Plus 4 spare strips of each lens for swaps.';
+    // 8.2 briefs, two per A4
+    var h = '';
+    for (var t = 1; t <= N; t++) {
+      var bc = briefCard(t);
+      if (lp) h += page('Brief card for team ' + t + ', front (large print: two sheets, staple or print double-sided) \u00B7 public', bc[0]) + page('Brief card for team ' + t + ', back \u00B7 public', bc[1]);
+      else h += page('Brief card for team ' + t + ' (one per A4, in deal order) \u00B7 public', bc);
+    }
+    document.getElementById('briefs').innerHTML = h;
+    // 8.3 Intent card, two per A4
+    var intent = '<div class="half"><p><b>INTENT CARD.</b> When it is done, raise a hand: the Editor initials it. No changes after that. Keep it face down until the Editor says "Feedback".</p>' +
+      '<p>Brand / sender: <span class="line" style="min-width:14em"></span></p><p>Who are we talking to? Tick the lenses:<br><span class="tick"></span>T Town student <span class="tick"></span>S Town shopkeeper <span class="tick"></span>F Village farmer <span class="tick"></span>M Village young mother</p>' +
+      '<p>Our ONE key message (8 words or fewer):</p><span class="wline"></span><p>The ONE thing we want them to do:</p><span class="wline"></span><p>The ONE picture or sound they should remember:</p><span class="wline"></span>' +
+      '<p>Medium for Touch 1 (tick one): <span class="tick"></span>Hoarding <span class="tick"></span>Radio <span class="tick"></span>Wall painting <span class="tick"></span>Reel</p><p>Team number: <span class="line" style="min-width:3em"></span> Editor\u2019s initials: <span class="line" style="min-width:5em"></span> Time: <span class="line" style="min-width:4em"></span></p></div>';
+    document.getElementById('intent').innerHTML = page('Intent card (A5, two per A4) \u00B7 public', intent + intent);
+    // 8.4 ad sheet
+    document.getElementById('ad').innerHTML = page('Ad sheet, front (print landscape if you can) \u00B7 public', '<div style="border:1px solid #17202A;min-height:230mm;padding:3mm;font-size:9pt">Team __ Brand ______. Hoarding: brand + 7 words, brand letters 6 cm tall, read from 10 m (one sheet, or two taped side by side). Wall painting: brand + 4 words, readable from 2 m.</div>') +
+      page('Ad sheet, back \u00B7 public', '<h3>Radio script (25 words or fewer, 10 seconds)</h3>' + '<span class="wline"></span>'.repeat(5) + '<p>Words: ____</p><h3>Reel plan (10 seconds, 12 spoken words or fewer)</h3><p>Who does what:</p>' + '<span class="wline"></span>'.repeat(2) + '<p>Spoken words:</p>' + '<span class="wline"></span>'.repeat(2) +
+        '<p><b>Check before you finish:</b> Can your target lens read every word that carries the idea? Is the brand part of the idea, or only a signature in the corner?</p>');
+    // 8.5 lens strips: counts for this class, 8 per A4 (4 in large print), then the backs
+    var strips = [];
+    LENSES.forEach(function (L) { for (var i = 0; i < lc[L[0]] + 4; i++) strips.push(L); });
+    var per = lp ? 4 : 8, lh = '';
+    for (var s = 0; s < strips.length; s += per) {
+      var chunk = strips.slice(s, s + per);
+      lh += page('Lens strips (' + per + ' per A4, cut on the dashed lines) \u00B7 sheet ' + (s / per + 1) + ' of ' + Math.ceil(strips.length / per), '<div class="strips">' + chunk.map(function (L) { return '<div class="strip8"><span class="L">' + L[0] + '</span><span><b>' + L[0] + '. ' + L[1] + '</b> ' + L[2] + '<small>' + L[3] + '</small></span></div>'; }).join('') + '</div>');
+    }
+    var rcard = '<div class="rules8"><b>RECALL RULES</b> (keep on the table; also on the projector at Recall)<ol>' + RULES.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol><p>Recall 2 adds line 4: Will I do it? Y / maybe / N.</p></div>';
+    lh += page('Recall rules card (one per table, two per A4)', rcard + rcard);
+    document.getElementById('lens').innerHTML = lh;
+  }
+  // Fixed pages
+  var cats = ['1 MOSQUITO CREAM', '2 DELIVERY APP', '3 HELMET', '4 REFILL', '5 FAN', 'NO IDEA WHOSE IT WAS'];
+  document.getElementById('cats').innerHTML = cats.map(function (c, i) {
+    return page('Category sheet ' + (i + 1) + ' of 6 (A4 or A3, on the side wall, face to the wall until 21:00)', '<div class="cat"><p class="hd">' + c + '</p><div class="hf">Yellow: Recall 1</div><div class="hf">Blue: Recall 2</div></div>');
+  }).join('');
+  var TM = [['Ad again', 'Fix your ad (words, language, brand size, picture) on a new ad sheet. Same or different medium. It plays in Evening broadcast 2.', '2', 'Attention and Linking, if you fix it; reach grows only with a new medium', 'as medium'],
+    ['Personal selling', 'Your Announcer visits up to 2 other tables, 45 seconds each. The table turns over an objection card and asks it. Ask one question about their need. Answer the objection.', '1', 'Meaning; doubts; few people', '0.5'],
+    ['Sales promotion', 'Up to 6 coupons (kit K1): brand, key line, ONE offer from your brief. Hand them to anyone outside your team.', '1', 'Action now', '0.7'],
+    ['Public relations', 'A press note of 30 words or fewer (kit K3) to the Editor by 33:00. The Editor decides if it is news and rewrites it.', '1', 'Attention and trust, if printed; you lose control of the words', '0.1'],
+    ['Direct marketing', 'Up to 4 chits (kit K2), each addressed by first name and table number to one person, with a reply box. Replies come back to your table by 36:00.', '1', 'Action from chosen people; you see who replied', '0.3'],
+    ['Social share', 'Up to 2 posts (kit K3) to people at other tables. Anyone holding a post may pass it once to another table, writing their lens letter on the next share line.', '1', 'Attention through people who choose to pass you on', '0.2']];
+  document.getElementById('tools').innerHTML = page('Tool menu (one per team, given out at 28:00; One Voice and News test on the back)',
+    '<h2>TOUCH 2: THE PROMOTION MIX</h2><p>Pick TWO tools (team of 4: one). Look at where your ladder broke. Write it in "We targeted" on your Touch 2 ladder strip.</p>' +
+    '<table style="font-size:12pt"><tr><th>Tool</th><th>What you do in Market Day (6 min)</th><th>Hands</th><th>Moves which step, usually</th><th>Cost (₹ lakh)</th></tr>' + TM.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + esc(r[1]) + '</td><td>' + r[2] + '</td><td>' + esc(r[3]) + '</td><td>' + r[4] + '</td></tr>'; }).join('') + '</table>' +
+    '') + page('One Voice card and the Editor\u2019s News test (print on the back of the tool menu)', '<div class="half" style="font-size:16pt"><b>ONE VOICE.</b> Every piece you make in Touch 2 carries your key line (same words or the same idea) and your picture cue. At Tally 2 you will say Yes or No.</div>' +
+    '<div class="half" style="font-size:16pt"><b>THE EDITOR\u2019S NEWS TEST.</b> A press note is printed only if it has at least TWO of: something new happening; a local place or person; a number that can be checked; help for the public. It is spiked if it says best, number one, cheapest, amazing, buy now, or a green claim with no fact. If printed, the Editor rewrites it as a headline of 12 words or fewer, in the Editor\u2019s words. The brand name stays only if the brand is what the news is about.</div>');
+  var OBJ = ['<span lang="hi">कितने का है?</span> How much is it, really?', 'Is it safe for my child / for my family?', 'Where do I get it? I am not going to town for this.', 'I already use another one. Why should I change?', 'Who says so? Why should I believe you?', 'It sounds good, but I will think about it later.'];
+  document.getElementById('obj').innerHTML = page('Objection cards (one set of 6 per table, cut, face down)', '<div class="obj">' + OBJ.map(function (o, i) { return '<div>' + (i + 1) + '. \u201c' + o + '\u201d</div>'; }).join('') + '</div>');
+  var coupon = '<div><b>COUPON.</b><br>Brand: <span class="line"></span><br>Key line: <span class="line"></span><br>Offer: <span class="line"></span><br>Valid this week in Bhoomipur.<br><small>Holder: if you write a blue sticky about this brand, stick this coupon under it.</small></div>';
+  var chit = '<div><b>To:</b> <span class="line" style="min-width:7em"></span> (first name), Table __<br><b>From:</b> <span class="line" style="min-width:7em"></span> (brand)<br><span class="wline"></span><span class="wline"></span><small>(key line and action, 15 words or fewer)</small><br><span class="tick"></span><b>Reply: Yes, tell me more.</b> Return this chit to Table __ before the Editor says "Stop".</div>';
+  var post = '<div class="half"><b>POST.</b> Brand: <span class="line"></span> Picture cue (draw small): <span style="display:inline-block;width:30mm;height:18mm;border:1px solid #17202A;vertical-align:middle"></span><br>Key line: <span class="line" style="min-width:16em"></span><br>Share lines (pass to a different table only, once each, write your lens letter): 1 __ 2 __ 3 __ 4 __<br><small>Holder at the end: stick this post under your blue sticky if you write one about this brand.</small></div>';
+  document.getElementById('kits').innerHTML = page('Touch 2 kit K1: coupons (6 per A4)', '<div class="grid2p">' + new Array(7).join(coupon) + '</div>') +
+    page('Touch 2 kit K2: direct chits (4 per A4)', '<div class="chits k2">' + new Array(5).join(chit) + '</div>') +
+    page('Touch 2 kit K3: share posts (2) and press note (1)', post + post + '<div class="half"><b>PRESS NOTE</b> to the Editor, <i>Bhoomipur Samachar</i> (30 words or fewer). From: <span class="line"></span> Team __' + '<span class="wline"></span>'.repeat(4) + '</div>');
+  function ic(keys) { return keys.map(function (k) { return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + B.ICONS[k][1] + '"/></svg>'; }).join(''); }
+  var CL = [['Rangoti Sarees', 'Shaadi season sale. 30% off.', ['saree']], ['Ghumakkad Tyres', 'Chalte raho. 2-year guarantee.', ['tyre']], ['Padhaku Coaching Point', 'Class 12 Board, 95% guaranteed batch.', ['book', 'star']], ['Khastaghar Namkeen', 'Har chai ke saath.', ['cup', 'packet']], ['Shubhlagan Tent House', 'Weddings, birthdays, jagran.', ['tent']], ['Chamakdhan Jewellers', 'Dhanteras offer: no making charge.', ['ring']]];
+  document.getElementById('clutter').innerHTML = CL.map(function (c, i) {
+    return page('Clutter card ' + (i + 1) + ' (road; print landscape; same set every class)' + ([0, 4, 5].indexOf(i) >= 0 ? ' \u00B7 print a second copy of this card (festival duplicates)' : ''), '<div class="clutter">' + ic(c[2]) + '<p class="cn">' + c[0] + '</p><p class="cl">' + esc(c[1]) + '</p></div>');
+  }).join('') + page('Clutter card 7 (haat wall)', '<div class="clutter">' + ic(['tyre']) + '<p class="cn" lang="hi">घुमक्कड़ टायर</p></div>') +
+    page('Clutter card 8 (haat wall)', '<div class="clutter">' + ic(['packet']) + '<p class="cn" lang="hi">खस्ताघर नमकीन, ₹5</p></div>');
+  var lad = '<div class="ladder"><b>TEAM __ BRAND ______ TOUCH <span class="tick"></span>1 <span class="tick"></span>2</b><br>Medium (Touch 1) / Tools (Touch 2): <span class="line"></span> We targeted: <span class="line"></span>' +
+    '<div class="bx">' + ['EXPOSED', 'NOTICED', 'LINKED', 'DECODED', 'KNEW ACTION / WILL DO'].map(function (n) { return '<span>' + n + '<i></i></span>'; }).join('') + '</div>Lost them at: <span class="line"></span> One Voice (Touch 2): Y / N</div>';
+  document.getElementById('ladder').innerHTML = page('Ladder strips (2 per A4, landscape if you can; thick marker numbers; large print: 1 per A4)', lad + lad);
+  document.getElementById('tally').innerHTML = page('Paper tally sheet (backup if a phone fails)',
+    '<h3>Tally 1</h3><p>n (stickies naming us, about our ad) __ &nbsp; x (our ad, rival\u2019s name) __ &nbsp; o (unclaimed, ours) __ &nbsp; m (n with message right) __ &nbsp; a (n with action right) __ &nbsp; nv (n from F or M) __ &nbsp; mv (nv with message right) __</p>' +
+    '<p>Exposed E1 = (lenses your medium reached, from the table below) x (class minus team) / class.</p><p>Reach table for today (from the projector): Hoarding T+S+F+M = __ &nbsp; Radio S+F = __ &nbsp; Wall F+M = __ &nbsp; Reel T+M = __</p>' +
+    '<p>Noticed = n + x + o. Linked = n. Decoded = m. Knew action = a.</p><p>Attention = Noticed / Exposed. Linking = Linked / Noticed. Meaning = Decoded / Linked. Action = a / Linked. Lowest = where you lost them.</p>' +
+    '<h3>Tally 2</h3><p>Same, plus y (n2 marked Y) __ &nbsp; cpn (coupons attached) __ &nbsp; cm (cpn with message right) __ &nbsp; replies __ &nbsp; shares __ &nbsp; printed Y/N &nbsp; One Voice Y/N</p>' +
+    '<p>Exposed E2: if PR was printed, E2 = class minus team. Otherwise E1 + (new people reached) x (1 minus E1 / (class minus team)).</p><p>Will do = y / Linked.</p>');
+  var rc = '<div><b>Lens:</b> T S F M (circle). <b>Round:</b> 1 2 (circle)<br>Brand / sender: <span class="line"></span><br>What it said: <span class="line"></span><br>What it asked me to do: <span class="line"></span><br>Round 2 only: Will I do it? Y / maybe / N</div>';
+  document.getElementById('chits').innerHTML = page('Recall chits (fallback for stickies, 8 per A4)', '<div class="chits">' + new Array(9).join(rc) + '</div>');
+  document.getElementById('cs').addEventListener('change', render);
+  document.getElementById('lp').addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
