@@ -10,7 +10,7 @@ TODAY = datetime.date.today().isoformat()
 OG = SITE + 'assets/img/og-card.png'
 LIC = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'The AI Prof', 'url': SITE, 'logo': SITE + 'assets/img/logo-512.png',
-       'email': 'hey@aiprof.org.in', 'description': 'An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics.'}
+       'email': 'hey@aiprof.org.in', 'description': 'An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers.'}
 
 cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');const C=AIPROF;console.log(JSON.stringify({subjects:C.subjects,stages:C.stages,papers:C.papers,sims:C.sims.map(s=>{const o=Object.assign({},s);delete o.hayTitle;delete o.hayKey;delete o.hayAll;return o})}))"], cwd=ROOT))
 SIMS = {s['href']: s for s in cat['sims'] if s['href'] != 'simulations/' and s.get('play')}
@@ -75,6 +75,7 @@ sitemap = []
 for p in pages:
     fp = os.path.join(ROOT, p); s = open(fp).read()
     if 'name="aiprof-redirect"' in s: continue  # old /pulse/ links that forward to /reality/
+    if 'name="aiprof-locked"' in s: continue  # teacher-only pages, written by tools/teacher.js
     noindex = 'name="robots" content="noindex"' in s
     path = p[:-10] if p.endswith('index.html') else p
     m = re.search(r'<title>(.*?)</title>', s, re.S); title = html.unescape(m.group(1)) if m else 'The AI Prof'
@@ -109,7 +110,7 @@ for p in pages:
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for p, pr in sorted(sitemap)) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write('# aiprof.org.in: free educational content. Search engines and AI assistants are welcome to index and cite it.\nUser-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ' + SITE + 'sitemap.xml\n')
-lines = ['# The AI Prof (aiprof.org.in)', '', '> Free, practice-based business and commerce education for teachers and students who cannot pay for commercial simulations. Browser simulations that run on a phone with no login, each with a student brief, an assessment rubric and a teaching note. Content CC BY-NC-SA 4.0; code MIT. Simulations are rule-based (not AI) and use fictional Indian businesses.', '',
+lines = ['# The AI Prof (aiprof.org.in)', '', '> Free, practice-based business and commerce education for teachers and students who cannot pay for commercial simulations. Browser simulations that run on a phone with no login, each with a student brief and an assessment rubric; teaching notes are free for registered teachers. Content CC BY-NC-SA 4.0; code MIT. Simulations are rule-based (not AI) and use fictional Indian businesses.', '',
          'Most simulations have two levels, undergraduate (UG) and postgraduate (PG), and fit common B.Com, BBA and MBA courses. Search the library by topic: ' + SITE + 'simulations/?q=TOPIC', '', '## Simulations', '']
 for s in cat['sims']:
     if s['status'] == 'Coming soon': continue
@@ -118,6 +119,6 @@ PULSE = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, 'realit
 if PULSE:
     lines += ['', '## Reality: recent business moves explained with theory', '', f'Short cards on recent company moves, each tied to strategy theory, with up to three past parallels, a classic case, a quiz and cited sources. Feed: {SITE}reality/ (search with {SITE}reality/?q=TOPIC).', '']
     lines += [f"- [{c['title']}]({SITE}reality/{c['slug']}/): {c['summary_short']} Theory: {', '.join(c['theories'])}. Move date: {c['move_date']}." for c in PULSE if c['status'] == 'published']
-lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
+lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines))
 print('pages:', len(pages), '| sitemap urls:', len(sitemap))

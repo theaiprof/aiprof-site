@@ -6,7 +6,7 @@ const dirs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSy
 let fail = 0;
 for (const d of dirs) {
   const ctx = { console, Math, JSON, Object, Array, String, Number }; ctx.globalThis = ctx; vm.createContext(ctx);
-  for (const f of ['model.js', 'config.js']) { const p = path.join(root, d, f); if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); }
+  for (const p of [path.join(root, d, 'model.js'), path.join(root, d, 'config.js'), path.join(root, '..', 'teacher-src', 'simulations', d, 'teach.js')]) { if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); }
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'sim-engine.js'), 'utf8'), ctx);
   const S = ctx.SIM, E = ctx.SimEngine.core(S), errs = [];
   for (const L of ['UG', 'PG']) {
@@ -22,7 +22,7 @@ for (const d of dirs) {
     if (scores[0] === scores[1]) errs.push(`${L}: best score is tied`);
     ls.forEach(l => {
       if (!S.why[l.id]) errs.push(`missing why.${l.id}`); else l.opts.forEach(o => { if (!S.why[l.id].opts[o.k]) errs.push(`missing why.${l.id}.${o.k}`); });
-      if (!S.teach.levers[l.id]) errs.push(`missing teach.levers.${l.id}`);
+      if (S.teach && !S.teach.levers[l.id]) errs.push(`missing teach.levers.${l.id}`);
       const imp = st.impact[l.id];
       if (imp.every(o => o.top === 0) && L === 'UG') errs.push(`${L}: lever ${l.id} has no option in a top-2 path`);
     });
@@ -30,8 +30,9 @@ for (const d of dirs) {
     console.log('   verdicts: ' + S.verdicts.filter(v => st.dist[v]).map(v => `${v} ${st.dist[v]}`).join(' · '));
   }
   const fired = new Set([...Object.keys(E.stats('UG').ix), ...Object.keys(E.stats('PG').ix)]);
-  S.teach.interactions.forEach(i => { if (!fired.has(i.id)) errs.push(`interaction ${i.id} never fires`); });
-  fired.forEach(id => { if (!S.teach.interactions.some(i => i.id === id)) errs.push(`interaction ${id} fires but is not in the teaching note`); });
+  if (!S.teach) console.log('  (teacher-src/ not present: teaching-note checks skipped)');
+  else S.teach.interactions.forEach(i => { if (!fired.has(i.id)) errs.push(`interaction ${i.id} never fires`); });
+  if (S.teach) fired.forEach(id => { if (!S.teach.interactions.some(i => i.id === id)) errs.push(`interaction ${id} fires but is not in the teaching note`); });
   if (errs.length) { fail++; console.log('  FAIL\n   - ' + [...new Set(errs)].slice(0, 20).join('\n   - ')); } else console.log('  OK');
 }
 process.exit(fail ? 1 : 0);

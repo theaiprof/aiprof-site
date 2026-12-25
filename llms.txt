@@ -1,6 +1,6 @@
 # The AI Prof (aiprof.org.in)
 
-> Free, practice-based business and commerce education for teachers and students who cannot pay for commercial simulations. Browser simulations that run on a phone with no login, each with a student brief, an assessment rubric and a teaching note. Content CC BY-NC-SA 4.0; code MIT. Simulations are rule-based (not AI) and use fictional Indian businesses.
+> Free, practice-based business and commerce education for teachers and students who cannot pay for commercial simulations. Browser simulations that run on a phone with no login, each with a student brief and an assessment rubric; teaching notes are free for registered teachers. Content CC BY-NC-SA 4.0; code MIT. Simulations are rule-based (not AI) and use fictional Indian businesses.
 
 Most simulations have two levels, undergraduate (UG) and postgraduate (PG), and fit common B.Com, BBA and MBA courses. Search the library by topic: https://aiprof.org.in/simulations/?q=TOPIC
 
@@ -49,6 +49,6 @@ Short cards on recent company moves, each tied to strategy theory, with up to th
 
 ## For teachers
 
-- [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class.
+- [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.
 - [Ask Prof Bit](https://aiprof.org.in/prof-bit/): find a simulation by topic, or ask what a concept means.
 - [About](https://aiprof.org.in/about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in

@@ -44,6 +44,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding-bottom:28px;font-size:.85rem;color:var(--muted)}
 @media (max-width:480px){.sidebyside{flex-direction:column}}
 </style>
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html">
 <meta property="og:type" content="website">
@@ -56,21 +57,21 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Zero-Sum Trading", "url": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html", "description": "Play SIM-002 Zero-Sum Trading on your own against a simulated class of 17 investors. Free, no login, runs entirely in your browser.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Zero-Sum Trading", "item": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Zero-Sum Trading", "url": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html", "description": "Play SIM-002 Zero-Sum Trading on your own against a simulated class of 17 investors. Free, no login, runs entirely in your browser.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Zero-Sum Trading", "item": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/solo-play.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
 <header>
   <a class="wm" href="../../">The AI Prof</a>
   <span class="hud"><span>Round <b id="hud-round">1</b>/<b id="hud-total">3</b></span><span>Cumulative <b id="hud-score">₹100 Cr</b></span></span>
-  <p class="sub">SIM-002 · Practice Solo <span class="tag demo">Demo data</span> · <a href="./">Guide, brief and rubric</a> · <a href="play.html">Running a real class? Open the facilitator console</a></p>
+  <p class="sub">SIM-002 · Practice Solo <span class="tag demo">Demo data</span> · <a href="./">Brief and rubric</a> · <a href="play.html">Running a real class? Open the facilitator console</a></p>
 </header>
 <main>
 
 <!-- INTRO -->
 <section class="card" id="screen-intro">
   <h1>Play it yourself before you run it in class</h1>
-  <p>You take the investor seat. Three rounds, three fictional companies, a simulated class of 17 other investors generated fresh each time you play. The scoring is the exact rule set from the <a href="./#guide">facilitator guide §5</a> — nothing here is simplified for practice.</p>
+  <p>You take the investor seat. Three rounds, three fictional companies, a simulated class of 17 other investors generated fresh each time you play. The scoring is the exact rule set from the <a href="./#brief">student brief</a> — nothing here is simplified for practice.</p>
   <p class="note">This is a solo demo with made-up companies and a simulated class, so you can feel the mechanic before bringing it to a real room. A live class uses the <a href="play.html">facilitator console</a> with your own students and your own verdicts. Nothing on this page is saved or sent anywhere — refresh and it starts over.</p>
   <button class="primary" id="btn-start">Start round 1</button>
 </section>
@@ -160,7 +161,7 @@ footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;padding
   <p class="note">Was any round you lost actually a good decision given what you knew at the time? Was any round you won actually a lucky one? This isn't collected anywhere — it's for you.</p>
   <div class="row">
     <button id="btn-replay">Play again</button>
-    <a href="./"><button>Back to the guide</button></a>
+    <a href="./"><button>Back to the simulation page</button></a>
   </div>
 </section>
 
@@ -401,7 +402,7 @@ el["btn-next"].addEventListener("click", function(){
     el["final-summary"].textContent = "Over " + ROUND_TOTAL + " rounds against a fresh simulated class each time, you ended at " + fmt(cumulative) + " from a starting ₹100 Cr.";
     el["f-score"].textContent = fmt(cumulative);
     el["f-record"].textContent = record.right + " / " + record.wrong + " / " + record.void;
-    show("screen-final");
+    show("screen-final"); window.AIPROFNote && AIPROFNote.done();
   } else {
     startRound();
   }

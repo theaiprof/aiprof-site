@@ -1,0 +1,23 @@
+{
+ "idea": "A strategic move is only half a decision. The other half is what the rival does next, and what happens after the first good quarter.",
+ "points": [
+  "<b>Predict the reply before you move.</b> Ask what the rival would gain or lose by answering, not what you hope it will do.",
+  "<b>Effects have a shape over time.</b> Some moves dip first and rise later. Others rise at once and fade as rivals copy.",
+  "<b>Winning can cost too much.</b> In an auction the most optimistic estimate tends to win. This is the winner's curse.",
+  "<b>Distance is more than kilometres.</b> Culture, administration, geography and economics (CAGE) shrink a market that looks large on paper.",
+  "<b>Cutting costs buys time.</b> Recovery also needs a reason for customers to come back."
+ ],
+ "check": [
+  [
+   "A firm cuts price and sales jump in the first quarter. What would you check before calling it a success?",
+   "Whether rivals matched, what happened to margin, and whether the extra sales lasted once they did."
+  ],
+  [
+   "Five firms bid for the same company with honest but different estimates. Why should the winner worry?",
+   "The winner had the highest estimate, so it is the one most likely to have overestimated. It should bid below its own estimate."
+  ]
+ ],
+ "apply": "Pick a recent price cut or launch in India. Draw your guess of its effect over eight quarters and mark where the rival replies.",
+ "retry": "Check your hope gap. Are your lines rosier than what happened? Draw the next one with the rival in mind.",
+ "word": "511639a4a9a23cce"
+}

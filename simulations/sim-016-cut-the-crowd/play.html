@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="ctc.css">
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html">
 <meta property="og:type" content="website">
@@ -16,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Cut the Crowd", "url": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html", "description": "Play Cut the Crowd, a free segmentation, targeting and positioning simulation, alone or in teams. Cut 120 people into groups, ask a few what they want, then choose whom to serve. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Cut the Crowd", "item": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Cut the Crowd", "url": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html", "description": "Play Cut the Crowd, a free segmentation, targeting and positioning simulation, alone or in teams. Cut 120 people into groups, ask a few what they want, then choose whom to serve. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Cut the Crowd", "item": "https://aiprof.org.in/simulations/sim-016-cut-the-crowd/play.html"}]}]}</script>
 <!-- seo:end -->
 </head><body>
 <div class="top"><div class="in"><b>Cut the Crowd</b><span><a href="../../">The AI Prof</a> · <a href="./">Guide, brief and rubric</a></span><span id="ctx">Principles of Marketing: segmentation, targeting, positioning</span><span class="clock" id="clock" role="timer"></span></div></div>
@@ -188,7 +189,7 @@ s_done() {
     const opt = k => ({ cuts: k === 0 ? r.cuts : k === 1 ? [v.driver] : [], color: x => x.want[p], ring: mine, dim: x => !m.buys[x.id], label: x => mine(x) && theirs(x) ? '=' : theirs(x) ? 'R' : UI.L[x.want[p]], head: (c, g) => { const q = [0, 0, 0]; g.forEach(x => q[x.want[p]]++); return q.map((n, i) => n + UI.L[i]).join(' '); } });
     mount('st', opt(0)); on('[data-s]', b => { app.querySelectorAll('[data-s]').forEach(z => z.setAttribute('aria-pressed', z === b)); stage.draw(opt(+b.dataset.s)); });
   }
-  if ($('nx')) $('nx').onclick = () => { S.round = 2; arm(); to('guess'); }; if ($('end')) $('end').onclick = () => { S.view = 'record'; go(); scrollTo(0, 0); };
+  if ($('nx')) $('nx').onclick = () => { S.round = 2; arm(); to('guess'); }; if ($('end')) $('end').onclick = () => { S.view = 'record'; go(); scrollTo(0, 0); window.AIPROFNote && AIPROFNote.done(); };
 },
 record() {
   people = C.crowd(S.cfg); const rs = S.cfg.rounds === 2 ? [1, 2] : [1], see = S.mode === 'solo' && S.cfg.reveal, dr = C.drivers(S.cfg), same = S.cfg.p1 === S.cfg.p2;

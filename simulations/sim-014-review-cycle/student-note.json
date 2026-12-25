@@ -1,0 +1,24 @@
+{
+ "idea": "A plan starts to lose value on the day it is approved. Control means deciding in advance what you will watch, so that you see trouble while it is still small.",
+ "points": [
+  "<b>A matrix is only as good as its definitions.</b> Change how the market is drawn and the label can change too.",
+  "<b>Real choices are also political.</b> Past commitments, power and attitude to risk shape what gets approved.",
+  "<b>Each kind of control watches something different.</b> Premise control watches your assumptions, implementation control the milestones, surveillance the wider world. Special alert is for shocks.",
+  "<b>A budget speaks late.</b> It can look healthy while the reason behind the plan has already failed.",
+  "<b>Match the cure to the cause.</b> A new head does not repair a structure that blocks the work.",
+  "<b>Not every bad month is a problem.</b> Look for a second sign before raising the alarm."
+ ],
+ "check": [
+  [
+   "A plan assumed that loan rates would stay below 9%. They are now 11%, and sales are still on budget. Which control should speak?",
+   "Premise control. The assumption has failed even though the results do not show it yet."
+  ],
+  [
+   "Why is a manager's own report a weak control?",
+   "The manager is often rewarded for being on plan. Pair the report with something he or she does not produce."
+  ]
+ ],
+ "apply": "Take a plan of your own, such as an exam or an event. Write its most important assumption and the first sign that it is failing.",
+ "retry": "On your next shift, write down which signal made you raise each alarm. Was it one signal or two?",
+ "word": "0fcd568a5cb9bdb4"
+}

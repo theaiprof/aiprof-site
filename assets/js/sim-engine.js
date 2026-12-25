@@ -1,7 +1,7 @@
-/* The AI Prof simulation engine. One config (window.SIM, from config.js) drives three things:
-   the play page, the teaching note, and the every-path test (tests run the same core in Node).
+/* The AI Prof simulation engine. One config (window.SIM, from config.js) drives the play page
+   and the every-path test (tests run the same core in Node). The teaching note is teacher-only: see tools/README.md.
    Config: id, title, tag, version, intro, levels{UG,PG}, minutes{UG,PG}, levers[], model(c, level),
-   compare[] (raw metrics), verdicts[] (rank order), tierLine{UG,PG}, why{}, teach{}.
+   compare[] (raw metrics), verdicts[] (rank order), tierLine{UG,PG}, why{}.
    No library, no network. Progress kept in localStorage only (wrapped). MIT licence. */
 (function(root){
   function core(S){
@@ -133,7 +133,7 @@
         + '</div><div id="wi-out" style="margin-top:12px"></div></div>'
         + '<div class="card"><h2>Reflection</h2><p class="note">Write 150–250 words before you print: which single decision did the most work in your result, and what would you change first? Use at least two concepts from the “Why” section and one number from your result. Your text stays on this device.</p><textarea id="refl" aria-label="Your reflection" placeholder="Type here…"></textarea>'
         + '<div class="row noprint"><button class="primary" onclick="window.print()">Print or save as PDF</button><button id="btn-restart">Start again</button></div></div>';
-      show('s-result'); ensureBit();
+      show('s-result'); ensureBit(); if (root.AIPROFNote) root.AIPROFNote.done();
       var top = r.verdict.rank === 1, good = r.verdict.rank <= 2;
       bit('pb3', good ? 'happy' : bad ? 'surprised' : 'encourage', top ? 'That is a coherent strategy: your decisions pulled in the same direction. Now check the “Why” section to be sure you can explain it.' : good ? 'Solid work. The interactions and “What if?” show where the last gains are.' : bad ? 'Some of your choices worked against each other. The interactions below show exactly where.' : 'Not the result you hoped for. Let’s see why: that is where the learning is.');
       $('refl').value = st.refl || '';
@@ -150,51 +150,9 @@
     ensureBit();
   }
 
-  /* ---------- teaching note ---------- */
-  function pct(x){ return Math.round(x * 100) + '%'; }
-  function renderTeach(main){
-    var T = S.teach, h = '<div class="tn">';
-    h += '<p class="warn noprint">For teachers. This note contains the answers: keep it away from students until after the debrief.</p>';
-    h += '<h2>1 Objective</h2><p>' + T.objective + '</p><h3>Learning outcomes</h3><ol>' + T.los.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>';
-    h += '<h3>Fits these courses</h3><ul>' + T.courses.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    h += '<h2>2 Two levels, one simulation</h2><div class="tbl"><table><tr><th>Level</th><th>Decisions</th><th>Time</th><th>What changes</th></tr>' + ['UG', 'PG'].map(function(L){ return '<tr><td><b>' + L + '</b></td><td>' + E.levers(L).map(function(l){ return esc(l.title); }).join(', ') + '</td><td>' + esc(S.minutes[L]) + '</td><td>' + esc(S.levels[L]) + '</td></tr>'; }).join('') + '</table></div>';
-    h += '<h2>3 Running the session</h2>' + ['UG', 'PG'].map(function(L){ return '<h3>' + L + ' (' + esc(T.session[L].total) + ')</h3><div class="tbl"><table><tr><th>Time</th><th>What happens</th></tr>' + T.session[L].steps.map(function(s){ return '<tr><td style="white-space:nowrap">' + s[0] + '</td><td>' + s[1] + '</td></tr>'; }).join('') + '</table></div>'; }).join('');
-    h += '<h2>4 The levers: purpose, impact and learning points</h2><p>Impact figures are averages over every possible combination of the other decisions at that level, so they show what each option does on its own. “Top results” is the share of those combinations that reach one of the two best verdicts.</p>';
-    ['UG', 'PG'].forEach(function(L){
-      var st = E.stats(L);
-      h += '<h3 style="margin-top:1.4rem">' + L + ' level · ' + st.n + ' possible paths</h3>';
-      E.levers(L).forEach(function(l, idx){
-        if (L === 'PG' && E.levers('UG').some(function(u){ return u.id === l.id; })) return;
-        var tl = T.levers[l.id], w = S.why[l.id];
-        h += '<div class="lever"><p class="tag">Lever ' + (idx + 1) + ' · ' + esc(l.tag) + (L === 'PG' ? ' · PG only' : '') + '</p><h3 style="margin-top:6px">' + esc(l.title) + '</h3>'
-          + '<p><b>Purpose:</b> ' + tl.purpose + '</p><p><b>Concept:</b> ' + w.concept + '</p>'
-          + '<div class="tbl"><table><tr><th>Option</th>' + S.compare.map(function(m){ return '<th class="num">Avg ' + esc(m.l.toLowerCase()) + '</th>'; }).join('') + '<th class="num">Top results</th></tr>'
-          + st.impact[l.id].map(function(o){ return '<tr><td><b>' + esc(o.k) + '</b> ' + esc(o.t) + '</td>' + o.avg.map(function(v, i){ return '<td class="num">' + esc(S.compare[i].fmt(v)) + '</td>'; }).join('') + '<td class="num">' + pct(o.top) + '</td></tr>'; }).join('') + '</table></div>'
-          + '<p><b>What each option does</b></p><ul>' + l.opts.map(function(o){ return '<li><b>' + esc(o.t) + ':</b> ' + w.opts[o.k] + '</li>'; }).join('') + '</ul>'
-          + '<p><b>Learning points</b></p><ul>' + tl.learning.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'
-          + '<p><b>Ask the class</b></p><ul>' + tl.ask.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
-      });
-    });
-    h += '<h2>5 Interactions: where levers meet</h2><p>These fire only for certain combinations. They are the heart of the debrief: choices that are sensible alone can undercut each other.</p><div class="tbl"><table><tr><th>Interaction</th><th>When it fires</th><th>Teaching point</th><th class="num">UG paths</th><th class="num">PG paths</th></tr>';
-    var sU = E.stats('UG'), sP = E.stats('PG');
-    T.interactions.forEach(function(i){ h += '<tr><td><b>' + i.name + '</b></td><td>' + i.when + '</td><td>' + i.lesson + '</td><td class="num">' + (sU.ix[i.id] || 0) + ' / ' + sU.n + '</td><td class="num">' + (sP.ix[i.id] || 0) + ' / ' + sP.n + '</td></tr>'; });
-    h += '</table></div>';
-    h += '<h2>6 Results across every path</h2>' + [['UG', sU], ['PG', sP]].map(function(p){
-      var L = p[0], st = p[1], ls = E.levers(L);
-      return '<h3>' + L + ' · ' + st.n + ' paths</h3><div class="tbl"><table><tr><th>Verdict</th><th class="num">Paths</th><th class="num">Share</th></tr>' + S.verdicts.filter(function(v){ return st.dist[v]; }).map(function(v){ return '<tr><td>' + esc(v) + '</td><td class="num">' + st.dist[v] + '</td><td class="num">' + pct(st.dist[v] / st.n) + '</td></tr>'; }).join('') + '</table></div>'
-        + '<div class="best"><b>Best path (' + L + '):</b> ' + ls.map(function(l){ return esc(l.title) + ' → ' + esc(optOf(l, st.best.c[l.id]).t); }).join('; ') + '. Result: <b>' + esc(st.best.r.verdict.title) + '</b>, ' + S.compare.map(function(m){ return esc(m.l) + ' ' + esc(m.fmt(m.get(st.best.r))); }).join(', ') + '.<br>' + T.bestWhy[L] + '</div>';
-    }).join('');
-    h += '<h2>7 Debrief questions</h2><ol>' + T.debrief.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>';
-    h += '<h2>8 Common mistakes to listen for</h2><ul>' + T.mistakes.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    h += '<h2>9 Connect it to reality</h2><p>' + T.reality + '</p>';
-    h += '<h2>10 The model, in full</h2>' + T.model + '<p class="note">Every path above was computed by the same engine the students play; the figures update automatically if the model changes.</p>';
-    if (T.reading) h += '<h3>Further reading</h3><ul class="note">' + T.reading.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    main.innerHTML = h + '</div>';
-  }
-
   function boot(){
     var m = document.getElementById('sim-main'); if (!m) return;
-    if (m.dataset.mode === 'teach') renderTeach(m); else renderPlay(m);
+    if (m.dataset.mode === 'play') renderPlay(m);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })(typeof window !== 'undefined' ? window : globalThis);

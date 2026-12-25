@@ -1,0 +1,24 @@
+{
+ "idea": "Profit comes from what each cup leaves after its own cost, times the cups you can really sell and serve, minus the costs you pay either way.",
+ "points": [
+  "<b>Moving along the demand curve or shifting it.</b> Price moves you along the curve. Product and place move the curve itself.",
+  "<b>Elasticity decides what a price change does.</b> Where many identical sellers stand side by side, buyers leave quickly. Where you are different, more of them stay.",
+  "<b>Contribution first, then fixed cost.</b> Price minus variable cost pays the fixed cost. Break-even is fixed cost divided by contribution per unit.",
+  "<b>Capacity has two costs.</b> Too much is paid for and idle. Too little turns buyers away.",
+  "<b>Most sales, most revenue and most profit are three different points.</b>",
+  "<b>PG: a rival reacts.</b> Judge a price move after the reply, not before it."
+ ],
+ "check": [
+  [
+   "A cup sells at ₹14, costs ₹6 to make, and fixed cost is ₹800 a day. How many cups break even?",
+   "₹14 − ₹6 = ₹8 a cup. 800 ÷ 8 = 100 cups a day."
+  ],
+  [
+   "Your queue is long every day. Name two different ways to deal with it.",
+   "Serve more people (more capacity) or ask a higher price, which shortens the queue and raises contribution per cup. Which is better depends on elasticity and on the cost of capacity."
+  ]
+ ],
+ "apply": "Visit one tea stall. Estimate its price, ingredients per cup and daily rent, then work out its break-even cups.",
+ "retry": "In What if?, change price alone and watch cups and profit. When do they move in opposite directions?",
+ "word": "a7b4dc56dac9faf3"
+}

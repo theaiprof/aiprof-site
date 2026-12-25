@@ -1,0 +1,24 @@
+{
+ "idea": "A project is worth doing if it earns more than the same money could earn elsewhere at the same risk. The answer is only as good as the forecast, the rate and the rule you use.",
+ "points": [
+  "<b>Each rule asks a different question.</b> Payback asks how fast, IRR asks what percentage, NPV asks how many rupees of value.",
+  "<b>The discount rate is an opportunity cost.</b> It should reflect the risk of this project, not the return on a safe deposit and not a number picked to feel careful.",
+  "<b>Optimism and pessimism are both errors.</b> A forecast cut 'to be safe' can reject a good project.",
+  "<b>Percentages can mislead when sizes differ.</b> A high return on a small sum may add less than a fair return on a large one.",
+  "<b>Debt has a benefit and a limit.</b> Interest saves tax, but instalments must be met from early cash flows.",
+  "<b>PG: being able to decide later has value,</b> when waiting or starting small will teach you something."
+ ],
+ "check": [
+  [
+   "Project A: invest ₹10 lakh, NPV ₹1 lakh, IRR 25%. Project B: invest ₹40 lakh, NPV ₹5 lakh, IRR 17%. You can fund only one, and ₹40 lakh is available. Which adds more value?",
+   "B, by ₹4 lakh, as long as the ₹30 lakh left over from A would earn only the cost of capital."
+  ],
+  [
+   "A project has a good NPV but thin cash flows in year 1. What could still go wrong if it is fully funded by a loan?",
+   "It may fail to cover the first instalments. Value over ten years does not pay a bill due this year."
+  ]
+ ],
+ "apply": "Find a company's announcement of a new plant. Which of these does it mention: cost, payback, return, or how it will be funded? What is missing?",
+ "retry": "Change only the rule in What if? and compare the projects chosen. Then change only the rate.",
+ "word": "cd42404d52ad55cc"
+}

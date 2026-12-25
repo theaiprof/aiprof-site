@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="trace.css">
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-015-trace/play.html">
 <meta property="og:type" content="website">
@@ -16,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Trace", "url": "https://aiprof.org.in/simulations/sim-015-trace/play.html", "description": "Play Trace, a free marketing environment and marketing philosophies simulation, alone or in teams. Find who carried each message to the firm and which bigger force is behind it. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Trace", "item": "https://aiprof.org.in/simulations/sim-015-trace/play.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Trace", "url": "https://aiprof.org.in/simulations/sim-015-trace/play.html", "description": "Play Trace, a free marketing environment and marketing philosophies simulation, alone or in teams. Find who carried each message to the firm and which bigger force is behind it. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Trace", "item": "https://aiprof.org.in/simulations/sim-015-trace/play.html"}]}]}</script>
 <!-- seo:end -->
 </head><body>
 <div class="top"><div class="in"><b>Trace</b><span><a href="../../">The AI Prof</a> · <a href="./">Guide, brief and rubric</a> · Principles of Marketing: environment and philosophies</span><span class="clock" id="clock" role="timer"></span></div></div>
@@ -138,7 +139,7 @@ const record = (z, tc) => ['TRACE record', S.code ? 'Class code ' + S.code + (S.
 const next1 = () => { S.cur = { v: [], r: null, c: null, sp: null }; S.step = vote() ? 'vote' : 'sig'; S.end = C.TM[S.cfg.timer] ? Date.now() + C.TM[S.cfg.timer] * 1000 : 0; go('play'); };
 const next2 = () => { if (S.j < D()[S.i].sig.length - 1) { S.j++; next1(); } else { S.end = 0; if (S.cfg.rep) { S.cur = { l: [null, null, null, null], sel: 0 }; S.step = 'rep'; go('play'); } else next3(); } };
 const next3 = () => { if (S.i < D().length - 1) { S.i++; S.j = 0; S.step = 'firm'; go('play'); } else if (S.cfg.own) { S.step = 'own'; go('play'); } else fin(); };
-const fin = () => { const z = C.score(S.cfg, S.ans); if (!S.code) S.plays.push({ ids: D().map(d => d.id), root: z.root, n: z.n, mix: z.mix }); go('done', { done: 1, end: 0 }); };
+const fin = () => { const z = C.score(S.cfg, S.ans); if (!S.code) S.plays.push({ ids: D().map(d => d.id), root: z.root, n: z.n, mix: z.mix }); go('done', { done: 1, end: 0 }); window.AIPROFNote && AIPROFNote.done(); };
 const draw = () => (V[S.view] || V.home)();
 setInterval(() => { const e = $('clock'), l = S.view === 'play' && S.end ? Math.ceil((S.end - Date.now()) / 1000) : null; e.textContent = l === null ? '' : l > 0 ? Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0') : 'Time: decide now'; e.className = 'clock' + (l !== null && l <= 0 ? ' out' : ''); }, 500);
 draw();

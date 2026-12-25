@@ -1,0 +1,24 @@
+{
+ "idea": "People respond to the whole set of signals a manager sends. Goals, rewards, feedback and the way you handle conflict either support each other or cancel each other out.",
+ "points": [
+  "<b>Clear and accepted goals.</b> People need to know what to aim for and believe that it can be done.",
+  "<b>You get what you reward.</b> Rewarding one winner may cost you the help that others would have given.",
+  "<b>Feedback helps when it comes in time to act on.</b> How it is given affects trust as well as effort.",
+  "<b>Conflict styles are tools.</b> Avoiding, forcing and working it out each fit some situations. The skill is telling them apart.",
+  "<b>Performance and engagement are different results.</b> Pressure can lift the first for a while and lose people later.",
+  "<b>PG: fairness is judged by comparison.</b> People compare their pay and effort with others, not with a policy document."
+ ],
+ "check": [
+  [
+   "A team is asked to share knowledge, but only the top seller gets a bonus. What will people learn to do?",
+   "Keep useful knowledge to themselves. The reward contradicts the request, and the reward usually wins."
+  ],
+  [
+   "When might a quick decision imposed by the manager be right?",
+   "In an emergency, on a safety or legal matter, or when talks have been exhausted. On everyday working arrangements it often costs commitment."
+  ]
+ ],
+ "apply": "Think of a group project. Which signal pulled against the others: the goal, the marking, the feedback or how you settled disagreements?",
+ "retry": "Look at the interactions in your result. Which pair pulled apart? Change one side of that pair only.",
+ "word": "b2f7f26289c74cdf"
+}
