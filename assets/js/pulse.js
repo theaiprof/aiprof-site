@@ -110,6 +110,7 @@
       '<p class="pc-sum">' + esc(c.summary) + '</p>' +
       '<p class="pc-src">Source: ' + esc(c.src.publisher) + ', ' + fdate(c.src.date) + more + '</p>' +
       '<div class="pc-tags">' + tags + '</div>' +
+      (c.sim ? '<a class="pc-sim" href="../' + esc(c.sim.href) + '">Try the simulation: ' + esc(c.sim.title) + ' →</a>' : '') +
       '<div class="pc-act"><button type="button" class="pc-more" data-act="read">Read more</button><button type="button" data-act="quiz">Quiz me</button><button type="button" data-act="share" aria-label="Share this card">Share</button></div>' +
       '</div><span class="pc-n">' + (i + 1) + ' / ' + n + '</span>' + (store.seen[c.id] ? '<span class="pc-seen">Seen</span>' : '') + '</div>';
   }
