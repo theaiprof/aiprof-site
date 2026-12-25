@@ -21,8 +21,16 @@ SITE = 'https://aiprof.org.in/'
 THEORIES = {k: v for k, v in json.load(open(P(SEC, 'theories.json'))).items() if not k.startswith('_')}
 CARDS = [json.load(open(f)) for f in sorted(glob.glob(P(SEC, 'cards', '*.json')))]
 _PR = json.load(open(P(SEC, 'practice.json'))); PRACTICE = _PR['theories']; ODD_AVOID = _PR.get('odd_avoid', [])
-cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');console.log(JSON.stringify(AIPROF.sims.map(s=>({href:s.href,title:s.title}))))"], cwd=ROOT))
-SIMS = {s['href']: s['title'] for s in cat}
+cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');console.log(JSON.stringify({sims:AIPROF.sims.map(s=>({id:s.id,href:s.href,title:s.title})),papers:AIPROF.papers}))"], cwd=ROOT))
+SIMS = {s['href']: s['title'] for s in cat['sims']}
+# Every card leads to the Business Strategies (DSC 16) simulation for the unit of its first theory.
+_HREF = {s['id']: s['href'] for s in cat['sims']}
+_DSC16 = next(p for g in cat['papers'] for p in g[1] if p['k'] == 'dsc16')
+UNIT_SIM = {int(label.split()[-1]): _HREF[ids[0]] for label, ids in _DSC16['units']}
+
+def with_course_sim(c):
+    h = UNIT_SIM[THEORIES[c['theories'][0]]['unit']]
+    return dict(c, links=dict(c['links'], sims=[h] + [x for x in c['links'].get('sims', []) if x != h]))
 
 TYPES = {  # move_type: (label, cover colour)
     'acquisition': ('Acquisition', '#1E5A47'), 'market-entry': ('Market entry', '#2B4C7E'), 'demerger': ('Demerger', '#5E3F6E'),
@@ -330,7 +338,7 @@ def stamp_assets(ver):
 
 def main():
     check()
-    cards = sorted([c for c in CARDS if c['status'] == 'published'], key=lambda c: c['move_date'], reverse=True)
+    cards = sorted([with_course_sim(c) for c in CARDS if c['status'] == 'published'], key=lambda c: c['move_date'], reverse=True)
     # clean generated output so a removed card leaves nothing behind
     for f in glob.glob(P(SEC, 'data', '*.json')) + glob.glob(P(SEC, 'covers', '*.svg')): os.remove(f)
     for f in glob.glob(P(SEC, '*', 'index.html')) + glob.glob(P(SEC, 'theory', '*', 'index.html')):
@@ -348,7 +356,7 @@ def main():
         lens = c['quiz'][0]; src = c['sources'][0]
         idx.append({'id': c['id'], 'slug': c['slug'], 'title': c['title'], 'company': c['company'], 'sector': c['sector'], 'date': c['move_date'],
                     'type': c['move_type'], 'typeLabel': TYPES[c['move_type']][0], 'color': TYPES[c['move_type']][1], 'units': units(c), 'theories': c['theories'], 'subjects': c['subjects'],
-                    'summary': c['summary_short'], 'alt': c['visual']['alt'], 'src': {'publisher': src['publisher'], 'date': src['date']}, 'nsrc': len(c['sources']),
+                    'summary': c['summary_short'], 'alt': c['visual']['alt'], 'sim': {'href': c['links']['sims'][0], 'title': SIMS[c['links']['sims'][0]]}, 'src': {'publisher': src['publisher'], 'date': src['date']}, 'nsrc': len(c['sources']),
                     'lens': {'q': lens['q'], 'options': lens['options'], 'answer': lens['answer'], 'why': lens['why']}})
     for t, cs in used.items(): write(P(SEC, 'theory', t, 'index.html'), theory_page(t, cs))
     th = {k: {'name': v['name'], 'unit': v['unit']} for k, v in THEORIES.items() if k in used}
