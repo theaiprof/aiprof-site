@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf Life: projector</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="sl.css">
+<style>
+body{font-size:28px}
+.pj{max-width:1280px;margin:0 auto;padding:16px 28px 120px}
+.pj h1{font-size:48px;margin:6px 0 14px}
+.pj h2{font-size:36px}
+.pj p,.pj li{font-size:28px;line-height:1.35}
+.pj .note{font-size:22px}
+.bar{position:sticky;top:0;z-index:5;background:var(--ledger);color:#fff;border-bottom:4px solid var(--marigold)}
+.bar .in{max-width:1280px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .in>div:last-child{display:flex;gap:8px;align-items:center}
+.bar select{width:auto;max-width:20em}
+.bar button,.bar select{min-height:44px;color:#fff;border-color:#9DC3B4;background:transparent;font-size:18px;padding:0 12px}
+.bar select option{color:#17202A}
+.bar .t{font-weight:800;font-size:20px}
+.timer{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.low{color:var(--bad)}
+.tctl button{font-size:20px;margin-right:8px}
+table.pulse{font-size:40px;background:#fff}
+table.pulse th{font-size:24px;color:var(--ink);text-transform:none;border-bottom:3px solid var(--ink)}
+table.pulse td{padding:6px 14px;border-bottom:3px solid var(--ink)}
+table.pulse tr:nth-child(even) td{background:#F1EEE6}
+table.pulse .code{display:inline-block;border:3px solid var(--ink);padding:0 10px;font-weight:800}
+table.pulse td.n{font-size:44px;font-weight:700}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ideas div{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:12px 16px}
+.ideas b{font-size:40px;display:block}
+.tok{display:flex;align-items:center;gap:10px;margin-top:8px}
+.tok button{font-size:22px;min-width:56px}
+.tok span{font-size:36px;font-weight:800}
+.news{font-size:40px;font-weight:700;line-height:1.3;background:#fff;border-left:10px solid var(--marigold);padding:18px 22px;margin:16px 0}
+.zones{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+.zones div{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:24px 6px;text-align:center;font-weight:800;font-size:28px}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.charts .ch{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px;cursor:pointer}
+.charts .ch h3{font-size:24px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.charts .ch p{font-size:22px;margin:4px 0 0;font-weight:700}
+.prompt{font-size:44px;font-weight:700;line-height:1.3;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:24px}
+.check7 label{display:flex;gap:14px;align-items:center;font-size:26px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.check7 input{width:32px;height:32px;flex:none}
+.drawn{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+.drawn div{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:10px 16px}
+.drawn b{font-size:56px;display:block;text-align:center}
+.drawn button{font-size:20px;margin:4px 4px 0 0}
+.board{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.qrbox{background:#fff;padding:10px;border:2px solid var(--ink);width:340px}
+.qrbox svg{display:block;width:100%;height:auto}
+.locked{background:var(--mari-soft);border-left:8px solid var(--marigold);padding:18px;font-size:28px}
+body.large .pj h1{font-size:80px}body.large .pj p,body.large .pj li{font-size:44px}body.large table.pulse{font-size:60px}body.large table.pulse td.n{font-size:66px}
+body.large .news,body.large .prompt{font-size:60px}
+@media (max-width:900px){.ideas,.charts{grid-template-columns:1fr 1fr}.zones{grid-template-columns:repeat(2,1fr)}body{font-size:20px}.pj p,.pj li{font-size:20px}table.pulse,table.pulse td.n{font-size:22px}.pj h1{font-size:32px}.news,.prompt{font-size:26px}}
+#file{max-width:100%}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <div class="t">Shelf Life <span id="where" style="font-weight:400"></span></div>
+  <div>
+    <button type="button" data-a="prev" aria-label="Previous screen">Back</button>
+    <select id="jump" aria-label="Go to screen"></select>
+    <button type="button" data-a="next" aria-label="Next screen">Next</button>
+    <button type="button" data-a="large" aria-pressed="false">Large</button>
+  </div>
+</div></div>
+<main class="pj" id="stage" aria-live="polite"></main>
+<footer>Shelf Life, SIM-019 · projector. The private file is read on this laptop only; it is never uploaded or sent anywhere, and only your place in the run is kept, and only until you close this tab. Arrow keys move between screens.</footer>
+<script src="sl-engine.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SL = window.SL, stage = document.getElementById('stage');
+  var PK = null, T = 12, scr = 0, tokens = {}, timer = { left: 0, run: false, total: 0, id: null }, draw = null, drawExtra = 0, ticks = {}, inspect = {}, newsShown = {}, pulseShown = {}, dIx = 0, bigChart = null, fileName = '';
+  var SCREENS = [
+    ['P-0', 'Setup'], ['P-1', 'Title'], ['P-2', 'Idea Bin'], ['P-3', 'Build'], ['P-4', 'Name and pack'], ['P-5', 'Label'], ['P-6', 'Shelf Check'],
+    ['P-7', 'Launch, Years 1 and 2'], ['P-8', 'Rush, Years 3 and 4'], ['P-9', 'Crowd, Years 5 and 6'], ['P-10', 'Fade, Years 7 and 8'],
+    ['P-11', 'The Life Shelf'], ['P-12', 'Category reveal'], ['P-13', 'Debrief'], ['P-14', 'Exit slip']];
+  var NEED_FILE = { 7: 1, 8: 1, 9: 1, 10: 1, 12: 1, 13: 1 };
+  // Your place in the run (never the market data) is kept for this tab only, so an accidental reload loses nothing but the file.
+  var PKEY = 'shelflife.projector.v1', resumeTo = null;
+  try {
+    var sv = JSON.parse(sessionStorage.getItem(PKEY));
+    if (sv && sv.v === 1) { T = sv.T; tokens = sv.tokens || {}; draw = sv.draw; drawExtra = sv.drawExtra || 0; ticks = sv.ticks || {}; inspect = sv.inspect || {}; pulseShown = sv.pulseShown || {}; dIx = sv.dIx || 0; if (sv.scr > 0) { scr = sv.scr; resumeTo = sv.scr; } }
+  } catch (e) { /* no storage: start fresh */ }
+  function keep() { try { sessionStorage.setItem(PKEY, JSON.stringify({ v: 1, scr: scr, T: T, tokens: tokens, draw: draw, drawExtra: drawExtra, ticks: ticks, inspect: inspect, pulseShown: pulseShown, dIx: dIx })); } catch (e) { /* ignore */ } }
+  var TIMERS = { 2: 300, 3: 480, 4: 360, 5: 120, 11: 120 };
+  var LABEL = ['Name and full address of the manufacturer (or packer or importer).', 'Common or generic name of the product (for example, \u2018Wireless earbuds\u2019).',
+    'Net quantity, in standard units or by number (\u20181 pair\u2019 or \u20181 N\u2019; a twin pack is \u20182 N\u2019 or \u20182 pairs\u2019).', 'Month and year of manufacture.',
+    'MRP Rs ____ (incl. of all taxes), in Indian rupees.', 'Consumer care: name or office, address, telephone number and email.',
+    'Unit sale price, if the pack holds more than one unit (for example \u2018Unit sale price: Rs 650.00 per unit\u2019 on a twin pack). Not needed for a pack of one unit.'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n(x) { return Number(x).toLocaleString('en-IN'); }
+  function benchUrl() {
+    var u = 'https://aiprof.org.in/simulations/sim-019-shelf-life/bench.html';
+    if (/^https?:$/.test(location.protocol)) u = new URL('bench.html', location.href).href;
+    return u;
+  }
+  function validate(p) {
+    if (!p || typeof p !== 'object') return 'This file is not a Shelf Life private file (it is not JSON data).';
+    if (p.format !== 'shelf-life-facilitator-pack') return 'This file is not a Shelf Life private file. Choose shelf-life-facilitator-pack.json.';
+    if (p.version !== '1.0') return 'This private file is version ' + esc(p.version) + '. This page reads version 1.0.';
+    var need = ['ideas', 'sales', 'brands', 'check', 'news', 'debrief'];
+    for (var i = 0; i < need.length; i++) if (!p[need[i]]) return 'The private file is missing its "' + need[i] + '" section. Use a fresh copy.';
+    for (var j = 0; j < SL.IDEAS.length; j++) {
+      var k = SL.IDEAS[j];
+      if (!Array.isArray(p.sales[k]) || p.sales[k].length !== 8 || !Array.isArray(p.brands[k]) || p.brands[k].length !== 8 || !Array.isArray(p.check[k]) || p.check[k].length !== 4)
+        return 'The private file has no complete market row for ' + k + '. Use a fresh copy.';
+      for (var a = 0; a < 4; a++) if (SL.checkDigit(p.sales[k][2 * a], p.brands[k][2 * a], p.sales[k][2 * a + 1], p.brands[k][2 * a + 1]) !== p.check[k][a])
+        return 'A check digit in the private file does not match its row (' + k + ', act ' + (a + 1) + '). The file may have been edited; use a fresh copy.';
+    }
+    return null;
+  }
+  function stagesOf(k) { var s = PK.sales[k]; return s.map(function (c, t) { return SL.stageOf(c, t ? s[t - 1] : SL.C0[k], PK.brands[k][t]); }); }
+  function timerHtml(i) {
+    if (!TIMERS[i]) return '';
+    if (timer.total !== TIMERS[i]) { stopT(); timer.total = TIMERS[i]; timer.left = TIMERS[i]; }
+    var m = Math.floor(timer.left / 60), s = timer.left % 60;
+    return '<div class="row"><span class="timer' + (timer.left <= 30 ? ' low' : '') + '" id="tm" role="timer">' + m + ':' + (s < 10 ? '0' : '') + s + '</span><span class="tctl">' +
+      '<button data-a="tstart">' + (timer.run ? 'Pause' : 'Start') + '</button><button data-a="treset" class="quiet">Reset</button></span></div>';
+  }
+  function stopT() { timer.run = false; if (timer.id) clearInterval(timer.id); timer.id = null; }
+  function pulseTable(a) {
+    var ta = 2 * a - 1, tb = 2 * a;
+    var h = '<table class="pulse"><thead><tr><th>Idea</th><th class="n">Last year</th><th class="n">Y' + ta + ' sales</th><th class="n">Y' + ta + ' rival brands</th><th class="n">Y' + tb + ' sales</th><th class="n">Y' + tb + ' rival brands</th><th class="n">Check</th></tr></thead><tbody>';
+    SL.IDEAS.forEach(function (k) {
+      var last = ta === 1 ? SL.C0[k] : PK.sales[k][ta - 2];
+      h += '<tr><td><span class="code">' + k + '</span></td><td class="n">' + n(last) + '</td><td class="n">' + n(PK.sales[k][ta - 1]) + '</td><td class="n">' + PK.brands[k][ta - 1] + '</td><td class="n">' + n(PK.sales[k][tb - 1]) + '</td><td class="n">' + PK.brands[k][tb - 1] + '</td><td class="n">' + PK.check[k][a - 1] + '</td></tr>';
+    });
+    return h + '</tbody></table><p class="note">Sales in thousand units. No stage names: call the stage from the numbers.</p>';
+  }
+  function chartSvg(k, big) {
+    var s = PK.sales[k], st = stagesOf(k), W = big ? 1000 : 380, H = big ? 460 : 190, pl = big ? 70 : 52, pr = 12, pt = 30, pb = 34;
+    var all = [SL.C0[k]].concat(s), max = Math.max.apply(null, all), cw = (W - pl - pr) / 9;
+    var fills = { I: '#E8F0F7', G: '#E3F1E7', M: '#FFF1D6', D: '#FBE4E1' };
+    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + k + ' category sales, Years 0 to 8, with stage bands">';
+    for (var t = 1; t <= 8; t++) {
+      var x = pl + (t - 0.5) * cw;
+      out += '<rect x="' + x + '" y="' + pt + '" width="' + cw + '" height="' + (H - pt - pb) + '" fill="' + fills[st[t - 1]] + '"/>';
+      out += '<text x="' + (x + cw / 2) + '" y="' + (pt - 8) + '" text-anchor="middle" font-size="' + (big ? 26 : 18) + '" font-weight="700" fill="#17202A">' + st[t - 1] + '</text>';
+    }
+    var pts = all.map(function (v, t) { return (pl + t * cw) + ',' + (pt + (H - pt - pb) * (1 - v / max)); });
+    out += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#1E5A47" stroke-width="' + (big ? 5 : 3) + '"/>';
+    all.forEach(function (v, t) {
+      var x = pl + t * cw;
+      out += '<text x="' + x + '" y="' + (H - 10) + '" text-anchor="middle" font-size="' + (big ? 22 : 17) + '" fill="#17202A">' + t + '</text>';
+      if (big) out += '<text x="' + x + '" y="' + (pt + (H - pt - pb) * (1 - v / max) - 10) + '" text-anchor="middle" font-size="20" fill="#17202A">' + n(v) + '</text>';
+    });
+    out += '<text x="4" y="' + (pt + 14) + '" font-size="' + (big ? 20 : 16) + '" fill="#545B66">' + n(max) + '</text>';
+    return out + '</svg>';
+  }
+
+  var P = [];
+  P[0] = function () {
+    var h = '<h1>Setup</h1><p>Load the private file, set the number of teams, then switch the projector on and go to P-1.</p>' +
+      '<label class="lbl" for="file" style="font-size:22px">Private file (shelf-life-facilitator-pack.json)</label><input type="file" id="file" accept=".json,application/json" style="font-size:22px">' +
+      (!PK && resumeTo ? '<div class="locked">The page was reloaded during the run. Load the private file again to go back to ' + SCREENS[resumeTo][0] + ' ' + esc(SCREENS[resumeTo][1]) + '.</div>' : '') + (PK ? '<p class="okmsg">Private file loaded: Shelf Life ' + esc(PK.version) + (fileName ? ' (' + esc(fileName) + ')' : '') + '.</p>' : '<p class="note">Without the file you can run P-1 to P-6 and P-11 and P-14; market screens stay locked. The file is read here and never sent anywhere.</p>') +
+      '<p id="ferr" class="err" style="font-size:22px"></p>' +
+      '<label class="lbl" for="tcount" style="font-size:22px">Number of teams (6 to 18)</label><input type="number" id="tcount" min="6" max="18" value="' + T + '" style="max-width:8em;font-size:28px">' +
+      '<p>Claim tokens per idea: <b>' + Math.ceil(T / 6) + '</b> (' + Math.ceil(T / 6) * 6 + ' in all). Boxes inspected at the Shelf Check: <b>' + Math.ceil(T / 4) + '</b>.</p>' +
+      '<div class="row"><button class="primary" data-a="goto" data-v="1">Start</button></div>';
+    return h;
+  };
+  P[1] = function () {
+    var svg = ''; try { svg = QR.svg(benchUrl(), { ecl: 'M', label: 'QR code for the team bench' }); } catch (e) { svg = '<p class="err">QR could not be drawn.</p>'; }
+    return '<div class="board"><div style="flex:1 1 520px"><h1 style="font-size:72px">Shelf Life</h1><p style="font-size:40px">Kalrav Devices, Noida. Six ideas. One shelf. Eight years.</p>' +
+      '<p><b>Costing Clerk: open the bench now. Everyone else: listen.</b></p><p class="note">' + esc(benchUrl().replace(/^https?:\/\//, '')) + '</p></div><div class="qrbox">' + svg + '</div></div>' +
+      '<p class="note">Kalrav Devices is invented. Every number today is illustrative.</p>';
+  };
+  P[2] = function () {
+    var h = '<h1>Idea Bin</h1><p><b>1 Screen.</b> Kill four ideas: tear the cards in half. <b>2 Test.</b> Concept test: Rs 5 lakh each, two at most. <b>3 Claim.</b> Bring one survivor to the front.</p>' + timerHtml(2) + '<div class="ideas">';
+    SL.IDEAS.forEach(function (k) {
+      if (tokens[k] == null) tokens[k] = Math.ceil(T / 6);
+      h += '<div><b>' + k + '</b>' + esc(SL.IDEA_NAMES[k]) + '<div class="tok"><button data-a="tok" data-v="' + k + '" aria-label="One ' + k + ' token taken">\u2212</button><span>' + tokens[k] + '</span> tokens left<button class="quiet" data-a="tokup" data-v="' + k + '" aria-label="Put a ' + k + ' token back">+</button></div></div>';
+    });
+    return h + '</div>';
+  };
+  P[3] = function () {
+    return '<h1>Build</h1><div class="board"><svg viewBox="0 0 420 420" width="420" role="img" aria-label="Product Board: three rings">' +
+      '<circle cx="210" cy="210" r="200" fill="#FBEBD2" stroke="#17202A" stroke-width="5"/><circle cx="210" cy="210" r="135" fill="#E3EFE9" stroke="#17202A" stroke-width="5"/><circle cx="210" cy="210" r="60" fill="#fff" stroke="#17202A" stroke-width="5"/>' +
+      '<text x="210" y="205" text-anchor="middle" font-size="22" font-weight="800">CORE</text><text x="210" y="230" text-anchor="middle" font-size="16">1 strip</text>' +
+      '<text x="210" y="105" text-anchor="middle" font-size="22" font-weight="800">ACTUAL</text><text x="210" y="300" text-anchor="middle" font-size="16">Quality 1 \u00b7 Features 0 to 3 \u00b7 Design 1</text>' +
+      '<text x="210" y="40" text-anchor="middle" font-size="22" font-weight="800">AUGMENTED</text><text x="210" y="385" text-anchor="middle" font-size="16">Services 0 to 4</text></svg>' +
+      '<div style="flex:1 1 400px"><ul><li>Centre: why anyone would buy it.</li><li>Middle: what they hold.</li><li>Outside: what you promise around it.</li></ul><p><b>Every tile shows its cost. The bench shows your price.</b></p>' + timerHtml(3) + '</div></div>';
+  };
+  P[4] = function () {
+    return '<h1>Name and pack</h1><ul><li><b>Easy to say:</b> short, sayable, at most three syllables.</li><li><b>Distinctive:</b> not made only of words that describe the goods.</li><li><b>Clear:</b> not within one letter of an existing mark.</li></ul>' +
+      '<p><b>Fold, then design the front: brand name, what it is, one benefit line.</b></p><p>Label Officers: copy the company facts from the top of the Label Checklist.</p>' + timerHtml(4);
+  };
+  P[5] = function () {
+    return '<h1>Label</h1><p>Every pre-packed product sold in India must declare (Legal Metrology (Packaged Commodities) Rules, 2011, Rule 6):</p><ol>' + LABEL.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
+      '</ol><p>Also, if imported: country of origin. <b>A missing or wrong line means the box is seized.</b></p><p><b>Two minutes. Check your label line by line.</b></p>' + timerHtml(5);
+  };
+  function today() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  P[6] = function () {
+    var h = '<h1>Shelf Check</h1><div class="row"><button class="primary" data-a="draw">' + (draw ? 'Redraw' : 'Draw') + '</button>' + (draw ? '<span class="note">Seed ' + (today() * 100 + T + drawExtra) + '</span>' : '') + '</div>';
+    if (draw) {
+      h += '<div class="drawn">' + draw.map(function (t) {
+        return '<div><b>' + t + '</b><button data-a="insp" data-v="' + t + ':P" aria-pressed="' + (inspect[t] === 'P') + '">Passed</button><button class="danger" data-a="insp" data-v="' + t + ':S" aria-pressed="' + (inspect[t] === 'S') + '">Seized</button>' +
+          (inspect[t] ? '<p class="note">' + (inspect[t] === 'P' ? 'Passed' : 'Seized') + '</p>' : '') + '</div>'; }).join('') + '</div><p class="note">Record only. Every team enters its own result on its bench; the rest enter Not inspected.</p>';
+    }
+    h += '<div class="check7">' + LABEL.map(function (l, i) { return '<label><input type="checkbox" data-tick="' + i + '"' + (ticks[i] ? ' checked' : '') + '> ' + (i + 1) + '. ' + esc(l) + (i === 6 ? ' <i>(tick \u201cnot needed\u201d unless it is a twin pack)</i>' : '') + '</label>'; }).join('') +
+      '</div><div class="row"><button class="quiet" data-a="clearticks">Clear ticks for the next box</button></div>';
+    return h;
+  };
+  function actScreen(a, title, act) {
+    var h = '<h1>' + esc(title) + '</h1>';
+    var newsKey = a === 1 ? null : 'act' + a;
+    if (newsKey) {
+      h += '<div class="news">' + esc(PK.news[newsKey]) + '</div>';
+      if (a === 2) h += '<p>Pulse Takers: collect one Bulk Order card for your idea from the Event table. A business buyer is not a shopper.</p>';
+      if (a === 3) h += '<p>Pulse Takers: collect your idea\u2019s Item Card Sheet and Private Label Offer card from the Event table. HA teams: no marketplace wants HA yet, so there is no offer card.</p>';
+      if (a === 4) h += '<p>Harvest means you keep selling and stop spending on the outer ring. Revive means a new market or a new use, and it costs Rs 40 lakh.</p>';
+    }
+    if (a === 1 || pulseShown[a]) h += '<p><b>Pulse Taker: read your row. Costing Clerk: type it.</b> Call the stage before you look at your results.</p>' + pulseTable(a);
+    else h += '<div class="row"><button class="primary" data-a="showpulse" data-v="' + a + '">Show Pulse, Years ' + (2 * a - 1) + ' and ' + 2 * a + '</button></div>';
+    return h;
+  }
+  P[7] = function () { return actScreen(1, 'Years 1 and 2'); };
+  P[8] = function () { return actScreen(2, 'Rush: Years 3 and 4'); };
+  P[9] = function () { return actScreen(3, 'Crowd: Years 5 and 6'); };
+  P[10] = function () { return actScreen(4, 'Fade: Years 7 and 8'); };
+  P[11] = function () {
+    return '<h1>The Life Shelf</h1><div class="zones"><div>INTRODUCTION</div><div>GROWTH</div><div>MATURITY</div><div>DECLINE</div><div>MUSEUM<br><span style="font-weight:400;font-size:20px">Dropped products rest here</span></div></div>' +
+      '<p><b>Write your box\u2019s birthday card or obituary on the bottom flap: two lines. Then place it where your phone says.</b></p><p>Two teams with the same idea: stand your boxes side by side if you are in the same zone.</p>' + timerHtml(11);
+  };
+  P[12] = function () {
+    if (bigChart) {
+      var st = stagesOf(bigChart);
+      return '<h1>' + bigChart + ' \u00b7 ' + esc(SL.IDEA_NAMES[bigChart]) + '</h1>' + chartSvg(bigChart, true) +
+        '<p>Shape: <b>' + esc(SL.shapeOf(PK.sales[bigChart])) + '</b>. Stages by year: ' + st.join(' ') + ' (I Introduction, G Growth, M Maturity, D Decline).</p><div class="row"><button data-a="small">All six</button><button class="primary" data-a="nextchart">Next idea</button></div>';
+    }
+    var h = '<h1>These are the categories. Your boxes are the brands.</h1><div class="charts">';
+    SL.IDEAS.forEach(function (k) { h += '<div class="ch" data-a="big" data-v="' + k + '" role="button" tabindex="0" aria-label="Enlarge ' + k + '"><h3>' + k + ' \u00b7 ' + esc(SL.GENERIC[k]) + '</h3>' + chartSvg(k, false) + '<p>' + esc(SL.shortShape(SL.shapeOf(PK.sales[k]))) + '</p></div>'; });
+    return h + '</div><p class="note">Bands: I Introduction, G Growth, M Maturity, D Decline, by the analysts\u2019 rule (sales change since last year and number of rivals). Tap a chart to enlarge it.</p>';
+  };
+  P[13] = function () {
+    var d = PK.debrief;
+    return '<h1>Debrief</h1><p class="note">Prompt ' + (dIx + 1) + ' of ' + d.length + '</p><div class="prompt">' + esc(d[dIx]) + '</div><div class="row"><button data-a="dback"' + (dIx ? '' : ' disabled') + '>Back</button><button class="primary" data-a="dnext"' + (dIx < d.length - 1 ? '' : ' disabled') + '>Next prompt</button></div>';
+  };
+  P[14] = function () {
+    return '<h1>Exit slip</h1><div class="prompt">Your box is on the Life Shelf. In two or three sentences: name one decision your team made that was right for the stage your product was in at the time, and one that would be wrong in a different stage. Use the words core, actual or augmented at least once.</div>';
+  };
+
+  function render() {
+    document.getElementById('where').textContent = '\u00b7 ' + SCREENS[scr][0] + ' ' + SCREENS[scr][1] + (PK ? '' : ' \u00b7 no private file');
+    var j = document.getElementById('jump');
+    j.innerHTML = SCREENS.map(function (s, i) { return '<option value="' + i + '"' + (i === scr ? ' selected' : '') + '>' + s[0] + ' ' + s[1] + (NEED_FILE[i] && !PK ? ' (locked)' : '') + '</option>'; }).join('');
+    if (NEED_FILE[scr] && !PK) stage.innerHTML = '<h1>' + esc(SCREENS[scr][1]) + '</h1><div class="locked">Load the private file to show market data. Go back to P-0 Setup and choose shelf-life-facilitator-pack.json.</div><div class="row"><button data-a="goto" data-v="0">Go to P-0 Setup</button></div>';
+    else stage.innerHTML = P[scr]();
+    keep();
+    var f = document.getElementById('file');
+    if (f) f.onchange = function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var p; try { p = JSON.parse(rd.result); } catch (x) { p = null; }
+        var m = validate(p);
+        if (m) { document.getElementById('ferr').textContent = m; return; }
+        PK = p; fileName = file.name;
+        if (resumeTo) { var to = resumeTo; resumeTo = null; goTo(to); } else render();
+      };
+      rd.readAsText(file);
+    };
+    var tc = document.getElementById('tcount');
+    if (tc) tc.onchange = function () { var v = parseInt(tc.value, 10); if (v >= 6 && v <= 18) { T = v; tokens = {}; draw = null; render(); } else tc.value = T; };
+    Array.prototype.forEach.call(stage.querySelectorAll('[data-tick]'), function (el) { el.onchange = function () { ticks[el.getAttribute('data-tick')] = el.checked; }; });
+  }
+  function goTo(i) { if (i < 0 || i >= SCREENS.length) return; if (i !== 0) resumeTo = null; if (i !== scr) { stopT(); timer.total = 0; } scr = i; bigChart = null; render(); window.scrollTo(0, 0); }
+  var A = {
+    next: function () { goTo(scr + 1); }, prev: function () { goTo(scr - 1); }, goto: function (v) { goTo(+v); },
+    large: function (v, el) { var on = document.body.classList.toggle('large'); el.setAttribute('aria-pressed', on); },
+    tstart: function () {
+      if (timer.run) { stopT(); render(); return; }
+      timer.run = true;
+      timer.id = setInterval(function () {
+        timer.left = Math.max(0, timer.left - 1);
+        var el = document.getElementById('tm');
+        if (el) { var m = Math.floor(timer.left / 60), s = timer.left % 60; el.textContent = m + ':' + (s < 10 ? '0' : '') + s; el.className = 'timer' + (timer.left <= 30 ? ' low' : ''); }
+        if (!timer.left) { stopT(); render(); }
+      }, 1000);
+      render();
+    },
+    treset: function () { stopT(); timer.left = timer.total; render(); },
+    tok: function (v) { if (tokens[v] > 0) tokens[v]--; render(); },
+    tokup: function (v) { if (tokens[v] < Math.ceil(T / 6)) tokens[v]++; render(); },
+    draw: function () { if (draw) drawExtra++; draw = SL.inspectionDraw(today(), T, drawExtra); inspect = {}; render(); },
+    insp: function (v) { var p = v.split(':'); inspect[p[0]] = p[1]; render(); },
+    clearticks: function () { ticks = {}; render(); },
+    showpulse: function (v) { pulseShown[v] = true; render(); },
+    big: function (v) { bigChart = v; render(); },
+    small: function () { bigChart = null; render(); },
+    nextchart: function () { bigChart = SL.IDEAS[(SL.IDEAS.indexOf(bigChart) + 1) % 6]; render(); },
+    dnext: function () { if (dIx < PK.debrief.length - 1) dIx++; render(); },
+    dback: function () { if (dIx > 0) dIx--; render(); }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+    var f = A[el.getAttribute('data-a')]; if (f) f(el.getAttribute('data-v'), el);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(scr + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(scr - 1);
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-a') === 'big') { e.preventDefault(); A.big(e.target.getAttribute('data-v')); }
+  });
+  document.getElementById('jump').onchange = function (e) { goTo(+e.target.value); };
+  render();
+})();
+</script>
+</body>
+</html>

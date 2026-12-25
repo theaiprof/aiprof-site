@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unboxed: a solo product teardown game | The AI Prof</title>
+<meta name="description" content="Unboxed, the solo mode of Shelf Life: open three finished products layer by layer and judge the brand name, the label, the product levels, the buyer class, the life-cycle stage and the product mix. Free, no login, nothing sent anywhere.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html">
+<link rel="stylesheet" href="sl.css">
+<style>
+.stackbox{margin:10px 0}
+.stackbox .pnl{border:2px solid var(--ink);border-radius:4px;background:#fff;padding:8px 12px;margin-top:-6px;font-weight:700;box-shadow:0 2px 0 var(--rule)}
+.stackbox .pnl:first-child{margin-top:0;background:var(--mari-soft)}
+.flat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.flat span{border:1.5px solid var(--ledger);border-radius:3px;padding:2px 8px;font-size:16px;background:#fff}
+.open{min-height:56px;width:100%;font-size:19px}
+.brandname{font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:32px;font-weight:700;margin:4px 0 8px}
+.lline{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;width:100%;min-height:48px;padding:10px 12px;text-align:left;border:1.5px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);font-weight:500;margin:6px 0;font-size:17px}
+.lline[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-bg)}
+.lline .mk{flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.tray{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.tcard{min-height:48px;text-align:left;justify-content:flex-start;font-weight:500;border-color:var(--rule);color:var(--ink);padding:8px 12px}
+.tcard[aria-pressed="true"]{outline:3px solid var(--marigold);border-color:var(--ink)}
+.tcard .bin{margin-left:auto;padding-left:8px;font-weight:800;color:var(--ledger);white-space:nowrap}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bins button{flex-direction:column;min-height:64px;padding:6px;font-size:16px}
+.bins small{font-weight:400;font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.facts div{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:8px}
+.facts b{display:block;font-size:26px}
+.facts span{font-size:16px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{min-width:48px;font-size:22px;padding:0}
+.stepper output{font-size:26px;font-weight:800;min-width:2.2em;text-align:center}
+.net{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.net div{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:10px;min-height:80px}
+.net b{display:block}
+.fb{border-left:4px solid var(--ledger);background:#fff;padding:8px 12px;margin:8px 0}
+.fb.no{border-left-color:var(--bad)}
+.boxes{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.boxes button{min-height:84px;flex-direction:column;align-items:flex-start;text-align:left}
+@media (min-width:640px){.boxes{grid-template-columns:repeat(3,1fr)}.tray{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="mast"><div class="in">
+  <div><a class="wm" href="./">Shelf Life</a> <span class="ctx">· Unboxed</span></div>
+  <div><button type="button" data-a="words">Words</button></div>
+</div></div>
+<main id="app" aria-live="polite"></main>
+<footer>Unboxed, the solo mode of <a href="./">Shelf Life</a> (SIM-019). All names, addresses and numbers are invented. Your record stays on this phone; nothing is sent anywhere.</footer>
+<script src="ub-bank.js"></script>
+<script src="ub-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var UB = window.UB, KEY = 'unboxed.v1', app = document.getElementById('app');
+  var OPEN = { sleeve: 'Open the sleeve', label: 'Turn to the back label', tray: 'Lift the tray', bought: 'Read how it was bought', stamp: 'Check the date stamp', leaflet: 'Unfold the leaflet' };
+  var PANEL = { sleeve: 'Sleeve', label: 'Back label', tray: 'Tray', bought: 'How it was bought', stamp: 'Date stamp', leaflet: 'Leaflet' };
+  var WORDS = [
+    ['Margin per unit', 'What the maker keeps on each unit: price minus unit cost.'], ['Contribution', 'Units sold times margin per unit, before fixed costs.'],
+    ['Fixed cost', 'A cost paid every year whatever you sell.'], ['Break-even', 'The units whose margin just pays a cost.'],
+    ['Unit sale price', 'The price per gram, per ml, per kg or per unit, so buyers can compare packs of different sizes.'],
+    ['Core product', 'The reason to buy, in the buyer\u2019s own words.'], ['Augmented product', 'What is promised around the product: warranty, delivery, installation, credit, help.'],
+    ['Convenience product', 'Bought often, at the nearest shop, with little comparing.'], ['Shopping product', 'Compared across shops or apps before buying.'],
+    ['Specialty product', 'Asked for by name; buyers will wait or travel for it.'], ['Unsought product', 'Buyers do not know they need it until someone shows them.'],
+    ['Accessory equipment', 'An industrial capital item that helps a business work, used for years.'], ['Component parts', 'Industrial materials and parts that become part of another firm\u2019s product.'],
+    ['Supplies', 'Industrial items used up in running a business.'], ['Umbrella brand', 'One brand name across many products (a family brand).'],
+    ['Sub-brand', 'A parent brand plus a new word for a new line.'], ['Private label', 'Made by one firm, sold under a retailer\u2019s or marketplace\u2019s own name.'],
+    ['Width', 'The number of product lines.'], ['Length', 'The number of items across all lines.'], ['Depth', 'The number of versions of one item.'],
+    ['Consistency', 'How closely the lines are related in use, plant and shops.'], ['Cannibalisation', 'Sales a new item takes from your own existing product.'],
+    ['Harvest', 'Keep selling but stop spending, to collect cash from loyal buyers.'], ['Fad', 'A life cycle that booms fast and crashes fast.'],
+    ['Scalloped', 'A life cycle that dips and rises again with a new use or market.'],
+    ['Family or umbrella brand', 'One brand name, not the company\u2019s, used across many products.'], ['Corporate brand', 'The company\u2019s own name used as the brand on everything.'],
+    ['Individual brand', 'Each product has its own name; the company stays in the background.'], ['Net quantity', 'How much is in the pack, by weight, volume or number.'],
+    ['MRP', 'Maximum retail price, inclusive of all taxes: the most a shop may charge.']];
+
+  // ------------------------------------------------------------------ store
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  var D = load();
+  if (!D || !D.code) D = { code: UB.newCode(), next: 0, plays: [], mix: { class: {}, level: {}, stage: {}, verdict: {}, btype: {}, label: {} }, cur: null };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* memory only */ } }
+  save();
+  var V = { scr: 'home', box: null, show: false, sel: null, tmp: {} }; // view state (not stored)
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function deal() { return UB.deal(D.code, D.cur.k); }
+
+  function totals() {
+    var t = { sleeve: 0, label: 0, tray: 0, bought: 0, stamp: 0, leaflet: 0 };
+    D.plays.forEach(function (p) { UB.LAYERS.forEach(function (l) { t[l] += p.pts[l]; }); });
+    return t;
+  }
+  function counts(t, n) { return UB.LAYERS.map(function (l) { return UB.LAYER_NAME[l] + ' ' + t[l] + ' of ' + UB.LAYER_MAX[l] * 3 * n; }).join(' \u00b7 '); }
+  function topMix(mix, howMany, skipLabel) {
+    var all = [];
+    ['class', 'level', 'stage', 'verdict', 'btype'].forEach(function (k) { Object.keys(mix[k] || {}).forEach(function (pr) { all.push([pr, mix[k][pr]]); }); });
+    all.sort(function (a, b) { return b[1] - a[1]; });
+    return all.slice(0, howMany).map(function (x) { var p = x[0].split('>'); return 'take ' + (UB.NAMES[p[0]] || p[0]) + ' for ' + (UB.NAMES[p[1]] || p[1]) + ' (' + x[1] + ')'; });
+  }
+  function recordLine() {
+    var n = D.plays.length; if (!n) return '<p class="note">No plays yet.</p>';
+    var s = 'Plays: ' + n + '. ' + counts(totals(), n) + '.', tm = topMix(D.mix, 2);
+    if (tm.length) s += ' You most often ' + tm.join(' and ') + '.';
+    var lb = Object.keys(D.mix.label).sort(function (a, b) { return D.mix.label[b] - D.mix.label[a]; })[0];
+    if (lb) s += ' The label line you miss most: ' + UB.LABEL_NAMES[lb] + ' (' + D.mix.label[lb] + ').';
+    return '<p>' + esc(s) + '</p>';
+  }
+
+  // ------------------------------------------------------------------ screens
+  var R = {};
+  R.home = function () {
+    var resume = D.cur && !D.cur.finished;
+    return '<p class="eyebrow">U-0 Home</p><h1>Unboxed</h1><p>Every box is a stack of product decisions. Open three boxes, one layer at a time, and judge each layer as a product manager would.</p>' +
+      '<p class="note">Your visitor code: <b>' + esc(D.code) + '</b></p>' + recordLine() +
+      '<div class="stack">' + (resume ? '<button class="primary" data-a="resume">Carry on play ' + (D.cur.k + 1) + (D.cur.replay ? ' (replay)' : '') + '</button>' : '<button class="primary" data-a="start">Start play ' + (D.next + 1) + '</button>') +
+      '<button data-a="scr" data-v="how">How it works</button><button data-a="scr" data-v="record">Record</button><button class="quiet" data-a="words">Words</button></div>';
+  };
+  R.how = function () {
+    return '<p class="eyebrow">U-1 How it works</p><h1>How it works</h1><ol>' +
+      '<li><b>Sleeve:</b> judge the brand name, and say which branding type it is.</li><li><b>Back label:</b> tap every line that breaks the declaration rules, or say all lines are fine.</li>' +
+      '<li><b>Tray:</b> put each thing in Core, Actual or Augmented.</li><li><b>How it was bought:</b> classify the product for these buyers.</li>' +
+      '<li><b>Date stamp:</b> name the stage in Year 6 and pick the next move.</li><li><b>Leaflet:</b> count width, length and depth; find the line that fits least.</li></ol>' +
+      '<p>The label check uses the declarations of the Legal Metrology (Packaged Commodities) Rules, 2011, as on the game\u2019s Label Checklist: six on every pack, plus a unit sale price (price per gram, per ml, per kg or per unit) unless the MRP already equals the price per unit. Food packs also need food-safety details; this game does not check those.</p>' +
+      '<p>All names, addresses and numbers are invented. A play is three boxes and takes 12 to 15 minutes. There is no timer, no total score and no ranking.</p><div class="stack"><button data-a="scr" data-v="home">Back</button></div>';
+  };
+  R.desk = function () {
+    var d = deal(), c = D.cur, h = '<p class="eyebrow">U-2 Desk \u00b7 Play ' + (c.k + 1) + (c.replay ? ' (replay)' : '') + '</p><h1>Three boxes on your desk</h1><p>Open them in any order.</p><div class="boxes">';
+    d.boxes.forEach(function (b, i) {
+      var p = UB.byId(b.id), done = c.done[i];
+      h += '<button data-a="openbox" data-v="' + i + '"' + (done ? ' class="quiet"' : '') + '><b>' + esc(p.product) + '</b><span class="note">' + (done ? 'Unboxed' : c.layer[i] ? c.layer[i] + ' of 6 layers open' : 'Closed') + '</span></button>';
+    });
+    h += '</div>';
+    if (c.done.every(Boolean)) h += '<div class="stack"><button class="primary" data-a="summary">See the play summary</button></div>';
+    return h + '<div class="stack"><button class="quiet" data-a="scr" data-v="home">Home</button></div>';
+  };
+  function stackVis(i) {
+    var c = D.cur, n = c.layer[i] || 0, h = '<div class="stackbox" aria-hidden="true">';
+    UB.LAYERS.slice(n).forEach(function (l) { h += '<div class="pnl">' + PANEL[l] + '</div>'; });
+    h += '</div><div class="flat">';
+    UB.LAYERS.slice(0, n).forEach(function (l) { var pt = c.pts[i][l]; h += '<span>' + PANEL[l] + ': ' + UB.word(pt, UB.LAYER_MAX[l]) + '</span>'; });
+    return h + '</div>';
+  }
+  R.box = function () {
+    var i = V.box, c = D.cur, d = deal(), b = d.boxes[i], p = UB.byId(b.id), n = c.layer[i] || 0;
+    var h = '<p class="eyebrow">Box ' + (i + 1) + ' \u00b7 ' + esc(p.product) + '</p>';
+    if (n >= 6 && !V.fb) return R.unboxed();
+    var l = UB.LAYERS[n];
+    if (!V.show) {
+      return h + '<h1>' + esc(p.product) + '</h1>' + stackVis(i) + '<div class="stack"><button class="primary open" data-a="openlayer">' + OPEN[l] + '</button><button class="quiet" data-a="desk">Back to the desk</button></div>';
+    }
+    if (V.fb) l = V.fbLayer;
+    h += LAYER[l](p, b, V.fb);
+    return h + stackVis(i);
+  };
+  function seg(name, opts, cur, dis) {
+    return '<div class="seg">' + opts.map(function (o) { return '<button data-a="pick" data-k="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '"' + (dis ? ' disabled' : '') + '>' + esc(o[1]) + (o[2] ? '<br><small style="font-weight:400">' + esc(o[2]) + '</small>' : '') + '</button>'; }).join('') + '</div>';
+  }
+  function fbLine(ok, text) { return '<div class="fb' + (ok ? '' : ' no') + '">' + (ok ? '<b>Right.</b> ' : '<b>Not right.</b> ') + text + '</div>'; }
+  function nextBtn(l) {
+    var ix = UB.LAYERS.indexOf(l), nx = UB.LAYERS[ix + 1];
+    return '<div class="stack"><button class="primary" data-a="nextlayer">' + (nx ? 'Next layer: the ' + PANEL[nx].toLowerCase() : 'See the box unboxed') + '</button></div>';
+  }
+  var LAYER = {};
+  LAYER.sleeve = function (p, b, fb) {
+    var t = V.tmp, h = '<h2>U-3 Sleeve</h2><div class="panel"><p class="brandname">' + esc(p.brand) + '</p><p><b>Owner:</b> ' + esc(p.owner) + '</p><p><b>About the brand:</b> ' + esc(p.about) + '</p><p><b>Plans:</b> ' + esc(p.plans) + '</p><p><b>Trademark search:</b> ' + esc(p.tm) + '</p><p><b>Field note:</b> ' + esc(p.field) + '</p></div>';
+    h += '<p class="lbl">1 Judge this name</p>' + seg('v', UB.VERDICTS, t.v, fb) + '<p class="lbl">2 Which branding type is this?</p>' + seg('b', UB.BTYPES, t.b, fb);
+    if (!fb) return h + '<div class="stack"><button class="primary" data-a="check"' + (t.v && t.b ? '' : ' disabled') + '>Check</button></div>';
+    var vn = UB.VERDICTS.filter(function (x) { return x[0] === p.verdict; })[0][1], bn = UB.BTYPES.filter(function (x) { return x[0] === p.btype; })[0][1];
+    return h + fbLine(t.v === p.verdict, 'Name: <b>' + esc(vn) + '</b>. ' + esc(p.verdictWhy)) + fbLine(t.b === p.btype, 'Type: <b>' + esc(bn) + '</b>. ' + esc(p.btypeWhy)) + nextBtn('sleeve');
+  };
+  LAYER.label = function (p, b, fb) {
+    var t = V.tmp, lines = UB.label(p, b.faults), marked = t.marked || [];
+    var h = '<h2>U-4 Back label</h2><p>Tap every line that breaks the declaration rules. Tap again to clear.</p><div>';
+    lines.forEach(function (ln) {
+      var m = marked.indexOf(ln.id) >= 0, extra = '';
+      if (fb) {
+        if (ln.faulty && m) extra = '<div class="okmsg">Breaks the rules. ' + esc(ln.reason) + '</div>';
+        else if (ln.faulty) extra = '<div class="err">You missed this one. ' + esc(ln.reason) + '</div>';
+        else if (m) extra = '<div class="err">This line is fine. ' + esc(ln.extra ? UB.EXTRA_OK : 'It meets the rule.') + '</div>';
+        else extra = '<div class="note">Fine.</div>';
+      }
+      h += '<button class="lline" data-a="mark" data-v="' + ln.id + '" aria-pressed="' + m + '"' + (fb ? ' disabled style="opacity:1"' : '') + '><span class="mk" aria-hidden="true">' + (m ? '\u2715' : '') + '</span><span>' + esc(ln.text) + extra + '</span></button>';
+    });
+    h += '</div>';
+    if (!fb) h += '<div class="row"><button data-a="allfine" aria-pressed="' + !!t.allFine + '">All lines are fine</button></div>';
+    h += '<details><summary>The declarations</summary><div><ol><li>Name and full address of the manufacturer (or packer or importer).</li><li>Common or generic name of the product.</li><li>Net quantity, in standard units or by number.</li><li>Month and year of manufacture.</li><li>MRP Rs ____ (incl. of all taxes), in Indian rupees.</li><li>Consumer care: name or office, address, telephone number and email.</li><li>Unit sale price, unless the MRP already equals the price per unit.</li></ol><p>Also, if imported: country of origin.</p></div></details>';
+    if (!fb) return h + '<div class="stack"><button class="primary" data-a="check"' + (marked.length || t.allFine ? '' : ' disabled') + '>Check</button></div>';
+    var r = V.fb;
+    return h + '<p><b>' + (r.pts === 2 ? 'Right: no errors.' : r.pts === 1 ? 'Partly right: one error.' : 'Not right: ' + r.errors + ' errors.') + '</b> (' + r.pts + ' of 2)</p>' + nextBtn('label');
+  };
+  LAYER.tray = function (p, b, fb) {
+    var t = V.tmp; t.tray = t.tray || [null, null, null, null, null, null];
+    var h = '<h2>U-5 Tray</h2><p>Tap a card, then a bin.</p><div class="tray">';
+    b.tray.forEach(function (it, i) {
+      var bin = t.tray[i], mark = '';
+      if (fb) mark = bin === it.key ? ' <span class="okmsg">\u2713</span>' : ' <span class="err">\u2715 ' + UB.NAMES[it.key] + '</span>';
+      h += '<button class="tcard" draggable="' + !fb + '" data-a="tsel" data-v="' + i + '" aria-pressed="' + (V.sel === i) + '"' + (fb ? ' disabled style="opacity:1"' : '') + '><span>' + esc(it.text) + mark + '</span><span class="bin">' + (bin ? UB.NAMES[bin] : '') + '</span></button>';
+    });
+    h += '</div>';
+    if (!fb) {
+      h += '<div class="bins">' + [['CORE', 'Core', 'the reason to buy, in the buyer\u2019s words'], ['ACT', 'Actual', 'what they hold: quality, features, design, brand name, pack'], ['AUG', 'Augmented', 'what you promise around it: warranty, delivery, installation, credit, help']].map(function (x) {
+        return '<button data-a="tbin" data-v="' + x[0] + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>'; }).join('') + '</div>';
+      return h + '<div class="stack"><button class="primary" data-a="check"' + (t.tray.every(Boolean) ? '' : ' disabled') + '>Check</button></div>';
+    }
+    return h + '<p class="fb">Core: the benefit in the buyer\u2019s words. Actual: the thing they hold, including the brand name and the pack. Augmented: the service and promise around it.</p><p><b>' + V.fb.pts + ' of 6 in the right bin.</b></p>' + nextBtn('tray');
+  };
+  LAYER.bought = function (p, b, fb) {
+    var t = V.tmp, n = p.notes[b.note], h = '<h2>U-6 How it was bought</h2><div class="panel"><p>\u201c' + esc(n.story) + '\u201d</p>';
+    if (n.aw != null) h += '<div class="facts"><div><b>' + n.aw + '%</b><span>Knew they wanted this kind of product</span></div><div><b>' + n.cmp.toFixed(1) + '</b><span>Shops or apps compared</span></div><div><b>' + n.ins + '%</b><span>Asked for the brand by name and would wait</span></div></div>';
+    h += '</div><p class="lbl">For these buyers, this product is:</p>' + seg('c', UB.CLASSES, t.c, fb);
+    if (t.c === 'IND') h += seg('ind', UB.IND, t.ind, fb);
+    if (!fb) return h + '<div class="stack"><button class="primary" data-a="check"' + (t.c && (t.c !== 'IND' || t.ind) ? '' : ' disabled') + '>Check</button></div>';
+    var key = UB.noteClass(n), isInd = ['MAT', 'CAP', 'SUP'].indexOf(key) >= 0, txt = '<b>' + (isInd ? 'Industrial: ' : '') + UB.NAMES[key] + '.</b> ';
+    if (isInd) txt += (t.c !== 'IND' ? 'A business bought it for use in its operations or in what it makes. That makes it an industrial product. ' : '') + esc(n.why);
+    else txt += esc(UB.classRule(n));
+    return h + fbLine(V.fb.pts === 1, txt) + nextBtn('bought');
+  };
+  LAYER.stamp = function (p, b, fb) {
+    var t = V.tmp, max = Math.max.apply(null, p.sales);
+    var h = '<h2>U-7 Date stamp</h2><div class="panel"><p class="note">Category sales (thousand units a year) and rival brands</p><div class="tbl"><table><thead><tr><th>Year</th><th class="n">Sales</th><th class="n">Rival brands</th><th style="width:40%"><span class="sr">Bar</span></th></tr></thead><tbody>';
+    p.sales.forEach(function (s, i) { h += '<tr><td>' + (i + 1) + '</td><td class="n">' + UB.inr(s) + '</td><td class="n">' + p.rivals[i] + '</td><td><div style="background:var(--ledger);height:14px;width:' + Math.round(100 * s / max) + '%"></div></td></tr>'; });
+    h += '</tbody></table></div></div><p class="lbl">1 What stage is the category in, in Year 6?</p>' + seg('st', [['I', 'Introduction'], ['G', 'Growth'], ['M', 'Maturity'], ['D', 'Decline']], t.st, fb) +
+      '<p class="lbl">2 Best next move for this product?</p><div class="stack">';
+    b.moves.forEach(function (m) { h += '<button class="lline" data-a="pick" data-k="mv" data-v="' + m + '" aria-pressed="' + (t.mv === m) + '"' + (fb ? ' disabled style="opacity:1"' : '') + '>' + esc(p.moves[m]) + (fb ? ' <b>(' + UB.STAGE_NAME[m] + ')</b>' : '') + '</button>'; });
+    h += '</div>';
+    if (!fb) return h + '<div class="stack"><button class="primary" data-a="check"' + (t.st && t.mv ? '' : ' disabled') + '>Check</button></div>';
+    var s = UB.stageOf(p).st, lines = UB.stageFeedback(p, t.st);
+    return h + fbLine(t.st === s, esc(lines.join(' '))) + fbLine(t.mv === s, 'The move that fits ' + UB.STAGE_NAME[s] + ': ' + esc(p.moves[s]) + ' Each statement above shows the stage it fits.') + nextBtn('stamp');
+  };
+  LAYER.leaflet = function (p, b, fb) {
+    var t = V.tmp; if (t.w == null) { t.w = 1; t.l = 1; t.d = 1; }
+    var h = '<h2>U-8 Leaflet</h2><div class="panel"><h3>' + esc(p.leafOwner) + '</h3>';
+    p.lines.forEach(function (l) { h += '<p><b>' + esc(l.name) + ':</b> ' + l.items.map(function (it) { return esc(it[0]) + ' (' + it[1] + ' version' + (it[1] > 1 ? 's' : '') + ')'; }).join(', ') + '</p>'; });
+    h += '</div>';
+    function step(k, label) { return '<p class="lbl">' + label + '</p><div class="stepper"><button data-a="step" data-k="' + k + '" data-v="-1" aria-label="Less"' + (fb ? ' disabled' : '') + '>\u2212</button><output aria-live="polite">' + t[k] + '</output><button data-a="step" data-k="' + k + '" data-v="1" aria-label="More"' + (fb ? ' disabled' : '') + '>+</button></div>'; }
+    h += step('w', 'Width: how many lines?') + step('l', 'Length: how many items in all lines?') + step('d', 'Depth: how many versions of ' + esc(p.depthItem) + '?');
+    h += '<p class="lbl">Which line fits least with the rest?</p>' + seg('least', p.lines.map(function (l) { return [l.name, l.name]; }), t.least, fb);
+    if (!fb) return h + '<div class="stack"><button class="primary" data-a="check"' + (t.least ? '' : ' disabled') + '>Check</button></div>';
+    var k = UB.mixKeys(p);
+    return h + fbLine(+t.w === k.width && +t.l === k.length && +t.d === k.depth, 'Width ' + k.width + ' (' + p.lines.map(function (l) { return esc(l.name); }).join(', ') + '). Length ' + k.length + ' items in all lines. Depth ' + k.depth + ' versions of ' + esc(p.depthItem) + '.') +
+      fbLine(t.least === k.least, 'Least consistent: <b>' + esc(k.least) + '</b>. ' + esc(p.leastWhy)) + '<p><b>' + V.fb.pts + ' of 4.</b></p>' + nextBtn('leaflet');
+  };
+  R.unboxed = function () {
+    var i = V.box, c = D.cur, d = deal(), p = UB.byId(d.boxes[i].id), pts = c.pts[i];
+    function cell(l, label) { return '<div><b>' + label + '</b>' + PANEL[l] + ': ' + UB.word(pts[l], UB.LAYER_MAX[l]) + ' (' + pts[l] + ' of ' + UB.LAYER_MAX[l] + ')</div>'; }
+    var w = UB.weakest(pts);
+    return '<p class="eyebrow">U-9 Box unboxed</p><h1>' + esc(p.brand) + ' \u00b7 ' + esc(p.product) + '</h1><div class="net">' + cell('sleeve', 'Front') + cell('label', 'Back') + cell('tray', 'Inside') + cell('bought', 'Side 1') + cell('stamp', 'Side 2') + cell('leaflet', 'Bottom flap') + '</div>' +
+      (UB.LAYERS.every(function (l) { return pts[l] === UB.LAYER_MAX[l]; }) ? '<p><b>Every layer right.</b> This box holds no surprises for you now.</p>' : '<p><b>Revise: ' + PANEL[w] + '.</b> ' + esc(UB.REVISION[w]) + '</p>') + '<div class="stack"><button class="primary" data-a="desk">Back to the desk</button></div>';
+  };
+  R.summary = function () {
+    var c = D.cur, t = { sleeve: 0, label: 0, tray: 0, bought: 0, stamp: 0, leaflet: 0 };
+    c.pts.forEach(function (p) { UB.LAYERS.forEach(function (l) { t[l] += p[l] || 0; }); });
+    var m = { class: {}, level: {}, stage: {}, verdict: {}, btype: {}, label: {} };
+    (c.mix || []).forEach(function (x) { m[x[0]][x[1]] = (m[x[0]][x[1]] || 0) + 1; });
+    var tm = topMix(m, 3);
+    return '<p class="eyebrow">U-10 Play summary \u00b7 Play ' + (c.k + 1) + (c.replay ? ' (replay, not added to your record)' : '') + '</p><h1>Three boxes unboxed</h1><p class="big" style="font-size:1.3rem">' + esc(counts(t, 1)) + '</p>' +
+      (tm.length ? '<p>Mix-ups this play: you ' + esc(tm.join('; ')) + '.</p>' : '<p>No mix-ups this play.</p>') +
+      '<div class="stack"><button class="primary" data-a="start">Play again (play ' + (D.next + 1) + ')</button><button data-a="scr" data-v="home">Home</button></div>';
+  };
+  R.record = function () {
+    var h = '<p class="eyebrow">U-11 Record</p><h1>Your record</h1>' + recordLine();
+    if (D.plays.length) {
+      D.plays.forEach(function (p) {
+        h += '<div class="panel"><h3>Play ' + (p.k + 1) + ' \u00b7 ' + esc(p.date) + '</h3><p>' + p.boxes.map(function (id) { return esc(UB.byId(id).product); }).join(', ') + '</p><p class="note">' + esc(counts(p.pts, 1)) + '</p><button data-a="replay" data-v="' + p.k + '">Replay play ' + (p.k + 1) + '</button></div>';
+      });
+      var all = [];
+      ['class', 'level', 'stage', 'verdict', 'btype'].forEach(function (k) { Object.keys(D.mix[k]).forEach(function (pr) { var q = pr.split('>'); all.push([(UB.NAMES[q[0]] || q[0]) + ' taken for ' + (UB.NAMES[q[1]] || q[1]), D.mix[k][pr]]); }); });
+      Object.keys(D.mix.label).forEach(function (id) { all.push(['Missed label line: ' + UB.LABEL_NAMES[id], D.mix.label[id]]); });
+      all.sort(function (a, b) { return b[1] - a[1]; });
+      if (all.length) h += '<h2>Mix-ups</h2><table><tbody>' + all.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="n">' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    return h + '<div class="stack"><button data-a="scr" data-v="home">Back</button><button class="danger" data-a="clear">Clear record</button></div>';
+  };
+
+  // ------------------------------------------------------------------ actions
+  function render() {
+    var f = V.scr === 'box' ? R.box : R[V.scr] || R.home;
+    app.innerHTML = f();
+    Array.prototype.forEach.call(app.querySelectorAll('.tcard[draggable="true"]'), function (el) {
+      el.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', el.getAttribute('data-v')); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-a="tbin"]'), function (el) {
+      el.addEventListener('dragover', function (e) { e.preventDefault(); });
+      el.addEventListener('drop', function (e) { e.preventDefault(); V.sel = +e.dataTransfer.getData('text/plain'); A.tbin(el.getAttribute('data-v')); });
+    });
+  }
+  function startPlay(k, replay) {
+    D.cur = { k: k, replay: !!replay, done: [false, false, false], layer: [0, 0, 0], pts: [{}, {}, {}], ans: [{}, {}, {}], mix: [] };
+    save(); V = { scr: 'desk', box: null, show: false, sel: null, tmp: {} }; render(); window.scrollTo(0, 0);
+  }
+  var A = {
+    start: function () { startPlay(D.next, false); },
+    resume: function () { V.scr = 'desk'; render(); },
+    scr: function (v) { V.scr = v; render(); window.scrollTo(0, 0); },
+    words: function () {
+      var w = document.getElementById('words'); if (w) { w.remove(); return; }
+      var d = document.createElement('div'); d.id = 'words'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Words');
+      d.style.cssText = 'position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:20;padding:16px';
+      d.innerHTML = '<div style="max-width:760px;margin:0 auto"><div class="row" style="justify-content:space-between"><h2 style="margin:0">U-12 Words</h2><button data-close="1">Close</button></div><dl>' +
+        WORDS.map(function (x) { return '<dt style="font-weight:800;margin-top:10px">' + esc(x[0]) + '</dt><dd style="margin:2px 0 0">' + esc(x[1]) + '</dd>'; }).join('') + '</dl></div>';
+      document.body.appendChild(d); var cb = d.querySelector('[data-close]'); cb.focus(); cb.onclick = function () { d.remove(); };
+    },
+    openbox: function (v) { V.scr = 'box'; V.box = +v; V.show = false; V.fb = null; V.tmp = {}; V.sel = null; render(); window.scrollTo(0, 0); },
+    desk: function () { V.scr = 'desk'; V.show = false; V.fb = null; render(); window.scrollTo(0, 0); },
+    openlayer: function () { V.show = true; V.fb = null; V.tmp = {}; V.sel = null; render(); },
+    pick: function (v, el) { if (V.fb) return; var k = el.getAttribute('data-k'); V.tmp[k] = v; if (k === 'c' && v !== 'IND') V.tmp.ind = null; render(); },
+    mark: function (v) { if (V.fb) return; var m = V.tmp.marked = V.tmp.marked || [], ix = m.indexOf(v); if (ix >= 0) m.splice(ix, 1); else m.push(v); V.tmp.allFine = false; render(); },
+    allfine: function () { V.tmp.marked = []; V.tmp.allFine = !V.tmp.allFine; render(); },
+    tsel: function (v) { V.sel = +v; render(); },
+    tbin: function (v) { if (V.sel == null) return; V.tmp.tray = V.tmp.tray || [null, null, null, null, null, null]; V.tmp.tray[V.sel] = v; var nx = V.tmp.tray.indexOf(null); V.sel = nx >= 0 ? nx : null; render(); },
+    step: function (v, el) { var k = el.getAttribute('data-k'); V.tmp[k] = Math.max(1, Math.min(20, (+V.tmp[k] || 1) + +v)); render(); },
+    check: function () {
+      var c = D.cur, i = V.box, d = deal(), b = d.boxes[i], p = UB.byId(b.id), l = UB.LAYERS[c.layer[i]];
+      var ans = JSON.parse(JSON.stringify(V.tmp));
+      var r = UB.score(p, b, l, ans);
+      c.pts[i][l] = r.pts; c.ans[i][l] = ans; r.mix.forEach(function (x) { c.mix.push(x); });
+      c.layer[i]++; V.fb = r; V.fbLayer = l;
+      if (c.layer[i] >= 6) { c.done[i] = true; if (c.done.every(Boolean)) finishPlay(); }
+      save(); render();
+    },
+    nextlayer: function () { V.fb = null; V.tmp = {}; V.sel = null; V.show = D.cur.layer[V.box] < 6 ? false : true; render(); window.scrollTo(0, 0); },
+    summary: function () { V.scr = 'summary'; render(); window.scrollTo(0, 0); },
+    replay: function (v) { startPlay(+v, true); },
+    clear: function () { if (!confirm('Clear your record? Your plays and mix-ups on this phone will be removed, and a new visitor code will be made.')) return; try { localStorage.removeItem(KEY); } catch (e) { /* none */ } D = { code: UB.newCode(), next: 0, plays: [], mix: { class: {}, level: {}, stage: {}, verdict: {}, btype: {}, label: {} }, cur: null }; save(); V.scr = 'home'; render(); }
+  };
+  function finishPlay() {
+    var c = D.cur; if (c.finished) return; c.finished = true;
+    if (c.replay) return;
+    var t = { sleeve: 0, label: 0, tray: 0, bought: 0, stamp: 0, leaflet: 0 };
+    c.pts.forEach(function (p) { UB.LAYERS.forEach(function (l) { t[l] += p[l] || 0; }); });
+    var dt = new Date(), ds = dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
+    D.plays.push({ k: c.k, date: ds, boxes: deal().boxes.map(function (b) { return b.id; }), pts: t });
+    c.mix.forEach(function (x) { D.mix[x[0]][x[1]] = (D.mix[x[0]][x[1]] || 0) + 1; });
+    D.next = c.k + 1;
+  }
+  app.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+    var f = A[el.getAttribute('data-a')]; if (f) f(el.getAttribute('data-v'), el);
+  });
+  document.querySelector('.mast [data-a="words"]').onclick = function () { A.words(); };
+  render();
+})();
+</script>
+</body>
+</html>

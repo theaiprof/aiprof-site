@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate to Galli: facilitator guide | The AI Prof</title>
+<meta name="description" content="Facilitator guide for Gate to Galli: setup by class size, room layout, opening script, the rules, a minute-by-minute run sheet, the debrief script, and how to handle common trouble. The private pack holds the buyer deck, situation cards and envelopes.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="g2g.css">
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-020-gate-to-galli/facilitator.html">
+<style>
+.pg header.top{max-width:760px;margin:0 auto;padding:16px 16px 0}
+.pg .wm2{font-weight:800;color:var(--slate);text-decoration:none}
+.meta{color:var(--muted);font-size:1rem}
+.pg main h2{margin-top:2rem;padding-top:1rem;border-top:2px solid var(--slate)}
+.pg td,.pg th{border:1px solid var(--rule)}
+.board{border-left:4px solid var(--copper);background:var(--copper-soft);padding:8px 12px;font-weight:700;margin:8px 0}
+pre.map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.3;background:#fff;border:1px solid var(--rule);padding:10px;overflow-x:auto}
+@media print{.noprint{display:none!important}body{background:#fff;font-size:11pt}.pg main h2{break-before:page;border:none}}
+</style>
+</head>
+<body class="pg">
+<header class="top">
+  <a class="wm2" href="../../">The AI Prof</a>
+  <p class="meta"><a href="../">Simulations</a> / <a href="./">SIM-020 Gate to Galli</a> / Facilitator guide</p>
+  <h1>Gate to Galli: facilitator guide</h1>
+  <p>Everything you need to run the class game except the secrets. The buyer card deck, the makers' situation cards, the sealed envelopes, the run sheet with answers and the facilitator pack for the console are in the private pack, which teachers get from the site owner (<a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a>).</p>
+  <p class="noprint"><button type="button" onclick="window.print()">Print this guide</button> <a class="btn" href="console.html">Open the console</a> <a class="btn" href="printables.html">Printables</a></p>
+</header>
+<main>
+<nav class="toc sheet" aria-label="On this page"><a href="#one">What you are teaching</a> · <a href="#setup">Setup</a> · <a href="#rules">Rules</a> · <a href="#run">Minute by minute</a> · <a href="#debrief">Debrief</a> · <a href="#trouble">Trouble</a> · <a href="#first">Before the first run</a></nav>
+
+<h2 id="one">What you are teaching, in one breath</h2>
+<p>The price a shopper pays is set by what the shopper values, then shared out among everyone who carried the product; the people in the middle earn their share by doing jobs the maker cannot do cheaply; and how you launch a price (skim or penetrate) only makes sense against your objective, your costs, your rivals and the buyers who arrive over time.</p>
+<p>Book 70 minutes for a first run if your timetable allows; the plan below fits 60.</p>
+
+<h2 id="setup">Setup</h2>
+<h3>Teams by class size</h3>
+<div class="tbl"><table>
+<thead><tr><th>Team</th><th>Kind</th><th>30 students</th><th>60 students</th><th>90 students</th></tr></thead>
+<tbody>
+<tr><td>Diyora Lamps (DY)</td><td>Maker, 12-hour lamp, pioneer</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Kandeel Lamps (KD)</td><td>Maker, 8-hour lamp, from Wave 2</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Tezbatti Lamps (TB)</td><td>Maker, 8-hour copy, from Wave 3</td><td>-</td><td>-</td><td>6</td></tr>
+<tr><td>City Godown (GD)</td><td>Wholesaler (also serves the Town at 30)</td><td>5</td><td>5</td><td>yes</td></tr>
+<tr><td>Town Wholesale (TW)</td><td>Wholesaler</td><td>-</td><td>5</td><td>yes</td></tr>
+<tr><td>City Supermart (SM)</td><td>Retailer, modern store</td><td>5</td><td>5</td><td>yes</td></tr>
+<tr><td>Corner Kirana (CK)</td><td>Retailer, kirana</td><td>-</td><td>4</td><td>yes</td></tr>
+<tr><td>Online Seller (OS)</td><td>Retailer, non-store</td><td>-</td><td>-</td><td>yes</td></tr>
+<tr><td>Town Kirana (TK)</td><td>Retailer (also serves Village homes at 30)</td><td>5</td><td>4</td><td>yes</td></tr>
+<tr><td>Bus Adda Stores (BA)</td><td>Retailer</td><td>-</td><td>-</td><td>yes</td></tr>
+<tr><td>Haat Stall (HS)</td><td>Retailer, periodic market</td><td>-</td><td>4</td><td>yes</td></tr>
+<tr><td>Households (SC, ST, SV)</td><td>Shoppers</td><td>one team of 5</td><td>three teams of 5</td><td>four teams</td></tr>
+<tr><td>Pahiya Transport and Bank (PB)</td><td>Logistics and bank</td><td>you plus one helper</td><td>6</td><td>6</td></tr>
+</tbody></table></div>
+<p class="meta">At 30, Village homes buy at Town Kirana and pay Rs 50 bus fare (they take Rs 50 off both values). At 90 the copies rule is off, because Tezbatti is the copy.</p>
+<h3>Roles</h3>
+<ul>
+<li><strong>Trading teams:</strong> Owner (prices and deals; signs credit slips), Cashier (notes and slips), Driver (one or two; the only people who carry lamps out of the zone, with a ticket), Bookkeeper (writes the Price Trail, keeps the Wave log), Counter hand (retailers) or Line hand (makers).</li>
+<li><strong>Shopper teams:</strong> everyone is a Shopper holding buyer cards; one is also the Tally keeper.</li>
+<li><strong>Pahiya:</strong> Ticket clerk, Checkpost guard, two Tellers, Console clerk, and a Road keeper for the Village Road box if there is a sixth student.</li>
+</ul>
+<h3>Room layout</h3>
+<pre class="map" aria-label="Room map">
+ FRONT (projector)
+ +--------------+-------------+-------------------------+
+ | FACTORY      | GODOWN      | BANK AND TRANSPORT      |
+ | Diyora       | City Godown | Pahiya + facilitator    |
+ | Kandeel      |             | laptop                  |
+ +--------------+-------------+-------------------------+
+ | CITY (left)      middle aisle:          TOWN (right)  |
+ | Supermart        CHECKPOST              Town Wholesale|
+ | Corner Kirana    (guard, Village        Town Kirana   |
+ | City Households   Road box)             Town Hholds   |
+ +-----------------------------------+------------------+
+ |                                   | VILLAGE (back    |
+ |                                   | corner): Haat    |
+ |                                   | Village Hholds   |
+ +-----------------------------------+------------------+
+</pre>
+<h3>Devices and printing</h3>
+<ul>
+<li>Your laptop on the projector running <a href="console.html">console.html</a> with the facilitator pack loaded (file picker; it never leaves the laptop).</li>
+<li>One phone per team is optional: the QR on each role sheet opens the team's <a href="ledger.html">ledger</a>. The paper Wave log is the full backup.</li>
+<li>Print from the <a href="printables.html">printables page</a> (choose the class size there; it shows counts). Print the private pack too: buyer cards cut and sorted into 11 bundles by Wave and place, in deck order; situation cards; sealed envelopes; the run sheet.</li>
+<li>Prep: about 90 minutes the first time (cutting, bagging start cash, sorting the deck); 15 minutes before each later run. Collect everything back into labelled envelopes at 38:00 for reuse.</li>
+</ul>
+<h3>Start-of-class envelopes</h3>
+<div class="tbl"><table><thead><tr><th>Team</th><th>Cash</th><th>Goods and papers</th></tr></thead><tbody>
+<tr><td>Diyora</td><td>Rs 3,000</td><td>10 Diyora chits (8 at 30, 12 at 90); situation card; two sealed envelopes to come</td></tr>
+<tr><td>Kandeel</td><td>Rs 5,000</td><td>situation card; one sealed envelope to come</td></tr>
+<tr><td>Tezbatti (90)</td><td>Rs 3,000</td><td>situation card</td></tr>
+<tr><td>City Godown / Town Wholesale</td><td>Rs 2,500 / Rs 1,500</td><td>credit slips</td></tr>
+<tr><td>Supermart / Corner Kirana / Town Kirana / Haat Stall</td><td>Rs 1,500 / Rs 500 / Rs 500 / Rs 300</td><td>price tag (the Haat, or Town Kirana at 30, gets one sealed envelope later)</td></tr>
+<tr><td>Online Seller / Bus Adda Stores (90)</td><td>Rs 1,000 / Rs 500</td><td>price tag</td></tr>
+<tr><td>Households</td><td>none (cards are the money)</td><td>tally sheet, complaint slips, tray labels</td></tr>
+<tr><td>Pahiya</td><td>the Bank float</td><td>all unissued lamp chits, tickets, Bank tally sheet</td></tr>
+</tbody></table></div>
+
+<h2 id="rules">The rules</h2>
+<p>Each team's role sheet prints its own rules. This is the full list for you.</p>
+<ol>
+<li><strong>Tickets.</strong> A lamp leaves a zone only in a Driver's hand with a ticket for that route and Wave. One ticket carries up to 10 lamps one way. Moves inside a zone are free. No ticket: double fare at once.</li>
+<li><strong>Trip limits per Wave:</strong> makers 2, wholesalers 3, retailers 1.</li>
+<li><strong>Fares</strong> (Rs per ticket): Factory to Godown 100, City 150, Town 200, Village 250; Godown to City 50, Town 150, Village 200; City to Godown 50, Town 150, Village 200; Town to Godown 150, City 150, Village 100.</li>
+<li><strong>Village road.</strong> Lamps sent to the Village wait in the Village Road box and are handed over at the start of the next Supply run. Nothing sent in Wave 4 arrives.</li>
+<li><strong>Making lamps</strong> only during Make and price, from the Teller. Diyora up to 8 a Wave at Rs 250 (6 at 30, 10 at 90). Kandeel from Wave 2, up to 25 a Wave (15 at 30, 30 at 90): lamps 1 to 10 Rs 250, 11 to 20 Rs 200, 21 to 35 Rs 150, 36 and over Rs 100. Tezbatti (90) from Wave 3, up to 15 at Rs 150.</li>
+<li><strong>MRP.</strong> The maker writes an MRP on every chit. Anyone may strike it and write a lower one if the maker says so. Nobody may raise a printed MRP. A new batch may carry a higher one.</li>
+<li><strong>Cases.</strong> Makers sell only in cases of 5 (except singles at the Direct desk). Wholesalers sell any number. Retailers sell one lamp per buyer card.</li>
+<li><strong>Who sells to whom.</strong> Makers to wholesalers and retailers; wholesalers to retailers and each other, never to households; retailers only to households.</li>
+<li><strong>Caps</strong> (lamps held): Supermart 15, Corner Kirana 6, Town Kirana 8, Haat 4, Online Seller 10, Bus Adda 6, City Godown 40, Town Wholesale 20.</li>
+<li><strong>Rent</strong> at every Close: City Godown Rs 100, Town Wholesale Rs 50.</li>
+<li><strong>Credit slips</strong> between any two firms, due by Final close; unpaid amounts are lost.</li>
+<li><strong>Public prices</strong> are written during Make and price and hold until the next one.</li>
+<li><strong>Direct desk</strong> (zero level): in Market open a maker may sell singles to City or Town homes at or below MRP, paying a courier fee of Rs 100 (City) or Rs 150 (Town). No Village courier.</li>
+<li><strong>Price Trail.</strong> Every seller writes its selling price in its own box on the chit, in pencil.</li>
+<li><strong>Shoppers.</strong> Money left = card value minus shelf price. Buy the most money left if it is 0 or more; ties go to the 12-hour lamp (between two 8-hour lamps, Kandeel). In stock but all too dear: Too dear, waiting the first time, gone after (or in Wave 4). Nothing in stock in reach: Not on the shelf. Village cards buy only at the Haat (at 30, at Town Kirana with the bus fare).</li>
+<li><strong>Deal hunter</strong> cards add Rs 50 to both values if the tag shows a cut of 30% or more from the printed MRP.</li>
+<li><strong>Reads the MRP</strong> cards refuse a price above the printed MRP and hand in a complaint slip; that shop pays Rs 300 at Close.</li>
+<li><strong>Paying.</strong> The card is the money. The retailer clips card to chit in that Wave's Sold envelope and the Teller pays at Close.</li>
+<li><strong>Strict steps.</strong> No lamp moves in Market open (except at a Direct desk). No shopper buys during the Supply run.</li>
+<li><strong>Salvage.</strong> At Final close the Bank buys every unsold lamp at Rs 100.</li>
+<li><strong>Copies</strong> (30 and 60 only). If lamp prices stay high in Wave 2, cheap copies arrive and every card is worth Rs 50 less in Waves 3 and 4. The trigger is in the private pack; the console tells you when to show the announcement. Do not announce the trigger before the debrief.</li>
+<li><strong>Neighbours.</strong> Buyers dealt to a place each Wave = a base number plus one for every two lamps bought there the Wave before, up to a cap. The console does this for you.</li>
+</ol>
+
+<h2 id="run">Minute by minute (60 students)</h2>
+<p>"P-" screens are on the projector. Say the step name every time it changes.</p>
+<div class="tbl"><table><thead><tr><th>Time</th><th>What happens</th><th>Projector</th></tr></thead><tbody>
+<tr><td>0:00 to 3:00</td><td>Opening script (below). Point to each zone.</td><td>P-1 title and room map</td></tr>
+<tr><td>3:00 to 7:00</td><td><strong>Launch.</strong> Makers read their situation card and board objective (private), open their first sealed envelope when you say so, fill both boxes of the price worksheet, and Diyora writes MRPs on its start lamps. Others read their sheets and prepare boards, tags and trays. Pahiya lays out tickets and the float.</td><td>P-2 (4:00 timer, fare table)</td></tr>
+<tr><td>7:00 to 8:30</td><td><strong>Wave 1 Make and price.</strong> Diyora buys lamps from the Teller and posts a gate price. Deal the Wave 1 cards. Narrate every step slowly in Wave 1.</td><td>P-3a</td></tr>
+<tr><td>8:30 to 11:00</td><td><strong>Supply run.</strong> Cases of 5 move to the Godown or shops with tickets. Kandeel walks the market and notes Diyora's MRP and prices.</td><td>P-3b</td></tr>
+<tr><td>11:00 to 12:30</td><td><strong>Market open.</strong> Households apply the rule. Village Households have no cards yet: they walk to the City and Town shops and note the tags.</td><td>P-3c</td></tr>
+<tr><td>12:30 to 14:00</td><td><strong>Close.</strong> Sold envelopes to the Teller; rent; Tally keepers count trays; the Console clerk types the counts. Read the next deal aloud.</td><td>P-4, then P-5</td></tr>
+<tr><td>14:00 to 15:00</td><td><strong>Wave 2 Make and price.</strong> Both makers open a sealed envelope, tick and seal it; collect at 15:00. Kandeel's plant starts.</td><td>P-3a</td></tr>
+<tr><td>15:00 to 17:30</td><td>Supply run. "Anything for the Village must go up the road now to arrive next Wave."</td><td>P-3b</td></tr>
+<tr><td>17:30 to 19:30</td><td>Market open. The Haat is probably empty.</td><td>P-3c</td></tr>
+<tr><td>19:30 to 21:00</td><td>Close. The Teller reports the lowest Wave 2 shelf price; the console decides whether copies arrive and shows P-6 if so.</td><td>P-4, P-5, (P-6)</td></tr>
+<tr><td>21:00 to 22:00</td><td><strong>Wave 3 Make and price.</strong> The Haat Stall (Town Kirana at 30) opens its envelope; collect at 22:00.</td><td>P-3a</td></tr>
+<tr><td>22:00 to 24:30</td><td>Supply run. Village Road lamps handed over at 22:00. The second Teller and the Console clerk type two Price Trail chits (press C on P-3b).</td><td>P-3b</td></tr>
+<tr><td>24:30 to 28:00</td><td>Market open, then Close.</td><td>P-3c, P-4, P-5</td></tr>
+<tr><td>28:00 to 34:30</td><td><strong>Wave 4 (Festival).</strong> "This is the last Wave. Anything still held at the end sells to the Bank at Rs 100." Every Too dear card is now gone.</td><td>P-3a to P-4</td></tr>
+<tr><td>34:30 to 38:00</td><td><strong>Final close.</strong> Salvage, credit, Result slips. Owners report profit; the Guard counts tickets by kind; the clerk types P-7 and two more chits on P-8.</td><td>P-7, P-8</td></tr>
+<tr><td>38:00 to 56:00</td><td>Debrief D1 to D5 (below).</td><td>P-9 to P-13</td></tr>
+<tr><td>56:00 to 60:00</td><td>Real-cases sheet; exit ticket (B6).</td><td>P-14</td></tr>
+</tbody></table></div>
+<p><strong>If running late:</strong> Wave 4 Supply run can drop to 2:00 and D4 to 2:30. Never cut D1 or D3. <strong>At 30:</strong> you are Teller and Ticket clerk, a volunteer types. <strong>At 90:</strong> Tezbatti starts in Wave 3; the Online Seller ships to any City or Town home with the courier fee; one more envelope goes to Town Wholesale at 21:00.</p>
+<h3>Opening script (read as written)</h3>
+<p>"This room is now a district. Front left is the Factory. In the middle is the Godown. The left wall is the City, the right wall is the Town, and that far corner is a Village. Everything is invented and every number is illustrative.</p>
+<p>Two firms make rechargeable study lamps. Diyora has a 12-hour lamp and a patent. Kandeel has an 8-hour lamp and a big new plant, which starts in Wave 2. Between the Factory and the households sit wholesalers and shops. Pahiya runs the trucks and the Bank.</p>
+<p>The lamps on your tables are paper, but they are real goods today. They move only in a Driver's hand with a ticket. Every time you sell a lamp, you write your price on it. At the end those lamps will tell us who set the price and who went home without one.</p>
+<p>Households: you hold buyer cards. Each card says what that home would pay for each lamp. Your job is to get the best deal for every card, and to sort every card that fails into the right tray.</p>
+<p>We play four Waves: Launch, Spread, Mass, Festival. Turn your role sheets over. Makers, open your situation envelope. You have four minutes."</p>
+<h3>Your jobs during play</h3>
+<ol>
+<li>Keep the steps strict. During Market open, stand near the Checkpost and stop any lamp moving.</li>
+<li>Deal buyers from the top of each bundle, face down, to that place's Tally keeper, using the counts on P-3a and P-5.</li>
+<li>Wave 1 is a walk-through. From Wave 2 you only call steps and times.</li>
+<li>Answer rules, never strategy. "What should our MRP be?" "What does your worksheet say, both ways? And what did you see on the buyer side?"</li>
+<li>Keep the envelopes sealed until the debrief. Never hint at what is inside.</li>
+</ol>
+
+<h2 id="debrief">Debrief script (38:00 to 56:00)</h2>
+<p>Every question is answered from a number on the screen or a lamp in someone's hand. Ask a named team first, then open it up.</p>
+<h3>D1 The trays (P-9), 3.5 minutes</h3>
+<p>Say: "Every home that went without a lamp is in one of two trays. Too dear means there was a lamp on the shelf and the home would not pay that price. Not on the shelf means there was nothing to buy."</p>
+<ol><li>"Village Households: how many of your homes got a lamp? Why not?" (The Haat was empty because nobody sent lamps up the road a Wave early; when lamps did arrive, their price had been set for the City.)</li>
+<li>"Lost to place is this number. Could a price cut have saved any of those homes?" (No. Only logistics: sending earlier, a closer stockist, a smaller case.)</li>
+<li>"Look at Wave 4 Town. Were those homes really priced out?" (Often the cheaper lamp had sold out and only the dearer one was left: a stock-out hiding inside the price tray.)</li></ol>
+<p class="board">Too dear = price failure. Not on the shelf = place failure. Read the tray before you cut the price.</p>
+<h3>D2 Launch roads (P-10), 4 minutes</h3>
+<p>Ask each maker's Owner to read their board objective aloud, then read their result line from the screen.</p>
+<ol><li>"Diyora, if your price came down in steps: who bought at the top price? Who bought later?" (The highest-value homes first; homes that found it too dear waited and bought when the price came down. That staircase is <strong>price skimming</strong>.)</li>
+<li>"Why could Diyora skim at all?" (Alone in Wave 1, a patent, a lamp worth more to early buyers, and only 8 a Wave anyway.)</li>
+<li>"Kandeel, if you priced low: did your first ten lamps make money?" (Cost fell to Rs 150 by lamp 21, volume brought neighbours. That is <strong>penetration pricing</strong>.)</li>
+<li>"Could Kandeel raise its MRP now?" (Not on printed lamps. A low price is a one-way door.)</li>
+<li>If copies arrived: "What happened to every buyer card in Wave 3, and why?"</li>
+<li>"Which maker did better?" (Wait. "Better at what? Each was judged on its own objective.")</li></ol>
+<p class="board">Skim when buyers differ, you are early and alone, and capacity is short. Penetrate when buyers are price-sensitive, costs fall with volume, and copies are coming. The objective decides which.</p>
+<h3>D3 Price Trail (P-11), 4 minutes</h3>
+<p>Hold up a chit and read its strip aloud: MRP, maker sold at, wholesale, shelf price, and the card's value.</p>
+<ol><li>"Who decided what this lamp would cost the shopper?" (The maker printed the MRP, but the number came from what homes would pay; the shop could not go above it.)</li>
+<li>"The worksheet had two boxes: cost-plus from the factory up, retail-minus from the shopper down. Which one matched what happened?" (Retail-minus. Cost-plus only tells you whether the price left is worth selling at.)</li>
+<li>"Look at the Kandeel chit with the thinnest maker margin. Why sell at all?" (Its objective; its cost was still falling.)</li>
+<li>"Logistics per lamp is on the screen. Whose margin paid for it?" (Whoever bought the tickets.)</li></ol>
+<p>Name the methods: cost-plus (markup), value-based (perceived value), going-rate, and the strategies skim and penetrate. Name the factors seen today: cost, buyer value, competition, channel margins, logistics, capacity, the legal limit (MRP), the objective.</p>
+<p class="board">The shopper's value sets the ceiling, cost sets the floor, and the channel shares what is between.</p>
+<h3>D4 Cut the godown (P-12), 3.5 minutes</h3>
+<ol><li>"Makers, how many shop deliveries would you need each Wave without the wholesalers? How many trips do the rules give you?"</li>
+<li>"Haat Stall, could you have bought a case of five?" (No: the stall holds four. Somebody had to break bulk.)</li>
+<li>"Corner Kirana, how did you pay for your first lamps?" (Credit from the Godown.)</li>
+<li>"Who was left holding lamps bought before the MRP fell?" (Wholesalers carry risk.)</li>
+<li>"Did the Godown ever sell to a household?" (It may not: that is the difference between wholesaling and retailing.)</li>
+<li>"Which sellers had no shop floor?" (The Direct desk, and the Online Seller at 90: non-store retailing.)</li></ol>
+<p>Tick the functions on P-12 with the class. Then: "Cut the middleman and you still need someone to break bulk, carry, store, lend and take the risk. You can remove the firm, not the functions." Name the levels used: zero (Direct desk), one (maker to shop), two (maker to Godown to shop), three (maker to Godown to Town Wholesale to Haat).</p>
+<h3>D5 The envelopes (P-13), 3 minutes</h3>
+<p>Open each envelope on P-13 in turn: the console shows the offer, who received it, what they chose and what followed. Your private run sheet has the points to draw out and the real case for each. Ask, for each one: "Who would have paid for this?"</p>
+<p class="board">A price can be clever and still be wrong.</p>
+<h3>Close (56:00 to 60:00)</h3>
+<p>Hand out the real-cases sheet. Exit ticket: item B6 of the concept tests. B1 to B5 open the next class; Form A is taken before this session.</p>
+<h3>If the class played "wrongly"</h3>
+<ul><li><strong>Both makers priced high.</strong> Copies may arrive, Town and Village trays fill with Too dear. Ask Kandeel which line of its situation told it not to skim.</li>
+<li><strong>Both priced low.</strong> Diyora sells out fast and runs into its 8-a-Wave capacity. "What did your low price buy you that you could not deliver?"</li>
+<li><strong>Nobody served the Village.</strong> Excellent D1 material: ask Town Wholesale what it would have needed (a Wave of lead time, a case broken into ones, credit for the Haat).</li>
+<li><strong>A maker went direct to every shop.</strong> The two-trip limit and fares make this fail: perfect D4 material.</li></ul>
+
+<h2 id="trouble">Common trouble</h2>
+<div class="tbl"><table><thead><tr><th>Trouble</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Shoppers buying from the Godown</td><td>Send them to a shop. Wholesalers never sell to households.</td></tr>
+<tr><td>Lamps moving without tickets</td><td>The Checkpost guard charges double the fare at once. Do not argue.</td></tr>
+<tr><td>A team runs out of cash</td><td>Point to credit slips.</td></tr>
+<tr><td>Price boards changed mid-step</td><td>Prices change only at Make and price. Change it back.</td></tr>
+<tr><td>Shoppers unsure about a tie or a flag</td><td>Ties go to the 12-hour lamp. Deal hunter adds Rs 50 only if the tag shows 30% or more off; Reads the MRP checks the chit.</td></tr>
+<tr><td>Bank queue at Close</td><td>Two Tellers; retailers write the total on the envelope; the Teller checks only the count and the total.</td></tr>
+<tr><td>Console clerk behind</td><td>Pause the timer on P-4. The next deal needs only the sold counts per place; trays and rupees can be typed during the next Make and price.</td></tr>
+<tr><td>A shop over its cap</td><td>It may not buy more until it sells.</td></tr>
+<tr><td>Someone writes a higher MRP</td><td>Not allowed. Strike it back.</td></tr>
+<tr><td>Fewer than 30 students</td><td>Run the 30 plan with teams of 4 or 5.</td></tr>
+<tr><td>More than 90 students</td><td>Add a second City shopper team and a second Town shop, and a second printed deck.</td></tr>
+<tr><td>The laptop reloads</td><td>Open the console again and load the pack: it resumes on the same screen with every number typed.</td></tr>
+</tbody></table></div>
+<p class="meta">Console keys: Right arrow next, Left arrow back, Space starts or pauses the timer, + adds a minute, T switches to white on black, C opens the chit entry during a Supply run, E jumps to the first entry box on P-4 and P-7.</p>
+
+<h2 id="first">Before the first run</h2>
+<p>Play Wave 1 alone with the cards on your desk once: deal the six City cards, put Diyora at some MRP in one shop, and sort the cards by the shopper rule. It takes five minutes. Then open the console, load the pack, go to P-8, tick "Show worked example" and click through P-9 to P-13 so you know what each screen will look like.</p>
+</main>
+<footer>The AI Prof · aiprof.org.in · Everything in the game is invented and illustrative.</footer>
+</body>
+</html>

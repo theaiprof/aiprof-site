@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple: the dairy's Day book | The AI Prof</title>
+<meta name="description" content="The Day book for a Firm team in Ripple: type your five clip positions after each season and read illustrative litres, margin and contribution, and next season's limits. Nothing is sent anywhere.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ripple.css">
+<style>
+.firms{display:grid;grid-template-columns:1fr;gap:8px}
+.seas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seas button{padding:0 6px}
+.trk h3{margin:0;font-size:1.05rem}
+.trk .sub{font-size:1rem;color:var(--muted)}
+.lim li{margin:4px 0}
+.yr td,.yr th{text-align:center;font-variant-numeric:tabular-nums}
+.yr td:first-child,.yr th:first-child{text-align:left}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-017-ripple/daybook.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Ripple: the dairy's Day book | The AI Prof">
+<meta property="og:description" content="The Day book for a Firm team in Ripple: type your five clip positions after each season and read illustrative litres, margin and contribution, and next season's limits. Nothing is sent anywhere.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-017-ripple/daybook.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body class="phone">
+<div class="mast"><div class="in"><a href="./">Ripple</a><span class="ctx" id="ctx">Day book</span></div></div>
+<main id="app" aria-live="polite"></main>
+<noscript><main><p>The Day book needs JavaScript. Use the hand table on the back of your Radar sheet instead.</p></main></noscript>
+<footer><a href="../../">The AI Prof</a> · <a href="./">Ripple</a>. Your numbers stay on this phone. Every number is invented and illustrative. They are not a ranking.</footer>
+<script src="ripple-engine.js"></script>
+<script src="daybook.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'ripple.daybook.v1', R = window.RIPPLE, DB = window.DAYBOOK;
+  var SN = { 1: 'Summer', 2: 'Monsoon', 3: 'Winter' };
+  var st = load(), view = 'firm', season = 1, mat = null, result = null, msg = '', hello = '';
+  var app = document.getElementById('app');
+
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = { firm: 0, seasons: [] };
+    if (!Array.isArray(s.seasons)) s.seasons = [];
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { msg = 'This phone could not save. Write the numbers on the Radar sheet.'; } }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function saved(s) { return st.seasons[s - 1] || null; }
+  function nextSeason() { for (var s = 1; s <= 3; s++) if (!saved(s)) return s; return 3; }
+  function firmName() { return st.firm ? R.FIRMS[st.firm - 1].name : ''; }
+  function setCtx() { document.getElementById('ctx').textContent = st.firm ? firmName() + ' Dairy, Day book' : 'Day book'; }
+  function sign(v) { return v > 0 ? '+' + v : String(v); }
+
+  function trackBar(v) {
+    var h = '<div class="track" aria-hidden="true">';
+    for (var i = -6; i <= 6; i++) h += '<i class="' + (i === 0 ? 'zero ' : '') + (i === v ? 'on' : '') + '"></i>';
+    return h + '</div>';
+  }
+
+  function render() {
+    setCtx();
+    var h = msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '';
+    if (hello) h += '<p class="okmsg">' + esc(hello) + '</p>';
+    msg = ''; hello = '';
+    if (view === 'firm') {
+      h += '<h1>Your dairy and the season</h1><p>Accounts Head: choose your dairy, then the season that has just ended.</p><p class="lbl" id="fl">Dairy</p><div class="firms" role="group" aria-labelledby="fl">';
+      R.FIRMS.forEach(function (f) { h += '<button class="choice" data-firm="' + f.n + '" aria-pressed="' + (st.firm === f.n) + '">' + esc(f.name) + '</button>'; });
+      h += '</div><p class="lbl" id="sl">Season just ended</p><div class="seas" role="group" aria-labelledby="sl">';
+      [1, 2, 3].forEach(function (s) { h += '<button class="choice" data-season="' + s + '" aria-pressed="' + (season === s) + '">' + SN[s] + (saved(s) ? '<span class="sr"> (saved)</span> \u2022' : '') + '</button>'; });
+      h += '</div><div class="stack"><button class="primary" id="go"' + (st.firm ? '' : ' disabled') + '>Next: type the clips</button>' +
+        (st.seasons.some(Boolean) ? '<button id="year">See the year</button>' : '') + '</div>' +
+        '<p class="note">A dot after a season means it is saved on this phone. Saving it again replaces it.</p>';
+    } else if (view === 'mat') {
+      h += '<h1>' + esc(SN[season]) + ': your Ring mat</h1><p>Read each clip from the mat at the end of ' + esc(SN[season]) + ', after every courier has moved, and set it here.</p>';
+      R.TRACKS.forEach(function (t) {
+        h += '<div class="trk"><h3 id="t' + t + '">' + R.TRACK_NAME[t] + '</h3>' +
+          '<div class="stepper" role="group" aria-labelledby="t' + t + '"><button data-dec="' + t + '" aria-label="' + R.TRACK_NAME[t] + ' minus one">\u2212</button>' +
+          '<div class="val" aria-live="polite">' + sign(mat[t]) + '</div><button data-inc="' + t + '" aria-label="' + R.TRACK_NAME[t] + ' plus one">+</button></div>' + trackBar(mat[t]) + '</div>';
+      });
+      h += '<div class="stack"><button class="primary" id="show">Show result</button><button class="quiet" id="back">Back</button></div>';
+    } else if (view === 'result') {
+      var r = result;
+      h += '<h1>' + esc(SN[season]) + ': result</h1><div class="kpi">' +
+        '<div><span>Litres a day</span><b class="big">' + DB.litres(r.L) + '</b></div>' +
+        '<div><span>Margin a litre</span><b class="big">' + DB.money(r.m) + '</b></div>' +
+        '<div><span>Contribution this season (illustrative)</span><b class="big">Rs ' + r.C.toFixed(1) + ' lakh</b></div></div>' +
+        '<p><strong>' + esc(r.goodwill) + '.</strong></p>' +
+        (season < 3 ? '<p class="lbl">Next season</p><ul class="lim">' + r.limits.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        '<p class="note">Contribution is the money left over from sales after paying for milk and running costs, over 120 days. Every number is invented and illustrative.</p>' +
+        '<div class="stack"><button class="primary" id="save">Save season</button><button class="quiet" id="back2">Back</button></div>';
+    } else if (view === 'year') {
+      h += '<h1>' + esc(firmName() || 'Your dairy') + ': the year</h1><div class="tbl"><table class="yr"><thead><tr><th scope="col">Track</th>';
+      [1, 2, 3].forEach(function (s) { h += '<th scope="col">' + SN[s] + '</th>'; });
+      h += '</tr></thead><tbody>';
+      R.TRACKS.forEach(function (t) {
+        h += '<tr><th scope="row">' + R.TRACK_NAME[t] + '</th>';
+        [1, 2, 3].forEach(function (s) { var x = saved(s); h += '<td>' + (x ? sign(x[t]) : '') + '</td>'; });
+        h += '</tr>';
+      });
+      h += '<tr><th scope="row">Contribution, Rs lakh</th>';
+      [1, 2, 3].forEach(function (s) { var x = saved(s); h += '<td>' + (x ? x.C.toFixed(1) : '') + '</td>'; });
+      h += '</tr></tbody></table></div>';
+      var all = [1, 2, 3].map(saved);
+      h += '<p class="big">Year: Rs ' + DB.yearTotal(all).toFixed(1) + ' lakh</p>' +
+        (all.every(Boolean) ? '' : '<p class="note">Not every season is saved yet.</p>') +
+        '<p>These numbers are illustrative. They are not a ranking.</p>' +
+        '<div class="stack"><button class="primary" id="tofirm">Back to the seasons</button><button class="quiet" id="clear">Clear this phone</button></div>';
+    }
+    app.innerHTML = h;
+    var hd = app.querySelector('h1'); if (hd) hd.setAttribute('tabindex', '-1');
+  }
+
+  // Keep an unsaved mat through a reload, and let the phone's Back button step back inside the Day book.
+  function keepDraft() {
+    st.draft = (view === 'mat' || view === 'result') && mat ? { view: view, season: season, mat: mat } : null;
+    save();
+  }
+  function show(v, push) {
+    var was = view; view = v;
+    if (view === 'result') result = DB.compute(season, mat);
+    keepDraft();
+    if (push && was !== view) { try { history.pushState({ v: view, s: season }, ''); } catch (e) { /* fine without history */ } }
+  }
+  window.addEventListener('popstate', function (ev) {
+    var v = ev.state && ev.state.v;
+    if ((v === 'mat' || v === 'result') && !mat) v = 'firm';
+    if (v === 'year' && !st.seasons.some(Boolean)) v = 'firm';
+    view = v || 'firm';
+    if (view === 'result') result = DB.compute(season, mat);
+    keepDraft(); render();
+    var hd = app.querySelector('h1'); if (hd) hd.focus();
+  });
+
+  app.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.firm) { st.firm = +b.dataset.firm; save(); render(); return; }
+    if (b.dataset.season) { season = +b.dataset.season; render(); return; }
+    if (b.dataset.dec) { mat[b.dataset.dec] = DB.clamp(mat[b.dataset.dec] - 1); keepDraft(); render(); focusSame('[data-dec="' + b.dataset.dec + '"]'); return; }
+    if (b.dataset.inc) { mat[b.dataset.inc] = DB.clamp(mat[b.dataset.inc] + 1); keepDraft(); render(); focusSame('[data-inc="' + b.dataset.inc + '"]'); return; }
+    var before = view;
+    switch (b.id) {
+      case 'go': {
+        var base = saved(season) || saved(season - 1) || { CO: 0, SU: 0, IN: 0, CU: 0, PU: 0 };
+        mat = {}; R.TRACKS.forEach(function (t) { mat[t] = DB.clamp(base[t]); });
+        view = 'mat'; break;
+      }
+      case 'show': result = DB.compute(season, mat); view = 'result'; break;
+      case 'back': view = 'firm'; break;
+      case 'back2': view = 'mat'; break;
+      case 'save': {
+        var r = result, row = { CO: r.mat.CO, SU: r.mat.SU, IN: r.mat.IN, CU: r.mat.CU, PU: r.mat.PU, L: r.L, m: r.m, C: r.C };
+        st.seasons[season - 1] = row; mat = null; save();
+        if (season === 3) view = 'year'; else { season = nextSeason(); view = 'firm'; msg = ''; }
+        break;
+      }
+      case 'year': view = 'year'; break;
+      case 'tofirm': view = 'firm'; break;
+      case 'clear':
+        if (confirm('Clear the Day book on this phone? The saved seasons will be lost.')) { st = { firm: st.firm, seasons: [] }; save(); season = 1; view = 'firm'; }
+        break;
+      default: return;
+    }
+    var now = view, push = b.id === 'go' || b.id === 'show' || b.id === 'year';
+    view = before; show(now, push);
+    if (!push) { try { history.replaceState({ v: view, s: season }, ''); } catch (e) { /* fine */ } }
+    render(); var hd = app.querySelector('h1'); if (hd) hd.focus();
+  });
+  function focusSame(sel) { var el = app.querySelector(sel); if (el) el.focus(); }
+
+  var m = /f=([1-5])/.exec(location.hash || '');
+  if (m) { st.firm = +m[1]; save(); }
+  season = nextSeason();
+  var d = st.draft;
+  if (d && d.mat && d.season >= 1 && d.season <= 3) {
+    season = d.season; mat = {}; R.TRACKS.forEach(function (t) { mat[t] = DB.clamp(d.mat[t]); });
+    view = d.view === 'result' ? 'result' : 'mat';
+    if (view === 'result') result = DB.compute(season, mat);
+    hello = 'Welcome back: your unsaved ' + SN[season] + ' clips are still here.';
+  }
+  try { history.replaceState({ v: view, s: season }, ''); } catch (e) { /* fine */ }
+  render();
+})();
+</script>
+</body>
+</html>

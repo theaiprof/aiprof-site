@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple: the teacher's season screen</title>
+<meta name="description" content="Ripple projector screen for the teacher. It needs the private facilitator file, loaded from the laptop.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="ripple.css">
+<style>
+body.proj{font-size:28px;line-height:1.35}
+body.proj .bar{background:var(--indigo);color:#fff;font-size:17px;line-height:1.3}
+body.proj .bar .in{max-width:1400px;margin:0 auto;padding:6px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.proj .bar .ttl{font-weight:800;margin-right:auto}
+body.proj .bar button{min-height:44px;font-size:17px;padding:0 12px;color:#fff;border-color:#9FB2CC;background:transparent}
+body.proj .bar button.primary{background:var(--teal);border-color:var(--teal)}
+.stage{max-width:1400px;margin:0 auto;padding:18px 24px 40px}
+.stage h1{font-size:48px;line-height:1.1;margin:0 0 .3em}
+.stage h2{font-size:34px;margin:.6em 0 .3em}
+.stage .kick{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2em}
+.stage p,.stage li{font-size:28px}
+.stage .small{font-size:22px;color:var(--muted)}
+.clock{font-size:120px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--indigo)}
+.clock.over{color:var(--bad)}
+.clock.paused::after{content:" paused";font-size:28px;color:var(--muted);vertical-align:middle}
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:.4em 0}
+.phases div{border:2px solid var(--rule);border-radius:4px;padding:6px 8px;font-size:22px;background:#fff;text-align:center}
+.phases div b{display:block;font-size:24px}
+.phases div.now{border:4px solid var(--indigo);background:#EAF0F8}
+.phases div.done{opacity:.55}
+.matbox{border:3px solid var(--indigo);border-radius:6px;padding:10px 16px;background:#fff;margin:.5em 0}
+.matbox p{margin:.2em 0}
+.news{border-left:8px solid var(--teal);background:#fff;padding:8px 16px;margin:.5em 0}
+.news li{margin:.15em 0}
+.cols{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:1000px){.cols{grid-template-columns:1fr 1fr}}
+.firmrow{background:#fff;border:2px solid var(--rule);border-radius:6px;padding:10px 12px;margin:10px 0}
+.firmrow h2{margin:0 0 .2em;font-size:30px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btnrow button{min-height:52px;font-size:22px;padding:0 10px;border-color:var(--rule);color:var(--ink)}
+.btnrow button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btnrow button[aria-pressed="true"]::before{content:"\2713\00a0"}
+.btnrow .lbl2{font-size:20px;font-weight:800;color:var(--muted);align-self:center;min-width:5.5em}
+.warn{background:var(--warn-bg);color:var(--warn);font-size:20px;font-weight:700;padding:4px 10px;border-radius:4px;margin:4px 0}
+.breaking{background:#1B1B1B;color:#fff;padding:28px;border-radius:6px;border-left:16px solid var(--bad)}
+.breaking h1{color:#fff;font-size:56px}
+.breaking p{color:#F1F1F1}
+.breaking .clock{color:#fff}
+.breaking .clock.paused::after{color:#D0D0D0}
+.breaking .clock.over{color:#FF9A8A}
+body.proj .bar .bclock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;min-width:4em;text-align:right}
+body.proj .bar .bclock.over{color:#FFB4A8}
+.tally{display:grid;gap:8px;margin:.4em 0}
+.tally .b{display:grid;grid-template-columns:8.5em 1fr 2em;gap:10px;align-items:center;font-size:24px}
+.tally .t{height:30px;background:#E6E3DC;position:relative;border-radius:2px}
+.tally .t i{position:absolute;left:0;top:0;bottom:0;background:var(--indigo2)}
+.tally .b.true{font-weight:800}
+.tally .b.true .t{outline:4px solid var(--teal);outline-offset:2px}
+.tally .n{font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
+.diagram svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--rule);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0}
+.chips span{border:2px solid var(--indigo);border-radius:6px;padding:6px 12px;font-size:24px;background:#fff}
+.chips span b{display:block;font-size:26px}
+.fitcell{text-align:center;font-size:26px;font-variant-numeric:tabular-nums}
+.fitcell.fits{background:#DCEBDD}
+.fitcell.against{background:repeating-linear-gradient(45deg,#fff 0 8px,#E7DAD6 8px 16px)}
+.fitcell small{display:block;font-size:18px;font-weight:700}
+.stage table{font-size:24px}
+.stage th,.stage td{padding:8px 10px}
+.verdict{font-size:30px;font-weight:800}
+.qr{width:260px;background:#fff;padding:8px;border:1px solid var(--rule)}
+.keys{font-size:16px;color:var(--muted);max-width:1400px;margin:0 auto;padding:0 24px 24px}
+body.dark{--paper:#000;--ink:#fff;--card:#111;--rule:#555;--muted:#D0D0D0;--indigo:#BFD3F5;--indigo2:#8FB0E8;--teal:#7FDDE3;--warn-bg:#3A2E14;--warn:#F5D28A}
+body.dark .phases div,body.dark .matbox,body.dark .news,body.dark .firmrow,body.dark .chips span,body.dark table,body.dark .btnrow button,body.dark .sheet{background:#111;color:#fff}
+body.dark th{background:#222}
+body.dark .phases div.now{background:#1E2A3D}
+body.dark .btnrow button[aria-pressed="true"]{background:#BFD3F5;color:#000}
+body.dark .fitcell.fits{background:#1F3A24}
+body.dark .fitcell.against{background:repeating-linear-gradient(45deg,#111 0 8px,#3A2A26 8px 16px)}
+body.dark .diagram svg{background:#fff}
+body.dark .tally .t{background:#333}
+body.dark .bar{background:#111}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/simulations/sim-017-ripple/season.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Ripple: the teacher's season screen">
+<meta property="og:description" content="Ripple projector screen for the teacher. It needs the private facilitator file, loaded from the laptop.">
+<meta property="og:url" content="https://aiprof.org.in/simulations/sim-017-ripple/season.html">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body class="proj">
+<div class="bar noprint"><div class="in">
+  <span class="ttl" id="ttl">Ripple</span>
+  <span class="bclock" id="bclock" aria-hidden="true"></span>
+  <button id="bBack" aria-label="Back one screen">&larr; Back</button>
+  <button id="bPause">Pause</button>
+  <button id="bSkip">Skip phase</button>
+  <button id="bNext" class="primary">Next &rarr;</button>
+</div></div>
+<main class="stage" id="stage" aria-live="polite"></main>
+<p class="keys noprint"><a href="./">Ripple</a> · <a href="facilitator.html">Facilitator guide</a>. Keys: Right arrow next, Left arrow back, Space pause or run the clock, R restart this phase's clock, B black background. This page runs on this laptop only. The private file is read here and never sent anywhere; the session is kept on this laptop.</p>
+<script src="ripple-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var R = window.RIPPLE, KEY = 'ripple.session.v1';
+  var PK = null, loadErr = '', PH = {}, setup = true;
+  var S = loadState();
+  var stage = document.getElementById('stage');
+
+  function fresh() { return { v: 1, layout: 60, step: 0, entries: {}, self: {}, p8: 1, p8all: false, timer: null, dark: false, file: '' }; }
+  function loadState() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || s.v !== 1) s = fresh();
+    if (!s.entries) s.entries = {};
+    if (!s.self) s.self = {};
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* the screen still works */ } }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function nF() { return R.LAYOUTS[S.layout].firms; }
+  function firm(f) { return R.FIRMS[f - 1].name; }
+  function season(s) { return R.SEASONS[s - 1]; }
+  function fmt(sec) { var neg = sec < 0; sec = Math.abs(Math.round(sec)); return (neg ? '-' : '') + Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
+
+  // ------------------------------------------------------------ the step list
+  function steps() {
+    var a = [{ id: 'P0', t: 'P-0 Setup' }, { id: 'P1', t: 'P-1 Welcome' }, { id: 'P2', t: 'P-2 How a season runs' }];
+    for (var s = 1; s <= 3; s++) {
+      var tm = R.timings(s, S.layout), nm = season(s).name;
+      a.push({ id: 'P3', s: s, ph: 'open', n: 1, sec: tm.open, auto: true, t: nm + ': 1 Open' });
+      a.push({ id: 'P3', s: s, ph: 'ripples', n: 2, sec: tm.ripples, auto: true, t: nm + ': 2 Ripples' });
+      a.push({ id: 'P3', s: s, ph: 'answer', n: 3, sec: tm.answer, auto: true, t: nm + ': 3 Answer' });
+      a.push({ id: 'P4', s: s, n: 4, sec: tm.callout, t: nm + ': 4 Call-out' });
+      if (tm.breaking) a.push({ id: 'P5b', s: s, sec: tm.breaking, t: nm + ': BREAKING' });
+      a.push({ id: 'P5', s: s, n: 5, sec: tm.clips, t: nm + ': 5 Clips' });
+      a.push({ id: 'P6', s: s, n: 6, sec: tm.truth, t: nm + ': 6 Truth' });
+    }
+    a.push({ id: 'P7', sec: R.SELF_LABEL_SECONDS, t: 'P-7 Self-label' });
+    a.push({ id: 'P8', t: 'P-8 Decoded year' });
+    a.push({ id: 'P9', t: 'P-9 Season fit' });
+    for (var d = 1; d <= 5; d++) a.push({ id: 'P10', d: d, t: 'P-10 Debrief D' + d });
+    a.push({ id: 'P11', t: 'P-11 Close' });
+    return a;
+  }
+  function cur() { var a = steps(); if (S.step >= a.length) S.step = a.length - 1; return a[S.step]; }
+
+  // ------------------------------------------------------------ timer
+  function timerFor(st) {
+    if (!st.sec) { S.timer = null; return; }
+    S.timer = { key: S.step, left: st.sec, endAt: Date.now() + st.sec * 1000, running: true };
+  }
+  function left() {
+    if (!S.timer) return null;
+    return S.timer.running ? (S.timer.endAt - Date.now()) / 1000 : S.timer.left;
+  }
+  function pause() {
+    if (!S.timer || setup) return;
+    if (S.timer.running) { S.timer.left = left(); S.timer.running = false; }
+    else { S.timer.endAt = Date.now() + S.timer.left * 1000; S.timer.running = true; }
+    save(); render();
+  }
+  function go(to) {
+    var a = steps();
+    if (!PK && to > 0) return;
+    S.step = Math.max(0, Math.min(a.length - 1, to));
+    setup = S.step === 0;
+    timerFor(a[S.step]);
+    save(); render();
+    window.scrollTo(0, 0);
+  }
+  setInterval(function () {
+    if (!PK || setup || !S.timer || S.timer.key !== S.step) return;
+    var st = cur(), l = left(), el = document.getElementById('clock');
+    if (el) { el.textContent = fmt(Math.max(l, st.auto ? 0 : -599)); el.className = 'clock' + (l <= 0 ? ' over' : '') + (S.timer.running ? '' : ' paused'); }
+    var bc = document.getElementById('bclock');
+    if (bc) { bc.textContent = fmt(Math.max(l, st.auto ? 0 : -599)) + (S.timer.running ? '' : ' paused'); bc.className = 'bclock' + (l <= 0 ? ' over' : ''); }
+    if (S.timer.running && l <= 0 && st.auto) go(S.step + 1); // P-3 phases run on by themselves, into P-4
+  }, 250);
+
+  // ------------------------------------------------------------ pack loading
+  function takePack(p, name) {
+    var err = R.validatePack(p);
+    if (err) { PK = null; loadErr = err; render(); return; }
+    PK = p; loadErr = ''; S.file = name; PH = {};
+    p.seasons.forEach(function (se) { se.cards.forEach(function (c) { PH[c.id] = c.phil; }); });
+    save(); render();
+  }
+
+  // ------------------------------------------------------------ pictures
+  function wrap(text, n) {
+    var words = String(text).split(' '), lines = [], line = '';
+    words.forEach(function (w) { if ((line + ' ' + w).trim().length > n && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function roomMap() {
+    var L = R.LAYOUTS[S.layout], W = 1200, H = 560, h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Room map: firm tables in the middle, actor tables around the walls">';
+    h += '<rect x="4" y="4" width="' + (W - 8) + '" height="' + (H - 8) + '" fill="#fff" stroke="#1F3557" stroke-width="4"/>';
+    h += '<text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3557">Front: teacher and screen</text>';
+    var walls = { door: [], side: [], back: [], front: [] };
+    L.teams.forEach(function (t) { walls[t.wall].push(t.label); });
+    function box(x, y, w, label) { var ls = wrap(label, 16); return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (22 + ls.length * 24) + '" rx="6" fill="#E1EFF0" stroke="#13646B" stroke-width="2"/>' + ls.map(function (l, i) { return '<text x="' + (x + w / 2) + '" y="' + (y + 30 + i * 24) + '" text-anchor="middle" font-size="20" fill="#18202C">' + esc(l) + '</text>'; }).join(''); }
+    walls.door.forEach(function (l, i) { h += box(20, 90 + i * 120, 190, l); });
+    h += '<text x="115" y="' + (H - 20) + '" text-anchor="middle" font-size="18" fill="#4F5866">Door wall</text><text x="' + (W - 115) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="18" fill="#4F5866">Side wall</text>';
+    walls.side.forEach(function (l, i) { h += box(W - 210, 90 + i * 120, 190, l); });
+    walls.back.forEach(function (l, i) { var n = walls.back.length, w = 200, gap = (700 - n * w) / (n + 1); h += box(250 + gap + i * (w + gap), H - 110, w, l); });
+    h += '<text x="600" y="' + (H - 120) + '" text-anchor="middle" font-size="18" fill="#4F5866">Back wall</text>';
+    walls.front.forEach(function (l, i) { var n = walls.front.length, w = 200, gap = (720 - n * w) / (n + 1); h += box(240 + gap + i * (w + gap), 50, w, l); });
+    var n = L.firms;
+    for (var f = 1; f <= n; f++) {
+      var x = 600 + (f - (n + 1) / 2) * 150, y = 290;
+      h += '<circle cx="' + x + '" cy="' + y + '" r="64" fill="#1F3557"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">' + esc(firm(f)) + '</text>';
+    }
+    h += '<text x="600" y="385" text-anchor="middle" font-size="20" fill="#1F3557">Firm tables: the dairies</text>';
+    return h + '</svg>';
+  }
+  var DASH = ['', '12 8'];
+  var SPOTS = { A1: [600, 128], A2: [935, 205], A3: [1015, 372], A4: [935, 540], A5: [600, 610], A6: [265, 540], A7: [185, 372], A8: [265, 205] };
+  function edge(cx, cy, hw, hh, sx, sy) { // where the line from (sx, sy) to the box centre meets the box edge
+    var dx = sx - cx, dy = sy - cy, t = Math.min(dx ? hw / Math.abs(dx) : 1e9, dy ? hh / Math.abs(dy) : 1e9);
+    return [cx + dx * t, cy + dy * t];
+  }
+  function diagram(s) {
+    var se = PK.seasons[s - 1], W = 1200, H = 700, cx = 600, cy = 372;
+    var acts = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'], pos = {};
+    acts.forEach(function (a) {
+      var lines = [];
+      se.diagram.filter(function (d) { return d.actor === a; }).forEach(function (d) { wrap(R.FORCE_NAME[d.force] + ': ' + d.label, 25).forEach(function (l) { lines.push(l); }); });
+      pos[a] = { x: SPOTS[a][0], y: SPOTS[a][1], w: 282, h: 38 + lines.length * 22, lines: lines };
+    });
+    var fpos = [{ x: 122, y: 46 }, { x: W - 122, y: 46 }];
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ripple diagram for ' + esc(season(s).name) + ': each force and the actors who carried it">';
+    h += '<defs>' + se.truth.map(function (x, i) { return '<marker id="ar' + i + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F3557"/></marker>'; }).join('') + '</defs>';
+    h += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="470" ry="300" fill="none" stroke="#9AA3AF" stroke-width="2" stroke-dasharray="4 8"/>';
+    se.truth.forEach(function (x, i) { // lines first, so boxes sit on top of them
+      var fp = fpos[i];
+      se.diagram.filter(function (d) { return d.force === x; }).forEach(function (d) {
+        var p = pos[d.actor], end = edge(p.x, p.y, p.w / 2 + 3, p.h / 2 + 3, fp.x, fp.y + 34), st = edge(fp.x, fp.y, 112, 34, p.x, p.y);
+        h += '<line x1="' + st[0].toFixed(1) + '" y1="' + st[1].toFixed(1) + '" x2="' + end[0].toFixed(1) + '" y2="' + end[1].toFixed(1) + '" stroke="#1F3557" stroke-width="3" stroke-dasharray="' + DASH[i] + '" marker-end="url(#ar' + i + ')" opacity=".55"/>';
+      });
+    });
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="72" fill="#1F3557"/><text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">The</text><text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">dairies</text>';
+    acts.forEach(function (a) {
+      var p = pos[a], x = p.x, y = p.y;
+      h += '<rect x="' + (x - p.w / 2) + '" y="' + (y - p.h / 2) + '" width="' + p.w + '" height="' + p.h + '" rx="8" fill="#E1EFF0" stroke="#13646B" stroke-width="2"/>';
+      h += '<text x="' + x + '" y="' + (y - p.h / 2 + 26) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#18202C">' + esc(a + ' ' + R.ACTORS[a].short) + '</text>';
+      p.lines.forEach(function (l, k) { h += '<text x="' + x + '" y="' + (y - p.h / 2 + 50 + k * 22) + '" text-anchor="middle" font-size="18" fill="#18202C">' + esc(l) + '</text>'; });
+    });
+    se.truth.forEach(function (x, i) {
+      var fp = fpos[i];
+      h += '<rect x="' + (fp.x - 112) + '" y="' + (fp.y - 34) + '" width="224" height="68" rx="8" fill="#1F3557"' + (i ? ' stroke="#fff" stroke-width="3" stroke-dasharray="12 6"' : '') + '/><text x="' + fp.x + '" y="' + (fp.y + 9) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">' + esc(R.FORCE_NAME[x]) + '</text>';
+    });
+    h += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="18" fill="#4F5866">Corners: the two macro forces. Boxes: the micro actors who carried them to the dairies. Solid and dashed lines tell the forces apart.</text>';
+    return h + '</svg>';
+  }
+  function blankRings() {
+    var h = '<svg viewBox="0 0 900 640" role="img" aria-label="Two blank rings: inner ring micro actors, outer ring macro forces">';
+    h += '<circle cx="450" cy="320" r="300" fill="#fff" stroke="#1F3557" stroke-width="4" stroke-dasharray="10 8"/><circle cx="450" cy="320" r="185" fill="#F3F6FA" stroke="#13646B" stroke-width="4"/><circle cx="450" cy="320" r="62" fill="#1F3557"/><text x="450" y="328" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Dairy</text>';
+    ['Company', 'Suppliers', 'Intermediaries', 'Customers', 'Competitors', 'Publics'].forEach(function (t, i) { var a = -Math.PI / 2 + i * Math.PI / 3; h += '<text x="' + (450 + 124 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 124 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" fill="#18202C">' + t + '</text>'; });
+    R.FORCES.forEach(function (x, i) { var a = -Math.PI / 3 + i * Math.PI / 3; h += '<text x="' + (450 + 245 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 245 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3557">' + R.FORCE_NAME[x] + '</text>'; });
+    return h + '</svg>';
+  }
+
+  // ------------------------------------------------------------ screens
+  function clockHtml(st) { return st.sec ? '<div id="clock" class="clock">' + fmt(left() == null ? st.sec : Math.max(left(), st.auto ? 0 : -599)) + '</div>' : ''; }
+  function matLimitsBox(s) {
+    return '<div class="matbox"><p><strong>Check your mat.</strong></p><p>Suppliers at -2 or lower: no [MILK] cards' + (s === 3 ? ' (lifted in Winter: flush season).' : '.') + '</p><p>Intermediaries at -2 or lower: no [SHELF] cards.</p><p>Company at -2 or lower: one card only.</p></div>';
+  }
+  function phaseStrip(s, n, bsec) {
+    var tm = R.timings(s, S.layout), names = [['Open', tm.open], ['Ripples', tm.ripples], ['Answer', tm.answer], ['Call-out', tm.callout], ['Clips', tm.clips], ['Truth', tm.truth]];
+    return '<div class="phases">' + names.map(function (p, i) { return '<div class="' + (i + 1 === n ? 'now' : i + 1 < n ? 'done' : '') + '"><b>' + (i + 1) + ' ' + p[0] + '</b>' + fmt(p[1]) + '</div>'; }).join('') + '</div>';
+  }
+  var PHASE_SAY = {
+    open: 'Actors: open the flap, choose your move, write one ripple slip per firm. Firms: read the Inside note and your hand. Do not tear yet.',
+    ripples: 'Couriers: deliver the slips to each firm\u2019s Ripples in tray.',
+    answer: 'Firms: who sent each slip, what is behind it, two cards. Tear them out and carry them to the actor named first. Apply your Company rule.'
+  };
+
+  function scrP0() {
+    var a = steps(), h = '<p class="kick">Ripple \u00b7 SIM-017</p><h1>Load the private file</h1>';
+    if (PK) h += '<p class="okmsg">Private file loaded: ' + PK.seasons.length + ' seasons, ' + PK.seasons.reduce(function (n, s) { return n + s.cards.length; }, 0) + ' cards.</p>';
+    else h += '<p>Load the private file to run the class game. Choose <strong>ripple-facilitator-pack.json</strong> from this laptop. It is read here and never sent anywhere.</p>';
+    if (loadErr) h += '<p class="err" role="alert">' + esc(loadErr) + '</p>';
+    h += '<p><label class="lbl" for="file" style="font-size:22px">Facilitator file</label><input type="file" id="file" accept=".json,application/json" style="font-size:20px"></p>';
+    if (!PK && S.step > 0) h += '<p class="small">Your last session stopped at ' + esc((a[S.step] || {}).t || '') + '. Load the file again to carry on; the entries are kept on this laptop.</p>';
+    if (PK) {
+      h += '<h2>Layout</h2><div class="btnrow">' + [30, 60, 90].map(function (L) { return '<button data-layout="' + L + '" aria-pressed="' + (S.layout === L) + '">' + L + ' students: ' + R.LAYOUTS[L].firms + ' firms</button>'; }).join('') + '</div>';
+      h += '<p class="small">31 to 42 students: use 30. 43 to 74: use 60. 75 to 90: use 90. The layout sets the number of firms on the call-out screen and the Clips time.</p>';
+      h += '<div class="btnrow"><button class="primary" id="startBtn" style="color:#fff">' + (S.step > 0 ? 'Carry on at ' + esc(a[S.step].t) : 'Start: P-1 Welcome') + '</button>' + (S.step > 0 ? '<button id="fromStart">Go to P-1</button>' : '') + '<button id="reset">Reset session</button></div>';
+    }
+    return h;
+  }
+  function scrP1() {
+    return '<p class="kick">Ripple</p><h1>One dairy year in Indore.</h1><div class="diagram">' + roomMap() + '</div><p class="small">Every company and number in this game is invented and illustrative.</p>';
+  }
+  function scrP2() {
+    var tm = R.timings(1, S.layout);
+    return '<h1>How a season runs</h1><div class="phases">' + [['Open', tm.open], ['Ripples', tm.ripples], ['Answer', tm.answer], ['Call-out', tm.callout], ['Clips', tm.clips], ['Truth', tm.truth]].map(function (p, i) { return '<div><b>' + (i + 1) + ' ' + p[0] + '</b>' + fmt(p[1]) + '</div>'; }).join('') + '</div><p class="small">Summer times shown; Monsoon and Winter are a little shorter.</p>' +
+      '<ol style="padding-left:1.2em"><li><strong>Ripples.</strong> Actors write one ripple slip per firm each season. Speak as your actor. Never name the force type. You may treat firms differently.</li>' +
+      '<li><strong>Answer.</strong> Each firm plays exactly 2 cards (1 if its Company clip is at -2 or lower). No [MILK] card if Suppliers is at -2 or lower (not in Winter). No [SHELF] card if Intermediaries is at -2 or lower.</li>' +
+      '<li><strong>Call-out.</strong> Every MD says aloud the two forces and the number and title of each card. What you play is public; why you played it is not.</li>' +
+      '<li><strong>Clips.</strong> Each actor moves each firm\u2019s clip on its own track by one step at most. Firms move only their Company clip.</li>' +
+      '<li><strong>No trading.</strong> Nobody buys, sells or pays. No deals.</li></ol>';
+  }
+  function scrP3(st) {
+    var s = st.s, se = season(s), h = '<p class="kick">' + esc(se.name) + ' \u00b7 ' + esc(se.months) + '</p><h1>' + esc(se.name) + '. ' + esc(se.tag) + '</h1>' + phaseStrip(s, st.n);
+    h += '<div class="cols"><div><p class="small">Phase ' + st.n + ': ' + esc(st.ph === 'open' ? 'Open' : st.ph === 'ripples' ? 'Ripples' : 'Answer') + '</p>' + clockHtml(st) + '<p>' + esc(PHASE_SAY[st.ph]) + '</p></div><div>' + matLimitsBox(s);
+    if (s >= 2) {
+      var news = R.marketNews(S.entries, s, nF());
+      h += '<div class="news"><p><strong>Market news: what your rivals did in ' + esc(season(s - 1).name) + '</strong></p><ul>' + news.map(function (n) { return '<li>' + esc(n.firm) + ': ' + (n.titles.length ? esc(n.titles.join('; ')) : 'nothing entered') + '</li>'; }).join('') + '</ul></div>';
+    }
+    return h + '</div></div>';
+  }
+  function scrP4(st) {
+    var s = st.s, hand = R.hand(s), h = '<p class="kick">' + esc(season(s).name) + ' \u00b7 4 Call-out</p><h1>Call-out</h1><div class="cols"><div>' + clockHtml(st) + '</div><div><p class="small">MDs, when called: the two forces, then the number and title of each card, then any limits. The teacher taps as you speak.</p></div></div>';
+    for (var f = 1; f <= nF(); f++) {
+      var e = R.getEntry(S.entries, s, f), w = R.warnings(s, e);
+      h += '<div class="firmrow"><h2>' + esc(firm(f)) + '</h2>';
+      h += '<div class="btnrow"><span class="lbl2">Forces</span>' + R.FORCES.map(function (x) { return '<button data-f="' + f + '" data-force="' + x + '" aria-pressed="' + (e.F.indexOf(x) >= 0) + '">' + R.FORCE_NAME[x] + '</button>'; }).join('') + '</div>';
+      h += '<div class="btnrow"><span class="lbl2">Cards (' + R.cap(e) + ')</span>' + hand.map(function (c) { return '<button data-f="' + f + '" data-card="' + c.id + '" aria-pressed="' + (e.K.indexOf(c.id) >= 0) + '">' + c.no + ' ' + esc(c.title) + '</button>'; }).join('') + '</div>';
+      h += '<div class="btnrow"><span class="lbl2">Limits</span>' +
+        (s === 3 ? '<button disabled aria-pressed="false">no MILK (lifted)</button>' : '<button data-f="' + f + '" data-flag="noMilk" aria-pressed="' + !!e.flags.noMilk + '">no MILK</button>') +
+        '<button data-f="' + f + '" data-flag="noShelf" aria-pressed="' + !!e.flags.noShelf + '">no SHELF</button><button data-f="' + f + '" data-flag="oneCard" aria-pressed="' + !!e.flags.oneCard + '">1 card</button></div>';
+      w.forEach(function (x) { h += '<p class="warn" role="alert">' + esc(x) + '</p>'; });
+      h += '</div>';
+    }
+    return h;
+  }
+  function rumourRule() {
+    var r = PK.rumour, c = R.card(r.shieldCard);
+    return 'A firm whose Publics clip stands at +' + (r.shieldPU - 1) + ' or lower (where it stood before any ' + esc(season(r.season).name) + ' clip moves) and that did not play card ' + c.no + ' ' + esc(c.title) + ' moves its own Customers clip ' + r.cuLoss + ' in Clips. A firm at +' + r.shieldPU + ' or higher, or that played ' + esc(c.title) + ', moves nothing for this.';
+  }
+  function scrP5b(st) {
+    var r = PK.rumour, c = R.card(r.shieldCard), who = [];
+    for (var f = 1; f <= nF(); f++) if (R.getEntry(S.entries, r.season, f).K.indexOf(r.shieldCard) >= 0) who.push(firm(f));
+    return '<div class="breaking"><h1>' + esc(r.headline) + '</h1>' + clockHtml(st) + '<p>' + rumourRule() + '</p><p><strong>Firms that played ' + esc(c.title) + ' (' + esc(c.id) + '):</strong> ' + (who.length ? esc(who.join(', ')) : 'none') + '.</p><p>Customers and Publics Speakers: open your inner fold.</p></div>';
+  }
+  function scrP5(st) {
+    return '<p class="kick">' + esc(season(st.s).name) + ' \u00b7 5 Clips</p><h1>Couriers: move your clips.</h1>' + phaseStrip(st.s, 5) + clockHtml(st) + '<p>One step per actor, on your own track only. Firms touch only their own Company clip' + (st.s === PK.rumour.season ? ', and the step the BREAKING rule asks for.' : '.') + '</p>';
+  }
+  function scrP6(st) {
+    var s = st.s, se = PK.seasons[s - 1], t = R.forceTally(S.entries, s, nF()), mx = Math.max(1, nF());
+    var h = '<p class="kick">' + esc(season(s).name) + ' \u00b7 6 Truth</p><h1>The forces were ' + se.truth.map(function (x) { return esc(R.FORCE_NAME[x]); }).join(' and ') + '.</h1>';
+    h += '<div class="cols"><div>' + se.truth.map(function (x) { return '<p><strong>' + esc(R.FORCE_NAME[x]) + ':</strong> ' + esc(se.truthNames[x]) + '</p>'; }).join('') + clockHtml(st) + '</div>';
+    h += '<div><p class="small">Firms that named each force (true forces outlined)</p><div class="tally">' + R.FORCES.map(function (x) {
+      var tr = se.truth.indexOf(x) >= 0;
+      return '<div class="b' + (tr ? ' true' : '') + '"><span>' + R.FORCE_NAME[x] + (tr ? ' \u2713' : '') + '</span><span class="t"><i style="width:' + (100 * t[x] / mx) + '%"></i></span><span class="n">' + t[x] + '</span></div>';
+    }).join('') + '</div></div></div>';
+    h += '<div class="diagram">' + diagram(s) + '</div>';
+    if (s < 3) h += '<p class="small">Before ' + esc(season(s + 1).name) + ': check your mat. Suppliers -2 or lower: no [MILK] cards' + (s + 1 === 3 ? ' (lifted in Winter)' : '') + '. Intermediaries -2 or lower: no [SHELF] cards. Company -2 or lower: one card only.</p>';
+    return h;
+  }
+  function scrP7(st) {
+    return '<h1>MDs: write the ONE philosophy your firm ran most this year.</h1>' + clockHtml(st) + '<ul>' + R.PHILS.map(function (p) { return '<li><strong>' + R.PHIL_NAME[p] + '</strong>: ' + esc(R.PHIL_LINE[p]) + '.</li>'; }).join('') + '</ul><p>Not the one you wish you had run. Then tick what your played cards marketed: a good, a service, an idea, an event, a place.</p>';
+  }
+  function scrP8() {
+    if (S.p8all) {
+      var h = '<h1>Decoded year: all firms</h1><div class="tbl"><table><thead><tr><th>Firm</th><th>Cards</th><th>Ran</th><th>Summer</th><th>Monsoon</th><th>Winter</th><th>Forces right</th><th>Self-label</th></tr></thead><tbody>';
+      for (var f = 1; f <= nF(); f++) {
+        var d = R.decodeYear(PK, S.entries, f), lab = S.self[f];
+        h += '<tr><td><strong>' + esc(firm(f)) + '</strong></td><td>' + d.chips.map(function (c) { return esc(c.title) + ' (' + R.PHIL_NAME[c.phil] + ')'; }).join('; ') + '</td><td>' + esc(d.label) + '</td>' +
+          d.fits.map(function (x) { return '<td>' + (x.sum > 0 ? '+' : '') + x.sum + ' ' + x.word + '</td>'; }).join('') + '<td>' + d.hits + ' of 6</td><td>' + (lab ? R.PHIL_NAME[lab] + ': ' + R.selfLabelCheck(d.dominant, lab) : '') + '</td></tr>';
+      }
+      return h + '</tbody></table></div><div class="btnrow"><button id="p8one">One firm at a time</button></div>';
+    }
+    var f2 = Math.min(S.p8, nF()), d2 = R.decodeYear(PK, S.entries, f2), lab2 = S.self[f2];
+    var h2 = '<p class="kick">Decoded year \u00b7 firm ' + f2 + ' of ' + nF() + '</p><h1>' + esc(firm(f2)) + '</h1><div class="chips">' +
+      (d2.chips.length ? d2.chips.map(function (c) { return '<span>' + esc(season(c.season).name) + ': ' + esc(c.title) + '<b>' + R.PHIL_NAME[c.phil] + '</b></span>'; }).join('') : '<span>No cards entered</span>') + '</div>';
+    h2 += '<p>' + R.PHILS.filter(function (p) { return d2.counts[p]; }).map(function (p) { return R.PHIL_NAME[p] + ' ' + d2.counts[p]; }).join(' \u00b7 ') + '</p>';
+    h2 += '<p class="verdict">' + esc(d2.label) + '</p>';
+    h2 += '<p>Season fit: ' + d2.fits.map(function (x) { return esc(season(x.season).name) + ' ' + (x.sum > 0 ? '+' : '') + x.sum + ', ' + x.word; }).join('. ') + '.</p>';
+    h2 += '<p>Forces named right: ' + d2.hits + ' of 6.</p>';
+    h2 += '<p class="small">Self-label the MD wrote:</p><div class="btnrow">' + R.PHILS.map(function (p) { return '<button data-self="' + p + '" aria-pressed="' + (lab2 === p) + '">' + R.PHIL_NAME[p] + '</button>'; }).join('') + '</div>';
+    if (lab2) h2 += '<p class="verdict">' + R.PHIL_NAME[lab2] + ': ' + R.selfLabelCheck(d2.dominant, lab2) + '</p>';
+    h2 += '<div class="btnrow">' + (f2 > 1 ? '<button id="p8prev">Previous firm</button>' : '') + (f2 < nF() ? '<button id="p8next">Next firm</button>' : '') + '<button id="p8all">All firms</button></div>';
+    return h2;
+  }
+  function scrP9() {
+    var h = '<h1>What each season rewarded</h1><div class="tbl"><table><thead><tr><th>Season</th>' + R.PHILS.map(function (p) { return '<th>' + R.PHIL_NAME[p] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var s = 1; s <= 3; s++) {
+      var c = R.seasonPlays(PK, S.entries, s, nF()), fit = PK.seasons[s - 1].fit;
+      h += '<tr><th>' + esc(season(s).name) + '</th>' + R.PHILS.map(function (p) { var cl = fit[p] > 0 ? 'fits' : fit[p] < 0 ? 'against' : ''; return '<td class="fitcell ' + cl + '">' + c[p] + (cl ? '<small>' + cl + '</small>' : '') + '</td>'; }).join('') + '</tr>';
+      if (PK.seasons[s - 1].fitWhy) h += '<tr><td colspan="6" class="small">' + esc(PK.seasons[s - 1].fitWhy) + '</td></tr>';
+    }
+    return h + '</tbody></table></div><p class="small">Each number is how many cards of that philosophy the class played that season. Shaded and marked "fits": the season rewarded it. Hatched and marked "against": the season punished it.</p>';
+  }
+  var DEB = {
+    1: ['D1', 'What hit you first, and who brought it?', 'Then: which ripple was good news?'],
+    2: ['D2', 'Put everyone on the rings.', 'Inner ring: the micro actors. Outer ring: the macro forces, with the season each appeared in.'],
+    3: ['D3', 'Which philosophy did you really run?', 'Whose voice won in your team: the Plant Head, the Sales Head, the Lab Head or the Customer Head?'],
+    4: ['D4', 'Goods line or service line?', 'Families complained about late milk, wrong bills and wet crates. Which cards fixed that? Which P did those cards change?'],
+    5: ['D5', 'What is marketing, then?', 'Read your first line. What did your dairy actually do this year? Which of that was marketing?']
+  };
+  function scrP10(st) {
+    var d = DEB[st.d];
+    return '<p class="kick">Debrief ' + d[0] + '</p><h1>' + esc(d[1]) + '</h1><p>' + esc(d[2]) + '</p>' + (st.d === 2 ? '<div class="diagram" style="max-width:820px">' + blankRings() + '</div>' : '');
+  }
+  function scrP11() {
+    return '<h1>Rewrite your line: Marketing is...</h1><p>Read your first line and your last line. What changed?</p><div class="cols"><div><h2>Practise alone: Trace</h2><p>Messages reach a new marketing manager. Trace each one to its messenger and its cause.</p><p><strong>aiprof.org.in/simulations/sim-015-trace/play.html</strong></p></div><div><img class="qr" src="trace-qr.svg" alt="QR code for Trace"></div></div><p>Concept test: Form A or B.</p>';
+  }
+
+  function render() {
+    document.body.classList.toggle('dark', !!S.dark);
+    var st = (PK && !setup) ? cur() : { id: 'P0', t: 'P-0 Setup' };
+    document.getElementById('ttl').textContent = 'Ripple \u00b7 ' + st.t;
+    var bcl = document.getElementById('bclock'); if (bcl) bcl.textContent = st.sec && !setup && PK ? fmt(left() == null ? st.sec : Math.max(left(), st.auto ? 0 : -599)) : '';
+    var h = '';
+    switch (st.id) {
+      case 'P0': h = scrP0(); break;
+      case 'P1': h = scrP1(); break;
+      case 'P2': h = scrP2(); break;
+      case 'P3': h = scrP3(st); break;
+      case 'P4': h = scrP4(st); break;
+      case 'P5b': h = scrP5b(st); break;
+      case 'P5': h = scrP5(st); break;
+      case 'P6': h = scrP6(st); break;
+      case 'P7': h = scrP7(st); break;
+      case 'P8': h = scrP8(); break;
+      case 'P9': h = scrP9(); break;
+      case 'P10': h = scrP10(st); break;
+      case 'P11': h = scrP11(); break;
+    }
+    stage.innerHTML = h;
+    var a = steps();
+    document.getElementById('bBack').disabled = !PK || setup || S.step === 0;
+    document.getElementById('bNext').disabled = !PK || (st.id === 'P0' ? false : S.step >= a.length - 1);
+    document.getElementById('bPause').disabled = !PK || setup || !S.timer || S.timer.key !== S.step;
+    document.getElementById('bPause').textContent = S.timer && !S.timer.running ? 'Run clock' : 'Pause';
+    document.getElementById('bSkip').disabled = !PK || setup || !st.sec;
+    var fi = document.getElementById('file');
+    if (fi) fi.addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0]; if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () { var p; try { p = JSON.parse(rd.result); } catch (x) { PK = null; loadErr = 'This file is not valid JSON. Choose ripple-facilitator-pack.json.'; render(); return; } takePack(p, file.name); };
+      rd.onerror = function () { loadErr = 'The file could not be read. Try again.'; render(); };
+      rd.readAsText(file);
+    });
+  }
+
+  stage.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || b.disabled || !PK) return;
+    var d = b.dataset, st = setup ? { id: 'P0' } : cur();
+    if (d.layout) { S.layout = +d.layout; save(); render(); return; }
+    if (d.f) {
+      var f = +d.f, s = st.s;
+      S.entries[s] = S.entries[s] || {};
+      var e = S.entries[s][f] = S.entries[s][f] || R.blankEntry();
+      if (d.force) R.tapForce(e, d.force);
+      if (d.card) R.tapCard(e, d.card);
+      if (d.flag) R.setFlag(e, d.flag, !e.flags[d.flag]);
+      save(); render(); return;
+    }
+    if (d.self) { var ff = Math.min(S.p8, nF()); S.self[ff] = S.self[ff] === d.self ? null : d.self; save(); render(); return; }
+    switch (b.id) {
+      case 'startBtn': go(S.step > 0 ? S.step : 1); break;
+      case 'fromStart': go(1); break;
+      case 'reset': if (confirm('Reset this session? All call-out entries and self-labels on this laptop will be cleared.')) { var L = S.layout; S = fresh(); S.layout = L; save(); render(); } break;
+      case 'p8next': S.p8 = Math.min(nF(), S.p8 + 1); save(); render(); break;
+      case 'p8prev': S.p8 = Math.max(1, S.p8 - 1); save(); render(); break;
+      case 'p8all': S.p8all = true; save(); render(); break;
+      case 'p8one': S.p8all = false; save(); render(); break;
+    }
+  });
+  document.getElementById('bNext').addEventListener('click', function () { if (!PK) return; go(setup ? (S.step > 0 ? S.step : 1) : S.step + 1); });
+  document.getElementById('bBack').addEventListener('click', function () { go(S.step - 1); });
+  document.getElementById('bPause').addEventListener('click', pause);
+  document.getElementById('bSkip').addEventListener('click', function () { go(S.step + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (PK) go(setup ? (S.step > 0 ? S.step : 1) : S.step + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (PK && !setup) go(S.step - 1); }
+    else if (e.key === ' ' && !(e.target && e.target.tagName === 'BUTTON')) { e.preventDefault(); pause(); }
+    else if (e.key === 'r' || e.key === 'R') { if (PK && !setup && cur().sec) { timerFor(cur()); save(); render(); } }
+    else if (e.key === 'b' || e.key === 'B') { S.dark = !S.dark; save(); render(); }
+  });
+  // On load, the stored step is kept, but only P-0 shows until the file is loaded again.
+  render();
+})();
+</script>
+</body>
+</html>
