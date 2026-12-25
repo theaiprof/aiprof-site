@@ -6,10 +6,10 @@
 <title>Free business simulations by subject and topic — The AI Prof</title>
 <meta name="description" content="Free classroom business simulations by subject and topic: marketing, finance, strategy and more, each with a facilitator guide, student brief and rubric.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/data/catalogue.js?v=20261224"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261225">
+<script src="../assets/data/catalogue.js?v=20261225"></script>
 <script src="../assets/js/prof-bit.js?v=20261223" defer></script>
-<script src="../assets/js/prof-bit-chat.js?v=20261224" defer></script>
+<script src="../assets/js/prof-bit-chat.js?v=20261225" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/">
 <meta property="og:type" content="website">
@@ -44,53 +44,59 @@
 <main class="wrap">
   <section style="padding-top:40px">
     <h1 style="font-size:2rem">Simulations</h1>
-    <p style="color:var(--muted);max-width:42em">Each simulation has a teaching note or facilitator guide, a student brief and an assessment rubric, printable from its own page. Most have UG and PG levels. <span class="tag">Pilot</span> means complete and verified, with its first classroom run under way. <span class="tag">New</span> means complete and checked by running every possible path, not yet run in a classroom.</p>
     <div class="lib-search">
-      <label for="q">Search by topic, concept, course or keyword</label>
+      <label for="paper">Your subject</label>
+      <select id="paper" class="lib-paper"><option value="">All simulations</option></select>
+      <label for="q">Or search by topic, concept, course or keyword</label>
       <input id="q" type="search" placeholder="e.g. pricing, SERVQUAL, 7 Ps, stock market, hotel" autocomplete="off">
       <p class="lib-hint">Try: <button type="button" class="hint" data-q="yield management">yield management</button><button type="button" class="hint" data-q="service quality">service quality</button><button type="button" class="hint" data-q="positioning">positioning</button><button type="button" class="hint" data-q="investing">investing</button></p>
     </div>
   </section>
   <section aria-label="Filters" style="padding-top:0">
-    <p class="lib-label">Subjects</p>
-    <div class="subject-chips" id="subjects" role="group" aria-label="Filter by subject"></div>
+    <p class="lib-label">Level</p>
+    <div class="subject-chips" id="stages" role="group" aria-label="Filter by level"></div>
+    <details class="lib-more"><summary>More filters</summary>
     <div class="filter-grid">
-      <div><label for="level">Level</label><select id="level"><option value="">Any</option><option>UG</option><option>PG</option></select></div>
+      <div><label for="level">Course</label><select id="level"><option value="">UG or PG</option><option>UG</option><option>PG</option></select></div>
       <div><label for="runtime">How it runs</label><select id="runtime"><option value="">Any</option><option value="browser">In browser</option><option value="prompt">Prompt pack</option></select></div>
     </div>
+    </details>
     <p class="result-count" id="count" aria-live="polite"></p>
   </section>
   <section style="padding-top:0" id="results">
 <!-- static list for crawlers and no-JS visitors; replaced by the interactive library on load -->
 <h2 class="group-h">Marketing</h2><ul>
-<li><a href="../simulations/sim-003-empty-rooms/">Empty Rooms Don&#x27;t Keep</a>: Run a 40-room heritage hotel in Udaipur for a year: price the season, build monsoon demand, handle the winter peak and staff for the swings. <em>Teaches: perishability, demand and capacity, yield management, rate fences, overbooking, chase vs level staffing. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-004-mind-the-gap/">Mind the Gap</a>: Diagnose why a home-collection diagnostics lab is losing customers with SERVQUAL data and the Gaps Model, then spend ₹50 lakh to close the gaps. <em>Teaches: SERVQUAL, Gaps Model, service quality, customer-defined standards, managing expectations, importance weighting. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-005-seven-ps/">Seven Ps, One Promise</a>: Position a new fitness studio in Gurugram against three rivals and design all seven Ps. See where customers place you and which P breaks the promise. <em>Teaches: 7 Ps of services, positioning, differentiation, perceptual map, servicescape, consistency of the mix. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-010-last-berth/">Last Berth</a>: A real case: as Indian Railways&#x27; pricing directorate in 2016, write the one fare rule for 140 premium trains, play it on a busy and a lean route, then defend it to the CAG auditor. Calibrated against CAG Report No. 5 of 2018. <em>Teaches: perishability, yield management, dynamic pricing, cross-price substitution, fairness in public-service pricing, consumer surplus. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-015-trace/">Trace</a>: You are the new marketing manager, and messages keep arriving. Trace each one to the person who brought it and the bigger force behind it, then name the marketing philosophy behind four managers’ replies. In teams, everyone votes in secret before anyone argues. <em>Teaches: marketing environment, micro and macro environment, environmental scanning, marketing philosophies, holistic and societal marketing. Levels: UG.</em></li>
-<li><a href="../simulations/sim-016-cut-the-crowd/">Cut the Crowd</a>: Cut a crowd of 120 people by facts such as age, income, area or outlook, ask a few of them what they want, then choose a target, one promise and one price. In round 2 the people stay the same and the product changes. In teams, every team sells to the same crowd at once. <em>Teaches: segmentation, bases for segmentation, targeting, positioning, positioning statement, undifferentiated and differentiated marketing. Levels: UG.</em></li>
+<li><a href="../simulations/sim-003-empty-rooms/">Empty Rooms Don&#x27;t Keep</a>: Run a 40-room heritage hotel in Udaipur for a year: price the season, build monsoon demand, handle the winter peak and staff for the swings. <em>Teaches: perishability, demand and capacity, yield management, rate fences, overbooking, chase vs level staffing. Level: Mid. For UG/PG.</em></li>
+<li><a href="../simulations/sim-004-mind-the-gap/">Mind the Gap</a>: Diagnose why a home-collection diagnostics lab is losing customers with SERVQUAL data and the Gaps Model, then spend ₹50 lakh to close the gaps. <em>Teaches: SERVQUAL, Gaps Model, service quality, customer-defined standards, managing expectations, importance weighting. Level: Mid. For UG/PG.</em></li>
+<li><a href="../simulations/sim-005-seven-ps/">Seven Ps, One Promise</a>: Position a new fitness studio in Gurugram against three rivals and design all seven Ps. See where customers place you and which P breaks the promise. <em>Teaches: 7 Ps of services, positioning, differentiation, perceptual map, servicescape, consistency of the mix. Level: Basic. For UG/PG.</em></li>
+<li><a href="../simulations/sim-010-last-berth/">Last Berth</a>: A real case: as Indian Railways&#x27; pricing directorate in 2016, write the one fare rule for 140 premium trains, play it on a busy and a lean route, then defend it to the CAG auditor. Calibrated against CAG Report No. 5 of 2018. <em>Teaches: perishability, yield management, dynamic pricing, cross-price substitution, fairness in public-service pricing, consumer surplus. Level: Advanced. For UG/PG.</em></li>
+<li><a href="../simulations/sim-015-trace/">Trace</a>: You are the new marketing manager, and messages keep arriving. Trace each one to the person who brought it and the bigger force behind it, then name the marketing philosophy behind four managers’ replies. In teams, everyone votes in secret before anyone argues. <em>Teaches: marketing environment, micro and macro environment, environmental scanning, marketing philosophies, holistic and societal marketing. Level: Basic. For UG.</em></li>
+<li><a href="../simulations/sim-016-cut-the-crowd/">Cut the Crowd</a>: Cut a crowd of 120 people by facts such as age, income, area or outlook, ask a few of them what they want, then choose a target, one promise and one price. In round 2 the people stay the same and the product changes. In teams, every team sells to the same crowd at once. <em>Teaches: segmentation, bases for segmentation, targeting, positioning, positioning statement, undifferentiated and differentiated marketing. Level: Basic. For UG.</em></li>
 </ul>
 <h2 class="group-h">Finance</h2><ul>
-<li><a href="../simulations/sim-002-zero-sum-trading/">Zero-Sum Trading</a>: Fund or Divest a company before and after a team pitch; the losing side&#x27;s stakes are paid to the winning side, in proportion. <em>Teaches: investment thesis, position sizing, belief revision, zero-sum markets, parimutuel scoring. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-008-capital-call/">Capital Call</a>: Decide how a family pickle business invests ₹50 lakh across four projects: which forecast, which discount rate, which rule, how to finance. PG adds capital rationing and real options. <em>Teaches: payback, NPV, IRR, cost of capital, forecast bias, tax shield of debt, debt service cover, capital rationing, real options. Levels: UG/PG.</em></li>
+<li><a href="../simulations/sim-002-zero-sum-trading/">Zero-Sum Trading</a>: Fund or Divest a company before and after a team pitch; the losing side&#x27;s stakes are paid to the winning side, in proportion. <em>Teaches: investment thesis, position sizing, belief revision, zero-sum markets, parimutuel scoring. Level: Advanced. For UG/PG.</em></li>
+<li><a href="../simulations/sim-008-capital-call/">Capital Call</a>: Decide how a family pickle business invests ₹50 lakh across four projects: which forecast, which discount rate, which rule, how to finance. PG adds capital rationing and real options. <em>Teaches: payback, NPV, IRR, cost of capital, forecast bias, tax shield of debt, debt service cover, capital rationing, real options. Level: Mid. For UG/PG.</em></li>
 </ul>
 <h2 class="group-h">Strategy</h2><ul>
-<li><a href="../simulations/sim-011-stranger-test/">The Stranger Test</a>: Each team writes a vision and mission for an invented dairy group, then another team runs the company from that card alone. The gap between the company you meant and the company a stranger built shows what a mission is for. Solo mode, The Night Shift, plays one night a day. <em>Teaches: vision and mission, mission as a decision tool, corporate, business and functional levels, emergent strategy, strategic management process, delegation and policy. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-012-initiating-coverage/">Initiating Coverage</a>: Desks of equity analysts rank five unnamed industries by profit, trace real news to the force it moves, tie wool between a real company’s value-chain facts, then defend the strand that invented rivals cannot copy. Solo mode, Fingerprints, deals a new file each time. <em>Teaches: Porter’s five forces, PESTEL and the macro environment, value chain and linkages, resources, capabilities and core competence, core rigidity, Porter’s Diamond. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-013-tint-war/">Tint War</a>: Two invented paint companies fight a face-up war on a printed mat: one firm moves, the other replies, and a hidden prediction of the reply makes a move Prepared. They bid for a squeezed rival, rate CAGE distance for three real countries and commit one corporate move. Solo mode, Eight Quarters, has you draw what a move does over eight quarters. <em>Teaches: Porter’s generic strategies, offensive and defensive moves, growth, stability and renewal strategies, integration and diversification, international entry modes and CAGE distance, retrenchment and turnaround, introduction to M&amp;A and the winner’s curse. Levels: UG/PG.</em></li>
-<li><a href="../simulations/sim-014-review-cycle/">Review Cycle</a>: An invented Indian group holds its annual portfolio review. Planning Cells size the gap, read BCG under two market definitions and vote a mandate per business; Divisions with sealed agendas contest it; then every Cell buys sensors and triggers before a year of quarters plays out on the phones. Solo mode, Early Warning, has you watch a business month by month and raise the alarm only when something is really wrong. <em>Teaches: strategic gap analysis, portfolio analysis: BCG, GE, Hofer, ADL, experience curve, grand strategy selection matrix, behavioural considerations in strategic choice, functional strategies and their fit with mandates, structure, culture and leadership in implementation, strategic control and evaluation. Levels: UG/PG.</em></li>
-<li>Reality Engine (coming soon): Teams pitch a market strategy; a red team attacks it; an AI adjudicator returns a binary Fund or Divest verdict. This one genuinely runs on AI. <em>Teaches: strategic argument, stress-testing a plan, red teaming. Levels: PG.</em></li>
+<li><a href="../simulations/sim-011-stranger-test/">The Stranger Test</a>: Each team writes a vision and mission for an invented dairy group, then another team runs the company from that card alone. The gap between the company you meant and the company a stranger built shows what a mission is for. Solo mode, The Night Shift, plays one night a day. <em>Teaches: vision and mission, mission as a decision tool, corporate, business and functional levels, emergent strategy, strategic management process, delegation and policy. Level: Basic. For UG/PG.</em></li>
+<li><a href="../simulations/sim-012-initiating-coverage/">Initiating Coverage</a>: Desks of equity analysts rank five unnamed industries by profit, trace real news to the force it moves, tie wool between a real company’s value-chain facts, then defend the strand that invented rivals cannot copy. Solo mode, Fingerprints, deals a new file each time. <em>Teaches: Porter’s five forces, PESTEL and the macro environment, value chain and linkages, resources, capabilities and core competence, core rigidity, Porter’s Diamond. Level: Mid. For UG/PG.</em></li>
+<li><a href="../simulations/sim-013-tint-war/">Tint War</a>: Two invented paint companies fight a face-up war on a printed mat: one firm moves, the other replies, and a hidden prediction of the reply makes a move Prepared. They bid for a squeezed rival, rate CAGE distance for three real countries and commit one corporate move. Solo mode, Eight Quarters, has you draw what a move does over eight quarters. <em>Teaches: Porter’s generic strategies, offensive and defensive moves, growth, stability and renewal strategies, integration and diversification, international entry modes and CAGE distance, retrenchment and turnaround, introduction to M&amp;A and the winner’s curse. Level: Advanced. For UG/PG.</em></li>
+<li><a href="../simulations/sim-014-review-cycle/">Review Cycle</a>: An invented Indian group holds its annual portfolio review. Planning Cells size the gap, read BCG under two market definitions and vote a mandate per business; Divisions with sealed agendas contest it; then every Cell buys sensors and triggers before a year of quarters plays out on the phones. Solo mode, Early Warning, has you watch a business month by month and raise the alarm only when something is really wrong. <em>Teaches: strategic gap analysis, portfolio analysis: BCG, GE, Hofer, ADL, experience curve, grand strategy selection matrix, behavioural considerations in strategic choice, functional strategies and their fit with mandates, structure, culture and leadership in implementation, strategic control and evaluation. Level: Advanced. For UG/PG.</em></li>
+<li>Reality Engine (coming soon): Teams pitch a market strategy; a red team attacks it; an AI adjudicator returns a binary Fund or Divest verdict. This one genuinely runs on AI. <em>Teaches: strategic argument, stress-testing a plan, red teaming. Level: Advanced. For PG.</em></li>
 </ul>
 <h2 class="group-h">HR and OB</h2><ul>
-<li><a href="../simulations/sim-009-first-team/">First Team</a>: Lead a six-person support team through your first quarter as a manager: goals, rewards, feedback and a long-running dispute. PG adds situational leadership and a pay-equity grievance. <em>Teaches: goal-setting theory, reward design, feedback, conflict-handling styles, situational leadership, equity theory, procedural justice. Levels: UG/PG.</em></li>
+<li><a href="../simulations/sim-009-first-team/">First Team</a>: Lead a six-person support team through your first quarter as a manager: goals, rewards, feedback and a long-running dispute. PG adds situational leadership and a pay-equity grievance. <em>Teaches: goal-setting theory, reward design, feedback, conflict-handling styles, situational leadership, equity theory, procedural justice. Level: Basic. For UG/PG.</em></li>
 </ul>
 <h2 class="group-h">Economics</h2><ul>
-<li><a href="../simulations/sim-006-chai-cart/">Chai Cart Economics</a>: Run a chai cart outside a college for a semester: choose what to sell, what to charge, how big a setup to run and where to stand. PG adds a rival cart and price discrimination. <em>Teaches: demand and elasticity, fixed and variable cost, contribution and break-even, capacity, price war (game theory), price discrimination. Levels: UG/PG.</em></li>
+<li><a href="../simulations/sim-006-chai-cart/">Chai Cart Economics</a>: Run a chai cart outside a college for a semester: choose what to sell, what to charge, how big a setup to run and where to stand. PG adds a rival cart and price discrimination. <em>Teaches: demand and elasticity, fixed and variable cost, contribution and break-even, capacity, price war (game theory), price discrimination. Level: Basic. For UG/PG.</em></li>
 </ul>
 <h2 class="group-h">Accounting</h2><ul>
-<li><a href="../simulations/sim-007-kirana-ledger/">The Kirana Ledger</a>: Keep the books of a kirana store through its festival month: funding, stock, credit sales and the owner&#x27;s own spending flow into a real P&amp;L and balance sheet. PG adds inventory valuation and working capital. <em>Teaches: accrual vs cash, final accounts, capital vs revenue expenditure, drawings, provision for doubtful debts, net realisable value, FIFO vs weighted average, liquidity ratios. Levels: UG/PG.</em></li>
+<li><a href="../simulations/sim-007-kirana-ledger/">The Kirana Ledger</a>: Keep the books of a kirana store through its festival month: funding, stock, credit sales and the owner&#x27;s own spending flow into a real P&amp;L and balance sheet. PG adds inventory valuation and working capital. <em>Teaches: accrual vs cash, final accounts, capital vs revenue expenditure, drawings, provision for doubtful debts, net realisable value, FIFO vs weighted average, liquidity ratios. Level: Basic. For UG/PG.</em></li>
 </ul>
 </section>
+  <section style="padding-top:0">
+    <p style="color:var(--muted);max-width:42em">Each simulation is tagged Basic (one core idea, no earlier paper needed), Mid (apply a framework and make trade-offs) or Advanced (judge under uncertainty). Each has a teaching note or facilitator guide, a student brief and an assessment rubric, printable from its own page. Most have UG and PG versions. <span class="tag">Pilot</span> means complete and verified, with its first classroom run under way. <span class="tag">New</span> means complete and checked by running every possible path, not yet run in a classroom.</p>
+  </section>
   <section style="padding-top:0">
     <div class="card dashed" style="max-width:520px">
       <h3>Can't find your topic?</h3>
@@ -116,48 +122,95 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
   this.setAttribute('aria-expanded', open);
 });
 (function(){
-  var C = window.AIPROF, q = document.getElementById('q'), lvl = document.getElementById('level'), rt = document.getElementById('runtime');
-  var chips = document.getElementById('subjects'), res = document.getElementById('results'), count = document.getElementById('count'), subj = '';
+  var C = window.AIPROF, q = document.getElementById('q'), sel = document.getElementById('paper'), lvl = document.getElementById('level'), rt = document.getElementById('runtime');
+  var chips = document.getElementById('stages'), res = document.getElementById('results'), count = document.getElementById('count'), stage = '';
   function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  var live = C.sims.filter(function(s){ return s.status !== 'Coming soon'; });
-  function n(k){ return C.sims.filter(function(s){ return s.subjects.indexOf(k) >= 0; }).length; }
-  chips.innerHTML = '<button type="button" class="chip active" data-s="">All <b>' + C.sims.length + '</b></button>' + C.subjects.map(function(x){
-    var c = n(x.k);
-    return c ? '<button type="button" class="chip" data-s="' + esc(x.k) + '" title="' + esc(x.d) + '">' + esc(x.k) + ' <b>' + c + '</b></button>'
-             : '<a class="chip empty" href="mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + x.k) + '" title="No simulation yet. Ask for one.">' + esc(x.k) + ' <span>Request</span></a>';
-  }).join('');
-  chips.addEventListener('click', function(e){
-    var b = e.target.closest('button.chip'); if (!b) return;
-    subj = b.dataset.s; chips.querySelectorAll('button.chip').forEach(function(x){ x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); }); apply();
+  var papers = {}, order = C.subjects.map(function(x){ return x.k; });
+  C.papers.forEach(function(g){
+    var og = document.createElement('optgroup'); og.label = g[0];
+    if (order.indexOf(g[0]) >= 0){
+      var all = C.sims.filter(function(s){ return s.status !== 'Coming soon' && s.subjects.indexOf(g[0]) >= 0; }).length;
+      if (all) og.appendChild(new Option('All ' + g[0] + ' (' + all + ')', 's:' + g[0]));
+    }
+    g[1].forEach(function(p){
+      papers[p.k] = p;
+      og.appendChild(new Option(p.name + (p.code ? ', ' + p.code : '') + (p.ids.length ? ' (' + p.ids.length + ')' : ' (coming)'), p.k));
+    });
+    sel.appendChild(og);
   });
+  chips.innerHTML = [''].concat(C.stages).map(function(k){ return '<button type="button" class="chip" data-s="' + k + '">' + (k || 'All') + '</button>'; }).join('');
+  function setStage(k){
+    stage = C.stages.indexOf(k) >= 0 ? k : '';
+    chips.querySelectorAll('button').forEach(function(x){ var on = x.dataset.s === stage; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
+  }
+  chips.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; setStage(b.dataset.s); apply(); });
   function card(s){
     var soon = s.status === 'Coming soon';
     return (soon ? '<div class="card dashed" data-id="' + s.id + '">' : '<a class="card" href="../' + s.href + '" data-id="' + s.id + '">')
       + (s.thumb ? '<div class="thumb"><img src="../' + s.thumb + '" alt="' + esc(s.thumbAlt) + '" width="900" height="333" loading="lazy"></div>' : '<div class="thumb-placeholder" aria-hidden="true">Coming soon</div>')
-      + '<div style="display:flex;justify-content:space-between;gap:8px">' + (soon ? '<span class="meta">In rebuild</span>' : '<span class="tag">' + esc(s.status) + '</span>') + '<span class="meta">' + s.level.join(' / ') + '</span></div>'
+      + '<div class="card-tags"><span class="stage stage-' + s.stage.toLowerCase() + '">' + esc(s.stage) + '</span>' + (soon ? '<span class="meta">In rebuild</span>' : '<span class="tag">' + esc(s.status) + '</span>') + '<span class="meta">' + s.level.join(' / ') + '</span></div>'
       + '<h3>' + esc(s.title) + '</h3><p>' + esc(s.summary) + '</p>'
       + '<div class="tagset"><span>' + (s.runtime === 'browser' ? 'In browser' : 'Prompt pack') + '</span><span>' + esc(s.area) + '</span>' + (s.minutes ? '<span>' + esc(s.minutes) + '</span>' : '') + '</div>'
       + '<p class="teaches"><b>Teaches:</b> ' + esc(s.teaches.join(', ')) + '</p>'
       + (soon ? '<p class="link-strong" style="font-size:.85rem;margin:0"><a href="mailto:hey@aiprof.org.in?subject=Notify%20me%3A%20' + encodeURIComponent(s.title) + '">Ask to be notified when it\'s live →</a></p></div>'
               : '<div class="status-row"><span>Guide ●</span><span>Brief ●</span><span>Rubric ●</span></div></a>');
   }
-  function apply(){
-    var list = C.search(q.value, {subject: subj, level: lvl.value, runtime: rt.value}), groups = {}, order = [];
-    list.forEach(function(s){ var g = subj || s.subjects[0]; if (!groups[g]){ groups[g] = []; order.push(g); } groups[g].push(s); });
-    if (!q.value.trim()) order.sort(function(a, b){ return C.subjects.map(function(x){return x.k;}).indexOf(a) - C.subjects.map(function(x){return x.k;}).indexOf(b); });
+  function group(title, list){ return '<h2 class="group-h">' + esc(title) + ' <span>' + list.length + '</span></h2><div class="cards">' + list.map(card).join('') + '</div>'; }
+  function plural(list){
     var nl = list.filter(function(s){ return s.status !== 'Coming soon'; }).length;
-    count.textContent = list.length ? (nl + (nl === 1 ? ' simulation' : ' simulations') + (list.length > nl ? ' + ' + (list.length - nl) + ' coming soon' : '') + (q.value.trim() ? ' for “' + q.value.trim() + '”' : '')) : '';
-    res.innerHTML = list.length ? order.map(function(g){
-      return '<h2 class="group-h">' + esc(g) + ' <span>' + groups[g].length + '</span></h2><div class="cards">' + groups[g].map(card).join('') + '</div>';
-    }).join('') : '<div class="empty-state"><p><strong>No simulation matches “' + esc(q.value.trim()) + '” yet.</strong> Try a broader word (pricing, quality, investing), pick a subject above, or <a href="mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + q.value.trim()) + '">ask us to build it</a> (hey@aiprof.org.in).</p></div>';
-    tilt();
-    try { var u = new URL(location.href); q.value.trim() ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u); } catch (e) {}
+    return nl + (nl === 1 ? ' simulation' : ' simulations') + (list.length > nl ? ' + ' + (list.length - nl) + ' coming soon' : '');
   }
-  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+  function request(what){ return '<a href="mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + what) + '">ask us to build it</a> (hey@aiprof.org.in)'; }
+  function none(head, what, rel){
+    return '<div class="empty-state"><p><strong>' + esc(head) + '</strong> Try another word or subject, or ' + request(what) + '.</p></div>'
+      + (rel.length ? group('Related, from other papers', rel) : '');
+  }
+  function apply(){
+    var term = q.value.trim(), v = sel.value, subj = v.indexOf('s:') === 0 ? v.slice(2) : '';
+    var opt = {subject: subj, level: lvl.value, runtime: rt.value, stage: stage};
+    var p = term ? C.paperFor(term) : papers[v];
+    var filtered = !!(stage || lvl.value || rt.value);
+    var list = C.search(term, opt), html;
+    function ok(s){ return (!stage || s.stage === stage) && (!lvl.value || s.level.indexOf(lvl.value) >= 0) && (!rt.value || s.runtime === rt.value); }
+    if (p){
+      var label = p.name + (p.code ? ' (' + p.code + ')' : '');
+      if (!term || !C.unitAsk(term)) list = p.ids.map(C.byId).filter(ok);
+      if (!p.ids.length) html = none('No simulation for ' + label + ' yet. It is coming.', label, p.related.map(C.byId));
+      else if (!list.length && !filtered) html = '<div class="empty-state"><p><strong>No simulation for that unit of ' + esc(label) + ' yet.</strong> Pick the subject above to see what is there, or ' + request(term || label) + '.</p></div>';
+      else if (!list.length) html = '<div class="empty-state"><p><strong>Nothing at this level for ' + esc(label) + ' yet.</strong> Choose All to see what is there.</p></div>';
+      else if (p.units && !(term && C.unitAsk(term))) html = p.units.map(function(u){
+        var l = u[1].map(C.byId).filter(ok); return l.length ? group(u[0], l) : '';
+      }).join('');
+      else html = group(p.name, list);
+      count.textContent = list.length ? plural(list) + ' for ' + label : '';
+    } else {
+      var groups = {}, seen = [];
+      list.forEach(function(s){ var g = subj || s.subjects[0]; if (!groups[g]){ groups[g] = []; seen.push(g); } groups[g].push(s); });
+      if (!term) seen.sort(function(a, b){ return order.indexOf(a) - order.indexOf(b); });
+      if (list.length) html = seen.map(function(g){ return group(g, groups[g]); }).join('');
+      else if (term && !filtered && !subj) html = none('No simulation for “' + term + '” yet.', term, C.related(term));
+      else html = '<div class="empty-state"><p><strong>Nothing matches these choices yet.</strong> Choose All levels or all simulations, or ' + request(term || subj || stage) + '.</p></div>';
+      count.textContent = list.length ? plural(list) + (term ? ' for “' + term + '”' : '') : '';
+    }
+    res.innerHTML = html;
+    tilt();
+    try {
+      var u = new URL(location.href);
+      [['q', term], ['paper', !term && papers[v] ? v : ''], ['subject', !term ? subj : ''], ['stage', stage]].forEach(function(k){ k[1] ? u.searchParams.set(k[0], k[1]) : u.searchParams.delete(k[0]); });
+      history.replaceState(null, '', u);
+    } catch (e) {}
+  }
+  var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(function(){ if (q.value.trim()) sel.value = ''; apply(); }, 120); });
+  sel.addEventListener('change', function(){ q.value = ''; apply(); });
   [lvl, rt].forEach(function(el){ el.addEventListener('change', apply); });
-  document.querySelectorAll('.hint').forEach(function(b){ b.addEventListener('click', function(){ q.value = b.dataset.q; apply(); q.focus(); }); });
-  try { var pq = new URLSearchParams(location.search); if (pq.get('q')) q.value = pq.get('q'); if (pq.get('subject')) subj = pq.get('subject'); } catch (e) {}
-  if (subj) chips.querySelectorAll('button.chip').forEach(function(x){ x.classList.toggle('active', x.dataset.s === subj); });
+  document.querySelectorAll('.hint').forEach(function(b){ b.addEventListener('click', function(){ q.value = b.dataset.q; sel.value = ''; apply(); q.focus(); }); });
+  try {
+    var pq = new URLSearchParams(location.search);
+    if (pq.get('q')) q.value = pq.get('q');
+    else if (papers[pq.get('paper')]) sel.value = pq.get('paper');
+    else if (pq.get('subject')) sel.value = 's:' + pq.get('subject');
+    setStage(pq.get('stage') || '');
+  } catch (e) { setStage(''); }
   apply();
 })();
 // Card 3D tilt: CSS perspective + rotateX/Y only, no library. Pointer-fine
