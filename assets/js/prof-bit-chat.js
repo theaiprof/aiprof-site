@@ -273,7 +273,7 @@
         var s = simById(id); if (!s) return;
         var a = el('a', 'pbc-card'); a.href = base + s.href;
         var t = el('b', null, s.title); if (s.status !== 'Pilot') t.appendChild(el('i', null, s.status)); a.appendChild(t);
-        a.appendChild(el('span', null, s.area + (s.minutes ? ' · ' + s.minutes : '') + ' · ' + s.level.join('/')));
+        a.appendChild(el('span', null, s.stage + ' · ' + s.area + (s.minutes ? ' · ' + s.minutes : '') + ' · ' + s.level.join('/')));
         g.appendChild(a);
       });
       b.appendChild(g);
@@ -342,8 +342,11 @@
       var said = raw.trim().split(/\s+/).length <= 4 ? raw.trim() : toks.join(' ');
       return [{text:(nlive ? 'Here ' + (nlive === 1 ? 'is 1 simulation' : 'are ' + nlive + ' simulations') + ' for “' + said + '”' + (nsoon ? ', plus ' + nsoon + ' coming soon' : '') : 'Nothing live yet for “' + said + '”, but this one is coming') + ':', sims:found.slice(0, 6).map(function(s){ return s.id; }), links:[['See them in the library', 'simulations/?q=' + encodeURIComponent(said)]]}, 'happy'];
     }
+    var paper = C.paperFor(raw), rel = C.related(raw);
+    if (paper && !paper.ids.length) return [{text:'No simulation for ' + paper.name + ' yet. It is on the list to build.' + (rel.length ? ' These are related, from other papers:' : ''), sims:rel.map(function(s){ return s.id; }), links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + paper.name)],['See what exists','simulations/']]}, 'encourage'];
     var u = C.unitAsk(raw);
     if (u && (u.course || !u.rest.length)) return [{text:'No simulation for that unit yet. Requests help us decide what to build next.', links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + raw.trim())],['See what exists','simulations/']], chips:['Find a simulation','Marketing','Strategy']}, 'encourage'];
+    if (rel.length) return [{text:'Nothing matches all of “' + raw.trim() + '” yet. These are the closest:', sims:rel.map(function(s){ return s.id; }), links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + raw.trim())]]}, 'encourage'];
     if (subj) return [{text:'No ' + subj.k + ' simulation yet. It is on the list, and requests help us decide what to build next.', links:[['Request one','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + subj.k)],['See what exists','simulations/']], chips:['Find a simulation','Marketing','Finance']}, 'encourage'];
     return [{text:'I couldn’t match “' + raw.trim() + '” to a simulation or topic yet. Try one or two key words (pricing, quality, investing, positioning), pick a subject, or ask us to build it.', links:[['Request this topic','mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request: ' + raw.trim())]], chips:['Find a simulation','Marketing','Finance','Strategy']}, 'encourage'];
   }

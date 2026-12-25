@@ -1,5 +1,8 @@
 /* The AI Prof simulation catalogue: the single source for the library page and Prof Bit's chat.
-   To add a simulation: add one object to SIMS (keep ids unique), with subjects, keywords and teaches filled in.
+   To add a simulation: add one object to SIMS (keep ids unique), with subjects, keywords, teaches and stage filled in,
+   and add its id to at least one paper in PAPERS (tools/seo.py stops if either is missing).
+   stage is how hard it is: Basic (one core idea, no earlier paper needed), Mid (apply a framework and make trade-offs),
+   Advanced (judge under uncertainty, with rivals or clashing goals). level (UG/PG) is the course it is written for.
    Paths are relative to the site root. MIT licence. */
 (function(){
   var SUBJECTS = [
@@ -13,117 +16,156 @@
   ];
   var SIMS = [
     {id:'SIM-002', title:'Zero-Sum Trading', href:'simulations/sim-002-zero-sum-trading/', play:'simulations/sim-002-zero-sum-trading/play.html',
-     subjects:['Finance','Strategy'], area:'Investments', level:['UG','PG'], status:'Pilot', runtime:'browser', minutes:'60–75 min per round', players:'Class teams; solo practice available',
+     subjects:['Finance','Strategy'], area:'Investments', level:['UG','PG'], stage:'Advanced', status:'Pilot', runtime:'browser', minutes:'60–75 min per round', players:'Class teams; solo practice available',
      thumb:'assets/img/card-thumb-sim002.webp', thumbAlt:'Cumulative standings table from a real Zero-Sum Trading session',
      summary:"Fund or Divest a company before and after a team pitch; the losing side's stakes are paid to the winning side, in proportion.",
      teaches:['investment thesis','position sizing','belief revision','zero-sum markets','parimutuel scoring'],
      courses:['Investment Analysis','Security Analysis and Portfolio Management','Financial Markets','Business Strategy'],
      keywords:['trading','stock','stocks','shares','investing','investment','fund','divest','pitch','stake','betting market','prediction market','parimutuel','zero sum','portfolio','risk','conviction','behavioural finance','capital markets','valuation','startup pitch']},
     {id:'SIM-003', title:"Empty Rooms Don't Keep", href:'simulations/sim-003-empty-rooms/', play:'simulations/sim-003-empty-rooms/play.html',
-     subjects:['Marketing','Operations'], area:'Services Marketing', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–35 min', players:'Solo or teams',
+     subjects:['Marketing','Operations'], area:'Services Marketing', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'25–35 min', players:'Solo or teams',
      thumb:'assets/img/card-thumb-sim003.webp', thumbAlt:'Monthly demand against 40 rooms at a fictional Udaipur heritage hotel',
      summary:'Run a 40-room heritage hotel in Udaipur for a year: price the season, build monsoon demand, handle the winter peak and staff for the swings.',
      teaches:['perishability','demand and capacity','yield management','rate fences','overbooking','chase vs level staffing'],
      courses:['Marketing of Services (DU DSE-2), Units 1, 3, 4','Services Marketing','Hospitality Management','Service Operations'],
      keywords:['hotel','hospitality','tourism','pricing','dynamic pricing','revenue management','yield','seasonality','off season','peak season','capacity','demand','overbooking','no shows','staffing','perishable','services','mos','marketing of services','occupancy','revpar']},
     {id:'SIM-004', title:'Mind the Gap', href:'simulations/sim-004-mind-the-gap/', play:'simulations/sim-004-mind-the-gap/play.html',
-     subjects:['Marketing','Operations'], area:'Services Marketing', level:['UG','PG'], status:'New', runtime:'browser', minutes:'30–40 min', players:'Solo or pairs',
+     subjects:['Marketing','Operations'], area:'Services Marketing', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'30–40 min', players:'Solo or pairs',
      thumb:'assets/img/card-thumb-sim004.webp', thumbAlt:'SERVQUAL expectation and perception scores for a fictional diagnostics lab',
      summary:'Diagnose why a home-collection diagnostics lab is losing customers with SERVQUAL data and the Gaps Model, then spend ₹50 lakh to close the gaps.',
      teaches:['SERVQUAL','Gaps Model','service quality','customer-defined standards','managing expectations','importance weighting'],
      courses:['Marketing of Services (DU DSE-2), Units 3, 4','Services Marketing','Quality Management','Customer Relationship Management'],
      keywords:['servqual','gaps model','gap model','service quality','quality','nps','net promoter score','customer satisfaction','complaints','expectations','perceptions','reliability','responsiveness','assurance','empathy','tangibles','healthcare','diagnostics','lab','standards','services','mos','marketing of services','customer experience','budget allocation']},
     {id:'SIM-005', title:'Seven Ps, One Promise', href:'simulations/sim-005-seven-ps/', play:'simulations/sim-005-seven-ps/play.html',
-     subjects:['Marketing','Strategy'], area:'Services Marketing', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–35 min', players:'Solo or teams',
+     subjects:['Marketing','Strategy'], area:'Services Marketing', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'25–35 min', players:'Solo or teams',
      thumb:'assets/img/card-thumb-sim005.webp', thumbAlt:'Market map of three fictional fitness rivals by price and personal attention',
      summary:'Position a new fitness studio in Gurugram against three rivals and design all seven Ps. See where customers place you and which P breaks the promise.',
      teaches:['7 Ps of services','positioning','differentiation','perceptual map','servicescape','consistency of the mix'],
      courses:['Marketing of Services (DU DSE-2), Units 1, 3, 4','Marketing Management','Services Marketing'],
      keywords:['7ps','7 ps','seven ps','marketing mix','services mix','4ps','4 ps','product','price','place','promotion','people','process','physical evidence','positioning','differentiation','perceptual map','positioning map','stp','gym','fitness','startup','competition','servicescape','gig economy','brand promise','services','mos','marketing of services']},
     {id:'SIM-006', title:'Chai Cart Economics', href:'simulations/sim-006-chai-cart/', play:'simulations/sim-006-chai-cart/play.html',
-     subjects:['Economics','Marketing'], area:'Microeconomics', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
+     subjects:['Economics','Marketing'], area:'Microeconomics', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
      thumb:'assets/img/card-thumb-sim006.svg', thumbAlt:'A demand curve for chai with a price point and a dashed capacity line',
      summary:'Run a chai cart outside a college for a semester: choose what to sell, what to charge, how big a setup to run and where to stand. PG adds a rival cart and price discrimination.',
      teaches:['demand and elasticity','fixed and variable cost','contribution and break-even','capacity','price war (game theory)','price discrimination'],
      courses:['Business Economics / Microeconomics','Managerial Economics (MBA)','Principles of Marketing: pricing'],
      keywords:['economics','micro','microeconomics','managerial economics','business economics','demand','supply','elasticity','price elasticity','pricing','price','cost','fixed cost','variable cost','marginal cost','break even','breakeven','contribution','capacity','economies of scale','market structure','competition','game theory','prisoners dilemma','price war','oligopoly','price discrimination','peak load pricing','chai','tea','street vendor','small business','unit economics']},
     {id:'SIM-007', title:'The Kirana Ledger', href:'simulations/sim-007-kirana-ledger/', play:'simulations/sim-007-kirana-ledger/play.html',
-     subjects:['Accounting','Finance'], area:'Financial Accounting', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
+     subjects:['Accounting','Finance'], area:'Financial Accounting', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
      thumb:'assets/img/card-thumb-sim007.svg', thumbAlt:'A two-sided ledger with balanced columns',
      summary:'Keep the books of a kirana store through its festival month: funding, stock, credit sales and the owner\'s own spending flow into a real P&L and balance sheet. PG adds inventory valuation and working capital.',
      teaches:['accrual vs cash','final accounts','capital vs revenue expenditure','drawings','provision for doubtful debts','net realisable value','FIFO vs weighted average','liquidity ratios'],
      courses:['Financial Accounting','Corporate Accounting / Accounting for Managers (MBA)','Financial Management: working capital'],
      keywords:['accounting','accounts','financial accounting','bookkeeping','journal','ledger','trial balance','final accounts','profit and loss','p and l','balance sheet','accrual','cash basis','depreciation','drawings','capital expenditure','revenue expenditure','debtors','creditors','khata','credit sales','bad debts','provision','inventory','stock','closing stock','fifo','weighted average','as 2','ind as 2','nrv','net realisable value','prudence','working capital','current ratio','quick ratio','liquidity','cash flow','kirana','retail','shop']},
     {id:'SIM-008', title:'Capital Call', href:'simulations/sim-008-capital-call/', play:'simulations/sim-008-capital-call/play.html',
-     subjects:['Finance','Strategy'], area:'Corporate Finance', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
+     subjects:['Finance','Strategy'], area:'Corporate Finance', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'25–45 min', players:'Solo or pairs',
      thumb:'assets/img/card-thumb-sim008.svg', thumbAlt:'Bars showing the net present value of four projects, one negative',
      summary:'Decide how a family pickle business invests ₹50 lakh across four projects: which forecast, which discount rate, which rule, how to finance. PG adds capital rationing and real options.',
      teaches:['payback','NPV','IRR','cost of capital','forecast bias','tax shield of debt','debt service cover','capital rationing','real options'],
      courses:['Financial Management','Corporate Finance (MBA)','Project Appraisal'],
      keywords:['finance','financial management','corporate finance','capital budgeting','investment appraisal','investment decision','npv','net present value','irr','internal rate of return','payback','discounting','time value of money','discount rate','cost of capital','wacc','hurdle rate','cash flow forecast','optimism bias','debt','loan','leverage','capital structure','tax shield','dscr','debt service','capital rationing','real options','option to expand','option to wait','project','family business']},
     {id:'SIM-009', title:'First Team', href:'simulations/sim-009-first-team/', play:'simulations/sim-009-first-team/play.html',
-     subjects:['HR and OB'], area:'Organisational Behaviour', level:['UG','PG'], status:'New', runtime:'browser', minutes:'20–40 min', players:'Solo or pairs',
+     subjects:['HR and OB'], area:'Organisational Behaviour', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'20–40 min', players:'Solo or pairs',
      thumb:'assets/img/card-thumb-sim009.svg', thumbAlt:'Six team members connected, with one strained link',
      summary:'Lead a six-person support team through your first quarter as a manager: goals, rewards, feedback and a long-running dispute. PG adds situational leadership and a pay-equity grievance.',
      teaches:['goal-setting theory','reward design','feedback','conflict-handling styles','situational leadership','equity theory','procedural justice'],
      courses:['Management Principles and Applications','Organisational Behaviour','Human Resource Management'],
      keywords:['hr','hrm','human resources','human resource management','ob','organisational behaviour','organizational behavior','management','principles of management','motivation','goal setting','smart goals','rewards','incentives','bonus','recognition','feedback','performance management','appraisal','conflict','conflict management','thomas kilmann','leadership','situational leadership','team','teamwork','engagement','attrition','retention','equity theory','fairness','pay','justice','new manager','people management']},
     {id:'SIM-010', title:'Last Berth', href:'simulations/sim-010-last-berth/', play:'simulations/sim-010-last-berth/play.html',
-     subjects:['Marketing','Economics','Operations'], area:'Services Marketing', level:['UG','PG'], status:'New', runtime:'browser', minutes:'25–50 min', players:'Solo or teams',
+     subjects:['Marketing','Economics','Operations'], area:'Services Marketing', level:['UG','PG'], stage:'Advanced', status:'New', runtime:'browser', minutes:'25–50 min', players:'Solo or teams',
      thumb:'assets/img/card-thumb-sim010.webp', thumbAlt:'Fare rising as berths sell on a premium train, from the Last Berth simulation',
      summary:'A real case: as Indian Railways\' pricing directorate in 2016, write the one fare rule for 140 premium trains, play it on a busy and a lean route, then defend it to the CAG auditor. Calibrated against CAG Report No. 5 of 2018.',
      teaches:['perishability','yield management','dynamic pricing','cross-price substitution','fairness in public-service pricing','consumer surplus'],
      courses:['Marketing of Services (DU DSE-2)','Services Marketing','Managerial Economics: pricing','Public policy and regulation'],
      keywords:['real case','case study','indian railways','railways','train','rajdhani','shatabdi','duronto','flexi fare','flexi-fare','surge pricing','dynamic pricing','yield management','revenue management','perishability','perishable','capacity','occupancy','tatkal','cag','audit','comptroller and auditor general','public sector','government','fairness','consumer surplus','pricing','price','services','mos','marketing of services','transport','travel','airline pricing']},
     {id:'SIM-011', title:'The Stranger Test', href:'simulations/sim-011-stranger-test/', play:'simulations/sim-011-stranger-test/team.html',
-     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo 15–35 min a night', players:'Class teams, or solo',
+     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'60 min in class; solo 15–35 min a night', players:'Class teams, or solo',
      thumb:'assets/img/card-thumb-sim011.svg', thumbAlt:'Intended and built gauges side by side, from The Stranger Test simulation',
      summary:'Each team writes a vision and mission for an invented dairy group, then another team runs the company from that card alone. The gap between the company you meant and the company a stranger built shows what a mission is for. Solo mode, The Night Shift, plays one night a day.',
      teaches:['vision and mission','mission as a decision tool','corporate, business and functional levels','emergent strategy','strategic management process','delegation and policy'],
      courses:['Business Strategies (DU DSC 16), Unit 1','Strategic Management','Business Policy','Principles of Management: planning'],
      keywords:['vision','mission','mission statement','vision statement','strategic intent','levels of strategy','corporate level','business level','functional level','emergent strategy','deliberate strategy','mintzberg','strategic management process','delegation','policy','dairy','cooperative','board','bms','business strategies','dsc 16','classroom game','team game']},
     {id:'SIM-012', title:'Initiating Coverage', href:'simulations/sim-012-initiating-coverage/', play:'simulations/sim-012-initiating-coverage/fingerprints.html',
-     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo 15–25 min a file', players:'Class desks, or solo',
+     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'60 min in class; solo 15–25 min a file', players:'Class desks, or solo',
      thumb:'assets/img/card-thumb-sim012.svg', thumbAlt:'A five-rung profit ladder beside a value chain of boxes joined by strands, one cut, from Initiating Coverage',
      summary:'Desks of equity analysts rank five unnamed industries by profit, trace real news to the force it moves, tie wool between a real company’s value-chain facts, then defend the strand that invented rivals cannot copy. Solo mode, Fingerprints, deals a new file each time.',
      teaches:['Porter’s five forces','PESTEL and the macro environment','value chain and linkages','resources, capabilities and core competence','core rigidity','Porter’s Diamond'],
      courses:['Business Strategies (DU DSC 16), Unit 2','Strategic Management','Business Policy','Industry Analysis'],
      keywords:['five forces','porter','industry analysis','industry attractiveness','pestel','pest','macro environment','external environment','internal analysis','value chain','linkages','activity system','resources','capabilities','core competence','core rigidity','leonard barton','vrio','competitive advantage','porters diamond','diamond model','clusters','etop','equity research','analyst','bms','business strategies','dsc 16','classroom game','team game']},
     {id:'SIM-013', title:'Tint War', href:'simulations/sim-013-tint-war/', play:'simulations/sim-013-tint-war/eightquarters.html',
-     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo sheets of about 12 min', players:'Markets of two teams, or solo',
+     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], stage:'Advanced', status:'New', runtime:'browser', minutes:'60 min in class; solo sheets of about 12 min', players:'Markets of two teams, or solo',
      thumb:'assets/img/card-thumb-sim013.svg', thumbAlt:'Two rows of face-up move cards in quarter lanes beside a U-shaped curve, from Tint War',
      summary:'Two invented paint companies fight a face-up war on a printed mat: one firm moves, the other replies, and a hidden prediction of the reply makes a move Prepared. They bid for a squeezed rival, rate CAGE distance for three real countries and commit one corporate move. Solo mode, Eight Quarters, has you draw what a move does over eight quarters.',
      teaches:['Porter’s generic strategies','offensive and defensive moves','growth, stability and renewal strategies','integration and diversification','international entry modes and CAGE distance','retrenchment and turnaround','introduction to M&A and the winner’s curse'],
      courses:['Business Strategies (DU DSC 16), Unit 3','Strategic Management','Business Policy','Competitive Strategy'],
      keywords:['generic strategies','cost leadership','differentiation','focus','stuck in the middle','offensive moves','defensive moves','frontal attack','flank attack','guerrilla','bypass','pre-emptive','retaliation','fighting brand','signalling','price war','growth strategy','stability strategy','renewal','concentrated growth','product development','backward integration','forward integration','horizontal integration','diversification','related diversification','unrelated diversification','international strategy','multi domestic','franchising','licensing','joint venture','subsidiary','entry mode','cage','cage distance','ghemawat','retrenchment','turnaround','acquisition','mergers and acquisitions','m and a','winners curse','auction','valuation','paint','bms','business strategies','dsc 16','unit 3','classroom game','team game']},
     {id:'SIM-014', title:'Review Cycle', href:'simulations/sim-014-review-cycle/', play:'simulations/sim-014-review-cycle/earlywarning.html',
-     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], status:'New', runtime:'browser', minutes:'60 min in class; solo shifts of about 15 min', players:'6 Divisions and 4 to 9 Planning Cells, or solo',
+     subjects:['Strategy'], area:'Business Strategy', level:['UG','PG'], stage:'Advanced', status:'New', runtime:'browser', minutes:'60 min in class; solo shifts of about 15 min', players:'6 Divisions and 4 to 9 Planning Cells, or solo',
      thumb:'assets/img/card-thumb-sim014.svg', thumbAlt:'A value bridge falling from aspiration to result beside five mandate cards, from Review Cycle',
      summary:'An invented Indian group holds its annual portfolio review. Planning Cells size the gap, read BCG under two market definitions and vote a mandate per business; Divisions with sealed agendas contest it; then every Cell buys sensors and triggers before a year of quarters plays out on the phones. Solo mode, Early Warning, has you watch a business month by month and raise the alarm only when something is really wrong.',
      teaches:['strategic gap analysis','portfolio analysis: BCG, GE, Hofer, ADL, experience curve','grand strategy selection matrix','behavioural considerations in strategic choice','functional strategies and their fit with mandates','structure, culture and leadership in implementation','strategic control and evaluation'],
      courses:['Business Strategies (DU DSC 16), Unit 4','Strategic Management','Business Policy','Corporate Strategy'],
      keywords:['strategic analysis','strategic choice','gap analysis','strategic gap','portfolio analysis','bcg','bcg matrix','growth share matrix','question mark','cash cow','star','dog','ge matrix','ge nine cell','mckinsey matrix','hofer','product market evolution','adl','life cycle matrix','experience curve','grand strategy','grand strategy selection matrix','behavioural considerations','role of past strategy','internal politics','power','mandate','build','hold','harvest','divest','demerge','functional strategy','functional fit','structure','culture','leadership','strategy implementation','strategic control','premise control','implementation control','milestone','strategic surveillance','special alert','budget','mis','early warning','portfolio review','diversified group','conglomerate','bms','business strategies','dsc 16','unit 4','classroom game','team game']},
     {id:'SIM-015', title:'Trace', href:'simulations/sim-015-trace/', play:'simulations/sim-015-trace/play.html',
-     subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], status:'New', runtime:'browser', minutes:'45–50 min in class; about 15 min alone', players:'Teams of 3 to 5, or solo',
+     subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], stage:'Basic', status:'New', runtime:'browser', minutes:'45–50 min in class; about 15 min alone', players:'Teams of 3 to 5, or solo',
      thumb:'assets/img/card-thumb-sim015.svg', thumbAlt:'A line travelling from an outer ring of forces, through one messenger, to the firm at the centre, from Trace',
      summary:'You are the new marketing manager, and messages keep arriving. Trace each one to the person who brought it and the bigger force behind it, then name the marketing philosophy behind four managers’ replies. In teams, everyone votes in secret before anyone argues.',
      teaches:['marketing environment','micro and macro environment','environmental scanning','marketing philosophies','holistic and societal marketing'],
      courses:['Principles of Marketing (DU BMS DSC 6), Unit 1','Principles of Marketing','Marketing Management'],
      keywords:['principles of marketing','marketing environment','micro environment','macro environment','demographic','economic','natural environment','technological','political legal','socio cultural','suppliers','intermediaries','publics','competitors','pestel','marketing philosophies','marketing concepts','company orientations','production concept','product concept','selling concept','marketing concept','societal marketing','holistic marketing','bms','bcom','ba programme','dsc 6','unit 1','classroom game','team game','solo']},
     {id:'SIM-016', title:'Cut the Crowd', href:'simulations/sim-016-cut-the-crowd/', play:'simulations/sim-016-cut-the-crowd/play.html',
-     subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], status:'New', runtime:'browser', minutes:'about 50 min in class; about 15 min alone', players:'2 to 12 teams of 3 to 5, or solo',
+     subjects:['Marketing'], area:'Principles of Marketing', level:['UG'], stage:'Basic', status:'New', runtime:'browser', minutes:'about 50 min in class; about 15 min alone', players:'2 to 12 teams of 3 to 5, or solo',
      thumb:'assets/img/card-thumb-sim016.svg', thumbAlt:'A crowd of small figures on a green cutting mat, divided by two dashed cuts, with one group picked out, from Cut the Crowd',
      summary:'Cut a crowd of 120 people by facts such as age, income, area or outlook, ask a few of them what they want, then choose a target, one promise and one price. In round 2 the people stay the same and the product changes. In teams, every team sells to the same crowd at once.',
      teaches:['segmentation','bases for segmentation','targeting','positioning','positioning statement','undifferentiated and differentiated marketing'],
      courses:['Principles of Marketing (DU BMS DSC 6), Unit 2','Principles of Marketing','Marketing Management'],
      keywords:['principles of marketing','stp','segmentation','market segmentation','bases for segmentation','demographic segmentation','geographic segmentation','psychographic segmentation','behavioural segmentation','targeting','target market','positioning','positioning statement','differentiation','mass marketing','niche marketing','market research','sampling','pricing','bms','bcom','ba programme','dsc 6','unit 2','classroom game','team game','solo']},
     {id:'SIM-001', title:'Reality Engine', href:'simulations/', play:null,
-     subjects:['Strategy','Finance'], area:'Business Strategy', level:['PG'], status:'Coming soon', runtime:'prompt', minutes:'', players:'Teams',
+     subjects:['Strategy','Finance'], area:'Business Strategy', level:['PG'], stage:'Advanced', status:'Coming soon', runtime:'prompt', minutes:'', players:'Teams',
      thumb:null, thumbAlt:'',
      summary:'Teams pitch a market strategy; a red team attacks it; an AI adjudicator returns a binary Fund or Divest verdict. This one genuinely runs on AI.',
      teaches:['strategic argument','stress-testing a plan','red teaming'],
      courses:['Business Strategy','Strategic Management'],
      keywords:['ai','red team','debate','adjudication','strategy pitch','buy','short','market strategy']}
+  ];
+  var STAGES = ['Basic', 'Mid', 'Advanced'];
+  // The subject dropdown, grouped by subject. k is used in links (?paper=). A paper with no ids is shown as coming,
+  // with `related` sims from other papers. `also` holds other names a student may search for.
+  function P(k, name, o){ o = o || {}; return {k:k, name:name, code:o.code || '', ids:o.ids || [], units:o.units || null, related:o.related || [], also:o.also || []}; }
+  var PAPERS = [
+    ['Marketing', [
+      P('dsc6', 'Principles of Marketing', {code:'DSC 6', ids:['SIM-015','SIM-016'], units:[['Unit 1',['SIM-015']],['Unit 2',['SIM-016']]]}),
+      P('services', 'Services Marketing', {ids:['SIM-005','SIM-003','SIM-004','SIM-010'], also:['marketing of services','dse 2','mos']}),
+      P('dsc15', 'New Age Marketing', {code:'DSC 15', also:['digital marketing']})]],
+    ['Strategy', [
+      P('dsc16', 'Business Strategies', {code:'DSC 16', ids:['SIM-011','SIM-012','SIM-013','SIM-014'], units:[['Unit 1',['SIM-011']],['Unit 2',['SIM-012']],['Unit 3',['SIM-013']],['Unit 4',['SIM-014']]], also:['business strategy']})]],
+    ['Finance', [
+      P('dsc11', 'Financial Management', {code:'DSC 11', ids:['SIM-008','SIM-007']}),
+      P('investment', 'Investment Analysis', {ids:['SIM-002']}),
+      P('dsc17', 'Financial Institutions and Markets', {code:'DSC 17', related:['SIM-002'], also:['financial institutions','financial markets','money market','money markets','banking']})]],
+    ['Accounting', [
+      P('dsc3', 'Financial Accounting', {code:'DSC 3', ids:['SIM-007']}),
+      P('dsc4', 'Cost and Management Accounting', {code:'DSC 4', related:['SIM-006'], also:['cost accounting','management accounting']})]],
+    ['Economics', [
+      P('dsc5', 'Microeconomics', {code:'DSC 5', ids:['SIM-006','SIM-010']}),
+      P('dsc8', 'Macroeconomics', {code:'DSC 8', also:['inflation']})]],
+    ['HR and OB', [
+      P('dsc9', 'Organisational Behaviour', {code:'DSC 9', ids:['SIM-009'], also:['organizational behaviour','organizational behavior']}),
+      P('dsc12', 'Human Resource Management', {code:'DSC 12', ids:['SIM-009'], also:['hrm']})]],
+    ['Operations', [
+      P('dsc18', 'Operations Management', {code:'DSC 18', related:['SIM-003','SIM-010'], also:['forecasting','scheduling','kanban','lean production']})]],
+    ['Management basics', [
+      P('dsc1', 'Fundamentals of Management', {code:'DSC 1', ids:['SIM-009','SIM-011'], also:['principles of management']})]],
+    ['Analytics and statistics', [
+      P('dsc2', 'Statistics for Business Decisions', {code:'DSC 2', also:['statistics','business statistics']}),
+      P('dsc7', 'Business Analytics', {code:'DSC 7', also:['analytics']}),
+      P('dsc10', 'Quantitative Techniques', {code:'DSC 10', also:['operations research']})]],
+    ['Law and ethics', [
+      P('dsc13', 'Business Ethics and Governance', {code:'DSC 13', also:['business ethics','ethics','corporate governance']}),
+      P('dsc14', 'Legal Aspects of Business', {code:'DSC 14', also:['business law','law']})]],
+    ['Entrepreneurship and IT', [
+      P('dsc19', 'Start-up Development', {code:'DSC 19', also:['entrepreneurship','startup development']}),
+      P('dsc20', 'Management Information Systems', {code:'DSC 20'})]]
   ];
   var STOP = ' a an the of in on for to and or with about me my i we you your do does have has is are any some show find give list want need looking search simulation simulations sim sims game games topic topics something related teach teaching course class subject please can could tell what which there ';
   var SYN = {'7p':'7ps','sevenps':'seven ps','hr':'hr and ob','ob':'hr and ob','stocks':'stock','hotels':'hotel','markets':'market','prices':'pricing','price':'pricing','mktg':'marketing','fin':'finance','ops':'operations','econ':'economics','servqal':'servqual'};
@@ -132,7 +174,7 @@
   SIMS.forEach(function(s){
     s.hayTitle = norm(s.title);
     s.hayKey = norm(s.keywords.concat(s.teaches, s.subjects, [s.area]).join(' | '));
-    s.hayAll = norm([s.title, s.summary, s.courses.join(' '), s.id, s.level.join(' '), s.players].join(' ')) + ' ' + s.hayKey;
+    s.hayAll = norm([s.title, s.summary, s.courses.join(' '), s.id, s.level.join(' '), s.stage, s.players].join(' ')) + ' ' + s.hayKey;
   });
   function hit(hay, t){ return (' '+hay).indexOf(' '+t) >= 0; }
   // "Business Strategies unit 1": a unit number is read from each sim's course line, never matched as a word.
@@ -152,27 +194,56 @@
       return !!m && (!u.course || k.indexOf(u.course) >= 0) && m[1].split(',').map(Number).indexOf(u.unit) >= 0;
     });
   }
-  function search(q, opt){
-    opt = opt || {}; var u = unitAsk(q), out = [];
-    // With a topic and no course ("pricing unit 3") the topic words decide.
-    if (u && !u.course && u.rest.length){ q = u.rest.join(' '); u = null; }
-    var ts = u ? [] : tokens(q);
-    SIMS.forEach(function(s){
-      if (u && !hasUnit(s, u)) return;
-      if (opt.subject && s.subjects.indexOf(opt.subject) < 0) return;
-      if (opt.level && s.level.indexOf(opt.level) < 0) return;
-      if (opt.runtime && s.runtime !== opt.runtime) return;
-      if (!ts.length){ out.push({s:s, score:0, all:true}); return; }
+  var ALL_PAPERS = PAPERS.reduce(function(a, g){ return a.concat(g[1]); }, []);
+  function byId(id){ return SIMS.filter(function(s){ return s.id === id; })[0]; }
+  // The paper a query names outright, by code ("DSC 17") or name ("operations management"). A unit number is ignored.
+  function paperFor(q){
+    var n = (' ' + norm(q) + ' ').replace(/ units? ?[1-9] /, ' ').replace(/ (paper|course|subject|syllabus|simulations?|sims?) /g, ' ').trim();
+    if (!n) return null;
+    return ALL_PAPERS.filter(function(p){
+      var c = norm(p.code);
+      return n === norm(p.name) || (c && (n === c || n === c.replace(' ', ''))) || p.also.some(function(a){ return n === norm(a); });
+    })[0] || null;
+  }
+  function scored(ts, list){
+    var out = [];
+    list.forEach(function(s){
       var score = 0, n = 0;
       ts.forEach(function(t){
         var w = hit(s.hayTitle,t) ? 3 : hit(s.hayKey,t) ? 2 : hit(s.hayAll,t) ? 1 : 0;
         if (w){ score += w; n++; }
       });
-      if (n) out.push({s:s, score:score + (n===ts.length?10:0), all:n===ts.length});
+      if (n) out.push({s:s, score:score, all:n===ts.length});
     });
-    if (out.some(function(r){ return r.all; })) out = out.filter(function(r){ return r.all; });
-    out.sort(function(a,b){ return b.score - a.score || (a.s.status==='Coming soon') - (b.s.status==='Coming soon'); });
-    return out.map(function(r){ return r.s; });
+    return out;
   }
-  window.AIPROF = {subjects:SUBJECTS, sims:SIMS, search:search, unitAsk:unitAsk, tokens:tokens, norm:norm};
+  function ranked(a){
+    a.sort(function(x,y){ return y.score - x.score || (x.s.status==='Coming soon') - (y.s.status==='Coming soon'); });
+    return a.map(function(r){ return r.s; });
+  }
+  function keep(s, opt){
+    return !(opt.subject && s.subjects.indexOf(opt.subject) < 0) && !(opt.level && s.level.indexOf(opt.level) < 0) &&
+      !(opt.stage && s.stage !== opt.stage) && !(opt.runtime && s.runtime !== opt.runtime);
+  }
+  // Only sims that match every word. A partial match is never passed off as a result; see related().
+  function search(q, opt){
+    opt = opt || {}; var u = unitAsk(q), p = paperFor(q);
+    var list = SIMS.filter(function(s){ return keep(s, opt); });
+    // With a topic and no course ("pricing unit 3") the topic words decide.
+    if (u && !u.course && u.rest.length && !p){ q = u.rest.join(' '); u = null; }
+    if (u && (u.course || !p)) return list.filter(function(s){ return hasUnit(s, u); });
+    if (p) return p.ids.map(byId).filter(function(s){ return keep(s, opt); });
+    var ts = tokens(q);
+    if (!ts.length) return list;
+    return ranked(scored(ts, list).filter(function(r){ return r.all; }));
+  }
+  // What to offer, labelled as related, when search() finds nothing.
+  var GENERIC = ' dsc dse management business unit units and 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 ';
+  function related(q){
+    var p = paperFor(q);
+    if (p) return p.related.map(byId);
+    var ts = tokens(q).filter(function(t){ return GENERIC.indexOf(' ' + t + ' ') < 0 && t.length > 2; });
+    return ts.length ? ranked(scored(ts, SIMS)).slice(0, 3) : [];
+  }
+  window.AIPROF = {subjects:SUBJECTS, stages:STAGES, papers:PAPERS, sims:SIMS, search:search, related:related, paperFor:paperFor, byId:byId, unitAsk:unitAsk, tokens:tokens, norm:norm};
 })();

@@ -12,7 +12,7 @@ LIC = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'The AI Prof', 'url': SITE, 'logo': SITE + 'assets/img/logo-512.png',
        'email': 'hey@aiprof.org.in', 'description': 'An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics.'}
 
-cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');const C=AIPROF;console.log(JSON.stringify({subjects:C.subjects,sims:C.sims.map(s=>{const o=Object.assign({},s);delete o.hayTitle;delete o.hayKey;delete o.hayAll;return o})}))"], cwd=ROOT))
+cat = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./assets/data/catalogue.js');const C=AIPROF;console.log(JSON.stringify({subjects:C.subjects,stages:C.stages,papers:C.papers,sims:C.sims.map(s=>{const o=Object.assign({},s);delete o.hayTitle;delete o.hayKey;delete o.hayAll;return o})}))"], cwd=ROOT))
 SIMS = {s['href']: s for s in cat['sims'] if s['href'] != 'simulations/' and s.get('play')}
 
 def e(s): return html.escape(s, quote=True)
@@ -47,6 +47,14 @@ def block(url_path, title, desc, ld):
     if ld: tags.append('<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<\\/') + '</script>')
     return '<!-- seo:start -->\n' + '\n'.join(tags) + '\n<!-- seo:end -->\n'
 
+def check_catalogue():
+    listed = {i for g in cat['papers'] for p in g[1] for i in p['ids']}
+    for s in cat['sims']:
+        if s.get('stage') not in cat['stages']: sys.exit(f"{s['id']}: stage must be one of {', '.join(cat['stages'])}")
+        if s['status'] != 'Coming soon' and s['id'] not in listed: sys.exit(f"{s['id']}: add it to a paper in PAPERS (assets/data/catalogue.js)")
+
+check_catalogue()
+
 def library_static():
     order = [x['k'] for x in cat['subjects']]
     groups = {}
@@ -57,7 +65,7 @@ def library_static():
         for s in groups[g]:
             st = ' (coming soon)' if s['status'] == 'Coming soon' else ''
             link = f'<a href="../{s["href"]}">{e(s["title"])}</a>' if not st else e(s['title'])
-            out.append(f'<li>{link}{st}: {e(s["summary"])} <em>Teaches: {e(", ".join(s["teaches"]))}. Levels: {"/".join(s["level"])}.</em></li>')
+            out.append(f'<li>{link}{st}: {e(s["summary"])} <em>Teaches: {e(", ".join(s["teaches"]))}. Level: {s["stage"]}. For {"/".join(s["level"])}.</em></li>')
         out.append('</ul>')
     return '\n'.join(out)
 
@@ -105,7 +113,7 @@ lines = ['# The AI Prof (aiprof.org.in)', '', '> Free, practice-based business a
          'Most simulations have two levels, undergraduate (UG) and postgraduate (PG), and fit common B.Com, BBA and MBA courses. Search the library by topic: ' + SITE + 'simulations/?q=TOPIC', '', '## Simulations', '']
 for s in cat['sims']:
     if s['status'] == 'Coming soon': continue
-    lines.append(f"- [{s['title']}]({SITE}{s['href']}): {s['summary']} Subject: {', '.join(s['subjects'])}. Teaches: {', '.join(s['teaches'])}. Fits: {'; '.join(s['courses'])}. Levels: {'/'.join(s['level'])}. Time: {s['minutes']}.")
+    lines.append(f"- [{s['title']}]({SITE}{s['href']}): {s['summary']} Subject: {', '.join(s['subjects'])}. Level: {s['stage']}. Teaches: {', '.join(s['teaches'])}. Fits: {'; '.join(s['courses'])}. Levels: {'/'.join(s['level'])}. Time: {s['minutes']}.")
 PULSE = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, 'reality', 'cards', '*.json'))), key=lambda c: c['move_date'], reverse=True)
 if PULSE:
     lines += ['', '## Reality: recent business moves explained with theory', '', f'Short cards on recent company moves, each tied to strategy theory, with up to three past parallels, a classic case, a quiz and cited sources. Feed: {SITE}reality/ (search with {SITE}reality/?q=TOPIC).', '']
