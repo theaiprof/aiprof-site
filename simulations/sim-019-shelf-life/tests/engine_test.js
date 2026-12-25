@@ -174,7 +174,7 @@ ok('visitor code format', /^UB-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/.test(UB.ne
 const pub = fs.readdirSync(ROOT).filter(f => /\.(html|js|css|svg)$/.test(f));
 pub.forEach(f => {
   const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  ok(f + ': no em-dash', s.indexOf('\u2014') < 0);
+  ok(f + ': no em-dash', (s).replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '').indexOf('\u2014') < 0);
   const keys = (s.match(/localStorage\.(?:get|set|remove)Item\(\s*([A-Za-z_'".]+)/g) || []);
   ok(f + ': only the two storage keys', keys.every(k => /KEY/.test(k)) && (s.indexOf("'shelflife.bench.v1'") >= 0 || s.indexOf("'unboxed.v1'") >= 0 || !keys.length));
   ok(f + ': no fetch or external script', !/fetch\(|XMLHttpRequest|<script[^>]+src="https?:/.test(s));

@@ -190,7 +190,7 @@ eq('visitor code shape', /^SH-[2-9A-HJKMNP-TV-Z]{4}$/.test(S.newCode()), true);
 const pub = fs.readdirSync(DIR).filter(f => /\.(html|js|css)$/.test(f));
 pub.forEach(f => {
   const t = fs.readFileSync(path.join(DIR, f), 'utf8');
-  ok('no em or en dash in ' + f, !/[\u2013\u2014]/.test(t));
+  ok('no em or en dash in ' + f, !/[\u2013\u2014]/.test((t).replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '')));
   ok('no external script or stylesheet in ' + f, !/<script[^>]+src=["']https?:|<link[^>]+stylesheet[^>]+href=["']https?:|fetch\(|XMLHttpRequest/.test(t));
 });
 

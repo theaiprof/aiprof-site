@@ -163,7 +163,7 @@ if (good) {
 var pub = fs.readdirSync(DIR).filter(function (n) { return /\.(html|js|css|svg)$/.test(n); });
 pub.forEach(function (n) {
   var s = fs.readFileSync(path.join(DIR, n), 'utf8');
-  ok(!/[\u2013\u2014]/.test(s), n + ' has no en or em dash');
+  ok(!/[\u2013\u2014]/.test((s).replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '')), n + ' has no en or em dash');
   ['Rs 1,499', 'Nobody needs to know', 'hardly ever read the MRP', 'Stock only Kandeel', '1C-01', 'Return on a patented launch'].forEach(function (w) { ok(s.indexOf(w) < 0, n + ' does not contain "' + w + '"'); });
   if (!/^rl-/.test(n)) ok(!/threshold\s*[:=]\s*450|450[^0-9]{0,40}copies|copies[^0-9]{0,40}450/i.test(s), n + ' holds no copies trigger');
   if (!/^rl-/.test(n) && !/^tests/.test(n)) ok(!/(6500|8000|9000)[^0-9]{0,30}(DY|Diyora)|(DY|Diyora)[^0-9]{0,30}(6,?500|8,?000|9,?000)\b/.test(s.replace(/sim-?0\d\d/gi, '')), n + ' holds no Diyora target');

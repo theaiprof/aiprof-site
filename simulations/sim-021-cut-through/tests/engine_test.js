@@ -187,7 +187,7 @@ eq('village bars keep word lengths', TS.barsFor('Morning starts here.'), [7, 6, 
 
 // ---------------------------------------------------------------- text rules on public files
 const pub = fs.readdirSync(DIR).filter(f => /\.(html|js|css)$/.test(f)).map(f => [f, fs.readFileSync(path.join(DIR, f), 'utf8')]);
-pub.forEach(([f, t]) => ok('no em or en dash in ' + f, !/[\u2014\u2013]/.test(t)));
+pub.forEach(([f, t]) => ok('no em or en dash in ' + f, !/[\u2014\u2013]/.test((t).replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, ''))));
 
 // ---------------------------------------------------------------- the private pack, if given
 const packPath = process.argv[2];

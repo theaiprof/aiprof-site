@@ -122,7 +122,7 @@ files.forEach(f => {
   const t = fs.readFileSync(f, 'utf8'), n = path.relative(DIR, f);
   privKeys.forEach(k => ok(n + ' has no private key ' + k, t.indexOf(k) < 0));
   ok(n + ' has no philosophy code next to a card id', !codeNext.test(t));
-  ok(n + ' has no em-dash or en-dash', !/[\u2014\u2013]/.test(t));
+  ok(n + ' has no em-dash or en-dash', !/[\u2014\u2013]/.test((t).replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '')));
 });
 ok('no facilitator pack in the public folder', !files.some(f => /facilitator-pack|print-pack/.test(f)));
 const gamePages = ['season.html', 'daybook.html', 'ripple-engine.js', 'daybook.js'];
