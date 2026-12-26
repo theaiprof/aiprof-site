@@ -1,0 +1,24 @@
+{
+ "idea": "Profit tells you whether the month was worth it. Cash tells you whether you can open the shop next month. The same decisions can move them in opposite directions.",
+ "points": [
+  "<b>Accrual.</b> A sale counts when it is made and an expense when it is incurred, whenever the money moves.",
+  "<b>Stock you still hold is an asset.</b> It has used up cash, but it is not yet a cost of goods sold.",
+  "<b>Three kinds of spending look alike and are booked differently.</b> A long-lived asset, a running expense and the owner's own withdrawal each go to a different place.",
+  "<b>Money put in or borrowed is not income.</b> Capital and loans sit on the balance sheet.",
+  "<b>Prudence.</b> Expected losses are recorded now; hoped-for gains wait.",
+  "<b>PG: policy changes the profit figure, not the cash.</b> Stock is never valued above the lower of cost and net realisable value."
+ ],
+ "check": [
+  [
+   "A shop sells goods for ₹10,000 on credit that cost it ₹7,000 in cash. What happens to profit and cash today?",
+   "Profit rises by ₹3,000. Cash falls by ₹7,000 if the goods were bought this month, and nothing comes in until the customer pays."
+  ],
+  [
+   "Name one item that cuts cash but not profit, and one that cuts profit but not cash.",
+   "For example, repaying a loan instalment cuts cash only. Depreciation cuts profit only."
+  ]
+ ],
+ "apply": "Ask a shopkeeper how many days customers take to pay and how many days suppliers allow. The difference is what the shop has to finance.",
+ "retry": "Look at your balance sheet and find where the missing cash is sitting: stock, debtors or an asset?",
+ "word": "4d776d92d57be6bc"
+}

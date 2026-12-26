@@ -2,220 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zero-Sum Trading — Teaching Pack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For registered teachers: Zero-Sum Trading — Teaching Pack</title>
+<meta name="robots" content="noindex">
+<meta name="aiprof-locked" content="1">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
-<meta name="description" content="Zero-Sum Trading — Teaching Pack">
-<style>
-:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:12pt/1.5 Georgia,"Times New Roman",serif}
-h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2}
-h1{font-size:22pt;margin:.2em 0 .1em}
-h2{font-size:16pt;margin:1.6em 0 .4em;padding-top:.6em;border-top:1px solid var(--rule)}
-h2:first-of-type{border-top:0;padding-top:0}
-h3{font-size:12.5pt;margin:1em 0 .3em}
-main{max-width:720px;margin:0 auto;padding:32px 28px}
-.meta{color:var(--muted);font-size:10.5pt}
-.box{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 14px;margin:10px 0;font-size:11pt}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:10.5pt;background:#fff}
-th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--paper)}
-a{color:var(--ledger);text-decoration:none}
-.cover{border:2px solid var(--ledger);border-radius:6px;padding:24px;margin-bottom:24px}
-.cover .kicker{margin:0;font-size:10pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ledger);font-weight:700}
-.factsheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.factsheet-grid .box{margin:0}
-footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:10px;font-size:9.5pt;color:var(--muted)}
-</style>
-<!-- seo:start -->
-<link rel="canonical" href="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/teaching-pack.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The AI Prof">
-<meta property="og:title" content="Zero-Sum Trading — Teaching Pack">
-<meta property="og:description" content="Zero-Sum Trading — Teaching Pack">
-<meta property="og:url" content="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/teaching-pack.html">
-<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Zero-Sum Trading", "url": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/teaching-pack.html", "description": "Zero-Sum Trading — Teaching Pack", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Zero-Sum Trading", "item": "https://aiprof.org.in/simulations/sim-002-zero-sum-trading/teaching-pack.html"}]}]}</script>
-<!-- seo:end -->
+<link rel="stylesheet" href="../../assets/sim.css">
 </head>
 <body>
+<header><a class="wm" href="../../">The AI Prof</a></header>
 <main>
-
-<div class="cover">
-  <p class="kicker">The AI Prof · aiprof.org.in</p>
-  <h1>Zero-Sum Trading — Teaching Pack</h1>
-  <p>SIM-002 · v1.1 · Finance / Strategy · UG &amp; PG · Facilitator guide, student brief, assessment rubric and six starter fact sheets, in one printable file.</p>
-  <p class="meta">No account, no fee, no AI required to run this simulation. The online console is at aiprof.org.in/simulations/sim-002-zero-sum-trading/play.html. Licence: content CC BY-NC-SA 4.0, code MIT.</p>
-  <p class="meta noprint"><a href="concept-tests.html">Concept tests</a>: two short pre and post forms with an answer key, to check what students learned from the session (draft, not yet piloted).</p>
-</div>
-
-<!-- ============ FACT SHEETS ============ -->
-<h2 id="factsheets">Starter fact sheets</h2>
-<p>Six ready-to-use, one-paragraph cases. All companies are fictional, built for this exercise. Hand one out (or read it aloud) per round, then run the round as in the guide below.</p>
-<div class="factsheet-grid">
-  <div class="box"><strong>1. Chakra Retail Ltd</strong> — <span class="meta">Retail</span>
-    <p>A 140-store value-fashion chain. Same-store sales have slowed for two quarters while a new online arm burns cash.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest, given the last two years of strategy?</p></div>
-  <div class="box"><strong>2. Bluewave Logistics</strong> — <span class="meta">Logistics</span>
-    <p>A mid-sized trucking and warehousing firm that just signed a five-year contract with one client covering 40% of revenue.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest, given this new client concentration?</p></div>
-  <div class="box"><strong>3. Nimbus FoodTech</strong> — <span class="meta">FoodTech</span>
-    <p>A cloud-kitchen brand expanding to a second city after two loss-making years in its first, where it recently broke even.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest this expansion?</p></div>
-  <div class="box"><strong>4. Solaris Textiles</strong> — <span class="meta">Textiles</span>
-    <p>An export-focused textile manufacturer facing a new tariff in its largest overseas market, announced three weeks ago.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest after the tariff announcement?</p></div>
-  <div class="box"><strong>5. Kiranwala Grocery Tech</strong> — <span class="meta">Retail / Tech</span>
-    <p>A B2B app that lets neighbourhood grocers order stock wholesale. Growing fast in two states, still unprofitable, and a well-funded rival just entered its home state.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest, given the new rival?</p></div>
-  <div class="box"><strong>6. Veda Diagnostics</strong> — <span class="meta">Healthcare</span>
-    <p>A diagnostic-lab chain that recently centralised testing into three regional hubs to cut costs, causing some test results to take a day longer than before.</p>
-    <p class="meta"><em>Question:</em> Fund or Divest, given the slower turnaround?</p></div>
-</div>
-<p class="meta">Add your own fact sheets for rounds beyond these six, for a full 10-round course. Pair each with a presenting team who argues one side (see §2 below).</p>
-
-<!-- ============ FACILITATOR GUIDE ============ -->
-<h2 id="guide">Facilitator guide</h2>
-
-<h3>§1 Before the course</h3>
-<ul>
-  <li>Decide the number of rounds and announce it. Default: 10. Students must take part in at least 30% of rounds (3 of 10) to be ranked.</li>
-  <li>Pick one company per round — use the fact sheets above, or write your own. Each round needs a real Fund / Divest question with a defensible answer.</li>
-  <li>Assign a presenting team per round (3–5 students). They argue one side, chosen by you or by them.</li>
-  <li>Open the console on the device you will use in class and click <em>Save rules</em> on the Setup tab.</li>
-</ul>
-
-<h3>§2 Roles</h3>
-<div class="tbl"><table>
-<tr><th>Role</th><th>Who</th><th>Does</th></tr>
-<tr><td>Facilitator</td><td>Teacher</td><td>Runs the clock, holds the sealed verdict, scores, leads debrief</td></tr>
-<tr><td>Presenting team</td><td>3–5 students</td><td>Pitches the case for one side; takes questions. Members also vote.</td></tr>
-<tr><td>Investors</td><td>All other students</td><td>Vote Pre and Post; record a strategic driver</td></tr>
-<tr><td>Recorder (optional)</td><td>1 student</td><td>Types paper votes into the console's quick-entry box</td></tr>
-</table></div>
-
-<h3>§3 Timing (one round)</h3>
-<div class="tbl"><table>
-<tr><th>Min</th><th>Step</th></tr>
-<tr><td>0–5</td><td>Introduce the company. Students read the fact sheet.</td></tr>
-<tr><td>5–8</td><td><strong>Pre vote.</strong> Each student records Roll No, stake (Fund / Divest), value (1–15).</td></tr>
-<tr><td>8–20</td><td>Presenting team pitch (8 min) + questions from the floor (4 min).</td></tr>
-<tr><td>20–24</td><td><strong>Post vote.</strong> Stake, value and the one strategic driver behind the decision.</td></tr>
-<tr><td>24–30</td><td>Enter votes, check entries, reveal verdict, show round results.</td></tr>
-<tr><td>30–50</td><td>Debrief (§6).</td></tr>
-</table></div>
-<p class="meta">First session: add 10 minutes to explain the rules with the worked example in the student brief below.</p>
-
-<h3>§4 The verdict</h3>
-<p>The verdict decides who wins. It must be fixed <strong>before</strong> the Post vote and kept sealed (a folded slip or a written note) so that it cannot be bent towards the room. Three ways to set it:</p>
-<ol>
-  <li><strong>Ex-post record:</strong> pick a past decision whose outcome is known and use that outcome. Strongest option; hide the date range from students.</li>
-  <li><strong>Expert panel:</strong> two or three faculty judge the case on a stated criterion before class.</li>
-  <li><strong>Adjudication engine:</strong> the Reality Engine simulation (SIM-001, coming) can generate a reasoned verdict. Until it is published, use options 1 or 2.</li>
-</ol>
-<p>State in advance which method you use. Students will accept a verdict they disagree with far more readily than one they suspect was chosen after the vote.</p>
-
-<h3>§5 Scoring rules (as built into the console)</h3>
-<ol>
-  <li>A student is scored only if they appear in both Pre and Post. First entry per Roll No is kept.</li>
-  <li>Stake must be Fund or Divest; value must be a number from 1 to 15.</li>
-  <li><strong>Switching:</strong> if Pre and Post stakes differ, Post value must be at least Pre value + 1, unless Pre value was already 15.</li>
-  <li>Valid entries on the verdict side share the losing side's total Post stake in proportion to their Post value. Losers lose their Post value.</li>
-  <li>If all valid entries are on the same side, no money moves that round.</li>
-  <li>Breaking the switching rule voids the entry and costs ₹5 Cr. Other invalid entries score 0.</li>
-  <li>Round ranking: valid entries first, then score, then larger Post value, then Roll No.</li>
-  <li>Cumulative score = ₹100 Cr + sum of round P&amp;L. Displayed score cannot fall below 0.</li>
-</ol>
-<div class="box">
-  <strong>Known loopholes — decide your policy before Round 1</strong>
-  <ul>
-    <li>An out-of-range value (e.g. 0 or 16) scores 0, which beats losing. If your collection method does not block such values, set "Penalty applies to: All invalid entries" in Setup.</li>
-    <li>A student who skips the Post vote is simply not scored that round. Raise the participation minimum (e.g. 70%) if you see this used tactically.</li>
-  </ul>
-</div>
-
-<h3>§6 Debrief questions</h3>
-<p>Open the console's Debrief tab for the share of the class on each side before and after the pitch, switching direction, average stake for winners vs losers, and cited drivers.</p>
-<ol>
-  <li><strong>Persuasion vs evidence (LO3):</strong> What, specifically, changed minds — new information or delivery?</li>
-  <li><strong>Sizing (LO2):</strong> Did winners stake more than losers?</li>
-  <li><strong>Zero-sum payoff (LO4):</strong> Why does the crowd reduce the reward for being right?</li>
-  <li><strong>Drivers (LO1):</strong> Which driver did the winning side cite most, and does it actually explain the outcome?</li>
-  <li><strong>Decision vs outcome (LO5):</strong> Was any loss a good decision? Was any win a lucky one?</li>
-  <li><strong>Reality link:</strong> What did the company's board actually decide, and what happened next?</li>
-</ol>
-
-<h3>§7 Low-resource variants</h3>
-<ul>
-  <li><strong>No student devices:</strong> paper slips; a recorder types them into quick entry.</li>
-  <li><strong>Large classes (60+):</strong> score teams of 3–4 as one investor.</li>
-  <li><strong>No projector:</strong> read the top five aloud; print the standings weekly.</li>
-</ul>
-
-<h3>§8 Privacy and data</h3>
-<p>The console stores the session only in the browser on your device. Nothing is uploaded. Use Roll Numbers rather than names.</p>
-
-<!-- ============ STUDENT BRIEF ============ -->
-<h2 id="brief">Student brief</h2>
-<p>You are an investor with <strong>₹100 Cr</strong> of notional capital. In each round you decide whether a company deserves to be <strong>Funded</strong> or <strong>Divested</strong>, and how much to back that view.</p>
-<h3>Each round</h3>
-<ol>
-  <li><strong>Pre vote</strong> — after reading the case: Fund or Divest, and a value from ₹1 to ₹15 Cr.</li>
-  <li>Listen to the presenting team. Ask hard questions.</li>
-  <li><strong>Post vote</strong> — Fund or Divest, a value from ₹1 to ₹15 Cr, and the strategic driver behind your decision.</li>
-  <li>The verdict, fixed before your Post vote, is revealed.</li>
-</ol>
-<h3>How you win or lose</h3>
-<ul>
-  <li>Only your Post vote earns or loses money.</li>
-  <li>If your Post stake is on the wrong side, you lose your Post value.</li>
-  <li>Everything the wrong side loses is shared among the right side, in proportion to how much each person staked.</li>
-  <li>The fewer people who agree with you, the more you earn when you are right.</li>
-</ul>
-<h3>Changing your mind</h3>
-<p>You may switch sides between Pre and Post, but your Post value must be <strong>at least ₹1 Cr higher</strong> than your Pre value (if your Pre value was ₹15 Cr, you may stay at 15). If you switch without raising your value, your entry is void and you lose <strong>₹5 Cr</strong>.</p>
-<h3>Worked example</h3>
-<p class="meta">A small 8-student round, verdict <strong>Divest</strong>, so every number below adds up and you can check it yourself.</p>
-<div class="tbl"><table>
-<tr><th>Student</th><th>Pre</th><th>Post</th><th>Verdict: Divest</th><th>Round P&amp;L</th></tr>
-<tr><td>A</td><td>Divest 8</td><td>Divest 15</td><td>Right</td><td>+15/37 × 46 = <strong>+18.65</strong></td></tr>
-<tr><td>B</td><td>Fund 2</td><td>Divest 7</td><td>Right (valid switch: 7 ≥ 2+1)</td><td>+7/37 × 46 = <strong>+8.70</strong></td></tr>
-<tr><td>E</td><td>Divest 15</td><td>Divest 15</td><td>Right</td><td>+15/37 × 46 = <strong>+18.65</strong></td></tr>
-<tr><td>C</td><td>Fund 10</td><td>Fund 12</td><td>Wrong</td><td><strong>−12</strong></td></tr>
-<tr><td>D</td><td>Fund 7</td><td>Divest 5</td><td>Void (switched, value fell)</td><td><strong>−5</strong> penalty</td></tr>
-<tr><td>F</td><td>Fund 15</td><td>Fund 15</td><td>Wrong</td><td><strong>−15</strong></td></tr>
-<tr><td>G</td><td>Fund 15</td><td>Fund 15</td><td>Wrong</td><td><strong>−15</strong></td></tr>
-<tr><td>H</td><td>Fund 4</td><td>Fund 4</td><td>Wrong</td><td><strong>−4</strong></td></tr>
-</table></div>
-<p class="meta">Right side (Divest): 15 + 7 + 15 = ₹37 Cr. Wrong side (Fund): 12 + 15 + 15 + 4 = ₹46 Cr. D is void, so its ₹5 Cr penalty sits outside the pool.</p>
-<h3>Rules that get people</h3>
-<ul>
-  <li>Miss either vote and you are not scored that round.</li>
-  <li>Use your Roll Number exactly the same way every time.</li>
-  <li>The leaderboard is not your grade. See the rubric.</li>
-</ul>
-
-<!-- ============ RUBRIC ============ -->
-<h2 id="rubric">Assessment rubric</h2>
-<p>The leaderboard rewards outcomes, which partly depend on luck. The rubric assesses <strong>decision quality</strong>: a short decision log (≤150 words per round) plus one end-of-course reflection (≤600 words).</p>
-<div class="tbl"><table>
-<tr><th>Criterion (weight)</th><th>4 Excellent</th><th>3 Good</th><th>2 Developing</th><th>1 Weak</th></tr>
-<tr><td><strong>Thesis &amp; driver</strong> (30%)</td><td>Clear thesis, one decisive driver, specific evidence</td><td>Clear thesis; evidence general</td><td>Driver unclear or several listed</td><td>No identifiable thesis</td></tr>
-<tr><td><strong>Sizing rationale</strong> (20%)</td><td>Value linked to strength of evidence</td><td>Value justified, link partial</td><td>Little justification</td><td>No justification</td></tr>
-<tr><td><strong>Belief revision</strong> (20%)</td><td>Change explained by named evidence</td><td>Mostly by evidence</td><td>Explained in general terms</td><td>Unexplained</td></tr>
-<tr><td><strong>Reflection</strong> (20%)</td><td>Separates decision from outcome; explains payoff effect</td><td>Mostly separates them</td><td>Describes wins/losses</td><td>Restates leaderboard</td></tr>
-<tr><td><strong>Participation</strong> (10%)</td><td>≥80% of rounds</td><td>60–79%</td><td>30–59%</td><td>&lt;30% (not ranked)</td></tr>
-</table></div>
-
-<footer>
-<p>The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0 · Code MIT · hey@aiprof.org.in</p>
-<p>SIM-002 v1.1 · Scoring engine ported from the classroom Colab notebook V2.4, parity-tested.</p>
-</footer>
+<section class="card" id="gate">
+<p class="tag">Registered teachers</p>
+<h1 style="margin-top:8px">Zero-Sum Trading — Teaching Pack</h1>
+<p>This page gives away the answers, so it opens only with a teacher code.</p>
+<form id="gate-form">
+<label for="gate-code"><b>Your teacher code</b></label>
+<input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="display:block;width:100%;max-width:320px;min-height:48px;margin:6px 0 10px;padding:0 12px;font:inherit;letter-spacing:.06em;border:1px solid var(--muted);border-radius:4px">
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="gate-keep" style="width:20px;height:20px"> Remember me on this device (not on a shared or lab computer)</label>
+<div class="row"><button class="primary" id="gate-go">Open</button></div>
+<p id="gate-msg" role="alert" class="neg"></p>
+</form>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<p>No code yet? <a href="../../teachers/#access">Ask for teacher access</a>. It is free.</p>
+<p class="note">Student? Play the simulation first: your learning note opens when you finish. <a href="./">Go to the simulation</a>.</p>
+</section>
 </main>
+<script type="application/json" id="locked">K7XVmOT9E+yjSMda5MDTtTstdAMKJ/xV35bNC1OPeARJru1udhdU9MTJ46kTCEURpoOCPEmxjqEPxQc1qeLpr6f6hAUiOkShGrwodN4hhyQgGyQNhtYmXGz6jQTerXmZu2FzXcW+gTLvMZWQ5DKmshzm4EzE/10ccK/zp7395k19IZVci+IdX+Y4PvRWseQEbDosUqo+3c+guFD+aCMSPXOlQ/Oe+FHYJ8hdUVpAd5cRSwAsixBjcEX4HShPIZGYNf9PET6BQH52IQUXA7qsLtH2jJIJ/tmMuzKrlQ5zApK6RQ5HIhyQ3vVndgSmxNPaKyaN3mOeBVGuRkJpggIQAPWB75qcQ4VrVCLK1du3vtd8Zt+faD8ql8YtcsQpt5HF1WV70b0PznBODlVMd5CjvR14lpnBEodRR0IqhWmQMBYaI+t13WRRjGFJEHhne+ewNMn6a5TTE6loshTxoMFRK6F+wgWjPtfZrHqBDarJe8ZOnGJgcg8WkEs1OAwP2Km7cmzNQaY7PnZTv27JS6gQNxguVV9JTKtbn/Jdvx6wMJLpFy19c2+n5OXGMvADzkD9lA8JsW17ahvOJX7WagnSHtnhYpkqWxX4z4aK6J1sE+B+pfbfaOaIfOkpY+ISAHDFNSTouuhAkOiJYHXDZCJ4Qub5G7UMM36A3S8zOHymxutgyU1FHM25sO4GqUF2/2Hu8ub2LKizQelcemPqL3SJ/WpwS7yg4OgzkOV07O24Bpwag1rb/XsVikcJ2hrqtipp+KH84lbFzhu3BTRXV6F2WYqEOzmjKSl0bfM9SNz4CGju8FI1S76rIkMwa4L4cp3gcDNPY3ouRK9ODfVj7LHbXsHVyNNj4vdiZrFnuaUDK572Y1zik/703GAOeeVbpwQYRUWcy/z13HVmjUNonSKgFycU/gGrfy1uIM4Zl0TttnwBH6fZgh5+lN/86RANc36jh/WW2BFQfGdUGtLbELmX3jSUlPIKp7oj5k9OKGGJqZw0EG9p3Ll5rWhozFOg7BEHYoWssdPfYYEsAqQqKScIwR8Sw1n1Bz7quXNPsGEWsxX+Dwu1CpxjDM1bCbPauL0ofnvQw8tlF0oIuKj0iTOT1z0hcgSTJcLqR2+b7naW/nhPoqSCP95lLRnWVMzb5YLG7d3tDAv7Kl43G962ovYrMnVP4JvqpUeVkGoUwoeBmUrjnxSM4wo90RX7LSbqfSKLHfktcqmSy4WCwtlC92vXjs2e1HL29RqI8SZKfDiD5HJh4xVUzChmZ4c9yHWieezuFgkpVis98n9WnDCiCt+pB17YoIzyeKmdSsFfA8S575wz5TWbClfUJ48qD3mL8t4u7cTmYsYm05Ja79WC/v1I+1VDwNVyPu1+E5/q34+ytM8odgNrKhhYqz0WDaPP4nwR4NqjO1KNJ3wQcjxxxSkS2XUvGVOOUvf+vVdgBluzOCuPnx39qDXPyznyQZaifeXIByzOdja4E3IorYEGb/3Abd6GLOndQ9cq0lPrWbpR3zYRA5wzJ9NZFvs1nsHbLAM0M/orlAa1vkvyt/5CUcyLzc6zsySpag7nOwYCwngkJYoIKuf/JRNx7aBqQTgKm8iXBnPGqXV0HqMSYnTC2BsszotVelu+JZkUjG0J0t8arc5riECyELkWPxV/nNu8SNXdzW55fOhIYxntr+rsfj+4hbnj4EGhRYaEyzJnr5xFTYRH5wbhzLdW4Kt4HV2jeA50DqzPb6OlHA/PlmWI/B9+i4P3ZwoPJte9N0rLVa61nsKHl79fbOTYbZU2E2UiLelHE2XSXH2A8oneTWfZxk9HSYIw8pPsNShIhT42ebmCO+7XNkJLveNPgg/ZPUMg/3gmL4uaTgU+Vxf9U01/7n4sw+BNWO+mhv9QNBBpagbdic2bEl1b4JPVTaBlcUdpJa9TZoWbdDv9QiR2+pZbunuEr2s0MyJtzGE3zMz7q1Si3kT8ZYyrzVQl8N0zMom0TzptyzgWYkmXdJCpuDLkT+yWdhWx4YypQGFW0o/anDDnfwLSpYgreipSm5Uh9QEh6Afx1jM0n71hcMAlSpQA/n9AUi5nNZAgKfGrDVm61wRICa858UBsxo+BU7K401UgdezzuBRwFuAK++ZdvJptg/3BLy3FXxSL7OcDH0c+1wIoj3lcdl47d8k2bfypBbgB4NbB2zYiQZlYIroSNZw+mGgLbQNTpRgj3iaANawW1Da88J0mT+nyF7Nb8AenZwsguuvyiKL0J8zOy+AzBZUNiKdBiSF4kQLPEQcr3aoY6QxqSWJxZ0n+mEsMABgGJ9ZUNj+glE3mSbCqriQm3/VWQJJermH6EW7OYGZhjTXidu/VVEBDJ9lWzbynevck0kBAqqt/eNZLCBmCHNRUI/8F1Jy+c349l4Xfk/FeIlLiLxELXvASiQ98cGZaBXvEN82g/P7nuciyzhZldrqI9+UwV91Qsp5lXRwgSiMoowjWOgSCL7uVWSptMEzkXQP45Xm8BgQbLFc1IGYEcHwqpFXA/ex2MywEH+YIFNBs6lVOpFipw+aLg0RTErkXZDo6jdkwzpB6eRwu/MIBUMLd/8Fovq2d5qb6CuuyPblt0qrvnnevYeQAxgmYzKR2Q4aLdv2OyS77n0bmgdttfpYMSqGj3gkITgeMs23lBo3216C/HXjvyUZbL8RBSB4LbMp9iYDQYgpNjzrbNveP/JFgUyYRhmPb50gnVyYPYE3Wh7zL3Bn+IkvHnD1HNFAvKiYVYLEEzvefeH+PD5WqCodF/Z6azw+8oKoyqfIZQQN6+Ps5vJi6h7Fk9sJqp9zomrCwC9nFAqp+zW+WmfFmdMkj9StdkiYFBRUxeAB4+naMKLjlFd+O490/isZDzNUAvYGh3t7gr3RGHpf8Q+HhI9TsI94rE6/I4Bh1wHADQsuFxZHNyI2Ae+0etyWjkjo4KWjGUCudqvGtWeq2d56PafQ8wJAbxrYH5ZIoSjzUtkqMKm7nch2mDGDweTkR3ti4xSGvEOaPovse/THPi4mkdmgeiK5zcBS0u57eUR2F9CKHIQku7ucg2aUvAKlarl53eRDaT85GT6vdYgHaHQ6r/3o1ctATa0ZUh328icfqL38mJ9ckEpj6Cq0+QxXv8lX7FVFrMk4qxjuUekaCtQajuho28s1uPbXyZqRQf3nUJPIoKmAZsErihFaoHszPnTcbDDKkT9no/J2eUWx1RU5B4j9WClrgUNsXoFoCJac7SW25aum1z5o19hake1pG/oKUlQBvgnUWDPhL4ymE49txDr6IOgLdAe+lNVSxvUFNZBrybHzsOirh+8gMJUGWHX3szxoH7ASbH8S85x4xTGUZbkzLAVMXH7GnKDm9CMyquRLdnNyVnDyFpHykcUazYrLwSoXBcFppvLcJ32Hy3fKkgwO0hgmGvRWa2Pb/u22WcYaGHryTAD2WTzc+locwwLPaiZldofgU9DLfarOo9LtLfQtM/l+Xver8QB/KSnoR2PppvHsIDG+7RWOpkvs2wOTJPoV9Ck6zCbjhhZFrSwDbn0L8VcoEo4rv72ax7PXqrhjuJ8E2bN+RXLG60i3H/Fa3XgFouGtTCWTzBJy/4oSZlcmdLQ27wbV+rIoiRjzTgS+AeXuQ8UJAw9VCb0+ZlI4Qnd4kP4fix9EhzRsLKpdDFp0/AGXIvelmYoubk4OpeCfsJ2Mvf70QEe/2hjSGvGuDEJ5YudXL6wjefQ9zFMBq/HBZq2rExOpOPzNWdE7TYreKffm+9s6GdTAOGvlOMUz6nJSqhWZWwABYjklx+vlqCP3XLzBuCPDDrvQYI89DA5U9qSyTby1IYsLFdc2PlzqcbaIFcS+9bCFtZgKSrTMxFMgvSDLWtbffDmxFQBaCuEaDIdUax4zmB6B+fjbHdO+cOWpr8LOHcuN511iSR9X7gP+ZmGw9F/06VhBZGhJiK0Ha9Yuy2TU51W8zh6Q8ihyl9sghBjV9mbSgkKuliU/8dN+NK6l/qzHWo3KgHaINm7nij4UhJzzTZbCeUaA/J5NUqlBhFABQHb65mwCWSVZXdFXcpoI+PeNGYK1xmzXdRgtrC26epiBTp41wt0Qjv8qw1PJ+g9oOfqBpUyRmBjWezj++XZRJeFBC/1XruK7jMQKf8M08hNkM0spDhz3g8d0l+EaOgproexBZPNKjdZGXTiMV3BP/O7eT7Cr4aDHTRGffN2X02juwlax6kDmNnEKCJ6kF6Lwi91s0fxtfZDJgAR+rZG4fD3sGzo8imDKRSjTIdalEIB1MlTRNBCBbhwvieg4jEK937PPythsQZe7V5mWizQJcm8RsG/bCSoD5BrAVAFZYWE5Po5f9jvM9c+wSXtqnqmd3QL5Rb9rZfG//Gm6ZRc5ywkdu5GsdHefn0mYVsKxiX0peAqTzHBLqhNTqxPDW+CB5LCSVkmZwoRj0x+O94A60syCa7jht+kMnQ1NXYc6zCHaVUImb9gL1ecOormz/sI8owkbHU9GdDEj21ffcP0KBy3lmmoi+Q9EdNvnTpYpyUH6xoHYLpkUBPTRABDVO8uiJ+/OVsaf5IIrAeDprB+btYUJfMU9lJCvD6RCY+Llj8xUAsgvoBZG0DyAvM7OZKtvdn28B03sAwJf5/EP6WTurkMzTzhvq5Izlw1gX832gBiRPPJHOzX1XCFMJ6RMANAoW41RAVOz3jwSNIbQ/eH3AyPTVgX1Z54dBy35Da8CdH+XSycdIeLiVNDGlbulR1gH2UKRuLXLjnxJ/ZI9LDjVH3pMInsOUj6zIoRJymS/Y2Al7hzucEjVH7V+y344BiuWkquiqX7mLTzNUDPFq02YP91gmrGZFNG3swVsB6zW5PQ5Wadm/N0ay8x+426nDAKFySJBlV9fTKxg+imydKDo5tx6g1Us522DHetGIVD6leCZ63dVcyqLFiLhc5nLyG+oIssj7b/xR4I4et1q1zCKQIADK+4gujbRCbwAWx0WvoBKzxjt13KVy7ECPAIXeSTdj2trtTnbAGt+7a5UUeGK6MdCBI/BgiWw8I/QKXnzS+akklJO/G38f7Xck68AD0gFTLreBkpfpfT68FKg7HYReXLgWyTMO18XjwxsX1GC2yvMmQRd1gqcM3EkxqLBoFOy/O/nIBTZwnO+XTJdwOj01WPHzv0k7zE0TLtYThvnN2UWCKbY17dGRAtf7TMhiD7PBVNgiLYMUQkTzttUlnjaqo5pjijbvd7E6RL1j7r7RT9EByompZ+sFkHmcjdvB/5cAhf0pHGIpZctNvwi6f1FA3z4OC9drdePM/gXg+mpcDvLSkZhfGe3luAdGhMl6yE9dnCTEktoj+QhijtqnBHmcjtOk4XxwuVBFqg6qtqLF2aT1K5PZmS2IecPGFPxtKRoA3M3seQ4vnKbjQI5AB8C+CZ6rUOmygYpGPjSXiWkWP4KFfh3jBiMhxIFjvKmkCS6aZmr2URgYZ3lG5sH6rRdV17t0ETTMxGQayyHUR4aoFxnlDBXc/1xSYR5c4FpYtKd29SENZ9P9KsTEJaNW0GUYiM3vcQPSVQPOCleSlnBQFv/v/G6UQRadvI/z3OZJo3/XqfHsgDOgB1ISe9dBhbVv24T/qj9p0yDWfeoNcrzK7zs0l48Fig7+7focxcfwQvwewWm0wfyO/mL2MLauQdwBIhPD1geLxSBsrrZPZplnYbanlxN4vAUoZRi2msN0SUFCkp7rdH2E0kLXBTFXmG21CWXVzf5IXBQEYxAHox6EgMfz9Q0R6sXFFredWsLblyoC4uvwXE9ysmxslbupcehtQoVSq7DtCidRDWzRBSQJnCdlHtYLZnqXuUi45rFxK1qxjwy3ReVsS889I6HAoI0FiVopO9OxYRv1hvZrkRDz+bCH4aZqYz0bZ4VY6PIXsusQ4yZle1+WFyvSBdEPZBpX66Mv/WHuMb1/yM3JjBL2TpYbfwVT8cfqlAUQfFMpI7pv8CQpQPTF6y2jIGYOJ5IMetWOZvqsJhrlbvPN0qZnH8omvN9Ovc8kZxM6XStIhJyyxfOCVcNC3ImxifcaeMPAlcFiGqZ4/YV75q0JjK4BZo4P92hU8JHNia+DiAFL29SrjyAKXAT6S5CFCWNORHJp2kHdnyJULc4UCkDNLXAZl9BDLWZm17TOCcGhI/0PI1s2Q+W+V+dq7zZwMnG8elBEb3FZJICuhlPR0YJuyXVF9lFY2wNkBP07O+tl05xCFwdQLhuaroRkp7KBwhuRMFgJDIZN62NB1owmnjewyT6Ug/cTDRTL8bCR3c6iJGNHhwihe6kuLCLoxoGqiBQjK5OZCy/1Kw3dmfOLwmC8rDGRDmV21+skycFnoWjYqg8HqnRX3IVtt2kqtEEFCYQrvhUJEz7MSEgk0ZLEiOK/zFbZnSRASQsILcl9YOp4tz15hWoYZCHo3CLEJFUtCKEus5Jta6p2bM7Fsy6MzOfn4RlR32kY7K6VUQhy/u6PUM+PUNjOgpzQ5BXXXvmOySBnVtOpAxq4nEJgr7zaEUlGZ8t/rLxXyt9evsb7ppDdA+HdA9y614Q9KdlPhSdEAEQB/qn4JOoaMv/bk2iqtuzS+HBndvB2+HWjhazKnyvsIPUvj9atwjWDm3l9rlLdayQDwI+wGfrh38trf7M9iOORkPKbllWjVYv5y5URBQu1M/vK9rAYVypVWzBB1+3PUJxVVYVItDFZmAQKOsY+6Onkl2G7nq9+byD8LIumJnkyag9I1ux/lqiadBRCzO2gSi68IktMj5CRaTCfQaIuUV5Y9/zBQP+zSfnvudIH7Xozz2K+GepBtzxNdvcTEXLnXgJr4+QI/YZCyJEulQnCO3cJ1iYlxLVlVyo9Fpfd60ohRFmPck+R9wtMi1shFAnDQmzQsflx1UkUSeIPUTumarP228USHPd/IdfiM5eacmMYZCQEE0/QgjQ52T7dnM4ycZHyNCdr0CmajlqoyGopUCkbx/iIj2xr6FKeZ5HUcKoXJVZAEuvViaqJdvGwiJK424eq1GUH1jZZ+nptPLNgaI3LpbHWg+1tFEHBgGCctgarX8lf4rx6MXlV4CJ38gafR9sjuovKIq/IKlsfwG9JrK8FrWNOglxX+aJ/bnk8H2jM8tpRWu83j6bUACUHe9QFFey9NGaqItngY2u2j6nIeDE3OY5ABkFOKpiJy6IYBr+bndcaXYxL7x+0dUf927Xz6IX1KWzX/1OlyH6IEqnzsOt5K0dwH6INWBOmKeOV1HC2rEXPhTuVHG/4IZsw7Qq2VSrf95uGwzerv5TPPzoUniZKGVU1mRaDPgpif0Pgh5FpuVciz4OPSpyHSbIQqg2oGgRqv5/NgwYXEStQGhPfF2xVxhlPB908xe3ZkXXWwQ6L0nFgF8J5j/07IVbBG4wgKaN0c2hPXynuiJxVXorp4ogJLm31l+HYJpJlGGlZtKucCNTs7QcVZgvwkmK/oZwjMVVdCeCDFTi+vEG0oZG13JS2KE6Ts8jES/LA32PBO68WPlpt0nObNa2X7UR7w33gDmWx3m/kgE2UNKiSFQ3LjP0L3bngaaW6ktuMWbBzu2qrDY7Wk3hKE0KAJYPjr1Zwltul9KTO3tkjVhA6ndWVZ2ViF3JawqcyU0AEocXBpWkbirwHQBwCxkLaPno7pYQqLU+6uEguNgcvK8ExymahNun7KREijecq9GjCynkywZc6QRN7lK+aD4kR0Ib8EEkHEs4h/+DgIx+jvplRhAVYJrDqMNk+zmzmkebGKhKMGs3IEzLgS7Flxk/hvzk6o8/7XY3giGN8HwhuzzQI0W0X1Iod+JQrzrki0i0Nqsy9xyjl1MNxfF/g8qjW1F/Ibaa8gUwddlW0TXGB7T/2S2+oDEWVZuy7IjrzSkM1uHZEnOfUDx1HD9U2hqACJiKVr7oFmbwnt836J+jscbWPwLdvQ09/RB3sMIsQVdIjxSlcEiYhqI4GbjGtT4Sv+n0EIPm7qke6nePAbzEfxJQXt9AWgxiX5Tc3hjgPUtd3NyJ3fjfrB3bSYsvGEwUvU99szVe3zlvcKak9HDILNjPasEWF1Ve/KrLrSfWaxjlaRcbA51O0AkzDZBYhqPxqrEVkXcp3PvYqbtRSEkEc1+HFcZtdfsoRius2iQG2ElNvhZLHxFe53SHaEpfnALNb4zWsv9jgE/xavo8DEUFeJ6Z5BOTPHJCDia91WymaOEf05QoWaFBVhnHU0XKtgQ0CaGFfbCqRsZ0y07AJmYI0nnILdmS65ClXw7ZvBas+Hax3wOX7krCGQ1BFXdaBe7NyDpZRQY6S86PcKWssYrT60jpArskJAna6KcWDYQwETF1zfyUU9VeIUtJICZ46zJ+pUh0/BLwMVPJc1A1jVa8B25s2p6Y0CKjIhWAf0mV2swsn/JKTVl/+1dkina4iqPpjxsSv2yCej3W7T7l6meROLAkwAdq7+A8RRO3AzE92B+Y7c98Ep+zMRHuOEc9i57/Bnl11HqyrZIMCUwSsyaOP7apffZS2OcSb/OgPT2mxfISdrWJSnsB7ESc3NfLrpKbXsuuWeymDK146X3V3k4CD577SVS4NCXwKEkTt54Qrxi3e/6wUfEYZWQjLmV6k4Wlf9PhRbrw54qreihr+ecGI8YW+8wSLPBH9EwWxijR2i8sfdCX9NFfKYgQk3jmRMNRM1uSyQry8+XCvRWaOZifxt87xHVZHYLnYChNWs8wfJhiS+U9w6Pstofh/RWI3E3yeVleQwtX535hc+LPmIawN9QQpqmKyFPYGwC0P3uBKcxSvFBJZLul1D+mPy8Q//QFJoDQhi7b1H7wB2bb2M/BBHdruNjD56s51VX0eqzBCuQyqD/UTTDz2F6Gex3p30kzUcV3W19bRnVy5TKxc825SgWiDC0j4AQGYPQIWMRG/kxsv7lpt+evG/PcMH5E0LBtFWGpwCQR7B1NaZLelxI1Jv829lbK7ATbaHD+26qR5BKJTc+FB/eYRuEAcGBzXP9P+ktPsJ6KFO5C0vraRcTkXU+Tfc8HO/r5M1xuZeShaZHEo4vgVMrBw8gyu+jkEk+ED8QAaRhSACyTA2b0DHYVsSMjeFR+yA8GuwjynQo2JRI8zuQsLx5vsWby1lI4pC/30ABvlGbdBr8GB4JCba1qVhiEmV76a9RigS/zWEP0mcHhVi+lX7WdrSFM3ZV9nm6xGd8A94ETbAj+Sg38QTGljg6h3ULPjtI7hw843vyas8wBLyF9D4XkCrOtzDyYOHIHaP3pUKmvvscxSqL8I0oUN8+CRCRkgbIdsXPzyj4lZegMZnneoCmEjcypjE8KqvJGpW3k3CpwFlVPeOsBFCd9aH1o94Nt8YUGAI2vFds6PGCxXhhr1L4uaBo49jX4n2YQpgWIsKfj+kdhGOD3X1wShlQA6VBBIAjP4Uz8Q0gbIJPXYXsOU07d/XrZxCWfzLAdYYfM9VdU+E4dpA276Z9xXYP0y6+V9fNgIGFWFr328m+UX3V5qh7JECjftWT+dtSIsfCZp0uqbvRcOvilJlyB7Fn3sgPin4g/SdfdTkktk50mg7oqQh6W44dnRbY+fyqlRQksnWLmNQ3FUxUmKVN/nAPn60vb968LDQj4b7yq2q4PzdRK/kMp/RHvVeIBTPZyX3JhqSl5iyY35+xE/uXmHJwoxPav9zfexH9Ce/yej2G9uesXHaZUr6K4H4uaY/9NgtA7DwwqOVmdoRBa/ocztim/Cce4V5heeyJBB8Izuia9+gQNFC0tY9fWe/eYHYK8wg5JFq2WPjBBczckRbAzIEjhPpb3xZxDEmtYJHXX66gS/igawoZVpp/r4thvLMvJSJxjS0rM44pdMnbQLOQLNWqFSoMGYCAZHJZueXekUe/CsyW+m9fjuUlpjYcANYgQ2eHlZFyD8OsOP9txQFyGFHHL8fJLIR+soW+ANox8LK4FDNBipB+SQo8dN+8c9cmr4T4yXpoB3JXScI+aRRtIGtWTnfJIiuZlWwMcShTZS48RLrWQGVXvuIhoL4hT/fzdDlIT0pvvnuSAN48Ad+0UVdjQOk7dA2YZC4JoPZ3k6Q/sVZvaG2dXLXpbFL9p9kW5rWZm/BtzapLZnu5LIjSefasXqjZPX+L44Csy5T8LVD4Q7vWH5fBSvkVZBq1YsFx2njLmdwqufyrRK4o7egY+9Cj8jqhmy1JZJ6wmv/0xsWdxjuWgvPzQCTJKnBLsbEh3f/RNet0ZsTklCQZqIw+My7hSSyDcECxhEDhZT/m4OzlNTSl7D8oE6UJMStxUEpkZ7LCgQ2xBolA0Q5zWGX2IYci0QXcob4638OebgYE59Xl09/oxXoCLG2QvIWRm2TCR7GfWip6DWhIEwWH01WFnqyDXRA+/XK6SWbcQ0dWutMWifubqj39/IE1CYbBcEdWImPSKDX8PjxYKbPc43RyLLkrMDUvqgRISlU0KXG3AdY7tFRGmZePOKMcIIJqHc4VLzpUOVoc2HD6F5sViGjehg87OPIMmSvHCLEjNUWTIIiouPjN9eMVAFynY150uhD7ig4nYZo/+2AzMHrYAdRB+BTY5STjMou+BbLKpoUKIgpLwpnhMsV7F5lp7Ol3PNB4P/xMESiRKyo7nDT+tWX/rDaKy0YEEDP2rH/TLvgs4P1UJLfim5YzEmgTRAQOtaF2Ne+oU/aw4B6ezAwLWlg8HNwn1VD2AYl6yMsmtzFZiUWvdMd75LLXwgo29leTBGe3WH6BYOSXbOm+uz1ugrAXPoDwidd1eHKytp0J/kctxyEjk1iDAKR8SL2JpTAAnbQMVucTJcTqgShTd9sfFyZNf2i0Cz9kI9OKDhCbvLEkLh8PQWtv++Xie4I7dHTkWPUipvJzcyCWraiNmp9iArLewJpA242MhcWr/n2BNieWdIH23oi6E/gqLoUglq7MMwzqBibHJrH0e4qOJx5XpaDqCOyNunjB+fTnC25bh0jO8YbR/ziNp0nI5JLDV1a3pknGJ6lzwnxTJD5SLrJIEy+EU7QPSMzveUjP18NT3EX0TX4vN2lH2f33eQvgxDZjK27KbcXm0yo50+UYRi04y9VqSdY/AYF9qkHeIMe2UtbBHV67FZ951+O6Nl00ywiQqqTjfvMt18cEHB9TgIkFijQA9PTC67jxouxBMqBQzBaTSKRxdfm4D6sqdO4ky0V+4CQCixP6R1gRwROvZSziTGlyyuCBZtvdv1dB9trnqW+UeOTs8c/LIgAHkkPNt4JRuIIpuVqhttD6JdSbWiufutnPJA5pijOQJCBrt2dlobHxPL2hVGVZ9W0XKxDRuzBly+9O8SDiZMcauoNq1er3F3V3jez1By3RCxP090hQ+ebNk6zmD9W/zYQh659BSaSAQ8d5I0WG7C4p13N+4pESOiHrb7dnGzvuDKAtFTOvQMep0nwG5FrvTMnwdZqY9CeFm7jsLFAguu0/Y8kb2rDUjo1chD4iPilOp3aavVXIWmMP7wygD3stbizSoniI8e2WtZAzIzx2xxelv4VziBvQOlENn5NiDQieAJdnglmm3NuWGaVvX4UDqSExvzVDQFlbbeXiSZAPK6k0gpp0vFLbT697GhUKTr6vXe/8IfV2AccrQNXZbr4egvLEzx/mehN4Vl711I4J9wyEr0EMUaARV5AI7co8/xHVe+xWfOPYCaCsDK1KEm5Yqph4CDvU7YJi28iLqm7LJeFiHMUellvk5J/O7h1UkwZK98iM7V3VE9XsX/+kHrAU31NZowQYX4FKgQ4kkiWwA2J1hi0y1KZC4NnK8H97bUjLEVDuBmzoU0ICLnQMLX6rVymO4MmHeTrFXm5+LsxP+qpValVlfIk/NoNs3ZAAJ4UlLb0kQs0LKSvhYPJ1sqCN8VGeDfr4ydUtUTaeBBrVDKBGQ+VoVIJjlpSetp9CD3wHqvl15mgho9l730DZlp/D7yspwmM14r1Kiq/cdIFSjc1II4SbBCyDsU8zmGN2j8qhpuv+tbicuntTzxy8bzksLcHO7d3dTit6bB8AD7rRIl/5iHT00M6Swp3ijaxsaswbFs/SeIH4qehjkCsDMNA+Y1IiiWVbvZppQj4z4m8bsujoUYiidGmLGItTEQBl6uYno67EjIljh6nS2WqgDF51w4fV+DwHBv2gytml/Kaw+ILVCv3j1hYuPNIkQVc8JtMu7PMP+jDUTrjliZNgJPXBG/Wc4MhXmfBP/xLDUtgqp87OYGjAsdnLHa72aMBo4fez9r4tdYAMc/3wn6XV7Pnour5Bsn/SamxMEvibeWp2wScnLkrE3Rh5VcDInO+eu48YrbrVnzE1b+aP/iddy7ghzB6wNPJX3tS/SVX0R4k/fVpyWn6MF/VWarxhixyiOVfVjB0yx54THIeCeE0ugEJ2DO9OrL/cHDvtJiL9jsyMHGI5gQRq/LjBcFIUfsNnT6gl4G3LTTYa8tQAGdz0Q2HTUbF78qZHn02Jp3zmcR/2JP8aDQ1cmzfQg58VDzZeIp3dctFLgYAeAxiXDhRFaUxWlGl7UDQRnaxsU6er8tK6pb4KI/bDxbjXOZMTsiHAsi2kMMsRip/4fEnApRVvjyjLBB3qQOLll4SgT/ZZhcTGc5GuOJ3T6UFbnRE1BRFkOOdjfv/ynqnf0R4n08ppOH18tBkZcDWpQtwQLQUS6k2cWZLGh3RxNj/TbYhS+y0N9e4niFFj4Sf09N6XSNLP0lWzZa+Y1B/h3x4V/RLNbz9vAafTyp2vbvECcM58yYdkXcAbeq/huGyt/P1Nvi+Xxuou96W0+2OheFceW8syYohx5wZrJcr+GJIZU/8ZEuEPDK+Y3bRgYwFZspWDKK87OcovmsT49Vac3Krk76VA7vZ+8SMy5DdwlcaMnmFdknPpBtKIGDSoBZ06Y81Wrq4C1T+Zi+OBGOE9L6BUDZ8/f0LeREzJzfekZ6NkeOrG9mPz5rFNBCNaB6qUsQlrBAlqeZSC9aOrA3Ymac5JsKafYug0FZ/EPhg0iMr2i/v2/po8UoYeNIGVpihGff0vlssAs/simYBRcHjk3D4uppgG2TtDVLAtENiILsVZdzKPQh1+YUaPhOD1rRpXuK9+cyNdc0QJpqjpKOETHq6+UdZWxEcs14XO2yLiYFzrtA51yLwEp+pkG+zJLGnFoFnM4Rz1uvLVxvEopNnxlmsm4iE3SBMvuAhC6ABqcjF2LFDYQZO5Fx6HEalqo/VLcEnPaWyrvNZ6n+vHPw2R6Ep2TreDMvUgT71NJ+Dx7ckmfRpjCFJiHwq9WTfLqyzznqjaCi6q01sZgi/29E+7nOU4H8vDfYsqPpZF4cpbU0+DkxMXXOgPmD1AhhTAxypzTfymdgq2mduDbPdoYfNGb70YuqaU4UdWHWIQWkwYA7p/mLGadVjH3myFD35b0YYq6RKFuLEVGd70t3jvna1slOmK6r8SvVB2WKghW6jnW04rWGuvknpEtvMOgO5pKlvTP+NbyH1V95tlspGm0RbW97uJRXMe+PVs3pLGMKusUUpZxEOdyvbOfVlMtEyGItMSyIebu7WKaptakukjtWAWSwNEZJMoMrt1WmuCLETmf6Cyzs/sbGaYdjZxkvhwEzqdkg73/bMyRMk7l0uDwUszwKRC9oGQS7ELxVt+al3b4hC5x694QIJklYV5knPT2sqo8uLb5nHRjiEf6Xz/x8nXJtL7ShZ0PSrId4Zy4Q6SCf6d8kzJhwImB9nUS5JEnuHCFKzzg4zBHodujRMnHznTiCodaWGPDqYTTD7rmbNFu9HlCJCNfEyseGGuH2jWzGNgC9MxmxcA5N2mfZhuO+XpIuqpu87tXG+JRw7xgBiaj7vGhkWCjecy7GOCpBMDS/on0u/G2sZhAHZ3oPGw3hyMKhTDICNPTj+oaBdNQmYT+kHRB2UQHjauzLgkAzyEWl+FXNJRxF7YLsHw3OF03WDtTrDG+swBb06PBYye3CRrd7+UrC4YXMuV5lTQiWspI91NQ+MR7E4LJpI2uGbWvV6urkyqdo73LgTJ1f8MyFfaKj0SFX+EzpTM3X14y9eIDT/Ya6D4BNEejCqEqAc2yCZWDBWcY9AfpjRWpDUjZJlTNIwAD9ERcjGWEqUlx1hpiZ4uECJMODu/30IAjBz2fFteQEbbSo12L+ozgYxEmHRrRhvDZIR2cVnZpqoPHfqySQMBB71lreTE9nitxuvKgGPHYBTIJZbtQkeYN9Uy36cPt22T77YKpmW1msQ3fmaGpdWbb83hLGXzIv0z3mRKbnAMgQtWfCvSCyntLWI+bu5j2QvmuW5WLoxY6b8t4rmw/6GHCHdX1XbKGGoD6zQ8326TOBAWXZG1cN6u3CcvnCWufTdbei6pcor1Pn3g34PcPCSUipbKDF7KPMnW5JC+4O+hODaqSv36i1PQojKI50nNpN+O41xi3bHy1lYcbcC47sNBtoUiksdizqcpQyXuyYakTPHZ9ngVqYmhD7disU34yGglIlRcm/Z+q+CDM2rFhbjo+w4eyfhucT9klZOea4M2m9NiphfHphuVPx0WIM4X9C4qY0ov9zCYrGIdGAEhz1cmtSIbX5XIcvZMTi+oxOpZKuVsYZvwqA8TPMbGGrz0gxzGlEwSpoBi355wJvmXbnLxhTraFwUJgNHCbF8l7r/t3oI0I62XNzvLQvht6KyNG95f0hVBBZNoTbeypNoNEQ63SPPD2mQdl/p2OPPoCcgqGv44tNhryJfhcUbDj5xmK+pmLfGNpc6UAdMNxeCF0uYjyvrc0/MAgAX+fXXl1kP1zGgs5Ix5rFa7RfbjNOVfvqIS5Apcj3y8lBXEGNkepBS5W0viYVPkWxTLHKkh98oDGZre4dd6q9n0AB0jcdlO6cdXLnUMCpuHoghXZ+yqIzkJFd3xevitZhRWQTK0eVsrD6oxFdelKdrJ/SPAhsfwKKN5h3U3c9t6tixr7WQ9N+E44soRgsYvcyGfQcYSQwdD65ezjVZK1Q8K6waBtlzdCZzGxWAXELZTW0FjCZRgLQ2MNtynpmMoylL1szxtaVNLJCY9+nURc4zIgdrEoKTWrGDNgYk0FpTLPacLB4PeaMmrvo4pUFp+G5wojjRilu0S1sA/KOTnWibP18HHr6fZCyn49BG6BeC+FQhlo6eTVgfzMDiYzGQY/EmQ0nZHH5ck4b6gRO7vUiyvl4skyg+SJH2dcAYif0rGfKUMfRSnP4wkXUoSyUg41aQyVkdHOmAIyfF14+dZfbPfUc2E3kaZZitHvdK8DHEOIikW4HLX8Kak3UfaVYTwx6RXiBicyEg1ZQRwLIqfjdhEL7+e1Gq0dSx2j58xgucFDd/LU/EMAnP+a5QP4oMX6Ri/b5KLcaaN+qTF1MauX7iRXxG5bhKNPITEflowwUoQz8ouCHSk4NUybXHTtnoTumxVLtEoq3KjVW9Wdve7ccmQjEZ1RrB84DL+NaXUn8L36KTpaU+7l7plLfu+R4Y3gLMXAiu2ikAczoFgaQO28GETXvx1wBrN9LY2xR4K7Kgd30eeP7RO5b8Iktk9GVnyZy+itMAnj7csx/cOsNxGP4qBwYxLoLkJoGZlhxbLWMXNIlYB+wV0vV5T96tLq7hqVNRDLdBdY1uHUeZuTvBnnup59TVaz8wlAvnDP496fttK2lK3HiptyT+ghXWYJAS8OxYPsmItly2yr3GfoYvJD2haFgmS0NOrKED552yHDndDgGa9ve38rqOm5f8JmCj9VIjXMnS0qHTtbdlxrMmqjaWycq9zsYXyGcJbEVFkekJfzwQT30bi+RJZW5r5LwN6MdN5rTWef1KOoafV5MCeNMZO5EYWH/useaWYFVuW3zo6ZDQeVWCfB4gAb+hv4DvfMgCieom6Z8OruBdaYkIyoWkFIYFHGIe+szyOOv4WFb0vCZ2clkqw1ZqtMCQzxD+TKyh057LpGZ+meKfCShCsMSgTKlFbkocnDkukSfhSMNjuhDlFl0+P38PHdM+EJ+tqaCjZCGww1hjrijPUlwTDlQaVPzaaEU7BDN9z1uVXpYFFdMptEmcdSZbjDgaq9BejAookSicXyyOuhkW+tHXmgmGTfjUlFeFFuZU8CuYcQi2BXlsMXw20uRUndJG3L5ElJcw8PuqM4/rG7maOYBe9LOkBqFobhqYgQxEWt5GpKIqRVYs0x8i2Sd7lFkeLr1MRwdibKl1eKFU0YECd3DMyO+4Cv0Vb4lwt51IOPqAr13Q4mF8k9rihNql6+79sVVaGBeo+on1/uk9+wMz0L43dVAJWB4Kkvldf6R+KBtHkWeHpLezd5wajiUfekqGQIm+b7MYgE9wdEl3jzQqdlqH9qNkJBvn7dnbJgA8LOr7aG9momkHkgVmdhkCaxX5wU62GSk0ws2wqUjKR5Z0nusRj4nnVVxFfbRn8pdhmstx7qkJEU9qSxEO50GbUaOsD5JKNpw9PXHAKeimJPvRwFhqGYDS4BK5EiLfCt3mHqCVD0qOfAU/wnzcbc05d6szSLthrpXgBxqjOf2421lNZNz15dn0PKZJAsLabqi32ez5bFaT+VWER5DZVJp8NrzmwF/cAqlPiu2V5Xc7q4LKeUg88EumRdNPS5NA5BDT3d60BN5rdXhjxvfk5IzD1Qa/TGktRHMgZtfI6NKzZ5cNUtG0erd4BGxDu95KQOt/PFpA4VZcTC/oog/oOMOhd8O3i5nG9tkep7iCrI/sZaDbF7FzhJtbYPN0VHrEcguM9qLf1JZH4gAj5JVXSQgkTCG0jjGVbBhcAYmrT3F3bGppXYDVROSUyDfS7dkzu+8MiAnAI5YkzZXcS8jX1bsjKBKEZluGDaSjrrDsSchZyhbbXgRGxRHnk6BP4Zph+9OB89eks4z/NNnMur+dq+rM/Ldy97bsG4LxHNBMT/FjPwS6aSWzTh9HX8xWwkWfNVWZvJhuBVSL8T0mRt1gkoPcJAZnFlKe8QkFb+YRCkCVkIN+5zFw0kWlUtiD/ZohJUp2KyoZOCf9KBt8ZmsStKUVRYw9tTd0XswzOYKXDSJg2v7gHjOc1FKM1zO7n7j99Z/Bt3TsU+YPev6e0uiGUWjiTnVC1gDgfdWP5BsiHkqcrPTS07Yv8uftoSRCaAyenQlXdF+8ReT0jq6FTDFSZZutURm9beUBSGvbTWJF2fRg81gu5oc3oiO4gAYWgJZCcNVdJPyPZlzcdJJCbUK/8o9rWHDhYVJ+rhfi8B8NZ25aJJTV9YyirLEvQSnM9YgQtHqXNh5WNJU4fVqnvBNS2lDPUT/Cxtg+GBIW2+BaBeCpTW6UzGYcyp2T4t5qrBCFMRQ+3rx1L7I7YCaajLyTuYNXgYaZVpgqJsn7BU4blPnMVsVqx0CnHdGKQhiTQfo3n8RLy2tAcTg+mI8TrDUBn1W87yEZmjew9ZHUsu4J8KuyJQXaJHfeFXmpb1Vn4h1YVlRqF1hmfVmwxQp1XdtddF7peCGz5PVBZSt+Hhtx/3Zlgsbmvsus0xb0GFX5TJ3QPVSdkHhz8M9uVOA5PQYektPXLVuDOx5QnsRsdn6l0xm75W8NVIkhld/E25+yfOkVLzehOYBfhrwi8TuJetlxyRrTTHG0l2+2Zg15GEFAAnrvxFZNO31ScBGwt9venRsWxPIC5Kk+gIye+JyLL85GZVvdl0g8us84Op4Icgt+pUhku36ONSaGfbQtfCqAsfJREM4n7u2TEXvtF2liwqzZtzRB54z76RrSv0zyEzLWpbCZmBvdA7S3FXkNSj/g9Ui0xnVIEVSf5IEA/e7FKlJTOkljJZAtCeo2iv5qUXJ6y/lN3XGo25f06vdbzI1HUluqn5QvhxbbHVvPtpcR805E+RaspqsezWYi/BjdgkMu2BQtetaGGX8/5tdmkN8aDbCE9/yZKzYBXCSOpurfULgzZCr40nrzRIhNFD1rBEkucl97B3AXwc6ILG9cICQ2IqS78wjCej5fQzpEppPmaqKS/vgOKZkIQMDs0C/seAoVGaHQqXj9gT4TzybWMhQxf13ZU8kbFpWCP9FieJh2POj1kUCqguA51yHRJLA9MepxOhzCIt4RGC0yWX7kycIOHOIOdaAiezDZ+TkCvxWlIBmJRappw4GVCJ75UOVxyNggHaQbL9tJ7ytvF+mATJxFMvJ0SvqSErG49eU5PRF+no6q3xl4hdUFLuYx0Z42OmmlpwDIfkksZPiTzfW5UsfSgNYF6O1FT+qkY56f/N1DtOCR87aqrOISbMqb2i8w5TrOIFdGbrTFoikV664mikV6QI1HQTIXDrwUBJQIMWZanAVIBahBr1k2SrwGVWBBA72j18KbtFLUxI9s7JBkj8TQGaYElQulTvczWZbjnlujxATIxnQcwg/qjEeb/VayxByYCCHoAgGXcjpheUVJY6Y9r7cvFv+xvQnrm6PVJg+f98xwuD1QpondJ/Z2y3zSQ3fPHDUnuIoL3HKrxO0rkK8r2ij59JeJq7I4gW/o7/E6V0PUXtcqu9q6SEuYFaGULYphDBz3VrGnH47W9Arxx1U4iJsnmrS0Rltx2oHV0vEAIVVHwy0RoAfeFi5IuqIFYrcFnn8jdmGx/ZOyuCZxLXzEeO5egt7ZA+8zr8cZuEB8hIn5GTWB/l61RIMbpJkZ47JfbHzPmfhZad5LHoCTOT5ibf2AS+r2l7/AydQLq3/IxUGMctxm7Dq+HJJ/iKTMspahI2HOu9gG2RZEuS3GmT6sTOY/hOKNmL5qPXLumLBPa9R9Fp2tuDiDfToLazdbjjrQtiQ8ofgIuDlhI1aK2N3TjvsLT4EmG8vMOiNms+pdGWeMGSl4LD0PZCxX9ly4sR+AVbh9p+MDFde6Di0uoK8iO+IxJj2sMiP8kyukbGzPPXTXIShMlvKoVVq8vpdkzvWjKr7A3rxNLSSs3uXtBuE5igfQSBkACox71PbeGuwSVUlQ27bauecdL+ulxPgoATDvzVn3++X3M+wRyWNvT5IVGX5ie+WfQ3xGfDRx+CZJImBQ4YN85kbgA6lDgxMoR+oKxVMUWf5bGsLRGBtc0P2v7SMpDBBp7d1KZUCT1cUem84v4pPcy/8K+bo/sCzVSrjAH6xF3Ej6eriw8m2+RFyJf9y97OA+FHsETI5+Zi8/yZPBcj0SbIg2CH15mYeCj9agqN7eg7BrLdwuc7HSd/mzvjFrr+cPZXdTP/0QznUvaSbwl3L50Y3xc2Ly8ogFNIkci+x15atZmrbykM4rshky9aw7wlIVOnwJHF28gfgTD7VygPvAM0qj9a5T21eOq0zA2iz1NZ4s/WnsNq3we2wgDgGULPDOv4+pvKst7Lte5zu57e7teFp+z0ZxgVt+Ze5vKU4OE1s+oDzDFmi8tiWm6L+BzITJ75zHrtcvLVL+1GvzU8OPDcP3ysRzMxmomfNlwfDrnBxzYQIF9hDA/85BgtiFtbAwhiMpMYmzxp5Ueqrh6Eei9hzQT1CT4eB/Lm+eShRLtH67Ry/6ZM6+x+j1qXxm4QxtxraUtRzkvo7SXyzWXxfSsuyKMIdLPVOGjeZH1xDPJ9pib0+StlYGqxGh2wRqlB0I7hLUNQRO7UdaHfwnfUU3KGY3LUDo0gYQKb9s5OXZUFg0uGu2KP3G0d4tNjoxhsupj6gZrOry5dR4DUKcKydrjx6MGED1T7i1+hbOFXrqpRLoB9gv+piiGy3rxba4KOpZqjv0SbcYweWHUexPY5EtFWoAqX4Bj9bbKlQJ4e4lOZA0oAsSWEWriIQPiJuBvDqYY6iS9q+bym8B49H85VcpJotMaeooYhBQC5Bt990b193dIzw5ucqXys0t1LIKbUFQhCuAC4IliD36n99oz5R9qw5EfEQu4eBWS7ubn1RAnOwRHhLCP6Db/nRoxkOtecqIx/7gE1qT3ShBhhO0tpSxOdlZRJuMI4A3nL5xIrRVz7QViZ0yvpwD+zFH3NN5Fv1QdqZWZWeJPk8MSnv+Wta1MnXo5OAC9dBvBRuhy8nqkz/UWmkOsNBNXE4l9Ne8tSraZ75wddyBSnuB70Vq8eELvuL57fxkuBYC2pvxh/Cc1tcDPwWwsEKtawzuGVMs7Ctsrz+gXu2pl4Gh2tbwYVrn++f0c3nyjfxIE6putCLCJzdYJpYI78aGwYdtNZiwgII3iiiV9yRlk5xvZ7Dg5+O7wgPZ7alubSgvStyqbdnoa9Ydp/2BEUJ1frJvYSJEASM76kNudQc9VjuyYNTlLUESfHGe6db2KZlMSFJ/VM4/pvl2xIR/zM34x+YqgXtOBDb0jVAJovNe5IjQ0TPN/MmTs+e7OAIvo30u/UmKphuYCJ5tV6ttVcXm6X+k80f295N+ssRoECaAx31ocUSjhWPHIFRO5zoU7Rkzk0zUO0E17WhIaPX4sz6r8q6eHxcK4zIEx8T39ldDgHD8dhF+0C17B+R4iROr/QI5Wu4Mh4WirwwTdUWZ2+lQqBXOyUf6fVBTQ+NDGtzNOKxRSkvODdP7g2ddd3/oLf+tJ4TIGabvk+v2BAIabtvromizkv8fZ9H2McU34Ix8Om5dJCfVEBZLVfntjhZccsietd46VlkvXytnhbhw/YupuTXeW2tKFL6id67CEVb9sxpXy1kxaStGDOzQW3Bs6XbwW4mXO5/cR1rV++e+0WQq1uChtgiQh/AQ+N6eHkjl6qjj42K/WmtGjYxxSSFddSVpSMeNKJhVE6wDUviyGcAE+mP6i3w9/vaoM7SUryhqAs/oUu0ieL+306+9V56ezLkniL/YTj1aj4PVKESTl094jQgSBqf2deBTSwuQdLq9LbamdXFZ5tycKFgbS5VxgdDdr1arwl2IFLL/z10ycVzBDkM6r4Aa/09yfl3eW7y28X1JYGML/XtJ9tvkJ7TWfE1M7Bz2ND7AeW2k+YVWWbZG+iKW0VYL2p92ZfxwlJKoEROoncPZVcOfoFMkaODoCEuAyZKpNn3Uu1pbt4eZD637afG5gE8vgb5SuK1TLVovoyZ1XjxjMwjkv0CqTTZdx8SCFwjYq9wfFkIePvkoodwUrHk8SOSkWV++5eTQH8NkbH1WXPcEHW12yi/17ju7w1IEbZ0UIyBmV4E0TioLDSYumutLmrHeuSVowMsUL8k02+97GiFqRFZBC2ilHkGPtNNc5D4zkme6lShaJuaUF8eHIb0lTLQIiph7rpF+zKIzh8CKYC7uECY1WqFymACmvx771Iz8SDiLyVSovOiag8RBD73wBXElSgPINFesJBWFXvEx2dj3YJ36bUoIrWmO5U/g0xr+KDc8w34yiymTMIs32BiHEGU03Pzl++W6ZIeXYM7386kqsv9pd5vKOig8+HXMCEbAJnYf/ukQw2hRJgCN+yuP+NAtNOatiKIN6tpLrrl4QioNaL/kepQxeKEikK3RlSs5dIpfpG3jg2IsNSlWDbJlFLuyWy2Yxi6F9kPN22ylber9353xex0AXQMGyR0jRZyuNNdtbXu81H9gzn4C/LezF4i2H2drM4ON3QUwI+H4dvLdJ/P1h6VWh2Z/vbNm1RRnI4YRsqbi1UmKYrGdt40wr7Rmvmxdv6YU8MByPwHQO50jb/jsEa8V4/lSEzSARIREvi1X20FMU7U88iW/uQhEJyzrjp4pTc65WMZGQfVPv/90xZkjbLZeWNdkD/EahCuCmQbt/p9j2Gqd80E6EJM+tXmAmlokQJvK8mRbBAEqI19AOnGmPdD7/1E8mYiDYXt33NaWoGfTEV9NAWrhZiCJupDa8AOpQr+yJnKhwp7PMLMRTP3vpWHjjReW+hSq74wvkY33M5Kroiv5eaja1ISqOPnwyqbo3Ad5zYYYefP4QTmyM+lYiXHnjukK20U7s6P42RxjZb95tv/+szg0AYHGDVrt1nBcWJikP+M80ipVbgWmNv+8rTh2SIrT6PWwVnW39eSJ9ROFIFhweDrXU5pxz4ElobrnNWCF2azEnMIUcvyY3dzGsZthVp1HrJiCSncvABuRp/w43fa8HnwJiquCFXOf40daPJfS0mRT6e56wDqpytYWCVYxh42BHtjVfYYNiuSc6h7Aa0e4Scx3fz5y3Gawd1cFm/bny6ctmfXPf5n4HdDrTS7Qj+GpEa06br2r9fFv3Hwmf/Cwh5tEiDWmXXIqO3780UrrxrRKp8m9iPUUdzlQKd4WQof/AVvVHQhGOmZzKS+eoMwz29u/rfi8ySOtk7rUFpQWyyVcwFP+4OZwTe3pja+7FM0ssoZnrnQrc+kgAyAKZtPvXhD57IBStM4dPR4ywDMS8f2q4PkjEMp8rjP8xyGgoAeJnLEMYsr8djTUrgkcQUwsLEbizyWS4wjb2g3F5X5X3n/3e8HJnKkbtHAUHUvlATRwze2GlB8koGbF6ezYfVH4BuTbj5KpMhNWQKH83/HkmZVdAD8oTO+jyeSoDmLQVMpWj1kgOC37f2PPZAlDhH9ASZTkzhNWj+JTlExX3fUIhpDaHFXtD1SYyhj493yYlB0bwHY+yBlVBkqaQqTuBwv01EAYzZWhyPXqwUHm1DYcbr6XeaGEV0P9KVyH/t96P2wF62v+kF+oMOsvCTDYxhIF0+z6dlIF09ySkLS6NE8zFg2PEYZimcLxV35aSdN60VbWH7QjZaaRwyn+2wbaqFtxI1Zqji0umz9jNISA/7kSZNunM+efCBLslQqLJdkzm0MsY2ga2JE8YUMTmddb2OVIhW261v+K1f8phqfungNVo/jK3UPEvcSZ1CWaaAy74XhpXndPpKtz/m2D/w8MuMoNWIQvCptz2Z7tywQ8e6TRxeYn6S7gkMWA0iJEIjc0Ag3+b7opt+RXtIfDc4udBXzxAtgC2Q2MgznlIjA6IlWL+Tgj95hq3TG5vyanbN5NCOufSDkMS4AVAsmHwwTOeD+Ws0Q/L0XtE4HT4wsruoDNqPrOcbQC5FEFC2HtprYnojysPUMwT2ifq7CeJwVwWzHHMRSZvF58uZXQakSRIH/qZ6n9A8+rFKHpOcVy1ynzS4z6CNIJQhj6QTHIudh5mHNNgCqSLrM2NuacbSlzQt/+91bb/bTME6uXNd+U+OFjKvvJ4G44b75kJff+OwujBEjVHP9QZEZuzUkeGyzD/YnQkMrHgpUWyHXuMG5flcis3/B6ln695SJ6xXwbN6q3KOQ+h9+8GvWSz3mmKUOi6Qeyqo1xYfNF1rcvWv5fMj848mqenWZyNrgQPGkUt5i3muhfAYWV1lok/lFpKXjB2lyc6D7V/hb364gY7gUr2CJYr6+om7prUpjIuo+zZceiruBjFiPMzOvC9nsItKglvmaXsRUIgN3BxB2NGA5tXB0br4eX65JD2X3pWF6IS4bqmM4tpQNWxKPqtedDl0GEyRPdewYJ6mPg/fgAQrL4XBfbwoKjJcW8fk0w9r3FkjIksFolpoV/9PeQ9ZJYqMgArijukB0NLLs6B9cCocR+Y8ByJHmgTUZYZ8UIKIwb6Zt9MxbEa1CvzvZy+6pLiLNVZp0peOr5Pf6rtd5uD8AMkbdLzTBAQ6z3jPyO07vNHNb6J46Fv7F0kmCbT1lTFFwJxFJR6mzA8H8uxmUtwwk4Wb4bJeOD9QhrwKprP57nf95xB6nL2bqL9yfl1aTtjjqabvO/92P9QXqXnwTQNtxrgtoG6eT10lEHya6A4umLOwpoPgCOLZrd+l98i1q0Yd9zkTbpwtNETGlIdbgWlZQVenJZ+y4w1tvm9v3i+Hep+UKQuDL7jz00x1rI5HOGocpYdo4GUe2CEDqiQjIY2IgWe6VeMO23iH3c0Erily536mufVnVVoNuOj0tt7FmCTAKmj4t7kso/i0O3mrlYo38JaN7djv9RlVJjtsNtF0pffLfP/QqWWQqSY4cJVvgoO7cFH7WEjXEAsbjMNMvQBsNWiOK0dHv0vrOccNMBAOE80RDmZ3FCNEI3RvHFeWj2WvDIkexZcUD5Q2XrZizu4lSxcSu5Bf+77phd2ZxrUmZhkA34Xu8ObUrieCi/gX+wmkpjmI/6vJdcduxDsdPPBzoNm0cNo7WJcAGw0g8e/kcbXJ7p5MmUKrXG73cd/kAAoXvHUBwTh4X+8QQZSVfcbw45Oq9qsputHgJia2hYiNCPq+ckfqNbBTB8TK08z1yqRW6Jx4CXrt2epenVhVcJ+t9zZ3nbX6P0+QGHITHhWYL3F3WUZtsemRP2+ae5o65oYN7LQwbN45pm0bdb2VdyiCWUus/3oLEC+YdISKveYTEK5EdRbLI1Su8Typ9Y/GbI4NcBsGyuo7QQ1eWbgMDXqLvn0121WoxgbXeAfhqH1qRvPZd1tSRo0JDwIbUvp0PbXsL0uH6UnDYQPMt5DrpnElJak5/2lwVPgvYxU+PlNza94dGnM8jFd50sE9yN94qurt2Oza8YxnbjV0b3J5Gfs6MQtTl</script>
+<script src="../../assets/js/teacher-gate.js" data-root="../../" data-path="simulations/sim-002-zero-sum-trading/teaching-pack.html"></script>
 </body>
 </html>

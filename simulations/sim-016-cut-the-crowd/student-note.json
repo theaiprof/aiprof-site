@@ -1,0 +1,24 @@
+{
+ "idea": "A segment is useful only if the people in it want something different from the people outside it. What divides people for one product may not divide them for another.",
+ "points": [
+  "<b>Choose the basis from evidence.</b> Facts that are easy to collect are not always the ones that predict what people want.",
+  "<b>Test a cut.</b> If people inside one group want different things, it has told you little.",
+  "<b>Judge a target three ways:</b> how many people, what it costs to reach them, and how different their wants are.",
+  "<b>Every extra slice has a cost.</b> Selling to everyone is a real option when wants are similar.",
+  "<b>A positioning statement should fail for a rival.</b> If a competitor could print it truthfully, it says nothing about you.",
+  "<b>Small samples mislead.</b> A few answers can point the wrong way, so ask what would change your mind."
+ ],
+ "check": [
+  [
+   "You split buyers by age, and both groups want the same three things in the same proportions. What have you learned?",
+   "Age does not predict what people want for this product. Try another basis, or ask whether a cut is needed at all."
+  ],
+  [
+   "'Quality you can trust' for a new snack. What is wrong with it as positioning?",
+   "Any rival could say it. It names no customer, no particular want and no reason to believe."
+  ]
+ ],
+ "apply": "Choose a product you buy often. Which fact about you best predicts that you buy it: age, income, where you live, or a habit?",
+ "retry": "Play a new city and write your guess for the best cut first. After three questions, would you still bet on it?",
+ "word": "ee8250fb76e094b3"
+}

@@ -1,0 +1,23 @@
+{
+ "idea": "A berth that leaves empty can never be sold again, so price has to do two jobs: earn from those who will pay and fill the seats that would go empty. For a public railway there is a third question: who gets left behind?",
+ "points": [
+  "<b>Perishability makes the last empty seat cheap to fill</b> and the last full one valuable.",
+  "<b>One rule meets different routes.</b> A rule tuned to a busy train can empty a quiet one.",
+  "<b>People leave for different reasons.</b> Some cannot afford the fare. Others can, but find a better alternative once time is counted. The remedy is different for each.",
+  "<b>Revenue and passengers can move in opposite directions.</b> Reporting one without the other hides the cost.",
+  "<b>What counts as success depends on the mandate.</b> A company and a public service may read the same numbers differently."
+ ],
+ "check": [
+  [
+   "Fares rise 20% and passengers fall 5%. What happens to revenue, roughly?",
+   "It rises about 14% (1.20 × 0.95 = 1.14). The 5% who left are a real cost that the revenue figure does not show."
+  ],
+  [
+   "Two passengers leave: a student who cannot pay, and a manager who takes a flight. Which one would a small discount bring back?",
+   "More likely the student. The manager left for time or convenience, so a small discount may change nothing."
+  ]
+ ],
+ "apply": "Compare the fare for one train and one flight on the same route, three weeks ahead and two days ahead. Who does each price suit?",
+ "retry": "Before you change your rule again, say which passengers you want back and why they left.",
+ "word": "d959b638663f9a7d"
+}

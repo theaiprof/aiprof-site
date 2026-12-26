@@ -7,6 +7,7 @@
 <meta name="description" content="Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter's Diamond. Saved on this phone only.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="ic.css">
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html">
 <meta property="og:type" content="website">
@@ -19,14 +20,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Fingerprints: read the force in the numbers", "url": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html", "description": "Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter's Diamond. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Fingerprints: read the force in the numbers", "item": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Fingerprints: read the force in the numbers", "url": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html", "description": "Fingerprints, the solo mode of Initiating Coverage. Four short desks of unlabelled numbers: find the one cell that gives the industry away and name its cause, from Five Forces, PESTEL, the value chain, core competence and Porter's Diamond. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Fingerprints: read the force in the numbers", "item": "https://aiprof.org.in/simulations/sim-012-initiating-coverage/fingerprints.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
 <div id="banner" class="banner hidden" role="status"></div>
 <div class="bar"><div class="in"><a class="wm" href="index.html">Fingerprints</a><span class="ctx" id="ctx">Solo · Initiating Coverage</span></div></div>
 <main id="app"><noscript><p>This page needs JavaScript. Everything stays on your phone.</p></noscript></main>
-<footer>Figures in the tables are illustrative; event facts are real and dated. Keys are in this page by design: the solo shares nothing with the classroom game's key. <a href="fingerprints-sources.html">Sources and reasons for the solo</a> · <a href="index.html">About Initiating Coverage</a>. Saved on this phone only. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<footer>Figures in the tables are illustrative; event facts are real and dated. Keys are in this page by design: the solo shares nothing with the classroom game's key. <a href="index.html">About Initiating Coverage</a>. Saved on this phone only. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
 <script src="fp-engine.js"></script>
 <script>
 (function () {
@@ -347,6 +348,7 @@
         a.status = g === 'signYes' ? 'signed' : 'withdrawn'; a.finishedAt = isoNow();
         FP.recompute(rec); confirmBox = null; proofNo = a.fileNo;
         if (save()) go('proof'); else render();
+        if (g === 'signYes' && window.AIPROFNote) AIPROFNote.done();
         return;
       }
       if (g === 'copy') {

@@ -1,0 +1,22 @@
+{
+ "idea": "Being right is not enough. In a market where one person's gain is another's loss, what you earn depends on how sure you were, and on how many others saw the same thing.",
+ "points": [
+  "<b>Stake and evidence should move together.</b> A big stake on thin evidence is a gamble, even when it pays.",
+  "<b>Agreeing with the crowd pays little.</b> When most people are on the winning side, the small losing pool is shared among many.",
+  "<b>Changing your mind should cost something.</b> New evidence is a good reason to switch. A confident speaker or a crowd is not.",
+  "<b>A good decision can lose.</b> Judge the reasoning you had at the time, then the result. Mixing the two is called outcome bias."
+ ],
+ "check": [
+  [
+   "Two investors both call it right. One staked ₹12 Cr, the other ₹3 Cr. Who earns more, and why?",
+   "The first, four times as much. The losing side's money is shared in proportion to stakes, so conviction is rewarded when it is right and punished when it is wrong."
+  ],
+  [
+   "You lost a round, but the facts you had pointed clearly to your side. Was it a bad decision?",
+   "Not necessarily. If the reasoning fitted the evidence then available, the decision was sound and the outcome was unlucky. Look for a pattern across several rounds."
+  ]
+ ],
+ "apply": "Pick a company in this week's news. Write one line on the single thing its success depends on, and what evidence would make you change your mind.",
+ "retry": "Play again and write down your reason before every vote. Did a reason change, or only your feeling?",
+ "word": "80ee6e99b2e16453"
+}

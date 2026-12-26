@@ -168,8 +168,9 @@ pub.forEach(function (n) {
   if (!/^rl-/.test(n)) ok(!/threshold\s*[:=]\s*450|450[^0-9]{0,40}copies|copies[^0-9]{0,40}450/i.test(s), n + ' holds no copies trigger');
   if (!/^rl-/.test(n) && !/^tests/.test(n)) ok(!/(6500|8000|9000)[^0-9]{0,30}(DY|Diyora)|(DY|Diyora)[^0-9]{0,30}(6,?500|8,?000|9,?000)\b/.test(s.replace(/sim-?0\d\d/gi, '')), n + ' holds no Diyora target');
 });
-var ct = fs.readFileSync(path.join(DIR, 'concept-tests.html'), 'utf8');
-ok(/Key and scoring/.test(ct) && /Rubric A6/.test(ct) && /Rubric B6/.test(ct) && /name="robots" content="noindex"/.test(ct), "concept-tests.html shows both keys and is noindex");
+var CT = path.join(DIR, '../../teacher-src/simulations/sim-020-gate-to-galli/concept-tests.html'), ct = fs.existsSync(CT) ? fs.readFileSync(CT, 'utf8') : null; // teacher-only: see tools/README.md
+if (ct === null) console.log('(teacher-src/ not present: concept-test checks skipped)');
+else ok(/Key and scoring/.test(ct) && /Rubric A6/.test(ct) && /Rubric B6/.test(ct) && /name="robots" content="noindex"/.test(ct), "concept-tests.html shows both keys and is noindex");
 ['console.html', 'ledger.html', 'ratelist.html', 'console.js', 'ledger.js', 'rl-ui.js', 'rl-bank.js'].forEach(function (n) {
   var s = fs.readFileSync(path.join(DIR, n), 'utf8');
   ['Unilever', 'UltraTech', 'Reliance', 'CavinKare', 'Chik '].forEach(function (w) { ok(s.indexOf(w) < 0 || n === 'console.js', n + ' names no real company (' + w + ')'); });

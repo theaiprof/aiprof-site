@@ -44,6 +44,7 @@
 .rec td,.rec th{text-align:center}.rec td:first-child,.rec th:first-child{text-align:left}
 .cardwrap{display:flex;justify-content:center}
 </style>
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-021-cut-through/thumbstop.html">
 <meta property="og:type" content="website">
@@ -56,7 +57,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-021-cut-through/thumbstop.html", "description": "Thumb Stop: scroll a fast evening feed of ads under a town or village lens, say what you saw, find out what got in the way of decoding, then diagnose two failed campaigns and choose the next promotion tool. Free, no login, nothing sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-021-cut-through/thumbstop.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-021-cut-through/thumbstop.html", "description": "Thumb Stop: scroll a fast evening feed of ads under a town or village lens, say what you saw, find out what got in the way of decoding, then diagnose two failed campaigns and choose the next promotion tool. Free, no login, nothing sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Thumb Stop: a solo game on decoding ads (Cut Through) | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-021-cut-through/thumbstop.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body class="app">
@@ -264,7 +265,7 @@
     scr = 'H8';
     var wasAccess = acc(), sc = TS.scorePlay(P, A, wasAccess);
     if (D.cur && D.cur.k === P.n && !D.cur.saved) {
-      D.plays.push({ n: P.n, date: today(), lens: P.lens, set: P.set, access: !!D.cur.access, decode: sc.decode, fix: sc.fix, foils: sc.foils, thumb: A.thumb,
+      if (window.AIPROFNote) AIPROFNote.done(); D.plays.push({ n: P.n, date: today(), lens: P.lens, set: P.set, access: !!D.cur.access, decode: sc.decode, fix: sc.fix, foils: sc.foils, thumb: A.thumb,
         ads: sc.ads.map(function (x) { return { id: x.id, brand: x.brand, msg: x.msg, act: x.act, block: x.block, noise: x.noise }; }),
         cases: sc.cases.map(function (x) { return { id: x.id, step: x.step, tool: x.tool }; }) });
       D.cur = null; save();

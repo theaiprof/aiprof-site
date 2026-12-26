@@ -7,6 +7,7 @@
 <meta name="description" content="Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="tw.css">
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html">
 <meta property="og:type" content="website">
@@ -19,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Eight Quarters: draw what a strategic move does over time", "url": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html", "description": "Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Eight Quarters: draw what a strategic move does over time", "item": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Eight Quarters: draw what a strategic move does over time", "url": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html", "description": "Eight Quarters, the solo mode of Tint War. Four short cases a sheet: draw what a strategic move does to profit, share or cost over the next eight quarters, pick the mechanism, and see what happened. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Eight Quarters: draw what a strategic move does over time", "item": "https://aiprof.org.in/simulations/sim-013-tint-war/eightquarters.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -344,7 +345,7 @@
           op.drawn = EQ.blank(ni); op.moved = [false, false, false, false, false, false, false, false]; op.why = null; sel = 1; typed = false;
           stage('case'); return;
         }
-        lastResult = EQ.finishSheet(rec); save(); go('result'); return;
+        lastResult = EQ.finishSheet(rec); save(); go('result'); window.AIPROFNote && AIPROFNote.done(); return;
       }
       if (g === 'copy') {
         var ta = document.getElementById('bk'), done = function () { var c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; };

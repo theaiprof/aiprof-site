@@ -1,10 +1,11 @@
-"""Builds play.html, teaching-note.html and index.html for engine-based simulations.
+"""Builds play.html and index.html for engine-based simulations, and teaching-note.html when teacher-src/ is present.
 Usage: python3 tools/build_sim_pages.py  (edits nothing else; re-run after changing tools/sims_meta.py)"""
 import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from sims_meta import SIMS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'simulations')
+SRC = os.path.join(os.path.dirname(__file__), '..', 'teacher-src')
 HEAD = '''<!doctype html>
 <html lang="en">
 <head>
@@ -21,26 +22,28 @@ FOOT = '<footer>{id} v{ver} (December 2026) · The AI Prof · aiprof.org.in · C
 def e(s): return html.escape(s, quote=True)
 
 def play(s):
-    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<script src="../../assets/js/prof-bit.js?v=20261223" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
+    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<script src="../../assets/js/prof-bit.js?v=20261223" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/student-note.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
     return (HEAD.format(title=e(f"{s['title']} — {s['id']} — Play"), desc=e(s['desc']), extra=extra)
         + f'''<header>
   <a class="wm" href="../../">The AI Prof</a>
   <span class="hud">Decision <b id="hud-step">0</b>/<b id="hud-total">{s['ug']}</b></span>
-  <p class="sub">{s['id']} · {e(s['title'])} · v{s['ver']} · <a href="./">Guide, brief and rubric</a></p>
+  <p class="sub">{s['id']} · {e(s['title'])} · v{s['ver']} · <a href="./">Brief and rubric</a></p>
 </header>
 <main id="sim-main" data-mode="play"><noscript><p class="card">This simulation needs JavaScript turned on in your browser.</p></noscript></main>
 ''' + FOOT.format(id=s['id'], ver=s['ver']))
 
-def teach(s):
-    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<meta name="robots" content="noindex">\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
-    return (HEAD.format(title=e(f"Teaching note — {s['title']} — {s['id']}"), desc=e('Teaching note for ' + s['title'] + ': objectives, lever-by-lever impact and learning points, interactions, debrief. Contains answers.'), extra=extra)
+def teach(s, d):
+    """The teaching note is teacher-only: written to teacher-src/ (git-ignored), then encrypted by tools/teacher.js."""
+    inline = lambda p: '<script>\n' + open(p, encoding='utf-8').read().replace('</script', '<\\/script') + '</script>\n'
+    extra = '<link rel="stylesheet" href="../../assets/sim.css">\n<meta name="robots" content="noindex">\n<script src="model.js"></script>\n<script src="config.js"></script>\n<script src="../../assets/js/sim-engine.js"></script>\n' + inline(os.path.join(d, 'teach.js')) + inline(os.path.join(SRC, '_shared', 'sim-teach.js'))
+    return (HEAD.format(title=e(f"Teaching note: {s['title']} ({s['id']})"), desc=e('Teaching note for ' + s['title'] + '. Contains answers.'), extra=extra)
         + f'''<header>
   <a class="wm" href="../../">The AI Prof</a>
   <p class="sub"><a href="./">{s['id']} · {e(s['title'])}</a> / Teaching note · v{s['ver']} · <button class="noprint" style="min-height:36px;padding:0 12px" onclick="window.print()">Print</button></p>
   <h1 style="width:100%;margin-top:8px">Teaching note: {e(s['title'])}</h1>
   <p class="sub noprint"><a href="concept-tests.html">Concept tests</a>: two short pre and post forms with an answer key, to check what students learned from the session (draft, not yet piloted).</p>
 </header>
-<main id="sim-main" data-mode="teach"><noscript><p class="card">The teaching note is generated from the simulation itself and needs JavaScript turned on.</p></noscript></main>
+<main id="sim-main" data-mode="teach"></main>
 ''' + FOOT.format(id=s['id'], ver=s['ver']))
 
 PAGE_CSS = '''<link rel="stylesheet" href="../../assets/sim.css">
@@ -67,10 +70,10 @@ def index(s):
   <p class="meta" style="margin:4px 0 0">Concepts: {e(s['concepts'])}</p>
   <p class="tags"><span>UG and PG levels</span><span>Solo or pairs</span><span>In browser</span><span>No login</span><span>Offline once loaded</span><span>Rule-based, not AI</span></p>
   <a class="cta" href="play.html">Play the simulation</a><a class="cta alt" href="#brief">Read the student brief</a>
-  <p class="meta noprint">Teaching this? <a href="teaching-note.html">Teaching note</a>: objectives, every lever's impact and learning points, interactions, debrief questions (contains answers).</p>
+  <p class="meta noprint">Teaching this? Registered teachers can open the <a href="teaching-note.html">teaching note</a> (needs a teacher code). <a href="../../teachers/#access">Get teacher access</a>.</p>
 </header>
 <main>
-<nav class="toc" aria-label="On this page"><a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#note">Learning note</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a></nav>
 <h2 id="theory">1 Theory</h2>
 <h3>Learning outcomes</h3><p>By the end of a session, students should be able to:</p>
 <ol>{''.join(f'<li>{x}</li>' for x in s['los'])}</ol>
@@ -82,7 +85,7 @@ def index(s):
 <h2 id="tool">2 Tool</h2>
 <p>The simulation doesn't use AI: it runs fixed rules, so every student who makes the same choices gets the same result, and results can be checked and discussed in class. It runs entirely in the browser: no account, no server, nothing sent anywhere. Progress stays in the student's own browser. It works on a phone.</p>
 <ul><li><strong>One decision per screen.</strong> Each locks when confirmed.</li><li><strong>Commit before you learn.</strong> Explanations unlock only after the last decision.</li><li><strong>Stated rules.</strong> Results are named tiers with thresholds printed on screen.</li><li><strong>Interactions matter.</strong> The result names every pair of choices that helped or undercut each other.</li><li><strong>What-if after commit.</strong> Students test one change at a time without changing their committed result.</li><li><strong>Prof Bit</strong> walks alongside: it reacts to the result but never gives an answer before a decision is locked.</li></ul>
-<p>Every possible path at both levels has been run and checked automatically; the teaching note shows the results, which give away the answers.</p>
+<p>Every possible path at both levels has been run and checked automatically.</p>
 <h2 id="reality">3 Reality</h2>
 <p>{s['reality']}</p>
 <h2 id="brief">Student brief</h2>
@@ -92,6 +95,9 @@ def index(s):
 <ol><li>Open the simulation and choose the level your teacher sets (UG or PG).</li><li>Make each decision in turn. Each locks when you confirm it.</li><li>Read your result: the verdict, the numbers, the interactions, and the "Why" section.</li><li>Use "What if?" to test one change at a time.</li><li>Write your reflection (150–250 words), then print or save as PDF and submit.</li></ol>
 <h3>How results are judged</h3><ul>{''.join(f'<li>{x}</li>' for x in s['judged'])}</ul>
 <p class="meta">Your grade depends on your reasoning (see the rubric), not on reaching the top verdict.</p>
+<h2 id="note">Your learning note</h2>
+<div id="student-note"></div>
+<script src="../../assets/js/student-note.js" defer></script>
 <h2 id="rubric">Assessment rubric</h2>
 <button class="print noprint" onclick="window.print()">Print this page</button>
 <p>The verdict rewards a result; the rubric assesses <strong>reasoning</strong>. Students submit the printed results page with their reflection (150–250 words) and a one-paragraph answer to the debrief question you set. Use the same rubric at both levels; expect PG answers to use the extra concepts.</p>
@@ -100,7 +106,7 @@ def index(s):
 <tr><td><strong>Transfer</strong> (20%)</td><td>Applies the logic convincingly to a named real Indian business</td><td>Applies to a real business, partly</td><td>Generic application</td><td>None</td></tr></table></div>
 <p class="meta">The simulation verdict should not count for more than 10% of any mark. A student who reaches the top verdict by guessing should score lower than one who misses it and explains precisely why.</p>
 <h2 id="licence">Licence</h2>
-<p>Text, teaching note, brief and rubric: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". All businesses, people and data in the simulation are fictional.</p>
+<p>Text, brief and rubric: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". All businesses, people and data in the simulation are fictional.</p>
 <p class="meta">Version {s['ver']} (December 2026). Feedback: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></p>
 </main>
 ''' + FOOT.format(id=s['id'], ver=s['ver']))
@@ -109,6 +115,9 @@ for s in SIMS:
     d = os.path.join(ROOT, s['slug'])
     if not os.path.exists(os.path.join(d, 'config.js')):
         print('skip (no config):', s['slug']); continue
-    for name, fn in (('play.html', play), ('teaching-note.html', teach), ('index.html', index)):
+    for name, fn in (('play.html', play), ('index.html', index)):
         open(os.path.join(d, name), 'w').write(fn(s))
+    td = os.path.join(SRC, 'simulations', s['slug'])
+    if os.path.exists(os.path.join(td, 'teach.js')):
+        open(os.path.join(td, 'teaching-note.html'), 'w').write(teach(s, td))
     print('built', s['slug'])

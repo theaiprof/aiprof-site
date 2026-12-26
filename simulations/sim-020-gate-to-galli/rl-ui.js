@@ -290,7 +290,7 @@
       var bf = bankFile(ff.id), sc2 = RL.scaleOf(bf);
       return { id: ff.id, market: ff.market, routes: ff.routes.slice(), mrp: ff.mrp.map(function (u) { return u / sc2; }), forecast: ff.forecast.slice(), key: ff.key, points: ff.points, measure: ff.measure };
     }), counts: counts(c.files) });
-    S.cur = null; save(); scr = 'R-9'; render(true);
+    S.cur = null; save(); scr = 'R-9'; render(true); if (window.AIPROFNote) AIPROFNote.done();
   }
 
   /* ---------- render & events ---------- */

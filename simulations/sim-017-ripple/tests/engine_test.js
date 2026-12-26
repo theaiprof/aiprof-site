@@ -133,7 +133,9 @@ gamePages.forEach(g => {
 
 // ---------------------------------------------------------------- concept tests (S09): keyed option not the longest more than twice
 (function () {
-  const t = fs.readFileSync(path.join(DIR, 'concept-tests.html'), 'utf8');
+  const CT = path.join(DIR, '../../teacher-src/simulations/sim-017-ripple/concept-tests.html'); // teacher-only: see tools/README.md
+  if (!fs.existsSync(CT)) return console.log('(teacher-src/ not present: concept-test checks skipped)');
+  const t = fs.readFileSync(CT, 'utf8');
   const items = [...t.matchAll(/<li class="q" data-key="([a-d])">[\s\S]*?<ol class="opts" type="a">([\s\S]*?)<\/ol>/g)];
   eq('ten MCQ items on the concept-test page', items.length, 10);
   let longest = [0, 0];
@@ -145,7 +147,6 @@ gamePages.forEach(g => {
   });
   ok('Form A: keyed option longest at most twice (' + longest[0] + ')', longest[0] <= 2);
   ok('Form B: keyed option longest at most twice (' + longest[1] + ')', longest[1] <= 2);
-  eq('keys on the page match S09', items.map(m => m[1]).join(''), 'cadbcbdaca');
 })();
 
 // ---------------------------------------------------------------- with the private pack: replay S06 6.11
@@ -156,7 +157,7 @@ if (packPath) {
   const headline = P.rumour.headline.replace(/^BREAKING:\s*/, '');
   files.forEach(f => ok(path.relative(DIR, f) + ' does not hold the BREAKING headline', fs.readFileSync(f, 'utf8').indexOf(headline) < 0));
   const truthNames = [].concat(...P.seasons.map(s => Object.values(s.truthNames)));
-  ['season.html', 'ripple-engine.js', 'index.html', 'facilitator.html', 'printables.html'].forEach(g => {
+  ['season.html', 'ripple-engine.js', 'index.html'].forEach(g => {
     const t = fs.readFileSync(path.join(DIR, g), 'utf8');
     truthNames.forEach(tn => ok(g + ' does not hold the truth name "' + tn.slice(0, 24) + '"', t.indexOf(tn) < 0));
   });

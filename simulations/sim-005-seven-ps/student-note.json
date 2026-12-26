@@ -1,0 +1,23 @@
+{
+ "idea": "Positioning is a promise. Each of the seven Ps either keeps that promise or breaks it, and customers notice the one that breaks it.",
+ "points": [
+  "<b>Coherence beats cleverness.</b> A brilliant choice that belongs to another promise weakens yours.",
+  "<b>Consistent is not the same as different.</b> You can do everything well and still be a copy of someone already trusted.",
+  "<b>In services, three more Ps carry the promise:</b> people, process and physical evidence. They are what the customer actually meets.",
+  "<b>An empty space on the map is only a question.</b> It becomes an opportunity when enough people want it, will pay for it, and you can deliver it.",
+  "<b>Price is a signal.</b> Too high for the segment and few join; too low and they wonder what is wrong."
+ ],
+ "check": [
+  [
+   "A gym promises personal attention and hires a different freelance trainer each week. What breaks?",
+   "The people element contradicts the promise. Personal attention needs someone who knows the member, and that takes continuity."
+  ],
+  [
+   "Name one test for whether an empty spot on a perceptual map is worth entering.",
+   "Any of these: enough customers want that mix, they will pay enough to cover its cost, or you can deliver it better than a rival who might follow."
+  ]
+ ],
+ "apply": "Choose a café or salon you know. Write its promise in one line, then mark each of the seven Ps as keeping, neutral or breaking.",
+ "retry": "Take your weakest P from the fit table and change only that. Did the others hold?",
+ "word": "3513d9452af7c176"
+}

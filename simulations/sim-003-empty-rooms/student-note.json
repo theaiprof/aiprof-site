@@ -1,0 +1,23 @@
+{
+ "idea": "A hotel sells nights, and a night cannot be stored. An empty room tonight is money lost for good, so the whole game is matching guests to rooms month by month.",
+ "points": [
+  "<b>Perishability.</b> A shop can sell an unsold shirt tomorrow. A hotel cannot sell last night's room.",
+  "<b>There are two sets of tools.</b> Some shift demand (price, offers, seasons). Others flex capacity (staff, shared or temporary resources). Relying on one set alone leaves gaps.",
+  "<b>Different prices need fences.</b> Conditions such as advance booking or no refund stop a guest who would pay more from taking the cheaper rate.",
+  "<b>Overbooking is a bet on no-shows.</b> Whether it works depends on how your guests book and what cancelling costs them.",
+  "<b>Staff are part of the product.</b> In a service, cutting people costs can cut the thing the guest is paying for."
+ ],
+ "check": [
+  [
+   "Why might a low price all year disappoint in both seasons?",
+   "In the peak you sell rooms cheaply that would have sold anyway. In the lean season price alone may not create a reason to travel."
+  ],
+  [
+   "Your guests all paid in advance and cannot get a refund. Should you overbook more or less than before?",
+   "Less. People who have paid turn up, so there are few no-shows to cover, and you risk turning away guests who hold a booking."
+  ]
+ ],
+ "apply": "Look up one hotel or bus route for a weekday and a festival weekend. What changes besides the price? Those conditions are the fences.",
+ "retry": "Find the month that hurt you most. Was it a demand problem or a capacity problem? Change only the decision that answers that.",
+ "word": "ffbcd7a12d0393c4"
+}

@@ -200,12 +200,14 @@ const pubFiles = [];
 (function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else pubFiles.push(p); }); })(DIR);
 const OLD_IDS = /sim-015-ripple|sim-016-kaun-lega|sim-017-shelf-life|sim-018-gate-to-galli|sim-019-cut-through|SIM-016 Kaun|Kaun Lega\?? \(?SIM-016/;
 pubFiles.filter(f => f !== __filename).forEach(f => ok('no old sim number in ' + path.relative(DIR, f), !OLD_IDS.test(fs.readFileSync(f, 'utf8'))));
-const ctHtml = fs.readFileSync(path.join(DIR, 'concept-tests.html'), 'utf8');
-ok('concept tests: robots noindex', /<meta name="robots" content="noindex/.test(ctHtml));
-ok('concept tests: Form A and Form B', /id="a"><h2>Form A/.test(ctHtml) && /id="b"><h2>Form B/.test(ctHtml));
+const CT = path.join(DIR, '../../teacher-src/simulations/sim-018-kaun-lega/concept-tests.html'), hasCT = fs.existsSync(CT); // teacher-only: see tools/README.md
+const ctHtml = hasCT ? fs.readFileSync(CT, 'utf8') : '';
+if (!hasCT) console.log('(teacher-src/ not present: concept-test checks skipped)');
+if (hasCT) ok('concept tests: robots noindex', /<meta name="robots" content="noindex/.test(ctHtml));
+if (hasCT) ok('concept tests: Form A and Form B', /id="a"><h2>Form A/.test(ctHtml) && /id="b"><h2>Form B/.test(ctHtml));
 const ctKeys = [...ctHtml.matchAll(/<tr><td>([1-5])<\/td><td>([a-d])<\/td><td>([a-d])<\/td>/g)].map(m => [m[2], m[3]]);
-eq('concept tests: key table has five rows', ctKeys.length, 5);
-ok('concept tests: both short-answer rubrics', /Form A item 6 \(0 to 2\)/.test(ctHtml) && /Form B item 6 \(0 to 2\)/.test(ctHtml));
+if (hasCT) eq('concept tests: key table has five rows', ctKeys.length, 5);
+if (hasCT) ok('concept tests: both short-answer rubrics', /Form A item 6 \(0 to 2\)/.test(ctHtml) && /Form B item 6 \(0 to 2\)/.test(ctHtml));
 
 const packPath = process.argv[2];
 if (packPath) {
@@ -282,8 +284,8 @@ if (packPath) {
     const hits = priv.filter(n => t.indexOf(n) >= 0);
     eq('no persona or segment name in ' + path.relative(DIR, f), hits, []);
   });
-  eq('concept tests: page keys match the pack (Form A)', ctKeys.map(k => k[0]), pack.keys.conceptTests.A);
-  eq('concept tests: page keys match the pack (Form B)', ctKeys.map(k => k[1]), pack.keys.conceptTests.B);
+  if (hasCT) eq('concept tests: page keys match the pack (Form A)', ctKeys.map(k => k[0]), pack.keys.conceptTests.A);
+  if (hasCT) eq('concept tests: page keys match the pack (Form B)', ctKeys.map(k => k[1]), pack.keys.conceptTests.B);
   console.log('Pack checks ran on ' + path.basename(packPath) + '.');
 } else {
   console.log('No pack given: the reference run, room numbers and privacy grep were skipped. Pass the path to kaun-lega-facilitator-pack.json to run them.');

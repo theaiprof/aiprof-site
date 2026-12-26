@@ -1,0 +1,23 @@
+{
+ "idea": "Customers judge a service by the distance between what they expected and what they received. That distance is usually created inside the firm, long before the customer walks in.",
+ "points": [
+  "<b>The most visible gap is not always the most important one.</b> Weigh each gap by how much customers care about it.",
+  "<b>Read the evidence before choosing the cure.</b> Not knowing what customers want, setting no standard, failing to meet a standard and promising too much are four different problems.",
+  "<b>A standard needs people who can meet it.</b> Pay, training and tools have to support what the rulebook asks.",
+  "<b>Order matters.</b> A promise made before the ability exists widens the gap.",
+  "<b>Expectations can be managed honestly.</b> Saying what you can really deliver is a quality tool, not a surrender."
+ ],
+ "check": [
+  [
+   "Staff know the target is 20 minutes, but have two machines for a job that needs four. Which kind of gap is it?",
+   "A performance gap (Gap 3). The standard exists; people cannot meet it with what they have."
+  ],
+  [
+   "Dimension X scores 2.0 below expectation with a weight of 5. Dimension Y scores 0.8 below with a weight of 40. Which comes first?",
+   "Y. 0.8 × 40 = 32 against 2.0 × 5 = 10. The smaller gap matters more because customers care about it more."
+  ]
+ ],
+ "apply": "Take one service that let you down this month. Which of the four inside problems most likely caused it? What evidence would prove you wrong?",
+ "retry": "In What if?, remove one item from your plan and see which other item stops working. That is how the gaps depend on each other.",
+ "word": "80822c900bdbb19f"
+}

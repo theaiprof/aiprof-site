@@ -56,6 +56,7 @@ footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:12px;padding
 .chip{display:inline-block;font-size:.8rem;border-radius:999px;padding:2px 10px;border:1px solid var(--rule);background:#fff;margin:2px 4px 2px 0}
 @media print{button,.noprint{display:none !important}}
 </style>
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-010-last-berth/play.html">
 <meta property="og:type" content="website">
@@ -68,7 +69,7 @@ footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:12px;padding
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Last Berth", "url": "https://aiprof.org.in/simulations/sim-010-last-berth/play.html", "description": "You are the Pricing Directorate, Railway Board, 1 September 2016. Write the rule that prices a berth for 140 trains, then defend it to the auditor. A free services-marketing simulation on perishability and yield management. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Last Berth", "item": "https://aiprof.org.in/simulations/sim-010-last-berth/play.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Last Berth", "url": "https://aiprof.org.in/simulations/sim-010-last-berth/play.html", "description": "You are the Pricing Directorate, Railway Board, 1 September 2016. Write the rule that prices a berth for 140 trains, then defend it to the auditor. A free services-marketing simulation on perishability and yield management. No login.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Last Berth", "item": "https://aiprof.org.in/simulations/sim-010-last-berth/play.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -79,8 +80,7 @@ footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:12px;padding
 <div class="board" id="boardStrip">BERTH 33 · COACH B4 · MUMBAI RAJDHANI 3A &nbsp;—&nbsp; STATUS: <span id="b33status">AWAITING BOOKING</span></div>
 <main id="app"></main>
 <footer>
-  Modelled passenger behaviour, declared on screen where it appears. Sources and the facilitator guide are on the
-  <a href="guide.html">guide page</a>. No answers appear until you commit each round's decision.
+  Modelled passenger behaviour, declared on screen where it appears. Sources are on the <a href="./#reality">simulation page</a>. No answers appear until you commit each round's decision.
 </footer>
 
 <script src="engine.js"></script>
@@ -486,6 +486,7 @@ function finish(){
     <code class="code">${code}</code>
     <div class="row"><button onclick="window.print()">Print / save as PDF</button></div>
   </div>`;
+  window.AIPROFNote && AIPROFNote.done();
 }
 
 screenR0();

@@ -197,7 +197,6 @@ if (packPath) {
   eq('pack id and version', [pk.pack, pk.version], ['cut-through-editor', 1]);
   eq('pack noise groups', [pk.noise.length, g.R, g.S, g.V, g.Any], [10, 3, 3, 2, 2]);
   eq('pack rumours, fillers, silent brands', [Object.keys(pk.rumours).length, pk.fillers.length, pk.silentBrands.length >= 4], [5, 8, true]);
-  eq('pack test keys', [pk.testKeys.A.join(''), pk.testKeys.B.join('')], ['bdbcb', 'baabb']);
   ok('every rumour has an item, follow-up and headlines', [1, 2, 3, 4, 5].every(c => pk.rumours[c].item && pk.rumours[c].followUp && pk.rumours[c].headline && pk.rumours[c].followHeadline));
   // Silent Brand claims against the public briefs (S08 8.2): strictly better on the numbers named.
   const sb = c => pk.silentBrands.find(s => s.category === c);
@@ -220,8 +219,6 @@ if (packPath) {
   const leaks = [];
   secrets.forEach(s => all.forEach(([f, t]) => { if (s && t.indexOf(s) >= 0) leaks.push(f + ': ' + s.slice(0, 40)); }));
   eq('no secret from the pack in any public file', leaks, []);
-  const keyLeak = all.filter(([f, t]) => f !== 'concept-tests.html' && /A1 b, A2 d|bdbcb/.test(t)).map(x => x[0]);
-  eq('test keys appear only on the noindex concept-tests page', keyLeak, []);
 }
 
 console.log((fail ? 'FAILED ' : 'ok ') + pass + ' passed, ' + fail + ' failed' + (packPath ? ' (with the private pack)' : ' (public data only)'));

@@ -1,0 +1,24 @@
+{
+ "idea": "A price has to work for the maker, the trader and the home, and the product has to be there when the buyer comes. A lost sale can be a price problem or a place problem, and the cures are different.",
+ "points": [
+  "<b>Start from what the buyer will pay.</b> Cost tells you whether you can afford that price. It does not decide the price.",
+  "<b>High first or low first is a choice with conditions.</b> Look at how costs fall, how soon rivals arrive and what the firm wants to achieve.",
+  "<b>You can remove a middleman but not the job he does.</b> Someone must still carry, store, split and give credit.",
+  "<b>Logistics is about time as well as distance.</b> Goods that arrive after the buyer has left are no use.",
+  "<b>Judge a price against its objective.</b> Reach, survival and profit call for different prices.",
+  "<b>Some pricing is unfair or illegal:</b> rivals agreeing on prices, charging above MRP, or a discount from a made-up price."
+ ],
+ "check": [
+  [
+   "MRP is ₹200. The retailer keeps 20% of MRP and the wholesaler 5% of MRP. What does the maker receive, ignoring tax?",
+   "₹150. The retailer keeps ₹40 and the wholesaler ₹10."
+  ],
+  [
+   "Many homes want a product at its price, but sales are low in one village. What should you check before cutting the price?",
+   "Whether it was on the shelf. If it was not, the failure is in distribution, and a lower price will not help."
+  ]
+ ],
+ "apply": "Choose a product sold in a small shop. Ask who brings it, how often, and what the shopkeeper earns on it.",
+ "retry": "Look at one lost sale in your results. Decide whether it was price or place, and change only that.",
+ "word": "69e36568cd8b4659"
+}

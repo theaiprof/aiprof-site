@@ -42,6 +42,7 @@
 .boxes button{min-height:84px;flex-direction:column;align-items:flex-start;text-align:left}
 @media (min-width:640px){.boxes{grid-template-columns:repeat(3,1fr)}.tray{grid-template-columns:1fr 1fr}}
 </style>
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html">
 <meta property="og:type" content="website">
@@ -54,7 +55,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "Unboxed: a solo product teardown game | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html", "description": "Unboxed, the solo mode of Shelf Life: open three finished products layer by layer and judge the brand name, the label, the product levels, the buyer class, the life-cycle stage and the product mix. Free, no login, nothing sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Unboxed: a solo product teardown game | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Unboxed: a solo product teardown game | The AI Prof", "url": "https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html", "description": "Unboxed, the solo mode of Shelf Life: open three finished products layer by layer and judge the brand name, the label, the product levels, the buyer class, the life-cycle stage and the product mix. Free, no login, nothing sent anywhere.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "Unboxed: a solo product teardown game | The AI Prof", "item": "https://aiprof.org.in/simulations/sim-019-shelf-life/unboxed.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -339,7 +340,7 @@
     clear: function () { if (!confirm('Clear your record? Your plays and mix-ups on this phone will be removed, and a new visitor code will be made.')) return; try { localStorage.removeItem(KEY); } catch (e) { /* none */ } D = { code: UB.newCode(), next: 0, plays: [], mix: { class: {}, level: {}, stage: {}, verdict: {}, btype: {}, label: {} }, cur: null }; save(); V.scr = 'home'; render(); }
   };
   function finishPlay() {
-    var c = D.cur; if (c.finished) return; c.finished = true;
+    var c = D.cur; if (c.finished) return; c.finished = true; if (window.AIPROFNote) AIPROFNote.done();
     if (c.replay) return;
     var t = { sleeve: 0, label: 0, tray: 0, bought: 0, stamp: 0, leaflet: 0 };
     c.pts.forEach(function (p) { UB.LAYERS.forEach(function (l) { t[l] += p[l] || 0; }); });

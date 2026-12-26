@@ -1,0 +1,23 @@
+{
+ "idea": "The wider environment rarely speaks for itself. It reaches a firm through someone it deals with, and your job is to separate the messenger from the cause.",
+ "points": [
+  "<b>Micro is who; macro is why.</b> The people a firm deals with carry the message. The larger forces may sit behind it.",
+  "<b>Use the words in the message.</b> A cause needs a clue that you can point to.",
+  "<b>The same force can arrive by different doors.</b> Two firms may feel it through different people.",
+  "<b>Check that there is a wider cause at all.</b> Ask what else would have to be true if there were one.",
+  "<b>Marketing philosophies are ways of deciding.</b> The same problem gets a different answer from each, and firms still use them all."
+ ],
+ "check": [
+  [
+   "A courier raises its rates and says that diesel is up. Who is the messenger, and what is behind the message?",
+   "The messenger is a marketing intermediary (the courier). Behind it is an economic force: the price of fuel."
+  ],
+  [
+   "Sales are falling. One manager says 'train the sales team harder', another says 'ask buyers what changed'. Which philosophies are these?",
+   "The selling concept and the marketing concept."
+  ]
+ ],
+ "apply": "Find one notice in a shop near you (a price rise, a new rule, an item out of stock). Trace who brought the change and what is behind it.",
+ "retry": "Look at the answers you were sure of but got wrong. Did you mistake the messenger for the cause?",
+ "word": "050f993ea2322d4b"
+}

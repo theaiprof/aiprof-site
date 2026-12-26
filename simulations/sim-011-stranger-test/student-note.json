@@ -1,0 +1,23 @@
+{
+ "idea": "A mission is tested when someone who did not write it has to use it, on a decision you did not foresee.",
+ "points": [
+  "<b>Words that decide and words that decorate.</b> Ask of every phrase: could a stranger use this to say yes or no?",
+  "<b>Priorities matter when interests clash.</b> Listing everyone is easy. Ranking them is the decision.",
+  "<b>Strategy also forms by itself.</b> Many small, sensible choices can add up to a company nobody chose. This is emergent strategy.",
+  "<b>Level is not about the size of the cheque.</b> Ask how much of the group is at stake and whether the choice can be undone.",
+  "<b>Policy is delegation.</b> A clear line decides many cases without asking the board each time."
+ ],
+ "check": [
+  [
+   "Which line helps a manager more: 'We value our farmers' or 'We pay every farmer within 10 days'?",
+   "The second. It can be broken, so it can also guide. The first fits almost any decision."
+  ],
+  [
+   "What is the difference between a mission and a vision?",
+   "A mission guides choices today: whom you serve and how. A vision pictures a future clearly enough to justify a long bet."
+  ]
+ ],
+ "apply": "Find a real company's mission. Underline only the words that would settle an argument. How many are left?",
+ "retry": "Rewrite one line of your card so that a stranger could use it to refuse something profitable.",
+ "word": "5214bf637717ddb4"
+}

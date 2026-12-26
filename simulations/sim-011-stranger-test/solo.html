@@ -29,6 +29,7 @@
 .boxlbl{font-weight:700;color:var(--muted)}
 @media (min-width:900px){main.wide{max-width:1100px}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
 </style>
+<script src="../../assets/js/student-note.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html">
 <meta property="og:type" content="website">
@@ -41,7 +42,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with teaching notes, student briefs and rubrics."}, {"@type": "WebPage", "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "url": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html", "description": "The Night Shift, the solo mode of The Stranger Test (SIM-011). Write a vision and mission blind, seal your own board calls, and watch three rule-based night managers run the company from your card alone. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "item": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "url": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html", "description": "The Night Shift, the solo mode of The Stranger Test (SIM-011). Write a vision and mission blind, seal your own board calls, and watch three rule-based night managers run the company from your card alone. Saved on this phone only.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://aiprof.org.in/simulations/"}, {"@type": "ListItem", "position": 3, "name": "The Night Shift: write Varnoli's card, let strangers run the night | SIM-011", "item": "https://aiprof.org.in/simulations/sim-011-stranger-test/solo.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -530,7 +531,7 @@
       case 'seal': h = docket(R.nights[ip.ni]); break;
       case 'reserve': h = reserveScreen(R.nights[ip.ni]); break;
       case 'night': h = nightScreen(R.nights[ip.ni]); break;
-      case 'readout': h = readout(viewArg !== undefined && viewArg !== null ? +viewArg : ip.ni); break;
+      case 'readout': window.AIPROFNote && AIPROFNote.done(); h = readout(viewArg !== undefined && viewArg !== null ? +viewArg : ip.ni); break;
       case 'leave': h = leave(); break;
       case 'history': h = history(); break;
       case 'rules': h = rules(); break;
