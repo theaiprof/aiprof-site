@@ -55,7 +55,7 @@ for c in CASES:
     open(os.path.join(d, 'index.html'), 'w').write(out + '<footer>The AI Prof · aiprof.org.in</footer>\n</body>\n</html>\n')
     t = os.path.join(ROOT, 'teacher-src/cases', c['slug'])
     if os.path.exists(os.path.join(t, 'note.md')):
-        body = '<p class="note">Read the <a href="./">student case</a> first. For registered teachers and their own classes; please do not post this page.</p>\n' + md(open(os.path.join(t, 'note.md')).read() + GUIDE)
+        body = '<p class="note">Read the <a href="./">student case</a> first. Teaching material © 2026 The AI Prof, all rights reserved. Registered teachers may print and use it with their own classes; please do not repost it.</p>\n' + md(open(os.path.join(t, 'note.md')).read() + GUIDE)
         out = page(f'Teaching note: {c["title"]}', 'For registered teachers.', f'<a href="./">{c["id"]}</a> / Teaching note ·', 'Teaching note: ' + c['title'], body, '<meta name="robots" content="noindex">\n')
         open(os.path.join(t, 'teaching-note.html'), 'w').write(out + '<footer>The AI Prof · aiprof.org.in · Questions: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></footer>\n</body>\n</html>\n')
 cards = ''.join(f'''

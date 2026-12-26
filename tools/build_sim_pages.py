@@ -19,6 +19,8 @@ HEAD = '''<!doctype html>
 '''
 FOOT = '<footer>{id} v{ver} (December 2026) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Fictional business and data · No accounts, no analytics.</footer>\n</body>\n</html>\n'
 
+TFOOT = FOOT.replace('Content CC BY-NC-SA 4.0, code MIT', 'Teaching material © 2026 The AI Prof, all rights reserved. Registered teachers may print and use it with their own classes; please do not repost it')
+
 def e(s): return html.escape(s, quote=True)
 
 def play(s):
@@ -44,7 +46,7 @@ def teach(s, d):
   <p class="sub noprint"><a href="concept-tests.html">Concept tests</a>: two short pre and post forms with an answer key, to check what students learned from the session (draft, not yet piloted).</p>
 </header>
 <main id="sim-main" data-mode="teach"></main>
-''' + FOOT.format(id=s['id'], ver=s['ver']))
+''' + TFOOT.format(id=s['id'], ver=s['ver']))
 
 PAGE_CSS = '''<link rel="stylesheet" href="../../assets/sim.css">
 <style>
@@ -106,7 +108,7 @@ def index(s):
 <tr><td><strong>Transfer</strong> (20%)</td><td>Applies the logic convincingly to a named real Indian business</td><td>Applies to a real business, partly</td><td>Generic application</td><td>None</td></tr></table></div>
 <p class="meta">The simulation verdict should not count for more than 10% of any mark. A student who reaches the top verdict by guessing should score lower than one who misses it and explains precisely why.</p>
 <h2 id="licence">Licence</h2>
-<p>Text, brief and rubric: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". All businesses, people and data in the simulation are fictional.</p>
+<p>Text, brief and rubric on this page: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". The teaching note is not under this licence: it is for registered teachers and their own classes. All businesses, people and data in the simulation are fictional.</p>
 <p class="meta">Version {s['ver']} (December 2026). Feedback: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></p>
 </main>
 ''' + FOOT.format(id=s['id'], ver=s['ver']))
