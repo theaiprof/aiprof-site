@@ -56,6 +56,44 @@ async function memberOf(env, u, classId) {
   const m = await env.DB.prepare('SELECT * FROM members WHERE class_id=? AND user_id=? AND removed_at IS NULL').bind(+classId || 0, u.id).first();
   if (!m) throw new Bad('Class not found.', 404); return m;
 }
+/* wrong tries, counted per person or per network */
+async function brake(env, key, max, secs) {
+  const f = await env.DB.prepare('SELECT count(*) n FROM login_fails WHERE email=? AND at>?').bind(key, now() - secs).first();
+  if (f.n >= max) throw new Bad('Too many tries. Wait a little and try again.', 429);
+}
+const miss = (env, key) => env.DB.prepare('INSERT INTO login_fails(email,at) VALUES(?,?)').bind(key, now()).run();
+const net = async req => 'net:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 20);
+/* student PINs: salted with class and email, slow to compute */
+async function pinHash(classId, email, pin) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return 'p$' + hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('aiprof|' + classId + '|' + email), iterations: 10000 }, k, 256));
+}
+const domains = v => [...new Set(String(v || '').toLowerCase().split(/[\s,;]+/).map(x => x.replace(/^.*@/, '')).filter(x => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(x)))].slice(0, 5).join(',') || null;
+const okPin = p => /^\d{6}$/.test(p) && !/^(\d)\1+$/.test(p) && !'01234567890'.includes(p) && !'09876543210'.includes(p);
+const okDomain = (c, e) => { const l = String(c.domains || '').split(',').filter(Boolean), d = e.split('@')[1] || ''; return !l.length || l.some(x => d === x || d.endsWith('.' + x)); };
+async function classByCode(req, env, code) {
+  const key = await net(req); await brake(env, key, 60, 900);
+  const c = norm(code).length === 6 && await env.DB.prepare('SELECT * FROM classes WHERE code=? AND archived_at IS NULL').bind(norm(code)).first();
+  if (!c) { await miss(env, key); throw new Bad('No class has that code. Check it with your teacher.', 404); }
+  return c;
+}
+function mayJoin(c, e) {
+  if (!c.join_open) throw new Bad('Joining is closed for this class. Ask your teacher.', 403);
+  if (!okDomain(c, e)) throw new Bad('Use your college email. It should end with ' + c.domains.split(',').join(' or ') + '.', 403);
+}
+async function addMember(env, c, u, b) {
+  const nick = str(b.nickname, 20).replace(/[<>]/g, ''); if (nick.length < 2 || nick.includes('@')) throw new Bad('Choose a nickname of 2 to 20 letters. Do not use your email.');
+  if (!b.agree) throw new Bad('Please read the notice and tick the box.');
+  const old = await env.DB.prepare('SELECT id,removed_at FROM members WHERE class_id=? AND user_id=?').bind(c.id, u.id).first();
+  if (old) throw new Bad(old.removed_at ? 'Your teacher has removed you from this class.' : 'You are already in this class. Sign in with your PIN.');
+  if (await env.DB.prepare('SELECT 1 x FROM members WHERE class_id=? AND lower(nickname)=lower(?)').bind(c.id, nick).first()) throw new Bad('That nickname is taken. Try another.');
+  const r = await env.DB.prepare('SELECT * FROM roster WHERE class_id=? AND email=?').bind(c.id, u.email).first() || {}, name = r.name || str(b.name, 80) || u.name, sec = r.section || str(b.section, 30) || null, grp = r.tutorial_group || str(b.group, 30) || null;
+  if (!name) throw new Bad('Write your full name.');
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO roster(class_id,email,name,section,tutorial_group) VALUES(?,?,?,?,?) ON CONFLICT(class_id,email) DO UPDATE SET name=excluded.name, section=excluded.section, tutorial_group=excluded.tutorial_group').bind(c.id, u.email, name, sec, grp),
+    env.DB.prepare('INSERT INTO members(class_id,user_id,nickname,section,tutorial_group,joined_at) VALUES(?,?,?,?,?,?)').bind(c.id, u.id, nick, sec, grp, now()),
+    env.DB.prepare("INSERT OR REPLACE INTO consents(user_id,class_id,kind,version,given,at) VALUES(?,?,'notice','2',1,?)").bind(u.id, c.id, now())]);
+}
 const all = async (env, q, ...b) => (await env.DB.prepare(q).bind(...b).all()).results;
 const log = (env, u, a, c, t) => env.DB.prepare('INSERT INTO access_log(user_id,action,class_id,target,at) VALUES(?,?,?,?,?)').bind(u.id, a, c || null, t || null, now()).run();
 const A_COLS = 'a.id,a.assignment_id,a.member_id,a.attempt_no,a.started_at,a.finished_at,a.active_seconds,a.score,a.score_max,a.late,a.offline,a.received_at';
@@ -66,7 +104,7 @@ async function api(req, env, url) {
   let b = {};
   if (post) {
     if (req.headers.get('x-class') !== '1' || (req.headers.get('origin') && req.headers.get('origin') !== url.origin)) throw new Bad('Not allowed.', 403);
-    const t = await req.text(); if (t.length > 300000) throw new Bad('Too much data.', 413);
+    const t = await req.text(); if (t.length > (path === 'teacher/register' ? 700000 : 300000)) throw new Bad('Too much data.', 413);
     try { b = t ? JSON.parse(t) : {}; } catch { throw new Bad('Bad request.'); }
     if (!b || typeof b !== 'object') throw new Bad('Bad request.');
   }
@@ -75,13 +113,54 @@ async function api(req, env, url) {
     const e = mail(b.email), code = await sha(norm(b.code)), t = now();
     const s = await env.DB.prepare("SELECT * FROM users WHERE email=? AND code_hash=? AND status='active'").bind(e, code).first();
     if (s) return signIn(env, s.id, null, url);
-    const r = await env.DB.prepare('SELECT class_id,name FROM roster WHERE email=? AND code_hash=?').bind(e, code).first();
-    if (r) { const u = await userFor(env, e, r.name); if (u.status === 'active') return signIn(env, u.id, r.class_id, url); }
+    const q = await env.DB.prepare('SELECT status,reason FROM teacher_requests WHERE email=? AND code_hash=?').bind(e, code).first();
+    if (q && q.status === 'pending') throw new Bad('Your registration is waiting to be checked. Please try again later.', 403);
+    if (q && q.status === 'rejected') throw new Bad('Your registration was not accepted' + (q.reason ? ': ' + q.reason : '.') + ' You may register again.', 403);
     /* codes hold about 59 random bits, so a right code always works: no one can lock another person out */
     const f = await env.DB.prepare('SELECT count(*) n FROM login_fails WHERE email=? AND at>?').bind(e, t - 900).first();
     if (f.n >= 8) throw new Bad('Too many wrong tries. Wait 15 minutes.', 429);
     await env.DB.prepare('INSERT INTO login_fails(email,at) VALUES(?,?)').bind(e.slice(0, 120), t).run();
     throw new Bad('That email and code do not match.', 401);
+  }
+  /* students: college email + class code. A new student joins at once; a known one gives the PIN they chose. */
+  if (path === 'join/check' && post) {
+    const e = mail(b.email); if (!okMail(e)) throw new Bad('Check the email address.');
+    const c = await classByCode(req, env, b.code);
+    const m = await env.DB.prepare('SELECT m.removed_at FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=?').bind(c.id, e).first();
+    if (m && m.removed_at) throw new Bad('Your teacher has removed you from this class.', 403);
+    if (!m) mayJoin(c, e);
+    const secs = m ? [] : await all(env, 'SELECT DISTINCT section FROM members WHERE class_id=? AND removed_at IS NULL AND section IS NOT NULL ORDER BY 1 LIMIT 12', c.id);
+    return json({ known: !!m, sections: secs.map(x => x.section), class: { name: c.name, course: c.course, notice_name: c.notice_name, notice_contact: c.notice_contact, delete_on: c.delete_on } });
+  }
+  if (path === 'join/new' && post) {
+    const e = mail(b.email); if (!okMail(e)) throw new Bad('Check the email address.');
+    const c = await classByCode(req, env, b.code), pin = str(b.pin, 12); mayJoin(c, e);
+    if (!okPin(pin)) throw new Bad('Choose a PIN of 6 digits that is not simple, like 123456 or 111111.');
+    if (!str(b.name, 80)) throw new Bad('Write your full name.');
+    const u = await userFor(env, e, str(b.name, 80)); if (u.status !== 'active') throw new Bad('This account is not active.', 403);
+    await addMember(env, c, u, b);
+    await env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(c.id, e, pin), c.id, e).run();
+    return signIn(env, u.id, c.id, url);
+  }
+  if (path === 'login/pin' && post) {
+    const e = mail(b.email), c = await classByCode(req, env, b.code), key = `pin:${c.id}:${e}`.slice(0, 140); await brake(env, key, 8, 900);
+    const r = await env.DB.prepare("SELECT r.code_hash,u.id FROM roster r JOIN users u ON u.email=r.email JOIN members m ON m.class_id=r.class_id AND m.user_id=u.id AND m.removed_at IS NULL WHERE r.class_id=? AND r.email=? AND u.status='active'").bind(c.id, e).first();
+    if (!r || !r.code_hash || r.code_hash !== await pinHash(c.id, e, str(b.pin, 12))) { await miss(env, key); throw new Bad('That PIN does not match. If you forgot it, ask your teacher for a new one.', 401); }
+    return signIn(env, r.id, c.id, url);
+  }
+  /* teachers register with a college ID card; the owner checks it */
+  if (path === 'teacher/register' && post) {
+    const e = mail(b.email), name = str(b.name, 80), college = str(b.college, 120), dept = str(b.dept, 80), photo = String(b.photo || ''), key = 'reg:' + await net(req);
+    if (!okMail(e)) throw new Bad('Check the email address.'); if (name.length < 3 || college.length < 3) throw new Bad('Write your full name and your college.');
+    if (!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]+$/.test(photo) || photo.length > 640000) throw new Bad('Add a clear photo of your college ID card.');
+    if (!b.agree) throw new Bad('Please read the notice and tick the box.');
+    await brake(env, key, 40, DAY);
+    if ((await env.DB.prepare("SELECT count(*) n FROM teacher_requests WHERE status='pending'").first()).n >= 200) throw new Bad('Registration is full for now. Please write to hey@aiprof.org.in.', 429);
+    if (await env.DB.prepare("SELECT 1 x FROM teacher_requests WHERE email=? AND status='pending'").bind(e).first()) throw new Bad('This email is already waiting to be checked.');
+    if (await env.DB.prepare("SELECT 1 x FROM users WHERE email=? AND role IN ('teacher','owner')").bind(e).first()) throw new Bad('This email already has a teacher account. If you lost your code, write to hey@aiprof.org.in.');
+    const code = rand(12); await miss(env, key);
+    await env.DB.prepare("INSERT INTO teacher_requests(email,name,college,dept,code_hash,photo,status,created_at) VALUES(?,?,?,?,?,?,'pending',?)").bind(e, name, college, dept || null, await sha(code), photo, now()).run();
+    return json({ code: code.match(/.{4}/g).join('-') });
   }
   if (path === 'login/google' && post) {
     const c = await google(b.credential, env), e = mail(c.email); let u = await userFor(env, e, c.name);
@@ -107,25 +186,39 @@ async function api(req, env, url) {
     await env.DB.prepare("UPDATE users SET role='teacher', status='active', code_hash=? WHERE id=?").bind(await sha(code), t.id).run(); await log(env, u, 'teacher-added', null, e);
     return json({ email: e, code: code.match(/.{4}/g).join('-') });
   }
+  if (path.startsWith('teachers/')) {
+    if (u.role !== 'owner' || u.scope) throw new Bad('Not allowed.', 403);
+    let q;
+    if (path === 'teachers/list' && !post) {
+      await env.DB.prepare("UPDATE teacher_requests SET photo=NULL, status='rejected', reason='No decision in 30 days.', decided_at=? WHERE status='pending' AND created_at<?").bind(now(), now() - 30 * DAY).run();
+      const [pending, teachers] = await Promise.all([
+        all(env, "SELECT id,email,name,college,dept,created_at FROM teacher_requests WHERE status='pending' ORDER BY id"),
+        all(env, "SELECT u.id,u.email,u.name,u.status,u.last_seen,(SELECT college FROM teacher_requests t WHERE t.email=u.email AND t.status='approved' ORDER BY id DESC LIMIT 1) college,(SELECT count(*) FROM classes c WHERE c.teacher_id=u.id) classes FROM users u WHERE u.role='teacher' ORDER BY u.id DESC LIMIT 500")]);
+      return json({ pending, teachers });
+    }
+    if (!post && (q = /^teachers\/photo\/(\d+)$/.exec(path))) { const r = await env.DB.prepare('SELECT photo FROM teacher_requests WHERE id=?').bind(+q[1]).first(); if (!r || !r.photo) throw new Bad('The photo has been deleted.', 404); await log(env, u, 'id-card-viewed', null, q[1]); return json({ photo: r.photo }); }
+    if (path === 'teachers/decide' && post) {
+      const r = await env.DB.prepare("SELECT * FROM teacher_requests WHERE id=? AND status='pending'").bind(+b.id || 0).first(); if (!r) throw new Bad('Already decided.', 404);
+      const ops = [env.DB.prepare('UPDATE teacher_requests SET status=?, reason=?, photo=NULL, decided_at=? WHERE id=?').bind(b.ok ? 'approved' : 'rejected', b.ok ? null : str(b.reason, 200) || null, now(), r.id)];
+      if (b.ok) { const t = await userFor(env, r.email, r.name); if (t.role === 'owner') throw new Bad('That is the owner account.'); ops.push(env.DB.prepare("UPDATE users SET role='teacher', status='active', name=?, code_hash=? WHERE id=?").bind(r.name, r.code_hash, t.id)); }
+      await env.DB.batch(ops); await log(env, u, b.ok ? 'teacher-approved' : 'teacher-rejected', null, r.email); return json({ ok: 1 });
+    }
+    if (path === 'teachers/block' && post) { const r = await env.DB.prepare("UPDATE users SET status=? WHERE id=? AND role='teacher' RETURNING email").bind(b.block ? 'blocked' : 'active', +b.id || 0).first(); if (!r) throw new Bad('Teacher not found.', 404); await log(env, u, b.block ? 'teacher-blocked' : 'teacher-unblocked', null, r.email); return json({ ok: 1 }); }
+    throw new Bad('Not found.', 404);
+  }
   if (path === 'classes' && post) {
     if (!teach(u)) throw new Bad('Not allowed.', 403);
     const name = str(b.name, 80); if (!name) throw new Bad('Give the class a name.');
-    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at) VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING id')
-      .bind(u.id, name, str(b.course, 80), rand(6), str(b.starts_on, 10) || null, str(b.ends_on, 10) || null, str(b.delete_on, 10) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now()).first();
+    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains) VALUES(?,?,?,?,?,?,?,?,?,?,?) RETURNING id')
+      .bind(u.id, name, str(b.course, 80), rand(6), str(b.starts_on, 10) || null, str(b.ends_on, 10) || null, str(b.delete_on, 10) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now(), domains(b.domains)).first();
     return json({ id: r.id });
   }
   if (path === 'join' && post) {
-    const c = await env.DB.prepare('SELECT * FROM classes WHERE archived_at IS NULL AND (code=? OR id=?)').bind(norm(b.code) || '-', +b.class_id || 0).first();
-    const r = c && await env.DB.prepare('SELECT * FROM roster WHERE class_id=? AND email=?').bind(c.id, u.email).first();
-    if (!c || (u.scope && u.scope !== c.id) || (!r && (c.allowlist_only || !norm(b.code)))) throw new Bad('We could not find you in that class. Check the code, or ask your teacher to add ' + u.email + '.', 404);
-    const nick = str(b.nickname, 20).replace(/[<>]/g, ''); if (nick.length < 2 || nick.includes('@')) throw new Bad('Choose a nickname of 2 to 20 letters. Do not use your email.');
-    if (!b.agree) throw new Bad('Please read the notice and tick the box.');
-    const old = await env.DB.prepare('SELECT id,removed_at FROM members WHERE class_id=? AND user_id=?').bind(c.id, u.id).first();
-    if (old) throw new Bad(old.removed_at ? 'Your teacher has removed you from this class.' : 'You are already in this class.');
-    if (await env.DB.prepare('SELECT 1 x FROM members WHERE class_id=? AND lower(nickname)=lower(?)').bind(c.id, nick).first()) throw new Bad('That nickname is taken. Try another.');
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO members(class_id,user_id,nickname,section,tutorial_group,joined_at) VALUES(?,?,?,?,?,?)').bind(c.id, u.id, nick, r ? r.section : null, r ? r.tutorial_group : null, now()),
-      env.DB.prepare("INSERT OR REPLACE INTO consents(user_id,class_id,kind,version,given,at) VALUES(?,?,'notice','1',1,?)").bind(u.id, c.id, now())]);
+    let c; /* already signed in with Google: by class code, or because the teacher listed this email */
+    if (b.class_id && !norm(b.code)) { c = await env.DB.prepare('SELECT c.* FROM classes c JOIN roster r ON r.class_id=c.id WHERE c.id=? AND r.email=? AND c.archived_at IS NULL').bind(+b.class_id, u.email).first(); if (!c) throw new Bad('Class not found.', 404); }
+    else { c = await classByCode(req, env, b.code); mayJoin(c, u.email); }
+    if (u.scope && u.scope !== c.id) throw new Bad('Sign out first, then join with this class code.', 403);
+    await addMember(env, c, u, b);
     return json({ id: c.id });
   }
   let m;
@@ -137,7 +230,7 @@ async function api(req, env, url) {
         all(env, 'SELECT * FROM assignments WHERE class_id=? ORDER BY id', c.id),
         all(env, `SELECT ${A_COLS} FROM attempts a JOIN assignments s ON s.id=a.assignment_id WHERE s.class_id=? ORDER BY a.id`, c.id),
         all(env, 'SELECT id,member_id,batch,body,created_at,opened_at FROM feedback WHERE class_id=? ORDER BY id', c.id),
-        all(env, 'SELECT email,name,section,tutorial_group,code_hash IS NOT NULL has_code FROM roster WHERE class_id=? ORDER BY email', c.id)]);
+        all(env, 'SELECT email,name,section,tutorial_group,1 x FROM roster WHERE class_id=? ORDER BY email', c.id)]);
       await log(env, u, 'class-opened', c.id);
       return json({ class: c, members, assignments, attempts, feedback, roster, now: now() });
     }
@@ -153,13 +246,25 @@ async function api(req, env, url) {
         env.DB.prepare('UPDATE members SET section=r.section, tutorial_group=r.tutorial_group FROM roster r, users u WHERE members.class_id=? AND u.id=members.user_id AND r.class_id=members.class_id AND r.email=u.email').bind(c.id)]);
       return json({ added: rows.length });
     }
-    if (what === 'codes') {
-      const want = Array.isArray(b.emails) ? b.emails.map(mail) : null;
-      const rows = (await all(env, 'SELECT email,name,code_hash FROM roster WHERE class_id=?', c.id)).filter(r => want ? want.includes(r.email) : !r.code_hash).slice(0, 500), out = [];
-      for (const r of rows) { const code = rand(12); out.push({ email: r.email, name: r.name, code: code.match(/.{4}/g).join('-'), h: await sha(code) }); }
-      await env.DB.prepare("UPDATE roster SET code_hash=(SELECT value->>'h' FROM json_each(?) WHERE value->>'email'=roster.email) WHERE class_id=? AND email IN (SELECT value->>'email' FROM json_each(?))").bind(JSON.stringify(out), c.id, JSON.stringify(out)).run();
-      await log(env, u, 'codes-made', c.id, String(out.length));
-      return json({ codes: out.map(({ h, ...r }) => r) });
+    if (what === 'settings') {
+      if (b.new_code) await env.DB.prepare('UPDATE classes SET code=? WHERE id=?').bind(rand(6), c.id).run();
+      else await env.DB.prepare('UPDATE classes SET join_open=?, domains=? WHERE id=?').bind(b.join_open ? 1 : 0, domains(b.domains), c.id).run();
+      return json({ ok: 1 });
+    }
+    if (what === 'pin') {
+      const r = await env.DB.prepare('SELECT u.id,u.email FROM members m JOIN users u ON u.id=m.user_id WHERE m.id=? AND m.class_id=?').bind(+b.id || 0, c.id).first(); if (!r) throw new Bad('Student not found.', 404);
+      let pin; do pin = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0'); while (!okPin(pin));
+      await env.DB.batch([env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(c.id, r.email, pin), c.id, r.email), env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND class_id=?').bind(r.id, c.id), env.DB.prepare('DELETE FROM login_fails WHERE email=?').bind(`pin:${c.id}:${r.email}`.slice(0, 140))]);
+      await log(env, u, 'pin-reset', c.id, r.email); return json({ pin });
+    }
+    if (what === 'members') { /* many at once: remove, restore, or move to another section or group */
+      const j = JSON.stringify((Array.isArray(b.ids) ? b.ids : []).map(Number).filter(Boolean).slice(0, 500)), IN = 'class_id=? AND id IN (SELECT value FROM json_each(?))';
+      if (j === '[]') throw new Bad('Choose at least one student.');
+      if (b.act === 'remove') await env.DB.batch([env.DB.prepare(`DELETE FROM sessions WHERE class_id=? AND user_id IN (SELECT user_id FROM members WHERE ${IN})`).bind(c.id, c.id, j), env.DB.prepare(`UPDATE members SET removed_at=? WHERE ${IN}`).bind(now(), c.id, j)]);
+      else if (b.act === 'restore') await env.DB.prepare(`UPDATE members SET removed_at=NULL WHERE ${IN}`).bind(c.id, j).run();
+      else if (b.act === 'move') { const s = str(b.section, 30) || null, g = str(b.group, 30) || null; if (!s && !g) throw new Bad('Write the new section or group.'); await env.DB.batch([env.DB.prepare(`UPDATE members SET section=coalesce(?,section), tutorial_group=coalesce(?,tutorial_group) WHERE ${IN}`).bind(s, g, c.id, j), env.DB.prepare('UPDATE roster SET section=m.section, tutorial_group=m.tutorial_group FROM members m, users u WHERE roster.class_id=? AND m.class_id=roster.class_id AND u.id=m.user_id AND roster.email=u.email').bind(c.id)]); }
+      else throw new Bad('Not found.', 404);
+      await log(env, u, 'students-' + b.act, c.id, j.slice(0, 200)); return json({ ok: 1 });
     }
     if (what === 'assign') {
       const opens = ts(b.opens_at), due = ts(b.due_at), max = Math.min(20, Math.max(1, +b.max_attempts || 3)), lb = ['off', 'first', 'improved'].includes(b.leaderboard) ? b.leaderboard : 'off';
@@ -261,7 +366,7 @@ export default {
       if (isApi) return await api(req, env, url);
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Bad('Not allowed.', 405);
       if (url.pathname.startsWith('/play/')) return await play(req, env, url);
-      if (url.pathname === '/') { const r = await site(env, 'classroom/index.html'); r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'"); r.headers.set('cross-origin-opener-policy', 'same-origin-allow-popups'); return r; }
+      if (url.pathname === '/') { const r = await site(env, 'classroom/index.html'); r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'"); r.headers.set('cross-origin-opener-policy', 'same-origin-allow-popups'); return r; }
       if (/^\/(app|charts|class-bridge)\.js$|^\/app\.css$/.test(url.pathname)) return await site(env, 'classroom' + url.pathname);
       if (url.pathname.startsWith('/assets/')) return await site(env, url.pathname.slice(1));
       throw new Bad('Not found.', 404);
