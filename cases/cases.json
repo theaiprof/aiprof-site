@@ -5,7 +5,7 @@
   "summary": "Blinkit moved from selling for others to owning its stock. Now Instamart may be allowed to do the same. Should it?",
   "basis": "Set on 20 August 2026. The facts come from the public sources linked in the text. The role you play and the three voices are invented. No company took part in or approved this case.",
   "disclaimer": "Company and brand names belong to their owners. For classroom discussion only: not a judgement on how any company was managed, and not investment advice."},
- {"id": "CASE-002", "slug": "four-point-six-stars", "title": "Four point six stars", "facts": "Invented company", "form": "Dilemma case", "time": "60 min",
+ {"id": "CASE-002", "slug": "four-point-six-stars", "visual": true, "title": "Four point six stars", "facts": "Invented company", "form": "Dilemma case", "time": "60 min",
   "subjects": ["Ethics", "Law", "Marketing", "Statistics"],
   "papers": ["DSC 13 Business Ethics and Governance, Units 1 and 2", "DSC 14 Legal Aspects of Business, Unit 4", "DSC 15 New Age Marketing, Unit 3", "DSC 2 Statistics for Business Decisions"],
   "summary": "Nine days before the festive sale, an intern finds that 900 of a hair oil's five-star reviews were bought. The founder wants to wait.",
