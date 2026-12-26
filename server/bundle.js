@@ -1,0 +1,24 @@
+/* node server/bundle.js <commit> : makes server/dist/worker.js, one file that also creates its own tables on the first visit.
+   Needs two settings in Cloudflare: DB (the D1 database) and OWNER ("email|SHA-256 of the owner's personal code"). */
+const fs = require('fs'), d = __dirname + '/', sha = process.argv[2]; if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new Error('Give the full commit of the pages.');
+const w = fs.readFileSync(d + 'worker.js', 'utf8'), seed = fs.readFileSync(d + 'demo-seed.js', 'utf8').replace(/if \(typeof module.*/, '');
+const sql = fs.readFileSync(d + 'schema.sql', 'utf8').replace(/--.*/g, '').split(';').map(s => s.trim()).filter(Boolean);
+if (!w.includes('export default {')) throw new Error('entry not found');
+const out = w.replace('export default {', 'const APP = {') + `
+${seed}
+const SCHEMA = ${JSON.stringify(sql)};
+let ready = false;
+async function setup(env) {
+  if (ready) return;
+  const t = await env.DB.prepare("SELECT count(*) n FROM sqlite_master WHERE name='users'").first();
+  if (!t.n) { const [email, hash] = String(env.OWNER || '').split('|'); if (!/^\\S+@\\S+$/.test(email) || !/^[0-9a-f]{64}$/.test(hash || '')) throw new Error('OWNER is not set'); const n = Math.floor(Date.now() / 1000);
+    await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)).concat(env.DB.prepare("INSERT INTO users(id,email,name,role,status,created_at,code_hash) VALUES(1,?,'Prof. H','owner','active',?,?)").bind(email.toLowerCase(), n, hash), demoSQL(1, n).map(s => env.DB.prepare(s)))); }
+  ready = true;
+}
+const withBase = env => Object.assign({}, env, { SITE_BASE: env.SITE_BASE || 'https://raw.githubusercontent.com/theaiprof/aiprof-site/${sha}/' });
+export default {
+  async fetch(q, env, c) { try { await setup(env); } catch (e) { console.log(String(e)); return new Response('The class area is not set up yet.', { status: 503 }); } return APP.fetch(q, withBase(env), c); },
+  async scheduled(e, env, c) { await setup(env); return APP.scheduled(e, withBase(env), c); }
+};
+`;
+fs.mkdirSync(d + 'dist', { recursive: true }); fs.writeFileSync(d + 'dist/worker.full.js', out);
