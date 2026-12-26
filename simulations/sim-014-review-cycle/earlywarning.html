@@ -106,7 +106,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   // E-0 Welcome
   function home() {
     var c = S.cur;
-    h('<p class="eyebrow">E-0 · Welcome</p><div class="sheet copper"><h1>Early Warning</h1><p>You are the group controller. Five businesses, one year each. Raise the alarm when something is really wrong, and say what to do about it.</p>' +
+    h('<p class="eyebrow">Welcome</p><div class="sheet copper"><h1>Early Warning</h1><p>You are the group controller. Five businesses, one year each. Raise the alarm when something is really wrong, and say what to do about it.</p>' +
       '<p class="note">Your code: <b>' + esc(S.code) + '</b>. It deals your shifts and stays on this device.</p>' +
       '<div class="stack">' + btn('start', c ? 'Resume shift ' + c.n : 'Start shift ' + S.next, 'primary') + btn('how', 'How it works', 'quiet') + btn('hist', 'History', 'quiet') + btn('carry', 'Carry code', 'quiet') +
       (c ? btn('abandon', 'Abandon shift ' + c.n, 'quiet') : '') + '</div></div>' +
@@ -136,7 +136,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     var c = S.cur;
     if (!c) { if (S.last) return summary(); return go('home'); }
     if (!c.begun) {
-      h('<p class="eyebrow">E-1 · Shift start</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><p class="fig">Five watches. Four have a real problem. One is a scare.</p><div class="stack">' + btn('begin', 'Begin', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
+      h('<p class="eyebrow">Shift start</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><p class="fig">Five watches. Four have a real problem. One is a scare.</p><div class="stack">' + btn('begin', 'Begin', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
       on('begin', function () { c.begun = true; save(); render(); }); on('home', function () { go('home'); });
       return;
     }
@@ -150,7 +150,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   // E-2 Unit card
   function unitCard(w) {
     var c = S.cur, u = w.unit, seen = S.seen.indexOf(w.sid) >= 0;
-    h('<p class="eyebrow">E-2 · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet unit"><h1>' + esc(u.name) + '</h1>' + (seen ? '<p><span class="chip grey">Seen before</span> You have watched this storyline on an earlier shift. The month and every number are new.</p>' : '') +
+    h('<p class="eyebrow">Watch ' + (c.i + 1) + ' of 5</p><div class="sheet unit"><h1>' + esc(u.name) + '</h1>' + (seen ? '<p><span class="chip grey">Seen before</span> You have watched this storyline on an earlier shift. The month and every number are new.</p>' : '') +
       '<dl><dt>What it does</dt><dd>' + esc(u.does) + '</dd><dt>Matrix reading</dt><dd>' + esc(u.matrix) + '</dd><dt>Mandate</dt><dd><b>' + esc(u.mandate) + '</b></dd>' +
       '<dt>Budget row</dt><dd>Profit vs budget, %. Green at 0 or above, amber above -5, red at -5.0 or below.</dd>' +
       '<dt>Premise row</dt><dd>' + esc(w.st.p.name) + '. Band ' + band(w.st.p) + '.</dd>' +
@@ -179,7 +179,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     var c = S.cur, r = w.rows[c.t - 1], body;
     if (showAll) body = yearTable(w, c.t) + '<h3>Notes and news</h3>' + w.rows.slice(0, c.t).map(function (x) { return '<p><b>' + esc(x.month.slice(0, 3)) + '.</b> “' + esc(x.note) + '”' + (x.news ? ' <span class="news">' + esc(x.news.text) + '</span>' : '') + '</p>'; }).reverse().join('');
     else body = w.rows.slice(0, c.t).map(function (x) { return monthCard(x, w, x.t === c.t ? 'newest' : ''); }).reverse().join('');
-    h('<p class="eyebrow">E-3 · ' + esc(w.unit.name) + ' · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet"><h1>Month ' + c.t + ' of 12, ' + esc(r.month) + '</h1>' +
+    h('<p class="eyebrow">' + esc(w.unit.name) + ' · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet"><h1>Month ' + c.t + ' of 12, ' + esc(r.month) + '</h1>' +
       '<div class="row">' + btn('all', showAll ? 'Show months as cards' : 'Show all months', 'link') + '</div>' + body +
       '<div class="ewbar">' + btn('next', c.t === 12 ? 'End the year (no alarm)' : 'Next month', 'primary') + btn('alarm', 'Raise the alarm') + '</div></div>');
     on('next', function () { if (c.t === 12) return endWatch(w, null, null); c.t++; save(); render(); });
@@ -189,14 +189,14 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   // E-4 Confirm
   function confirmAlarm(w) {
     var c = S.cur;
-    h('<p class="eyebrow">E-4 · Confirm</p><div class="sheet copper"><h1>Raise the alarm in ' + esc(w.rows[c.t - 1].month) + '?</h1><p>' + esc(w.unit.name) + ', month ' + c.t + ' of 12.</p><div class="stack">' + btn('yes', 'Yes, raise the alarm', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
+    h('<p class="eyebrow">Confirm</p><div class="sheet copper"><h1>Raise the alarm in ' + esc(w.rows[c.t - 1].month) + '?</h1><p>' + esc(w.unit.name) + ', month ' + c.t + ' of 12.</p><div class="stack">' + btn('yes', 'Yes, raise the alarm', 'primary') + btn('back', 'Back', 'quiet') + '</div></div>');
     on('yes', function () { c.phase = 'resp'; pick = null; save(); render(); });
     on('back', function () { c.phase = 'month'; save(); render(); });
   }
   // E-5 Response
   function response(w) {
     var c = S.cur;
-    h('<p class="eyebrow">E-5 · Response</p><div class="sheet"><h1>What should the group do?</h1><p class="note">' + esc(w.unit.name) + ' (mandate: ' + esc(w.unit.mandate) + '), alarm in ' + esc(w.rows[c.t - 1].month) + '.</p>' +
+    h('<p class="eyebrow">Response</p><div class="sheet"><h1>What should the group do?</h1><p class="note">' + esc(w.unit.name) + ' (mandate: ' + esc(w.unit.mandate) + '), alarm in ' + esc(w.rows[c.t - 1].month) + '.</p>' +
       monthCard(w.rows[c.t - 1], w, 'newest') + (c.t > 1 ? '<details><summary>The months before</summary><div>' + yearTable(w, c.t) + w.rows.slice(0, c.t - 1).map(function (x) { return '<p><b>' + esc(x.month.slice(0, 3)) + '.</b> “' + esc(x.note) + '”' + (x.news ? ' <span class="news">' + esc(x.news.text) + '</span>' : '') + '</p>'; }).reverse().join('') + '</div></details>' : '') +
       '<div class="stack resp" role="group" aria-label="Responses">' +
       EW.RESP.map(function (r) { return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (pick === r.k) + '">' + esc(r.name) + '<small>' + esc(r.line) + '</small></button>'; }).join('') + '</div>' +
@@ -216,7 +216,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     var pts = brk && (res.outcome === 'Caught' || res.outcome === 'Too late') ? '<p>Timing ' + res.timing + ' + response ' + res.resp + ' = <b>' + res.points + '</b> points.</p>' : '<p><b>' + res.points + '</b> points.</p>';
     var val = brk ? '<p>Value protected: Rs ' + EW.protectedValue(w, { timing: res.timing || 0 }) + ' crore (illustrative).</p>' : '';
     var key = brk ? '<p class="note">Your response: ' + esc(respName(res.x)) + '. The cure that fits: ' + esc(respName(w.st.key)) + (w.st.half ? ' (half credit: ' + esc(respName(w.st.half)) + ')' : '') + '.</p>' : '';
-    h('<p class="eyebrow">E-6 · Reveal · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet copper"><h1>' + esc(w.unit.name) + '</h1><p class="outcome">' + esc(res.outcome) + '</p>' + pts + val + key +
+    h('<p class="eyebrow">Reveal · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet copper"><h1>' + esc(w.unit.name) + '</h1><p class="outcome">' + esc(res.outcome) + '</p>' + pts + val + key +
       '<h2>What was really happening</h2><p>' + esc(EW.TEXT.real[w.ty]) + '</p><p class="note">Storyline: ' + esc(EW.TYPE_NAMES[w.ty]) + '. ' + (brk ? 'It started in ' + esc(EW.MONTHS[w.b - 1]) + (w.ty === 'PC' ? ', and the news came a month before' : '') + '.' : 'Nothing underneath was wrong.') + (res.a ? ' You raised the alarm in ' + esc(EW.MONTHS[res.a - 1]) + '.' : ' You did not raise the alarm.') + '</p>' +
       '<h2>The full year</h2>' + yearTable(w, 12, { b: w.b, a: res.a }) +
       '<div class="stack">' + btn('next', c.i < 4 ? 'Next watch' : 'See the shift', 'primary') + '</div></div>');
@@ -230,7 +230,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     var c = S.last;
     if (!c) return go('home');
     var tot = c.res.reduce(function (t, r) { return t + r.points; }, 0);
-    h('<p class="eyebrow">E-7 · Shift summary</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><div class="tblw"><table><thead><tr><th>Unit</th><th>Outcome</th><th class="n">Points</th></tr></thead><tbody>' +
+    h('<p class="eyebrow">Shift summary</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><div class="tblw"><table><thead><tr><th>Unit</th><th>Outcome</th><th class="n">Points</th></tr></thead><tbody>' +
       c.res.map(function (r) { return '<tr><td>' + esc(EW.UNITS[EW.ST[r.sid].u].name) + '</td><td>' + esc(r.outcome) + '</td><td class="n">' + r.points + '</td></tr>'; }).join('') +
       '<tr><td colspan="2"><b>Shift total</b></td><td class="n"><b>' + tot + '</b> of 500</td></tr></tbody></table></div>' +
       '<h2>Your watch record</h2>' + record(S.rec) + '<div class="stack">' + btn('nextS', 'Next shift', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
@@ -239,7 +239,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   }
   // E-8 History
   function hist() {
-    h('<p class="eyebrow">E-8 · History</p><div class="sheet"><h1>History</h1>' + (S.hist.length ? '<div class="tblw"><table><thead><tr><th>Shift</th><th>Date</th><th class="n">Total</th><th>Outcomes</th></tr></thead><tbody>' +
+    h('<p class="eyebrow">History</p><div class="sheet"><h1>History</h1>' + (S.hist.length ? '<div class="tblw"><table><thead><tr><th>Shift</th><th>Date</th><th class="n">Total</th><th>Outcomes</th></tr></thead><tbody>' +
       S.hist.map(function (x) { var cn = {}; x.outcomes.forEach(function (o) { cn[o] = (cn[o] || 0) + 1; }); return '<tr><td>' + x.n + '</td><td>' + esc(x.date) + '</td><td class="n">' + x.total + '</td><td>' + Object.keys(cn).map(function (k) { return esc(k) + ' ' + cn[k]; }).join(', ') + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="note">The last 50 shifts on this device, newest first.</p>' : (S.next > 1 ? '<p>No shifts finished on this device yet. Shifts from a carry code count in your watch record on the home screen.</p>' : '<p>No finished shifts yet.</p>')) + '<div class="stack">' + btn('home', 'Home', 'primary') + '</div></div>');
     on('home', function () { go('home'); });
@@ -247,7 +247,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   // E-9 Carry code
   function carry() {
     var code = EW.carryCode(S.code, S.next, S.rec);
-    h('<p class="eyebrow">E-9 · Carry code</p><div class="sheet"><h1>Carry code</h1><p>Copy this code to move your visitor code and watch record to another phone. History and a shift in progress are not carried.</p>' +
+    h('<p class="eyebrow">Carry code</p><div class="sheet"><h1>Carry code</h1><p>Copy this code to move your visitor code and watch record to another phone. History and a shift in progress are not carried.</p>' +
       '<p><code class="big" id="cc">' + esc(code) + '</code></p><div class="row">' + btn('copy', 'Copy') + '</div><p class="okmsg" role="status" id="cmsg">' + esc(carryOk) + '</p>' +
       '<h2>Restore from a carry code</h2><label class="lbl" for="cin">Carry code</label><input type="text" id="cin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EWC1-">' +
       '<p class="err" role="alert" id="cerr">' + esc(carryErr) + '</p><div class="stack">' + btn('restore', 'Restore', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
@@ -269,7 +269,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
   }
   // E-10 How it works
   function how() {
-    h('<p class="eyebrow">E-10 · How it works</p><div class="sheet"><h1>How it works</h1>' +
+    h('<p class="eyebrow">How it works</p><div class="sheet"><h1>How it works</h1>' +
       '<p>A shift is five watches. In each watch you follow one business from April to March. Each month shows its <b>budget</b> (profit against budget), one <b>premise</b> its plan rests on, with a band, one <b>milestone</b>, with a tolerance, a line from the <b>head</b>, and sometimes a line of <b>news</b>.</p>' +
       '<p>Four watches hold a real problem: a premise that broke for good, spending the mandate does not allow, a build starved to make this year’s profit, a structure, a culture or a leader that blocks the plan, or growth bought with risk. One watch is a <b>scare</b>: a red month or a one-month blip with nothing behind it.</p>' +
       '<p>Before a problem starts, nothing is out of band, outside tolerance or red. Once it starts, the premise or the milestone shows a flag every month. A scare shows a red budget or a single out-of-band month, and the news or the note says why.</p>' +
