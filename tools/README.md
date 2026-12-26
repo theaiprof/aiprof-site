@@ -34,3 +34,7 @@ One JSON file per card in `reality/cards/`, named by its id (`pul-0021.json`). B
 The Practice button on the Reality feed opens five solo games: Mixed quiz (card questions mixed with classic-case questions), Fill the gap, Match the keywords, Odd one out and Name the Lens. Players pick a unit or All, play at their own pace, and see what they missed at the end. Best scores are kept only in that browser's localStorage, with nothing sent anywhere.
 
 Content lives in `reality/practice.json`, one entry per theory in `theories.json`: four `keys` (a term and a one-line meaning; a term may appear under only one theory), at least two `fill` items (one `___` blank, four options), and one `classic` question with a `why`. `answer` is the index of the right option; the games shuffle options. Odd one out takes three terms from one theory and one from a theory in another unit, and never pairs theories listed in `odd_avoid` because their terms are too close. The mixed quiz also draws every card's three quiz questions, so new cards join it automatically.
+
+## Cases
+
+`cases/cases.json` lists the cases. The student text is `cases/<slug>/case.md`; the teacher text is `teacher-src/cases/<slug>/note.md`, which git ignores. Never put an answer in `case.md`. After an edit run `python3 tools/build_cases.py` (needs `pip install markdown`), then `tools/teacher.js lock`, then `tools/seo.py`.

@@ -36,7 +36,7 @@ function masterFrom(codes) {
 function walk(d, out = []) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p, out) : out.push(path.relative(SRC, p).split(path.sep).join('/')); } return out; }
 const RE_DATA = /<script type="application\/json" id="locked">(.*?)<\/script>/s;
 
-function stub(rel, title, data, pack) {
+function stub(rel, title, data, pack, kase) {
   const up = '../'.repeat(rel.split('/').length - 1);
   return `<!doctype html>
 <html lang="en">
@@ -65,7 +65,7 @@ function stub(rel, title, data, pack) {
 </form>
 <noscript><p>This page needs JavaScript.</p></noscript>
 <p>No code yet? <a href="${up}teachers/#access">Ask for teacher access</a>. It is free.</p>
-<p class="note">Student? ${pack ? 'Play the simulation first: your learning note opens when you finish. <a href="./">Go to the simulation</a>.' : '<a href="' + up + 'simulations/">Go to the simulations</a>.'}</p>
+<p class="note">Student? ${kase ? 'You need only the case. <a href="./">Read the case</a>.' : pack ? 'Play the simulation first: your learning note opens when you finish. <a href="./">Go to the simulation</a>.' : '<a href="' + up + 'simulations/">Go to the simulations</a>.'}</p>
 </section>
 </main>
 <script type="application/json" id="locked">${data}</script>
@@ -95,7 +95,7 @@ if (cmd === 'init') {
     if (!rel.endsWith('.html')) { shared.push([rel, fs.readFileSync(path.join(SRC, rel))]); continue; }
     const src = fs.readFileSync(path.join(SRC, rel)), t = /<title>(.*?)<\/title>/s.exec(src), title = t ? t[1].replace(/ [—|] The AI Prof$/, '') : 'Teaching note';
     const out = path.join(ROOT, rel); fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, stub(rel, title, seal(master, src, rel), rel.startsWith('simulations/')));
+    fs.writeFileSync(out, stub(rel, title, seal(master, src, rel), rel.startsWith('simulations/'), rel.startsWith('cases/')));
   }
   const salt = crypto.randomBytes(16), keys = {};
   for (const r of live) { const d = derive(r.code, salt, ITER), id = d.subarray(0, 8).toString('hex'); const no = Buffer.alloc(2); no.writeUInt16BE(+r.no); keys[id] = seal(d.subarray(32), Buffer.concat([master, no]), id); }

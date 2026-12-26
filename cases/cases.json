@@ -1,0 +1,20 @@
+{"cases": [
+ {"id": "CASE-001", "slug": "blinkit-buys-the-shelf", "title": "Blinkit buys the shelf", "facts": "Real company, public sources", "form": "Decision case", "time": "60 min",
+  "subjects": ["Strategy", "Finance", "Accounting", "Operations"],
+  "papers": ["DSC 16 Business Strategies, Units 2 and 3", "DSC 11 Financial Management, Unit 4", "DSC 3 Financial Accounting", "DSC 18 Operations Management, Unit 2"],
+  "summary": "Blinkit moved from selling for others to owning its stock. Now Instamart may be allowed to do the same. Should it?",
+  "basis": "Set on 20 August 2026. The facts come from the public sources linked in the text. The role you play and the three voices are invented. No company took part in or approved this case.",
+  "disclaimer": "Company and brand names belong to their owners. For classroom discussion only: not a judgement on how any company was managed, and not investment advice."},
+ {"id": "CASE-002", "slug": "four-point-six-stars", "title": "Four point six stars", "facts": "Invented company", "form": "Dilemma case", "time": "60 min",
+  "subjects": ["Ethics", "Law", "Marketing", "Statistics"],
+  "papers": ["DSC 13 Business Ethics and Governance, Units 1 and 2", "DSC 14 Legal Aspects of Business, Unit 4", "DSC 15 New Age Marketing, Unit 3", "DSC 2 Statistics for Business Decisions"],
+  "summary": "Nine days before the festive sale, an intern finds that 900 of a hair oil's five-star reviews were bought. The founder wants to wait.",
+  "basis": "Ritham Botanics, ReviewLift, the people and the numbers are invented. The rules in Exhibit 3 are real.",
+  "disclaimer": "Any likeness to a real business or person is by chance. For classroom discussion only, not legal advice."},
+ {"id": "CASE-003", "slug": "the-6000-kurta-order", "title": "The 6,000-kurta order", "facts": "Invented company", "form": "Numbers case", "time": "60 to 75 min",
+  "subjects": ["Costing", "Quantitative techniques", "Operations", "OB"],
+  "papers": ["DSC 4 Cost and Management Accounting, Unit 2", "DSC 10 Quantitative Techniques, Units 1 and 2", "DSC 18 Operations Management, Unit 4", "DSC 9 Organisational Behaviour, Unit 4"],
+  "summary": "An export buyer wants 6,000 kurtas before Diwali. The accountant and the BMS student both say yes. The floor supervisor asks who will stitch them.",
+  "basis": "Leher Stitchworks, its people and its numbers are invented.",
+  "disclaimer": "Any likeness to a real business or person is by chance. For classroom discussion only."}
+]}

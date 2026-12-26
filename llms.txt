@@ -52,6 +52,12 @@ Short cards on recent company moves, each tied to strategy theory, with up to th
 - [Amazon enters 10-minute delivery with Amazon Now](https://aiprof.org.in/reality/amazon-now-quick-commerce/): Amazon entered India's quick commerce market with Amazon Now, delivering in about 10 minutes. It began as a pilot in three Bengaluru pin codes in June 2025 and reached Delhi in July. It competes with Blinkit, Swiggy Instamart, Zepto and Flipkart Minutes. Theory: five-forces, offensive-defensive-moves, value-chain. Move date: 2025-07-10.
 - [Zomato Ltd renames itself Eternal](https://aiprof.org.in/reality/zomato-becomes-eternal/): Zomato Ltd became Eternal Ltd from 20 March 2025, after its board backed the change in February. Eternal is now the parent of four businesses: Zomato for food delivery, Blinkit for quick commerce, District for going out, and Hyperpure for restaurant supplies. The Zomato app keeps its name. Theory: levels-of-strategy, vision-mission, diversification. Move date: 2025-03-20.
 
+## Cases
+
+- [Blinkit buys the shelf](https://aiprof.org.in/cases/blinkit-buys-the-shelf/): Blinkit moved from selling for others to owning its stock. Now Instamart may be allowed to do the same. Should it? Real company, public sources. Decision case. Fits: DSC 16 Business Strategies, Units 2 and 3; DSC 11 Financial Management, Unit 4; DSC 3 Financial Accounting; DSC 18 Operations Management, Unit 2.
+- [Four point six stars](https://aiprof.org.in/cases/four-point-six-stars/): Nine days before the festive sale, an intern finds that 900 of a hair oil's five-star reviews were bought. The founder wants to wait. Invented company. Dilemma case. Fits: DSC 13 Business Ethics and Governance, Units 1 and 2; DSC 14 Legal Aspects of Business, Unit 4; DSC 15 New Age Marketing, Unit 3; DSC 2 Statistics for Business Decisions.
+- [The 6,000-kurta order](https://aiprof.org.in/cases/the-6000-kurta-order/): An export buyer wants 6,000 kurtas before Diwali. The accountant and the BMS student both say yes. The floor supervisor asks who will stitch them. Invented company. Numbers case. Fits: DSC 4 Cost and Management Accounting, Unit 2; DSC 10 Quantitative Techniques, Units 1 and 2; DSC 18 Operations Management, Unit 4; DSC 9 Organisational Behaviour, Unit 4.
+
 ## For teachers
 
 - [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.
