@@ -17,6 +17,12 @@ async function setup(env) {
   if (!v.n) await env.DB.batch([SCHEMA.find(s => s.includes('teacher_requests')), 'ALTER TABLE classes ADD COLUMN join_open INTEGER NOT NULL DEFAULT 1', 'ALTER TABLE classes ADD COLUMN domains TEXT', 'UPDATE classes SET join_open=0 WHERE id=9001'].map(s => env.DB.prepare(s)));
   const v2 = await env.DB.prepare("SELECT count(*) n FROM sqlite_master WHERE name='session_scopes'").first();
   if (!v2.n) await env.DB.batch([SCHEMA.find(s => s.includes('session_scopes')), 'ALTER TABLE classes ADD COLUMN college TEXT', 'ALTER TABLE classes ADD COLUMN term TEXT', 'ALTER TABLE assignments ADD COLUMN section TEXT'].map(s => env.DB.prepare(s)));
+  const v3 = await env.DB.prepare("SELECT count(*) n FROM sqlite_master WHERE name='settings'").first();
+  if (!v3.n) await env.DB.batch([SCHEMA.find(s => s.includes('EXISTS settings')), 'ALTER TABLE classes ADD COLUMN sections TEXT', 'ALTER TABLE classes ADD COLUMN groups TEXT', 'ALTER TABLE classes ADD COLUMN backup_at INTEGER',
+    ...[['sections', 'section'], ['groups', 'tutorial_group']].map(x => \`UPDATE classes SET \${x[0]}=(SELECT group_concat(v) FROM (SELECT DISTINCT \${x[1]} v FROM members WHERE class_id=classes.id AND \${x[1]} IS NOT NULL ORDER BY 1))\`),
+    "UPDATE classes SET delete_on=date('now','+210 days') WHERE delete_on IS NULL AND id<>9001"].map(s => env.DB.prepare(s)));
+  /* OWNER in Cloudflare is the master copy of the owner's code, so a lost code is replaced there */
+  const [oe, oh] = String(env.OWNER || '').split('|'); if (/^[0-9a-f]{64}$/.test(oh || '')) await env.DB.prepare("UPDATE users SET code_hash=? WHERE id=1 AND role='owner' AND email=? AND code_hash<>?").bind(oh, oe.trim().toLowerCase(), oh).run();
   ready = true;
 }
 const withBase = env => Object.assign({}, env, { SITE_BASE: env.SITE_BASE || 'https://raw.githubusercontent.com/theaiprof/aiprof-site/${sha}/' });

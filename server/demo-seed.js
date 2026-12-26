@@ -5,7 +5,7 @@ function demoSQL(ownerId, t) {
     { id: 9001, sim: 'SIM-012', max: 50, parts: [['Lineup', 'Reading industry structure', 25], ['Shift', 'Tracing events to forces', 10], ['Gap', 'Sources of advantage', 10], ['Place', 'Competitive position', 5]] },
     { id: 9002, sim: 'SIM-013', max: 40, parts: [['Case 1', 'Defensive moves', 10], ['Case 2', 'Offensive moves', 10], ['Case 3', 'Integration', 10], ['Case 4', 'International entry and CAGE', 10]] },
     { id: 9003, sim: 'SIM-014', max: 500, parts: [['Watch 1', 'Premise shift', 100], ['Watch 2', 'Capex outside the mandate', 100], ['Watch 3', 'Structure blocks the plan', 100], ['Watch 4', 'Leader blocks the plan', 100], ['Watch 5', 'Reading a scare', 100]] }];
-  out.push(`INSERT INTO classes(id,teacher_id,name,course,code,created_at,notice_name) VALUES(${C},${ownerId},'DEMO CLASS (invented students)','Business Strategies','DEMXYZ',${t - 30 * D},'Prof. H')`);
+  out.push(`INSERT INTO classes(id,teacher_id,name,course,code,created_at,notice_name,sections,groups) VALUES(${C},${ownerId},'DEMO CLASS (invented students)','Business Strategies','DEMXYZ',${t - 30 * D},'Prof. H','A,B','T1,T2,T3,T4')`);
   out.push('INSERT INTO assignments(id,class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,leaderboard,created_at) VALUES ' + sims.map((x, i) => `(${x.id},${C},'${x.sim}','class',${t - (21 - i * 6) * D},${t - (12 - i * 6) * D},5,'${i === 1 ? 'improved' : 'off'}',${t - 25 * D})`).join(','));
   const U = [], M = [], A = [], X = [], RO = []; let aid = 90000;
   for (let i = 1; i <= 30; i++) {

@@ -97,13 +97,26 @@ async function pinHash(email, pin, classId) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
   return (classId ? 'p$' : 'q$') + hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('aiprof|' + (classId ? classId + '|' : '') + email), iterations: 10000 }, k, 256));
 }
+/* sections and tutorial groups: the teacher makes the list, so "a", "Sec A" and "Section A" all become "A" */
+const lst = v => String(v || '').split(',').map(x => x.trim().replace(/\s+/g, ' ').slice(0, 30)).filter(Boolean);
+const plain = v => String(v || '').toLowerCase().trim().replace(/^((tutorial|section|sec|group|grp|tut)(?=[\s.:-]|\d|$)[\s.:-]*)+/, '').replace(/[^\p{L}\p{N}]/gu, '');
+const pick = (list, v) => { const k = plain(v); return (k && list.find(x => plain(x) === k)) || null; };
+const merge = (list, more) => { const o = []; for (const x of [...list, ...more]) if (x && plain(x) && !pick(o, x)) o.push(x); return o.slice(0, 40); };
+/* puts the names in rows into the class's own spelling, and adds new ones to the class list */
+async function tidy(env, c, vals, col) {
+  const list = merge(lst(c[col]), vals.flatMap(lst)); if (list.length !== lst(c[col]).length) { await env.DB.prepare(`UPDATE classes SET ${col}=? WHERE id=?`).bind(list.join(','), c.id).run(); c[col] = list.join(','); }
+  return v => pick(list, v);
+}
+const isDay = v => /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : null, dayAfter = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+/* every class gets a deletion date: the teacher's, or 30 days after it ends, or seven months from now */
+const goneOn = b => isDay(b.delete_on) || dayAfter(isDay(b.ends_on) || new Date().toISOString().slice(0, 10), isDay(b.ends_on) ? 30 : 210);
 const domains = v => [...new Set(String(v || '').toLowerCase().split(/[\s,;]+/).map(x => x.replace(/^.*@/, '')).filter(x => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(x)))].slice(0, 5).join(',') || null;
 const okPin = p => /^\d{6}$/.test(p) && !/^(\d)\1+$/.test(p) && !'01234567890'.includes(p) && !'09876543210'.includes(p);
 const okDomain = (c, e) => { const l = String(c.domains || '').split(',').filter(Boolean), d = e.split('@')[1] || ''; return !l.length || l.some(x => d === x || d.endsWith('.' + x)); };
 async function classByCode(req, env, code) {
-  const key = await net(req); await brake(env, key, 60, 900);
+  /* a right code always works, so one person's wrong tries cannot shut out a whole college network */
   const c = norm(code).length === 6 && await env.DB.prepare('SELECT * FROM classes WHERE code=? AND archived_at IS NULL').bind(norm(code)).first();
-  if (!c) { await miss(env, key); throw new Bad('No class has that code. Check it with your teacher.', 404); }
+  if (!c) { const key = await net(req); await brake(env, key, 60, 900); await miss(env, key); throw new Bad('No class has that code. Check it with your teacher.', 404); }
   return c;
 }
 /* join_open: 0 closed, 1 anyone with the class code (and the right email ending), 2 only emails on the teacher's list */
@@ -118,7 +131,8 @@ async function addMember(env, c, u, b) {
   const old = await env.DB.prepare('SELECT id,removed_at FROM members WHERE class_id=? AND user_id=?').bind(c.id, u.id).first();
   if (old) throw new Bad(old.removed_at ? 'Your teacher has removed you from this class.' : 'You are already in this class. Sign in with your PIN.');
   if (await env.DB.prepare('SELECT 1 x FROM members WHERE class_id=? AND lower(nickname)=lower(?)').bind(c.id, nick).first()) throw new Bad('That nickname is taken. Try another.');
-  const r = await env.DB.prepare('SELECT * FROM roster WHERE class_id=? AND email=?').bind(c.id, u.email).first() || {}, name = r.name || str(b.name, 80) || u.name, sec = r.section || str(b.section, 30) || null, grp = r.tutorial_group || str(b.group, 30) || null;
+  const r = await env.DB.prepare('SELECT * FROM roster WHERE class_id=? AND email=?').bind(c.id, u.email).first() || {}, name = r.name || str(b.name, 80) || u.name, secs = lst(c.sections), sec = pick(secs, r.section) || pick(secs, b.section) || r.section || null, grps = lst(c.groups), grp = pick(grps, r.tutorial_group) || pick(grps, b.group) || r.tutorial_group || null;
+  if (secs.length && !sec) throw new Bad('Choose your section.');
   if (!name) throw new Bad('Write your full name.');
   await env.DB.batch([
     env.DB.prepare('INSERT INTO roster(class_id,email,name,section,tutorial_group) VALUES(?,?,?,?,?) ON CONFLICT(class_id,email) DO UPDATE SET name=excluded.name, section=excluded.section, tutorial_group=excluded.tutorial_group').bind(c.id, u.email, name, sec, grp),
@@ -157,11 +171,11 @@ async function api(req, env, url) {
   if (path === 'join/check' && post) {
     const e = mail(b.email); if (!okMail(e)) throw new Bad('Check the email address.');
     const c = await classByCode(req, env, b.code);
-    const m = await env.DB.prepare('SELECT m.removed_at FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=?').bind(c.id, e).first();
+    const m = await env.DB.prepare('SELECT m.removed_at,u.google_sub g,(SELECT r.code_hash FROM roster r WHERE r.class_id=m.class_id AND r.email=u.email) h FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=?').bind(c.id, e).first();
     if (m && m.removed_at) throw new Bad('Your teacher has removed you from this class.', 403);
     if (!m) await mayJoin(env, c, e);
     const secs = m ? [] : await all(env, 'SELECT DISTINCT section FROM members WHERE class_id=? AND removed_at IS NULL AND section IS NOT NULL ORDER BY 1 LIMIT 12', c.id);
-    return json({ known: !!m, sections: secs.map(x => x.section), class: { name: c.name, course: c.course, notice_name: c.notice_name, notice_contact: c.notice_contact, delete_on: c.delete_on } });
+    return json({ known: !!m, nopin: !!m && !m.h && !m.g, sections: lst(c.sections), groups: lst(c.groups), class: { name: c.name, course: c.course, notice_name: c.notice_name, notice_contact: c.notice_contact, delete_on: c.delete_on } });
   }
   if (path === 'join/new' && post) {
     const e = mail(b.email); if (!okMail(e)) throw new Bad('Check the email address.');
@@ -172,6 +186,12 @@ async function api(req, env, url) {
     await addMember(env, c, u, b);
     await env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(e, pin), c.id, e).run();
     return enter(req, env, u.id, [c.id], url);
+  }
+  if (path === 'join/pin' && post) { /* a class brought back from a backup has no PINs: the student chooses one again */
+    const e = mail(b.email), c = await classByCode(req, env, b.code), pin = str(b.pin, 12); if (!okPin(pin)) throw new Bad('Choose a PIN of 6 digits that is not simple, like 123456 or 111111.');
+    const r = await env.DB.prepare("UPDATE roster SET code_hash=? WHERE class_id=? AND email=? AND code_hash IS NULL AND EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=roster.class_id AND u.email=roster.email AND m.removed_at IS NULL AND u.google_sub IS NULL AND u.status='active') RETURNING email").bind(await pinHash(e, pin), c.id, e).first();
+    if (!r) throw new Bad('This email already has a PIN. Sign in with it, or ask your teacher for a new one.', 403);
+    return enter(req, env, (await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(e).first()).id, [c.id], url);
   }
   if (path === 'login/pin' && post) { /* the class code is not needed: the PIN opens every class it belongs to */
     const e = mail(b.email), key = `pin:${e}`.slice(0, 140), pin = str(b.pin, 12); await brake(env, key, 8, 900);
@@ -207,10 +227,11 @@ async function api(req, env, url) {
   if (!u) throw new Bad('Please sign in.', 401);
   if (path === 'me') {
     const joined = await all(env, "SELECT c.id,c.name,c.course,c.college,c.term,m.nickname,(SELECT count(*) FROM assignments s WHERE s.class_id=c.id AND (s.opens_at IS NULL OR s.opens_at<=?) AND (s.section IS NULL OR lower(s.section)=lower(coalesce(m.section,''))) AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.assignment_id=s.id AND a.member_id=m.id AND a.finished_at IS NOT NULL)) todo,(SELECT count(*) FROM feedback f WHERE f.member_id=m.id AND f.opened_at IS NULL) unread " + 'FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL AND c.archived_at IS NULL AND ' + MINE + ' ORDER BY c.id DESC', now(), u.id, u.sj || null, u.sj || null);
-    const invited = u.scope ? [] : await all(env, 'SELECT c.id,c.name,c.course,c.notice_name,c.notice_contact,c.delete_on FROM roster r JOIN classes c ON c.id=r.class_id WHERE r.email=? AND c.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM members m WHERE m.class_id=c.id AND m.user_id=?)', u.email, u.id);
+    const invited = u.scope ? [] : await all(env, 'SELECT c.id,c.name,c.course,c.notice_name,c.notice_contact,c.delete_on,c.sections,c.groups FROM roster r JOIN classes c ON c.id=r.class_id WHERE r.email=? AND c.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM members m WHERE m.class_id=c.id AND m.user_id=?)', u.email, u.id);
     const teaches = teach(u) ? await all(env, 'SELECT c.*, (SELECT count(*) FROM roster r WHERE r.class_id=c.id) listed, (SELECT count(*) FROM members m WHERE m.class_id=c.id AND m.removed_at IS NULL) joined, (SELECT count(*) FROM assignments a WHERE a.class_id=c.id) nsims FROM classes c WHERE teacher_id=? ORDER BY id DESC', u.id) : [];
     if (teaches.length) { const l = await all(env, 'SELECT DISTINCT a.class_id c,a.sim_id s FROM assignments a JOIN classes c ON c.id=a.class_id WHERE c.teacher_id=?', u.id); for (const c of teaches) c.simlist = l.filter(x => x.c === c.id).map(x => x.s); }
-    return json({ user: { email: u.email, name: u.name, role: u.scope ? 'student' : u.role }, joined, invited, teaches, google: env.GOOGLE_CLIENT_ID || null, sims: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.t])), scored: Object.keys(SIMS).filter(k => SIMS[k].max), play: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.p + v.f])) });
+    const notes = teach(u) && !!await env.DB.prepare("SELECT 1 x FROM settings WHERE k='notes'").first();
+    return json({ notes, user: { email: u.email, name: u.name, role: u.scope ? 'student' : u.role }, joined, invited, teaches, google: env.GOOGLE_CLIENT_ID || null, sims: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.t])), scored: Object.keys(SIMS).filter(k => SIMS[k].max), play: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.p + v.f])) });
   }
   if (path === 'logout' && post) { await env.DB.prepare('DELETE FROM sessions WHERE id=?').bind(u.sid).run(); return json({ ok: 1 }, 200, { 'set-cookie': 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' }); }
   if (path === 'teachers' && post) {
@@ -243,8 +264,8 @@ async function api(req, env, url) {
   if (path === 'classes' && post) {
     if (!teach(u)) throw new Bad('Not allowed.', 403);
     const name = str(b.name, 80); if (!name) throw new Bad('Give the class a name.');
-    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id')
-      .bind(u.id, name, str(b.course, 80), rand(6), str(b.starts_on, 10) || null, str(b.ends_on, 10) || null, str(b.delete_on, 10) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now(), domains(b.domains), +b.join_open === 2 ? 2 : 1, str(b.college, 120) || null, str(b.term, 40) || null).first();
+    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term,sections,groups) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id')
+      .bind(u.id, name, str(b.course, 80), rand(6), isDay(b.starts_on), isDay(b.ends_on), goneOn(b), str(b.notice_name, 80) || u.name || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now(), domains(b.domains), +b.join_open === 2 ? 2 : 1, str(b.college, 120) || null, str(b.term, 40) || null, merge([], lst(b.sections)).join(',') || null, merge([], lst(b.groups)).join(',') || null).first();
     return json({ id: r.id });
   }
   if (path === 'join' && post) {
@@ -254,6 +275,26 @@ async function api(req, env, url) {
     await addMember(env, c, u, b);
     if (u.scope) await env.DB.batch([...scopeOps(env, u.sid, [c.id]), env.DB.prepare("UPDATE roster SET code_hash=(SELECT r.code_hash FROM roster r WHERE r.email=roster.email AND r.class_id IN (SELECT value FROM json_each(?)) AND r.code_hash LIKE 'q$%' LIMIT 1) WHERE class_id=? AND email=?").bind(u.sj, c.id, u.email)]);
     return json({ id: c.id });
+  }
+  if (path === 'restore' && post) { /* first half: a new class from a backup file, with its own code */
+    if (!teach(u)) throw new Bad('Not allowed.', 403);
+    const k = b.class || {}, A = (Array.isArray(b.assignments) ? b.assignments : []).filter(a => SIMS[a.sim_id]).slice(0, 100), M = (Array.isArray(b.members) ? b.members : []).filter(m => okMail(mail(m.email))).slice(0, 1000).map(m => ({ ...m, email: mail(m.email), nickname: str(m.nickname, 20) || 'Player' + m.id })), R = (Array.isArray(b.roster) ? b.roster : []).filter(r => okMail(mail(r.email))).slice(0, 1000).map(r => ({ ...r, email: mail(r.email) }));
+    if (!k.name) throw new Bad('This is not a class backup file.');
+    const t = now(), future = isDay(k.delete_on) > new Date().toISOString().slice(0, 10) ? k.delete_on : null, id = (await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term,sections,groups) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id').bind(u.id, str(k.name, 66) + ' (from backup)', str(k.course, 80) || null, rand(6), isDay(k.starts_on), isDay(k.ends_on), future || goneOn({}), str(k.notice_name, 80) || u.name || 'Your teacher', str(k.notice_contact, 120) || 'hey@aiprof.org.in', t, domains(k.domains), [0, 1, 2].includes(k.join_open) ? k.join_open : 1, str(k.college, 120) || null, str(k.term, 40) || null, lst(k.sections).join(',') || null, lst(k.groups).join(',') || null).first()).id;
+    const jm = JSON.stringify(M), jr = JSON.stringify([...R, ...M.filter(m => !R.some(r => r.email === m.email))]), ja = JSON.stringify(A);
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR IGNORE INTO roster(class_id,email,name,section,tutorial_group) SELECT ?,value->>'email',value->>'name',value->>'section',value->>'tutorial_group' FROM json_each(?)").bind(id, jr),
+      env.DB.prepare("INSERT OR IGNORE INTO users(email,name,created_at) SELECT value->>'email',value->>'name',? FROM json_each(?)").bind(t, jm),
+      env.DB.prepare("INSERT OR IGNORE INTO members(class_id,user_id,nickname,section,tutorial_group,teacher_note,joined_at,removed_at) SELECT ?,u.id,value->>'nickname',value->>'section',value->>'tutorial_group',value->>'teacher_note',coalesce(value->>'joined_at',?),value->>'removed_at' FROM json_each(?) JOIN users u ON u.email=value->>'email'").bind(id, t, jm),
+      env.DB.prepare("INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at,section) SELECT ?,value->>'sim_id','class',value->>'opens_at',value->>'due_at',coalesce(value->>'max_attempts',3),'after_finish',coalesce(value->>'leaderboard','off'),?,value->>'section' FROM json_each(?) ORDER BY key").bind(id, t, ja)]);
+    const [nm, na] = await Promise.all([all(env, 'SELECT m.id,u.email FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=?', id), all(env, 'SELECT id FROM assignments WHERE class_id=? ORDER BY id', id)]);
+    await log(env, u, 'class-restored', id); return json({ id, members: Object.fromEntries(nm.map(x => [x.email, x.id])), assignments: Object.fromEntries(na.map((x, i) => [A[i].id, x.id])) });
+  }
+  if (path === 'notes/key' && post) { /* the owner connects the locked teaching notes once; the key stays on the server */
+    if (u.role !== 'owner' || u.scope) throw new Bad('Not allowed.', 403);
+    if (!/^[A-Za-z0-9+/]{43}=$/.test(b.key || '')) throw new Bad('That code did not work.');
+    try { await unlock(env, 'teachers/notes/index.html', b.key); } catch (e) { throw new Bad('That code does not open the notes.'); }
+    await env.DB.prepare("INSERT OR REPLACE INTO settings(k,v) VALUES('notes',?)").bind(b.key).run(); await log(env, u, 'notes-connected'); return json({ ok: 1 });
   }
   /* add one simulation to several classes at once */
   if (path === 'library/add' && post) {
@@ -281,6 +322,7 @@ async function api(req, env, url) {
     if (what === 'roster') {
       const seen = new Set(), rows = (Array.isArray(b.rows) ? b.rows : []).slice(0, 500).map(r => ({ e: mail(r.email), n: str(r.name, 80), s: str(r.section, 30), g: str(r.tutorial_group, 30) })).filter(r => okMail(r.e) && !seen.has(r.e) && seen.add(r.e));
       if (!rows.length) throw new Bad('No valid emails found. The first row must have a column named email.');
+      const S = await tidy(env, c, rows.map(r => r.s.replace(/,/g, ' ')), 'sections'), G = await tidy(env, c, rows.map(r => r.g.replace(/,/g, ' ')), 'groups'); rows.forEach(r => { r.s = S(r.s) || ''; r.g = G(r.g) || ''; });
       const j = JSON.stringify(rows);
       await env.DB.batch([
         env.DB.prepare("INSERT INTO roster(class_id,email,name,section,tutorial_group) SELECT ?, value->>'e', nullif(value->>'n',''), nullif(value->>'s',''), nullif(value->>'g','') FROM json_each(?) WHERE true ON CONFLICT(class_id,email) DO UPDATE SET name=coalesce(excluded.name,name), section=coalesce(excluded.section,section), tutorial_group=coalesce(excluded.tutorial_group,tutorial_group)").bind(c.id, j),
@@ -296,13 +338,26 @@ async function api(req, env, url) {
       const r = await env.DB.prepare('DELETE FROM roster WHERE class_id=? AND email=? AND NOT EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=roster.class_id AND u.email=roster.email) RETURNING email').bind(c.id, mail(b.email)).first();
       if (!r) throw new Bad('That student has joined already. Remove them under Students.'); return json({ ok: 1 });
     }
+    if (what === 'lists') { /* a section that has students in it stays on the list */
+      const use = k => all(env, `SELECT DISTINCT ${k} v FROM members WHERE class_id=? AND ${k} IS NOT NULL AND removed_at IS NULL`, c.id), [us, ug] = await Promise.all([use('section'), use('tutorial_group')]);
+      const s = merge(lst(b.sections), us.map(x => x.v)), g = merge(lst(b.groups), ug.map(x => x.v));
+      await env.DB.prepare('UPDATE classes SET sections=?, groups=? WHERE id=?').bind(s.join(',') || null, g.join(',') || null, c.id).run(); return json({ sections: s, groups: g });
+    }
+    if (what === 'backup') { await env.DB.prepare('UPDATE classes SET backup_at=? WHERE id=?').bind(now(), c.id).run(); await log(env, u, 'backup', c.id); return json({ ok: 1 }); }
+    if (what === 'fill') { /* second half of bringing back a backup: attempts, then choices, then feedback */
+      const part = n => JSON.stringify((Array.isArray(b[n]) ? b[n] : []).slice(0, 1500)), K = `r${c.id}-`;
+      if (b.attempts) await env.DB.prepare("INSERT OR IGNORE INTO attempts(assignment_id,member_id,attempt_no,client_key,started_at,finished_at,active_seconds,score,score_max,late,offline,received_at) SELECT s.id,m.id,value->>'n',?||(value->>'o'),value->>'b',value->>'f',value->>'t',value->>'s',value->>'x',coalesce(value->>'l',0),coalesce(value->>'w',0),coalesce(value->>'r',value->>'b') FROM json_each(?) JOIN assignments s ON s.id=value->>'a' AND s.class_id=? JOIN members m ON m.id=value->>'m' AND m.class_id=?").bind(K, part('attempts'), c.id, c.id).run();
+      if (b.decisions) await env.DB.prepare("INSERT OR IGNORE INTO decisions(attempt_id,seq,decision,concept,choice,points,points_max) SELECT a.id,value->>'q',value->>'d',value->>'c',value->>'x',value->>'p',value->>'m' FROM json_each(?) JOIN attempts a ON a.client_key=?||(value->>'o')").bind(part('decisions'), K).run();
+      if (b.feedback) await env.DB.prepare("INSERT INTO feedback(class_id,member_id,kind,batch,body,created_at,opened_at) SELECT ?,m.id,'teacher',value->>'g',substr(value->>'y',1,3000),value->>'t',value->>'u' FROM json_each(?) JOIN members m ON m.id=value->>'m' AND m.class_id=?").bind(c.id, part('feedback'), c.id).run();
+      return json({ ok: 1 });
+    }
     if (what === 'edit') {
       const name = str(b.name, 80); if (!name) throw new Bad('Give the class a name.');
-      await env.DB.prepare('UPDATE classes SET name=?,course=?,college=?,term=?,notice_name=?,notice_contact=?,delete_on=? WHERE id=?').bind(name, str(b.course, 80) || null, str(b.college, 120) || null, str(b.term, 40) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', /^\d{4}-\d\d-\d\d$/.test(b.delete_on) ? b.delete_on : null, c.id).run(); return json({ ok: 1 });
+      await env.DB.prepare('UPDATE classes SET name=?,course=?,college=?,term=?,notice_name=?,notice_contact=?,delete_on=? WHERE id=?').bind(name, str(b.course, 80) || null, str(b.college, 120) || null, str(b.term, 40) || null, str(b.notice_name, 80) || u.name || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', isDay(b.delete_on) || c.delete_on || goneOn({ ends_on: c.ends_on }), c.id).run(); return json({ ok: 1 });
     }
     if (what === 'copy') { /* same simulations and settings, no students */
       const name = str(b.name, 80); if (!name) throw new Bad('Give the new class a name.');
-      const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term) SELECT teacher_id,?,course,?,starts_on,ends_on,delete_on,notice_name,notice_contact,?,domains,CASE WHEN join_open=2 THEN 2 ELSE 1 END,college,term FROM classes WHERE id=? RETURNING id').bind(name, rand(6), now(), c.id).first();
+      const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term,sections,groups) SELECT teacher_id,?,course,?,starts_on,ends_on,delete_on,notice_name,notice_contact,?,domains,CASE WHEN join_open=2 THEN 2 ELSE 1 END,college,term,sections,groups FROM classes WHERE id=? RETURNING id').bind(name, rand(6), now(), c.id).first();
       await env.DB.prepare('INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at,section) SELECT ?,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,?,section FROM assignments WHERE class_id=? ORDER BY id').bind(r.id, now(), c.id).run(); return json({ id: r.id });
     }
     if (what === 'archive') { await env.DB.prepare('UPDATE classes SET archived_at=? WHERE id=?').bind(b.on ? now() : null, c.id).run(); return json({ ok: 1 }); }
@@ -321,12 +376,12 @@ async function api(req, env, url) {
       if (j === '[]') throw new Bad('Choose at least one student.');
       if (b.act === 'remove') await env.DB.prepare(`UPDATE members SET removed_at=? WHERE ${IN}`).bind(now(), c.id, j).run();
       else if (b.act === 'restore') await env.DB.prepare(`UPDATE members SET removed_at=NULL WHERE ${IN}`).bind(c.id, j).run();
-      else if (b.act === 'move') { const s = str(b.section, 30) || null, g = str(b.group, 30) || null; if (!s && !g) throw new Bad('Write the new section or group.'); await env.DB.batch([env.DB.prepare(`UPDATE members SET section=coalesce(?,section), tutorial_group=coalesce(?,tutorial_group) WHERE ${IN}`).bind(s, g, c.id, j), env.DB.prepare('UPDATE roster SET section=m.section, tutorial_group=m.tutorial_group FROM members m, users u WHERE roster.class_id=? AND m.class_id=roster.class_id AND u.id=m.user_id AND roster.email=u.email').bind(c.id)]); }
+      else if (b.act === 'move') { const s = b.section ? (await tidy(env, c, [str(b.section, 30).replace(/,/g, ' ')], 'sections'))(b.section) : null, g = b.group ? (await tidy(env, c, [str(b.group, 30).replace(/,/g, ' ')], 'groups'))(b.group) : null; if (!s && !g) throw new Bad('Write the new section or group.'); await env.DB.batch([env.DB.prepare(`UPDATE members SET section=coalesce(?,section), tutorial_group=coalesce(?,tutorial_group) WHERE ${IN}`).bind(s, g, c.id, j), env.DB.prepare('UPDATE roster SET section=m.section, tutorial_group=m.tutorial_group FROM members m, users u WHERE roster.class_id=? AND m.class_id=roster.class_id AND u.id=m.user_id AND roster.email=u.email').bind(c.id)]); }
       else throw new Bad('Not found.', 404);
       await log(env, u, 'students-' + b.act, c.id, j.slice(0, 200)); return json({ ok: 1 });
     }
     if (what === 'assign') {
-      const opens = ts(b.opens_at), due = ts(b.due_at), max = Math.min(20, Math.max(1, +b.max_attempts || 3)), lb = ['off', 'first', 'improved'].includes(b.leaderboard) ? b.leaderboard : 'off', sec = str(b.section, 30) || null;
+      const opens = ts(b.opens_at), due = ts(b.due_at), max = Math.min(20, Math.max(1, +b.max_attempts || 3)), lb = ['off', 'first', 'improved'].includes(b.leaderboard) ? b.leaderboard : 'off', sec = b.section ? (await tidy(env, c, [str(b.section, 30).replace(/,/g, ' ')], 'sections'))(b.section) : null;
       if (opens && due && due <= opens) throw new Bad('The due date must be after the open date.');
       if (b.id) await env.DB.prepare('UPDATE assignments SET opens_at=?,due_at=?,max_attempts=?,leaderboard=?,section=? WHERE id=? AND class_id=?').bind(opens, due, max, lb, sec, +b.id, c.id).run();
       else { if (!SIMS[b.sim_id]) throw new Bad('Choose a simulation.'); await env.DB.prepare("INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at,section) VALUES(?,?,'class',?,?,?,'after_finish',?,?,?)").bind(c.id, b.sim_id, opens, due, max, lb, now(), sec).run(); }
@@ -345,10 +400,15 @@ async function api(req, env, url) {
     }
     throw new Bad('Not found.', 404);
   }
+  if (path === 'my/section' && post) { /* joined before the teacher made the sections: choose once */
+    const me = await memberOf(env, u, b.class_id), c = await env.DB.prepare('SELECT * FROM classes WHERE id=?').bind(me.class_id).first(), s = me.section || pick(lst(c.sections), b.section), g = me.tutorial_group || pick(lst(c.groups), b.group);
+    if (lst(c.sections).length && !s) throw new Bad('Choose your section.');
+    await env.DB.batch([env.DB.prepare('UPDATE members SET section=?, tutorial_group=? WHERE id=?').bind(s, g, me.id), env.DB.prepare('UPDATE roster SET section=?, tutorial_group=? WHERE class_id=? AND email=?').bind(s, g, c.id, u.email)]); return json({ ok: 1 });
+  }
   if ((m = /^student\/(\d+)$/.exec(path)) && !post) {
     const me = await memberOf(env, u, m[1]), cid = me.class_id;
     const [cls, assignments, attempts, decisions, feedback, peers] = await Promise.all([
-      env.DB.prepare('SELECT id,name,course,notice_name,notice_contact,delete_on FROM classes WHERE id=?').bind(cid).first(),
+      env.DB.prepare('SELECT id,name,course,notice_name,notice_contact,delete_on,sections,groups FROM classes WHERE id=?').bind(cid).first(),
       all(env, "SELECT id,sim_id,opens_at,due_at,max_attempts,leaderboard FROM assignments s WHERE class_id=? AND (section IS NULL OR lower(section)=lower(?) OR EXISTS(SELECT 1 FROM attempts a WHERE a.assignment_id=s.id AND a.member_id=?)) ORDER BY id", cid, me.section || '', me.id),
       all(env, `SELECT ${A_COLS} FROM attempts a WHERE a.member_id=? ORDER BY a.id`, me.id),
       all(env, 'SELECT d.* FROM decisions d JOIN attempts a ON a.id=d.attempt_id WHERE a.member_id=?', me.id),
@@ -361,7 +421,7 @@ async function api(req, env, url) {
       if (n >= 10) middle[s.id] = n % 2 ? firsts[(n - 1) / 2] : (firsts[n / 2 - 1] + firsts[n / 2]) / 2;
       if (s.leaderboard !== 'off') board[s.id] = Object.values(by).filter(l => s.leaderboard === 'first' || l.length > 1).map(l => ({ k: l[0].k, me: l[0].m === me.id, v: Math.round(s.leaderboard === 'first' ? pct(l[0]) : Math.max(...l.slice(1).map(pct)) - pct(l[0])) })).filter(r => s.leaderboard === 'first' || r.v > 0).sort((a, b2) => b2.v - a.v).slice(0, 10);
     }
-    return json({ class: cls, me: { nickname: me.nickname }, assignments, attempts, decisions, feedback, middle, board, now: now() });
+    return json({ class: cls, me: { nickname: me.nickname, section: me.section, group: me.tutorial_group }, assignments, attempts, decisions, feedback, middle, board, now: now() });
   }
   if (path === 'feedback/open' && post) { await env.DB.prepare('UPDATE feedback SET opened_at=? WHERE id=? AND opened_at IS NULL AND member_id IN (SELECT id FROM members WHERE user_id=? AND (? IS NULL OR class_id IN (SELECT value FROM json_each(?))))').bind(now(), +b.id || 0, u.id, u.sj || null, u.sj || null).run(); return json({ ok: 1 }); }
   if ((m = /^note\/(\d+)$/.exec(path)) && !post) {
@@ -405,6 +465,21 @@ async function site(env, path) {
   const ext = path.split('.').pop();
   return new Response(r.body, { headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'no-store' : 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin' } });
 }
+/* a locked page of the public site, opened here for a signed-in teacher */
+async function unlock(env, path, key) {
+  const t = await (await site(env, path)).text(), m = /<script type="application\/json" id="locked">([^<]+)<\/script>/.exec(t); if (!m) return null;
+  const d = b64u(m[1].trim()), k = await crypto.subtle.importKey('raw', b64u(key), 'AES-GCM', false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12), additionalData: new TextEncoder().encode(path) }, k, d.slice(12)));
+}
+async function notes(req, env, url) {
+  const u = await session(req, env); if (!u || !teach(u)) return Response.redirect(url.origin + '/#/teacher', 302);
+  let path = decodeURIComponent(url.pathname.slice(7)); if (path.endsWith('/') || !path) path += 'index.html';
+  if (path.startsWith('assets/') || !path.endsWith('.html')) return site(env, path);
+  const s = await env.DB.prepare("SELECT v FROM settings WHERE k='notes'").first(); if (!s) throw new Bad('The teaching notes are not connected yet.', 404);
+  const h = await unlock(env, path, s.v); if (h === null) return Response.redirect('https://aiprof.org.in/' + path, 302);
+  const bar = '<div style="background:#17202A;color:#fff;font:14px/1.5 sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between"><span>Teacher copy. Contains answers: please do not share with students.</span><span><a style="color:#fff" href="/notes/teachers/notes/index.html">All teaching notes</a> &middot; <a style="color:#fff" href="/#/">My classes</a></span></div>';
+  return new Response(h.replace(/<body[^>]*>/, x => x + bar), { headers: { 'content-type': TYPES.html, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer' } });
+}
 async function play(req, env, url) {
   const m = /^\/play\/(\d+|try)\/(.+)$/.exec(url.pathname), home = Response.redirect(url.origin + '/', 302); if (!m) return home;
   const u = await session(req, env); if (!u) return home;
@@ -439,8 +514,9 @@ export default {
       if (isApi) return await api(req, env, url);
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Bad('Not allowed.', 405);
       if (url.pathname.startsWith('/play/')) return await play(req, env, url);
+      if (url.pathname.startsWith('/notes/')) return await notes(req, env, url);
       if (url.pathname === '/') { const r = await site(env, 'classroom/index.html'); r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'"); r.headers.set('cross-origin-opener-policy', 'same-origin-allow-popups'); return r; }
-      if (/^\/(app|charts|class-bridge)\.js$|^\/app\.css$/.test(url.pathname)) return await site(env, 'classroom' + url.pathname);
+      if (/^\/(app|charts|qr|class-bridge)\.js$|^\/app\.css$/.test(url.pathname)) return await site(env, 'classroom' + url.pathname);
       if (url.pathname.startsWith('/assets/')) return await site(env, url.pathname.slice(1));
       throw new Bad('Not found.', 404);
     } catch (e) {
