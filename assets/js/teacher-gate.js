@@ -20,7 +20,7 @@
       html = html.replace(/<body[^>]*>/, function(m){ return m + bar; });
       function put(){
         document.open(); document.write(html); document.close();
-        if (hash) setTimeout(function(){ var t = document.getElementById(hash.slice(1)); if (t) t.scrollIntoView(); }, 300);
+        if (hash) setTimeout(function(){ var t = document.getElementById(hash.slice(1)) || document.getElementById(hash.slice(1) + '1'); if (t) t.scrollIntoView(); }, 300);
       }
       /* wait for the sign-in page to finish loading, or the note would be added below it instead of replacing it */
       if (document.readyState === 'complete') put(); else window.addEventListener('load', function(){ setTimeout(put, 0); });

@@ -27,6 +27,8 @@
     {k:['nps','net promoter'], t:'Net Promoter Score is the share of customers who would recommend you (promoters) minus the share who would warn others off (detractors). It shows that something is wrong, not why.', s:['SIM-004']},
     {k:['7 ps','7ps','seven ps','services mix','extended marketing mix'], t:'The services marketing mix adds People, Process and Physical evidence to the classic 4 Ps (Product, Price, Place, Promotion). The test is whether all seven keep the same promise.', s:['SIM-005']},
     {k:['4 ps','4ps','marketing mix'], t:'The marketing mix is the set of choices a firm controls: Product, Price, Place and Promotion. Services add People, Process and Physical evidence.', s:['SIM-005']},
+    {k:['generic strategies','generic strategy','cost leadership','differentiation strategy','focus strategy'], t:'Porter\u2019s generic strategies are the basic ways to win: cost leadership (lowest cost in the industry), differentiation (something buyers will pay extra for) and focus (either of these in a narrow segment). Trying to do all at once risks being stuck in the middle.', s:['SIM-013']},
+    {k:['segmentation','market segmentation','stp'], t:'Segmentation divides a market into groups of buyers who have similar needs and respond in similar ways. Targeting then picks which groups to serve, and positioning decides what the offer should mean to them.', s:['SIM-016','SIM-018']},
     {k:['positioning','differentiation'], t:'Positioning is the place you want to hold in customers’ minds relative to rivals. It only works if it is distinct, valued and delivered consistently by every part of the mix.', s:['SIM-005']},
     {k:['perceptual map','positioning map'], t:'A perceptual (positioning) map plots brands on two attributes customers care about, such as price and personal attention, to show where the gaps and the crowded spots are.', s:['SIM-005']},
     {k:['servicescape','physical evidence'], t:'The servicescape is the physical setting of a service (space, layout, signs, cleanliness). Customers read it as evidence of quality they cannot see.', s:['SIM-005']},
@@ -55,6 +57,13 @@
     {k:['conflict','thomas kilmann','conflict styles','conflict management'], t:'The Thomas\u2013Kilmann model describes five ways to handle conflict: competing, collaborating, compromising, avoiding and accommodating. Each suits different situations; avoiding work conflicts usually lets them grow.', s:['SIM-009']},
     {k:['motivation','expectancy','herzberg','rewards','incentives'], t:'Motivation depends on whether effort leads to performance and performance to a valued reward (expectancy theory). Reward design has side-effects: individual prizes can undermine teamwork.', s:['SIM-009']},
     {k:['flexi fare','flexi-fare','surge pricing'], t:'Indian Railways\u2019 flexi fare (2016) raised the base fare 10% for every 10% of berths sold on Rajdhani, Shatabdi and Duronto trains. The CAG found earnings up \u20b9552 crore but passengers down 2.65%, and the scheme was later withdrawn from 15 low-occupancy trains.', s:['SIM-010']},
+    {k:['swot','swot analysis','tows'], t:'SWOT lists a firm\u2019s Strengths and Weaknesses (inside the firm) and the Opportunities and Threats around it (outside). It is useful when each point leads to a choice, not just a list.', s:['SIM-012']},
+    {k:['bcg','bcg matrix','growth share matrix','boston matrix'], t:'The BCG matrix sorts a company\u2019s businesses by market growth and relative market share: stars (high, high), cash cows (low growth, high share), question marks (high growth, low share) and dogs (low, low). The answer depends on how you define the market.', s:['SIM-014']},
+    {k:['mission','mission statement','vision','vision statement'], t:'A mission says what the organisation does, for whom and by what principles. A vision says where it wants to be in future. A useful mission helps someone decide what to do when you are not in the room.', s:['SIM-011']},
+    {k:['five forces','porter s five forces','porters five forces'], t:'Porter\u2019s five forces explain how attractive an industry is: rivalry among existing firms, the threat of new entrants, the threat of substitutes, and the bargaining power of buyers and of suppliers.', s:['SIM-012']},
+    {k:['value chain'], t:'Porter\u2019s value chain splits a firm into primary activities (inbound logistics, operations, outbound logistics, marketing and sales, service) and support activities (infrastructure, people, technology, procurement), to show where value and cost arise.', s:['SIM-012']},
+    {k:['porter','porter s','porters'], t:'Michael Porter is known for the five forces (industry analysis), generic strategies (how to compete), the value chain (inside the firm) and the Diamond (why some nations lead in an industry). Ask me about any one of them.', s:['SIM-012','SIM-013']},
+    {k:['distribution channel','distribution channels','channel levels','marketing channel','marketing channels'], t:'A distribution channel is the path a product takes from maker to buyer. A zero-level channel sells direct; one, two and three levels add intermediaries such as retailers, wholesalers and agents.', s:['SIM-020']},
     {k:['zero sum','zero-sum'], t:"In a zero-sum game one side's gain is exactly the other side's loss; the total stays the same. Short-term trading against each other works this way.", s:['SIM-002']},
     {k:['parimutuel'], t:'Parimutuel scoring pools all stakes and pays the winning side from the losing side, in proportion to what each staked.', s:['SIM-002']},
     {k:['position sizing','conviction'], t:'Position sizing is deciding how much to stake, not just which way. A good thesis with an oversized bet can still ruin you.', s:['SIM-002']}
@@ -65,7 +74,7 @@
   + '.pbc-launch:active{transform:translateY(2px);box-shadow:0 2px 0 #17202A}.pbc-launch:focus-visible,.pbc button:focus-visible,.pbc input:focus-visible{outline:3px solid #E39B2D;outline-offset:2px}'
   + '.pbc{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#17202A;background:#F6F3EC;display:flex;flex-direction:column;border:2px solid #17202A;border-radius:20px;overflow:hidden}'
   + '.pbc.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));box-shadow:0 6px 0 #17202A}'
-  + '@media (max-width:520px){.pbc.float{inset:0;width:auto;height:auto;border-radius:0;border:0}}'
+  + '@media (max-width:520px){.pbc-launch{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:0;font-size:0}body{padding-bottom:72px}.pbc.float{inset:0;width:auto;height:auto;border-radius:0;border:0}}'
   + '.pbc.inline{height:min(620px,80vh)}'
   + '.pbc-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1E5A47;color:#fff}.pbc-h .pbc-face{width:42px;flex:none}.pbc-h b{display:block;font-size:16px}.pbc-h small{color:#CFE3DA;font-size:12px}'
   + '.pbc-h .pbc-lang{margin-left:auto;font-size:14px;font-weight:600;padding:0 10px;border:1px solid rgba(255,255,255,.5);min-height:36px;min-width:44px}.pbc-h .pbc-lang+button{margin-left:0}'
@@ -394,7 +403,7 @@
     var host = document.getElementById('pb-chat-inline');
     if (host){ ready(function(){ build(host, true); }); return; }
     launcher = el('button', 'pbc-launch'); launcher.type = 'button'; launcher.innerHTML = MARK; launcher.appendChild(document.createTextNode('Ask Prof Bit'));
-    launcher.setAttribute('aria-haspopup', 'dialog');
+    launcher.setAttribute('aria-haspopup', 'dialog'); launcher.setAttribute('aria-label', 'Ask Prof Bit');
     launcher.onclick = function(){ launcher.disabled = true; ready(function(){ launcher.disabled = false; open(); }); };
     document.body.appendChild(launcher);
   }
