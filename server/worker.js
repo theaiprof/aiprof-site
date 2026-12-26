@@ -381,6 +381,7 @@ export default {
     const t = now(), d = new Date().toISOString().slice(0, 10), gone = '(SELECT id FROM classes WHERE delete_on IS NOT NULL AND delete_on < ?)';
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(t), env.DB.prepare('DELETE FROM login_fails WHERE at<?').bind(t - DAY),
+      env.DB.prepare("UPDATE teacher_requests SET photo=NULL, status='rejected', reason='No decision in 30 days.', decided_at=? WHERE status='pending' AND created_at<?").bind(t, t - 30 * DAY),
       env.DB.prepare(`DELETE FROM decisions WHERE attempt_id IN (SELECT a.id FROM attempts a JOIN assignments s ON s.id=a.assignment_id WHERE s.class_id IN ${gone})`).bind(d),
       env.DB.prepare(`DELETE FROM feedback WHERE class_id IN ${gone}`).bind(d),
       env.DB.prepare(`DELETE FROM attempts WHERE assignment_id IN (SELECT id FROM assignments WHERE class_id IN ${gone})`).bind(d),
