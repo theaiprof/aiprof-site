@@ -1,0 +1,24 @@
+{
+ "idea": "When one thing is always short, the question is not what each product earns, but what each unit of the short thing earns.",
+ "points": [
+  "<b>Full cost answers a different question.</b> It shares out costs that may stay whatever you decide. For a decision, count only what will change.",
+  "<b>The scarce resource sets the order.</b> Divide contribution by the minutes, kilos or hours of whatever is short. If nothing is short, contribution per piece is enough.",
+  "<b>Scarce time has a price even when no one bills you for it.</b> That price is what the time would have earned in its next best use.",
+  "<b>The same order can be good or bad.</b> It depends on whether there is time for it, and on what it pushes out.",
+  "<b>PG: cost follows activities.</b> A small order can cost as much to set up as a large one.",
+  "<b>PG: compare extra capacity by cost per unit you will really use,</b> not per unit you could use."
+ ],
+ "check": [
+  [
+   "A baker's oven is full. Cakes earn ₹200 and take 40 minutes. Bread earns ₹90 and takes 15 minutes. Which should get the oven first?",
+   "Bread: ₹6 a minute against ₹5 for cakes, as long as there are buyers for it."
+  ],
+  [
+   "A shop's accounts show that its juice counter loses ₹3,000 a month after a ₹5,000 share of rent. Should it close?",
+   "Not for that reason. The rent stays, so without the counter the shop loses ₹2,000 a month of contribution, unless the space can earn more another way."
+  ]
+ ],
+ "apply": "Watch a tailor, a print shop or a canteen for ten minutes. What is always busy? Which orders use most of it, and does the price reflect that?",
+ "retry": "In What if?, change only the lids. Then change only the hotel's order. Does the best answer to one depend on the other?",
+ "word": "04b447783afe5bfd"
+}
