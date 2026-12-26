@@ -97,14 +97,14 @@ for p in pages:
     elif not noindex:
         name = title.split(' — ')[0]
         ld = [ORG, {'@type': 'WebPage', 'name': name, 'url': SITE + path, 'description': desc, 'isPartOf': {'@id': SITE + '#site'}},
-              crumbs([('Home', ''), (name, path)] if '/' not in path.strip('/') else [('Home', ''), ('Reality', 'reality/'), (name, path)] if path.startswith('reality/') else [('Home', ''), ('Cases', 'cases/'), (name, path)] if path.startswith('cases/') else [('Home', ''), ('Simulations', 'simulations/'), (name, path)])]
+              crumbs([('Home', ''), (name, path)] if '/' not in path.strip('/') else [('Home', ''), ('Reality', 'reality/'), (name, path)] if path.startswith('reality/') else [('Home', ''), ('Cases', 'cases/'), (name, path)] if path.startswith('cases/') else [('Home', ''), ('Teachers', 'teachers/'), (name, path)] if path.startswith('teachers/') else [('Home', ''), ('Simulations', 'simulations/'), (name, path)])]
     if not desc:
         desc = title
         s = s.replace('</title>', '</title>\n<meta name="description" content="' + e(desc) + '">', 1)
     s = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->\n', '', s, flags=re.S)
     s = s.replace('</head>', block(path, title, desc, None if noindex else ld) + '</head>', 1)
     open(fp, 'w').write(s)
-    if not noindex and (path in SIMS or '/' not in path.strip('/') or path == '' or path.startswith(('reality/', 'cases/'))):
+    if not noindex and (path in SIMS or '/' not in path.strip('/') or path == '' or path == 'teachers/ten/' or path.startswith(('reality/', 'cases/'))):
         sitemap.append((path, '1.0' if path == '' else '0.9' if path in ('simulations/',) or path in SIMS else '0.6'))
 
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -121,6 +121,7 @@ if PULSE:
     lines += [f"- [{c['title']}]({SITE}reality/{c['slug']}/): {c['summary_short']} Theory: {', '.join(c['theories'])}. Move date: {c['move_date']}." for c in PULSE if c['status'] == 'published']
 CASES = json.load(open(os.path.join(ROOT, 'cases', 'cases.json')))['cases']
 lines += ['', '## Cases', ''] + [f"- [{c['title']}]({SITE}cases/{c['slug']}/): {c['summary']} {c['facts']}. {c['form']}. Fits: {'; '.join(c['papers'])}." for c in CASES]
+lines += ['', '## More', '', f'- [Prof Bit\u2019s Railway]({SITE}railway/): the invented businesses of the site as stations on one line, by subject.', f'- [Take it home]({SITE}take-home/): four calculators for a family shop, in English and Hindi.', f'- [Class in 10 minutes]({SITE}teachers/ten/): one ready classroom activity by subject, time and phones.', f'- [Student Case Lab]({SITE}cases/lab/): a kit for student teams to write a one-page case.']
 lines += ['', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines))
 print('pages:', len(pages), '| sitemap urls:', len(sitemap))

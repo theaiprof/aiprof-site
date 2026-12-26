@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class in 10 minutes — The AI Prof</title>
+<meta name="description" content="Pick a subject, the time you have and whether students have phones. Get one free classroom activity ready to run.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+main section{padding:28px 0}main h2{font-size:1.5rem;margin-bottom:10px}main h3{font-size:1.1rem;margin:18px 0 6px}
+.narrow{max-width:42em}.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:14px 0}
+.muted{color:var(--muted)}textarea,input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink)}
+p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-width:60px;border-bottom:1px solid var(--ink)}textarea{min-height:84px;resize:vertical}input[type=number]{min-height:48px}label{display:block;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:var(--muted);display:block}
+.btn{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
+.btn.go{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}main li{margin-bottom:6px}:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+@media print{header.site,footer.site,.noprint{display:none!important}body{background:#fff;font-size:11pt}.box{border:1px solid #999;break-inside:avoid}.pb{break-before:page}}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 18px}.ask select{width:100%;min-height:48px}.act h2{margin:4px 0 6px}.act details{margin:12px 0}.act summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.note-w{background:#FBEFD6;padding:8px 12px;border-radius:6px}</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/teachers/ten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="Class in 10 minutes — The AI Prof">
+<meta property="og:description" content="Pick a subject, the time you have and whether students have phones. Get one free classroom activity ready to run.">
+<meta property="og:url" content="https://aiprof.org.in/teachers/ten/">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "Class in 10 minutes", "url": "https://aiprof.org.in/teachers/ten/", "description": "Pick a subject, the time you have and whether students have phones. Get one free classroom activity ready to run.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "Teachers", "item": "https://aiprof.org.in/teachers/"}, {"@type": "ListItem", "position": 3, "name": "Class in 10 minutes", "item": "https://aiprof.org.in/teachers/ten/"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="wm" href="../../"><img src="../../assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
+<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav class="primary" id="nav-primary" aria-label="Primary"><a href="../../simulations/">Simulations</a><a href="../../reality/">Reality</a><a href="../../cases/">Cases</a><a href="../../teachers/" aria-current=page>Teachers</a><a href="../../about/">About</a></nav></div></header>
+<main class="wrap">
+<section><p class="kicker">For teachers</p><h1 style="font-size:2.1rem">Class in 10 minutes</h1><p class="lede narrow">Nothing ready? Choose three things and get one activity you can start now.</p>
+<form class="box ask" id="f" onsubmit="return false"><div><label for="s">Subject</label><select id="s"></select></div><div><label for="m">Time you have</label><select id="m"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div><div><label for="p">Phones</label><select id="p"><option value="0">No phones</option><option value="1">One for each team</option><option value="2">Everyone has one</option></select></div></form>
+<div id="out" aria-live="polite"></div></section>
+<section style="padding-top:0"><p class="muted narrow">Times are planned, not yet tested in class. Answers to simulations and cases are in the <a href="../notes/">teaching notes</a>, which need a free teacher code.</p></section>
+</main>
+<footer class="site"><div class="wrap footer-grid"><p>The AI Prof is an initiative for free, practice-based business education. Content <a href="../../about/#licence">CC BY-NC-SA 4.0</a>, code MIT.</p><nav aria-label="Footer"><a href="../../about/#licence">Licence</a><a href="../../about/#privacy">Privacy</a><a href="mailto:hey@aiprof.org.in">Contact</a></nav></div></footer>
+<script>document.querySelector('.menu-toggle').addEventListener('click',function(){var o=document.getElementById('nav-primary').classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
+<script src="activities.js"></script><script>
+(function(){var A=window.TEN,$=function(i){return document.getElementById(i)},i=0,L=[];
+var S=[];A.forEach(function(a){a.s.forEach(function(x){if(S.indexOf(x)<0)S.push(x)})});S.sort();$('s').innerHTML=S.map(function(x){return '<option>'+x+'</option>'}).join('');
+try{var q=new URLSearchParams(location.search).get('subject');if(q&&S.indexOf(q)>=0)$('s').value=q}catch(e){}
+function find(){var s=$('s').value,m=+$('m').value,p=+$('p').value;i=0;
+L=A.filter(function(a){return a.s.indexOf(s)>=0&&a.p<=p}).map(function(a){return {a:a,fit:a.m<=m}});
+L.sort(function(x,y){return (y.fit-x.fit)||(x.fit?(y.a.m-x.a.m)||(y.a.p-x.a.p):x.a.m-y.a.m)});L=L.filter(function(x){return x.fit||!L[0].fit});draw()}
+function draw(){var o=$('out');if(!L.length){o.innerHTML='<div class="box"><p>Nothing here without phones for this subject yet. Try “One for each team”.</p></div>';return}
+var x=L[i%L.length],a=x.a;o.innerHTML='<div class="box act">'+(x.fit?'':'<p class="note-w">This one needs '+a.m+' minutes. It is the shortest we have for your choice.</p>')+'<p class="eyebrow">'+a.m+' minutes · '+['No phones','One phone for each team','A phone each'][a.p]+(a.need?' · Bring: '+a.need:'')+'</p><h2>'+a.t+'</h2><p>'+a.w+'</p><h3>Do this</h3><ol>'+a.d.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol><h3>Close with</h3><p>'+a.c+'</p>'+(a.k?'<details><summary>What to expect (for you)</summary><p>'+a.k+'</p></details>':'')+(a.h?'<p><a class="cta" href="../../'+a.h+'">'+(a.hl||'Open it')+'</a></p>':'')+'<p class="noprint"><button class="btn" id="nx">'+(L.length>1?'Show another ('+(i%L.length+1)+' of '+L.length+')':'Only one so far')+'</button> <button class="btn" onclick="window.print()">Print</button></p></div>';
+var n=$('nx');if(L.length<2)n.disabled=true;n.onclick=function(){i++;draw();$('out').scrollIntoView({block:'start'})}}
+['s','m','p'].forEach(function(k){$(k).addEventListener('change',find)});find()})();</script>
+</body>
+</html>

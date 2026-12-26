@@ -59,6 +59,13 @@ Short cards on recent company moves, each tied to strategy theory, with up to th
 - [Four point six stars](https://aiprof.org.in/cases/four-point-six-stars/): Nine days before the festive sale, an intern finds that 900 of a hair oil's five-star reviews were bought. The founder wants to wait. Invented company. Dilemma case. Fits: DSC 13 Business Ethics and Governance, Units 1 and 2; DSC 14 Legal Aspects of Business, Unit 4; DSC 15 New Age Marketing, Unit 3; DSC 2 Statistics for Business Decisions.
 - [The 6,000-kurta order](https://aiprof.org.in/cases/the-6000-kurta-order/): An export buyer wants 6,000 kurtas before Diwali. The accountant and the BMS student both say yes. The floor supervisor asks who will stitch them. Invented company. Numbers case. Fits: DSC 4 Cost and Management Accounting, Unit 2; DSC 10 Quantitative Techniques, Units 1 and 2; DSC 18 Operations Management, Unit 4; DSC 9 Organisational Behaviour, Unit 4.
 
+## More
+
+- [Prof Bit’s Railway](https://aiprof.org.in/railway/): the invented businesses of the site as stations on one line, by subject.
+- [Take it home](https://aiprof.org.in/take-home/): four calculators for a family shop, in English and Hindi.
+- [Class in 10 minutes](https://aiprof.org.in/teachers/ten/): one ready classroom activity by subject, time and phones.
+- [Student Case Lab](https://aiprof.org.in/cases/lab/): a kit for student teams to write a one-page case.
+
 ## For teachers
 
 - [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.

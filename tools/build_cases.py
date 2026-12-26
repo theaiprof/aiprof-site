@@ -44,7 +44,7 @@ def page(title, desc, crumb, h1, body, robots=''):
 for c in CASES:
     d = os.path.join(ROOT, 'cases', c['slug'])
     papers = ' · '.join(e(p) for p in c['papers'])
-    intro = f'<p><span class="tag">{e(c["facts"])}</span> <span class="tag">{e(c["form"])}</span></p>\n<p class="note">{e(c["basis"])}</p>\n'
+    intro = f'<p><span class="tag">{e(c["facts"])}</span> <span class="tag">{e(c["form"])}</span></p>\n<p class="note">{e(c["basis"])}</p>\n' + ('<p class="noprint"><a href="visual.html"><b>Read this case in pictures</b></a> (12 pictures, about 4 minutes)</p>\n' if c.get('visual') else '')
     after = f'''
 <h2>Before class</h2>
 <p>Bring a decision, two numbers that support it, and the strongest reason you could be wrong.</p>
