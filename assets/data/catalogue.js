@@ -155,6 +155,13 @@
      teaches:['communication process: sender, encoding, message, media, decoding, receiver, feedback, noise','importance of promotion','promotion mix: advertising, personal selling, sales promotion, public relations, direct marketing','integrated marketing communication','rural marketing','digital marketing','social marketing','sustainable marketing and green claims'],
      courses:['Principles of Marketing (DU BMS DSC 6), Unit 3','Principles of Marketing (DU B.Com/BA Prog DSC 3.1), Unit 4','Principles of Marketing','Marketing Management'],
      keywords:['principles of marketing','pom','marketing','unit 4','promotion','promotion mix','promotion decisions','communication process','encoding','decoding','noise','clutter','field of experience','brand linkage','recall test','advertising','personal selling','sales promotion','coupons','public relations','publicity','press release','direct marketing','imc','integrated marketing communication','one voice','rural marketing','wall painting','haat','digital marketing','reels','social marketing','social media','sustainable marketing','green marketing','greenwashing','asci','b.com','dsc 3.1','classroom game','team game']},
+    {id:'SIM-022', title:'Costing Floor', href:'simulations/sim-022-costing-floor/', play:'simulations/sim-022-costing-floor/play.html',
+     subjects:['Accounting','Operations'], area:'Cost Accounting', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'20–40 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim022.svg', thumbAlt:'A steel tiffin under a press beside three bars of unequal height, from Costing Floor',
+     summary:'Run one month at a steel tiffin factory where the press does not have enough minutes. Decide on a product that “loses money”, who goes first, whether to buy lids, and a hotel order priced below full cost. PG adds activity-based costing and buying extra press time.',
+     teaches:['contribution','key factor','relevant cost','opportunity cost','make or buy','special order pricing','dropping a product','activity-based costing','shadow price'],
+     courses:['Cost and Management Accounting (DU DSC 4), Units 2 and 5','Management Accounting','Cost Accounting','Quantitative Techniques: shadow price'],
+     keywords:['cost accounting','management accounting','costing','marginal costing','absorption costing','full cost','contribution','key factor','limiting factor','bottleneck','theory of constraints','relevant cost','avoidable cost','sunk cost','opportunity cost','make or buy','outsourcing','special order','export order','dropping a product line','shut down','product profitability','product mix','activity based costing','abc','cost driver','set up cost','cross subsidy','overtime','capacity','shadow price','factory','tiffin','manufacturing','dsc 4','cma']},
     {id:'SIM-001', title:'Reality Engine', href:'simulations/', play:null,
      subjects:['Strategy','Finance'], area:'Business Strategy', level:['PG'], stage:'Advanced', status:'Coming soon', runtime:'prompt', minutes:'', players:'Teams',
      thumb:null, thumbAlt:'',
@@ -180,7 +187,7 @@
       P('dsc17', 'Financial Institutions and Markets', {code:'DSC 17', related:['SIM-002'], also:['financial institutions','financial markets','money market','money markets','banking']})]],
     ['Accounting', [
       P('dsc3', 'Financial Accounting', {code:'DSC 3', ids:['SIM-007']}),
-      P('dsc4', 'Cost and Management Accounting', {code:'DSC 4', related:['SIM-006'], also:['cost accounting','management accounting']})]],
+      P('dsc4', 'Cost and Management Accounting', {code:'DSC 4', ids:['SIM-022'], related:['SIM-006'], also:['cost accounting','management accounting']})]],
     ['Economics', [
       P('dsc5', 'Microeconomics', {code:'DSC 5', ids:['SIM-006','SIM-010']}),
       P('dsc8', 'Macroeconomics', {code:'DSC 8', also:['inflation']})]],
@@ -188,13 +195,13 @@
       P('dsc9', 'Organisational Behaviour', {code:'DSC 9', ids:['SIM-009'], also:['organizational behaviour','organizational behavior']}),
       P('dsc12', 'Human Resource Management', {code:'DSC 12', ids:['SIM-009'], also:['hrm']})]],
     ['Operations', [
-      P('dsc18', 'Operations Management', {code:'DSC 18', related:['SIM-003','SIM-010'], also:['forecasting','scheduling','kanban','lean production']})]],
+      P('dsc18', 'Operations Management', {code:'DSC 18', related:['SIM-022','SIM-003','SIM-010'], also:['forecasting','scheduling','kanban','lean production']})]],
     ['Management basics', [
       P('dsc1', 'Fundamentals of Management', {code:'DSC 1', ids:['SIM-009','SIM-011'], also:['principles of management']})]],
     ['Analytics and statistics', [
       P('dsc2', 'Statistics for Business Decisions', {code:'DSC 2', also:['statistics','business statistics']}),
       P('dsc7', 'Business Analytics', {code:'DSC 7', also:['analytics']}),
-      P('dsc10', 'Quantitative Techniques', {code:'DSC 10', also:['operations research']})]],
+      P('dsc10', 'Quantitative Techniques', {code:'DSC 10', related:['SIM-022'], also:['operations research']})]],
     ['Law and ethics', [
       P('dsc13', 'Business Ethics and Governance', {code:'DSC 13', also:['business ethics','ethics','corporate governance']}),
       P('dsc14', 'Legal Aspects of Business', {code:'DSC 14', also:['business law','law']})]],
