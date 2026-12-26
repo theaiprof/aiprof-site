@@ -59,6 +59,9 @@ html[data-theme=dark] .pc-badge.recent{color:#0F1A16}
 .pc-tags>*{flex:none}
 .p-chip{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--rule);font-size:.8rem;color:var(--ledger);text-decoration:none;background:transparent}
 .pc-act{display:flex;gap:8px;margin-top:auto}
+.pc-sim{display:flex;align-items:center;min-height:32px;font-weight:600;font-size:.92rem;color:var(--ledger)}
+.pf-tools .pf-title{margin-top:0;margin-bottom:0;padding-bottom:0;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:.92rem;color:var(--muted)}
+.pf-title strong{font-family:"Iowan Old Style",Charter,Georgia,serif;font-size:1.2rem;color:var(--ink)}
 .pc-act button,.ps-btn{flex:1;min-height:44px;border-radius:22px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
 .pc-act .pc-more,.ps-btn.primary{background:var(--marigold);border-color:var(--marigold);color:#17202A}
 .pc-n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.35);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:10px}
