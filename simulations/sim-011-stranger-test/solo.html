@@ -197,6 +197,11 @@
     if (n.type === 'night' && n.cold && (!R.best || n.score > R.best.score)) { R.best = { score: n.score, night: n.n }; n.newBest = true; }
     save();
   }
+  function classSave(ni) { /* class version: one saved attempt for each night of six decisions */
+    var n = R.nights[ni]; if (!window.AIPROFClass || n.type !== 'night' || n.sent) return;
+    n.sent = 1; save(); var its = itemsOf(n.items), s = runStored(n);
+    AIPROFClass.submit({ score: n.score, max: 100, parts: s.res.rows.map(function (row, i) { return { d: its[i].title, c: 'A mission others can use', x: (row.sealed === 'G' ? 'Go' : row.sealed === 'N' ? 'No-Go' : String(row.sealed)) + '; card ' + (row.result === 'carried' ? 'carried it' : row.result === 'misled' ? 'misled' : 'was silent'), p: row.result === 'carried' ? 1 : 0, m: 1 }; }) });
+  }
   function closeNights() {
     var now = Date.now();
     R.nights.forEach(function (n) { if (n.status !== 'done' && n.score !== undefined) { n.status = 'done'; n.closed = now; } });
@@ -624,7 +629,7 @@
     var yes = b.getAttribute('data-yes');
     if (yes === 'lock') { pendingAsk = null; doLock(); return; }
     if (yes === 'seal') { pendingAsk = null; setStep('reserve'); return; }
-    if (yes === 'reserve') { pendingAsk = null; runAndStore(ip.ni); setStep('night'); return; }
+    if (yes === 'reserve') { pendingAsk = null; runAndStore(ip.ni); setStep('night'); classSave(ip.ni); return; }
     var clr = b.getAttribute('data-clear');
     if (clr && ip && ip.draft) { ip.draft[clr] = ''; save(); render(); return; }
     var k = b.getAttribute('data-k');

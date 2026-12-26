@@ -110,7 +110,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
       '<p class="note">Your code: <b>' + esc(S.code) + '</b>. It deals your shifts and stays on this device.</p>' +
       '<div class="stack">' + btn('start', c ? 'Resume shift ' + c.n : 'Start shift ' + S.next, 'primary') + btn('how', 'How it works', 'quiet') + btn('hist', 'History', 'quiet') + btn('carry', 'Carry code', 'quiet') +
       (c ? btn('abandon', 'Abandon shift ' + c.n, 'quiet') : '') + '</div></div>' +
-      '<div class="sheet"><h2>Your watch record</h2>' + record(S.rec) + '<p class="note">Shifts played: ' + Math.max(0, S.next - 1 - (S.cur ? 1 : 0)) + '. No best score is kept, and nothing is ranked.</p></div>');
+      '<div class="sheet"><h2>Your watch record</h2>' + (window.AIPROFClass && S.cur ? '<p class="note">Opens when this shift is finished.</p>' : record(S.rec)) + '<p class="note">Shifts played: ' + Math.max(0, S.next - 1 - (S.cur ? 1 : 0)) + '. No best score is kept, and nothing is ranked.</p></div>');
     on('start', function () {
       if (!S.cur) { S.cur = { n: S.next, i: 0, t: 0, begun: false, phase: 'month', res: [] }; S.next++; save(); }
       go('play');
@@ -208,18 +208,29 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     var c = S.cur, sc = EW.score(w, a, x);
     c.res.push({ sid: w.sid, a: a, x: x, outcome: sc.outcome, points: sc.points, timing: sc.timing, resp: sc.resp });
     EW.addToRecord(S.rec, sc);
-    c.phase = 'reveal'; save(); showAll = false; render(); window.scrollTo(0, 0);
+    showAll = false;
+    if (window.AIPROFClass) { /* class version: nothing is revealed until all five watches are done */
+      if (c.i < 4) { c.i++; c.t = 0; c.phase = 'month'; save(); render(); window.scrollTo(0, 0); return; }
+      finishShift(); go('summary'); window.AIPROFNote && AIPROFNote.done();
+      var done = S.last; AIPROFClass.submit({ score: done.res.reduce(function (t, r) { return t + r.points; }, 0), max: 500, parts: done.res.map(function (r, i) {
+        var wt = EW.watch(S.code, done.n, i, r.sid); return { d: wt.unit.name, c: ({ PC: 'Premise broke (new capacity)', PS: 'Premise shift', CM: 'Capex outside the mandate', SV: 'Starving a Build', ST: 'Structure blocks the plan', CU: 'Culture blocks the plan', LD: 'Leader blocks the plan', RK: 'Growth bought with risk', SB: 'Reading a scare', SL: 'Reading a scare' })[wt.ty], x: r.outcome + (r.x ? '; response: ' + respName(r.x) : '; no alarm'), p: r.points, m: 100 }; }) });
+      return;
+    }
+    c.phase = 'reveal'; save(); render(); window.scrollTo(0, 0);
   }
   // E-6 Reveal
-  function reveal() {
-    var c = S.cur, res = c.res[c.res.length - 1], w = EW.watch(S.code, c.n, c.i, res.sid), brk = w.s != null;
+  function revealBlock(c, i) {
+    var res = c.res[i], w = EW.watch(S.code, c.n, i, res.sid), brk = w.s != null;
     var pts = brk && (res.outcome === 'Caught' || res.outcome === 'Too late') ? '<p>Timing ' + res.timing + ' + response ' + res.resp + ' = <b>' + res.points + '</b> points.</p>' : '<p><b>' + res.points + '</b> points.</p>';
     var val = brk ? '<p>Value protected: Rs ' + EW.protectedValue(w, { timing: res.timing || 0 }) + ' crore (illustrative).</p>' : '';
     var key = brk ? '<p class="note">Your response: ' + esc(respName(res.x)) + '. The cure that fits: ' + esc(respName(w.st.key)) + (w.st.half ? ' (half credit: ' + esc(respName(w.st.half)) + ')' : '') + '.</p>' : '';
-    h('<p class="eyebrow">E-6 · Reveal · Watch ' + (c.i + 1) + ' of 5</p><div class="sheet copper"><h1>' + esc(w.unit.name) + '</h1><p class="outcome">' + esc(res.outcome) + '</p>' + pts + val + key +
+    return '<div class="sheet copper"><h1>' + esc(w.unit.name) + '</h1><p class="outcome">' + esc(res.outcome) + '</p>' + pts + val + key +
       '<h2>What was really happening</h2><p>' + esc(EW.TEXT.real[w.ty]) + '</p><p class="note">Storyline: ' + esc(EW.TYPE_NAMES[w.ty]) + '. ' + (brk ? 'It started in ' + esc(EW.MONTHS[w.b - 1]) + (w.ty === 'PC' ? ', and the news came a month before' : '') + '.' : 'Nothing underneath was wrong.') + (res.a ? ' You raised the alarm in ' + esc(EW.MONTHS[res.a - 1]) + '.' : ' You did not raise the alarm.') + '</p>' +
-      '<h2>The full year</h2>' + yearTable(w, 12, { b: w.b, a: res.a }) +
-      '<div class="stack">' + btn('next', c.i < 4 ? 'Next watch' : 'See the shift', 'primary') + '</div></div>');
+      '<h2>The full year</h2>' + yearTable(w, 12, { b: w.b, a: res.a })  + '</div>';
+  }
+  function reveal() {
+    var c = S.cur, block = revealBlock(c, c.res.length - 1);
+    h('<p class="eyebrow">E-6 · Reveal · Watch ' + (c.i + 1) + ' of 5</p>' + block + '<div class="stack">' + btn('next', c.i < 4 ? 'Next watch' : 'See the shift', 'primary') + '</div>');
     on('next', function () {
       if (c.i < 4) { c.i++; c.t = 0; c.phase = 'month'; save(); render(); window.scrollTo(0, 0); }
       else { finishShift(); go('summary'); window.AIPROFNote && AIPROFNote.done(); }
@@ -233,7 +244,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     h('<p class="eyebrow">E-7 · Shift summary</p><div class="sheet copper"><h1>Shift ' + c.n + '</h1><div class="tblw"><table><thead><tr><th>Unit</th><th>Outcome</th><th class="n">Points</th></tr></thead><tbody>' +
       c.res.map(function (r) { return '<tr><td>' + esc(EW.UNITS[EW.ST[r.sid].u].name) + '</td><td>' + esc(r.outcome) + '</td><td class="n">' + r.points + '</td></tr>'; }).join('') +
       '<tr><td colspan="2"><b>Shift total</b></td><td class="n"><b>' + tot + '</b> of 500</td></tr></tbody></table></div>' +
-      '<h2>Your watch record</h2>' + record(S.rec) + '<div class="stack">' + btn('nextS', 'Next shift', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
+      '<h2>Your watch record</h2>' + record(S.rec) + (window.AIPROFClass ? '<h2>Watch by watch</h2>' + c.res.map(function (r, i) { return revealBlock(c, i); }).join('') : '') + '<div class="stack">' + btn('nextS', 'Next shift', 'primary') + btn('home', 'Home', 'quiet') + '</div></div>');
     on('nextS', function () { S.cur = { n: S.next, i: 0, t: 0, begun: false, phase: 'month', res: [] }; S.next++; save(); go('play'); });
     on('home', function () { go('home'); });
   }

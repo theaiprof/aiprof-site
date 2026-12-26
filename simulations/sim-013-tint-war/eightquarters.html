@@ -219,7 +219,7 @@
     ctx.textContent = 'Sheet ' + o.n + ' · case ' + (o.slot + 1) + ' · why';
     return '<h1>Why will it go that way?</h1><p class="note">' + esc(it.biz) + ': ' + esc(it.move) + '</p><p>Pick the line that best explains the shape.</p><div class="whys">' +
       it.whyLines.map(function (l, i) { return '<button type="button" data-why="' + i + '" aria-pressed="' + (o.why === i) + '">' + esc(l) + '</button>'; }).join('') + '</div>' +
-      '<p class="note">After Reveal there is no going back.</p><div class="row"><button type="button" class="primary" data-go="reveal"' + (o.why == null ? ' disabled' : '') + '>Reveal</button><button type="button" class="link" data-go="draw">Back to the chart</button></div>';
+      '<p class="note">' + (window.AIPROFClass ? 'After this there is no going back. You will see what happened when all four cases are done.' : 'After Reveal there is no going back.') + '</p><div class="row"><button type="button" class="primary" data-go="reveal"' + (o.why == null ? ' disabled' : '') + '>' + (window.AIPROFClass ? 'Lock this case' : 'Reveal') + '</button><button type="button" class="link" data-go="draw">Back to the chart</button></div>';
   }
 
   // ---------- S-5 Reveal ----------
@@ -248,6 +248,7 @@
       s.items.map(function (x, i) { return '<tr><td>' + esc(its[i].biz) + ' (' + esc(its[i].shape) + ')' + (s.repeat[i] ? ' · seen before' : '') + '</td><td>' + x.total + ' of 10</td><td>' + sgn(x.hope) + '</td></tr>'; }).join('') + '</table></div>';
     h += '<p>Hope gap for the sheet ' + sgn(s.hope) + '. ' + esc(EQ.hopeLine(s.hope)) + '</p>';
     h += r.added.length ? r.added.map(function (k) { return '<p class="ok"><b>New shape: ' + esc(shapeName(k)) + '</b></p>'; }).join('') : '<p class="note">No new shape on this sheet.</p>';
+    if (window.AIPROFClass) h += s.items.map(function (x, i) { return '<h2>' + (i + 1) + '. ' + esc(its[i].biz) + '</h2><p class="note">' + esc(its[i].move) + '</p>' + revealBlock(its[i], x); }).join('');
     h += '<p>Shapes you can draw: <b>' + Object.keys(rec.shapes).length + ' of 30</b>.</p><div class="row"><button type="button" class="primary" data-go="deal">Next sheet</button><button type="button" data-go="home">Home</button></div>';
     return h;
   }
@@ -336,7 +337,7 @@
       if (g === 'drawn') { if (setCount(rec.open) < 8) return; stage('why'); return; }
       if (g === 'reveal') {
         var o = rec.open, it = cur(); if (o.why == null || o.items.length !== o.slot) { if (o.items.length > o.slot) stage('reveal'); return; }
-        o.items.push(EQ.itemRecord(it, o.drawn, o.why)); stage('reveal'); return;
+        o.items.push(EQ.itemRecord(it, o.drawn, o.why)); if (window.AIPROFClass) { save(); g = 'nextItem'; } else { stage('reveal'); return; }
       }
       if (g === 'nextItem') {
         var op = rec.open;
@@ -345,7 +346,8 @@
           op.drawn = EQ.blank(ni); op.moved = [false, false, false, false, false, false, false, false]; op.why = null; sel = 1; typed = false;
           stage('case'); return;
         }
-        lastResult = EQ.finishSheet(rec); save(); go('result'); window.AIPROFNote && AIPROFNote.done(); return;
+        lastResult = EQ.finishSheet(rec); save(); go('result');
+        if (window.AIPROFClass) { var cs = lastResult.sheet, ci = EQ.sheet(rec.code, cs.n); AIPROFClass.submit({ score: cs.total, max: 40, parts: cs.items.map(function (x, i) { return { d: ci[i].biz + ': ' + ci[i].fig, c: ci[i].topic, x: 'Reason: ' + ci[i].whyLines[x.why] + (x.parts.why ? ' (right)' : ' (not the best reason)') + '; hope gap ' + x.hope, p: x.total, m: 10 }; }) }); } window.AIPROFNote && AIPROFNote.done(); return;
       }
       if (g === 'copy') {
         var ta = document.getElementById('bk'), done = function () { var c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; };

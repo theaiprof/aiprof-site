@@ -1,0 +1,22 @@
+-- AI Prof classroom database (Cloudflare D1). Times are Unix seconds.
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, google_sub TEXT UNIQUE, email TEXT NOT NULL UNIQUE, name TEXT, role TEXT NOT NULL DEFAULT 'student' CHECK(role IN ('student','teacher','owner')), status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('pending','active','blocked')), created_at INTEGER NOT NULL, last_seen INTEGER, code_hash TEXT);
+CREATE TABLE IF NOT EXISTS classes (id INTEGER PRIMARY KEY, teacher_id INTEGER NOT NULL REFERENCES users(id), name TEXT NOT NULL, course TEXT, code TEXT NOT NULL UNIQUE, allowlist_only INTEGER NOT NULL DEFAULT 1, starts_on TEXT, ends_on TEXT, delete_on TEXT, created_at INTEGER NOT NULL, archived_at INTEGER, notice_name TEXT, notice_contact TEXT);
+CREATE TABLE IF NOT EXISTS roster (class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE, email TEXT NOT NULL, section TEXT, tutorial_group TEXT, name TEXT, code_hash TEXT, PRIMARY KEY(class_id,email));
+CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id), nickname TEXT NOT NULL, section TEXT, tutorial_group TEXT, teacher_note TEXT, joined_at INTEGER NOT NULL, removed_at INTEGER, UNIQUE(class_id,user_id), UNIQUE(class_id,nickname));
+CREATE TABLE IF NOT EXISTS assignments (id INTEGER PRIMARY KEY, class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE, sim_id TEXT NOT NULL, sim_variant TEXT NOT NULL DEFAULT 'public', opens_at INTEGER, due_at INTEGER, max_attempts INTEGER NOT NULL DEFAULT 3, reveal TEXT NOT NULL DEFAULT 'after_finish', leaderboard TEXT NOT NULL DEFAULT 'off', created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY, assignment_id INTEGER NOT NULL REFERENCES assignments(id) ON DELETE CASCADE, member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE, attempt_no INTEGER NOT NULL, client_key TEXT NOT NULL UNIQUE, sim_version TEXT, level TEXT, started_at INTEGER, finished_at INTEGER, active_seconds INTEGER, score REAL, score_max REAL, verdict TEXT, late INTEGER NOT NULL DEFAULT 0, offline INTEGER NOT NULL DEFAULT 0, received_at INTEGER NOT NULL, UNIQUE(assignment_id,member_id,attempt_no));
+CREATE TABLE IF NOT EXISTS decisions (attempt_id INTEGER NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, seq INTEGER NOT NULL, decision TEXT NOT NULL, concept TEXT, choice TEXT, points REAL, points_max REAL, sureness INTEGER, reason TEXT, seconds INTEGER, PRIMARY KEY(attempt_id,seq));
+CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY, class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE, member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE, attempt_id INTEGER REFERENCES attempts(id) ON DELETE CASCADE, kind TEXT NOT NULL CHECK(kind IN ('auto','teacher')), batch TEXT, body TEXT NOT NULL, created_at INTEGER NOT NULL, opened_at INTEGER);
+CREATE TABLE IF NOT EXISTS consents (user_id INTEGER NOT NULL REFERENCES users(id), class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE, kind TEXT NOT NULL, version TEXT NOT NULL, given INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(user_id,class_id,kind,version));
+CREATE TABLE IF NOT EXISTS access_log (id INTEGER PRIMARY KEY, user_id INTEGER, action TEXT NOT NULL, class_id INTEGER, target TEXT, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, class_id INTEGER, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS login_fails (email TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS i_classes_teacher ON classes(teacher_id);
+CREATE INDEX IF NOT EXISTS i_roster_email ON roster(email);
+CREATE INDEX IF NOT EXISTS i_members_user ON members(user_id);
+CREATE INDEX IF NOT EXISTS i_assign_class ON assignments(class_id);
+CREATE INDEX IF NOT EXISTS i_attempts_member ON attempts(member_id);
+CREATE INDEX IF NOT EXISTS i_attempts_live ON attempts(assignment_id, received_at);
+CREATE INDEX IF NOT EXISTS i_feedback_member ON feedback(member_id);
+CREATE INDEX IF NOT EXISTS i_feedback_class ON feedback(class_id);
+CREATE INDEX IF NOT EXISTS i_fails ON login_fails(email, at);

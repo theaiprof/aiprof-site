@@ -349,6 +349,9 @@
         FP.recompute(rec); confirmBox = null; proofNo = a.fileNo;
         if (save()) go('proof'); else render();
         if (g === 'signYes' && window.AIPROFNote) AIPROFNote.done();
+        if (g === 'signYes' && window.AIPROFClass) { var sc = a.score; AIPROFClass.submit({ score: sc.total, max: 50, parts: [
+          { d: 'Lineup', c: 'Reading industry structure', x: sc.d1 + ' of 25', p: sc.d1, m: 25 }, { d: 'Shift', c: 'Tracing events to forces', x: sc.d2 + ' of 10', p: sc.d2, m: 10 },
+          { d: 'Gap', c: 'Sources of advantage', x: sc.d3 + ' of 10', p: sc.d3, m: 10 }, { d: 'Place', c: 'Competitive position', x: sc.d4 + ' of 5', p: sc.d4, m: 5 }] }); }
         return;
       }
       if (g === 'copy') {
