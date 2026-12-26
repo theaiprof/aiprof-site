@@ -172,6 +172,7 @@
   function names(k){ return String(D.class[k] || '').split(',').filter(Boolean); }
   function uniq(k){ var o = {}; names(k === 'section' ? 'sections' : 'groups').forEach(function(x){ o[x] = 1; }); D.members.forEach(function(m){ if (m[k]) o[m[k]] = 1; }); return Object.keys(o).sort().map(function(x){ return [x, x]; }); }
   function draw(){
+    if (!/^#\/c\//.test(location.hash)) return; /* the teacher has moved to another page */
     if (T.stu) return student(T.stu);
     var tabs = [['over', 'Overview'], ['stu', 'Students'], ['choice', 'Choices'], ['fb', 'Feedback'], ['csv', 'Downloads'], ['setup', 'Set up']];
     var h = '<p class="noprint"><a href="#/">My classes</a></p><div class="row" style="justify-content:space-between"><h1>' + esc(D.class.name) + '</h1><a class="btn noprint" href="#/p/' + D.class.id + '">Projector view</a></div>' + warn(D.class) + '<div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (T.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
