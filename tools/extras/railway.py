@@ -58,7 +58,7 @@ def body():
     for k, city, line, firms in ST:
         h += f'<li class="stop" id="{k}"><span class="dot" aria-hidden="true"></span><div class="plat"><svg viewBox="0 0 400 150" aria-hidden="true">{ART[k]}</svg><div class="sign"><h2>{e(city)}</h2><p>{e(line)}</p></div>'
         for firm, what, go, nxt in firms:
-            h += f'<div class="firm"><h3>{e(firm)}</h3><p>{e(what)}</p><ul>' + ''.join(f'<li data-s="{e(s)}"><a href="../{u}"><b>{e(s)}</b> {e(t)}</a></li>' for s, t, u in go) + '</ul>' + (f'<p class="nx"><b>Planned:</b> {e(nxt)}</p>' if nxt else '') + '</div>'
+            h += f'<div class="firm"><h3>{e(firm)}</h3><p>{e(what)}</p><ul>' + ''.join(f'<li data-s="{e(s)}"><a href="../{u}"><b>{e(s)}</b> {e(t)}</a></li>' for s, t, u in go) + '</ul>' + (f'<p class="nx"><b>Talk about:</b> {e(nxt)}</p>' if nxt else '') + '</div>'
         h += '</div></li>'
     return h + '</ol></div>'
 CSS = '''.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:600;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ledger);color:#fff}
