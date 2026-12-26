@@ -4,8 +4,24 @@ const SIMS = {
   'SIM-011': { t: 'The Stranger Test: The Night Shift', p: 'simulations/sim-011-stranger-test/', f: 'solo.html', max: 100, min: -100, k: ['nightshift.v1'] },
   'SIM-012': { t: 'Initiating Coverage: Fingerprints', p: 'simulations/sim-012-initiating-coverage/', f: 'fingerprints.html', max: 50, min: 0, k: ['aiprof.sim012.fingerprints.v1'] },
   'SIM-013': { t: 'Tint War: Eight Quarters', p: 'simulations/sim-013-tint-war/', f: 'eightquarters.html', max: 40, min: 0, k: [] },
-  'SIM-014': { t: 'Review Cycle: Early Warning', p: 'simulations/sim-014-review-cycle/', f: 'earlywarning.html', max: 500, min: 0, k: ['earlywarning.v1'] }
+  'SIM-014': { t: 'Review Cycle: Early Warning', p: 'simulations/sim-014-review-cycle/', f: 'earlywarning.html', max: 500, min: 0, k: ['earlywarning.v1'] },
+  'SIM-002': { t: 'Zero-Sum Trading', p: 'simulations/sim-002-zero-sum-trading/', f: 'solo-play.html', k: [] },
+  'SIM-003': { t: "Empty Rooms Don't Keep", p: 'simulations/sim-003-empty-rooms/', f: 'play.html', k: [] },
+  'SIM-004': { t: 'Mind the Gap', p: 'simulations/sim-004-mind-the-gap/', f: 'play.html', k: [] },
+  'SIM-005': { t: 'Seven Ps, One Promise', p: 'simulations/sim-005-seven-ps/', f: 'play.html', k: [] },
+  'SIM-006': { t: 'Chai Cart Economics', p: 'simulations/sim-006-chai-cart/', f: 'play.html', k: [] },
+  'SIM-007': { t: 'The Kirana Ledger', p: 'simulations/sim-007-kirana-ledger/', f: 'play.html', k: [] },
+  'SIM-008': { t: 'Capital Call', p: 'simulations/sim-008-capital-call/', f: 'play.html', k: [] },
+  'SIM-009': { t: 'First Team', p: 'simulations/sim-009-first-team/', f: 'play.html', k: [] },
+  'SIM-010': { t: 'Last Berth', p: 'simulations/sim-010-last-berth/', f: 'play.html', k: [] },
+  'SIM-015': { t: 'Trace', p: 'simulations/sim-015-trace/', f: 'play.html', k: [] },
+  'SIM-016': { t: 'Cut the Crowd', p: 'simulations/sim-016-cut-the-crowd/', f: 'play.html', k: [] },
+  'SIM-018': { t: 'Kaun Lega?', p: 'simulations/sim-018-kaun-lega/', f: 'shadow.html', k: [] },
+  'SIM-019': { t: 'Shelf Life', p: 'simulations/sim-019-shelf-life/', f: 'unboxed.html', k: [] },
+  'SIM-020': { t: 'Gate to Galli', p: 'simulations/sim-020-gate-to-galli/', f: 'ratelist.html', k: [] },
+  'SIM-021': { t: 'Cut Through', p: 'simulations/sim-021-cut-through/', f: 'thumbstop.html', k: [] }
 };
+/* a simulation without max saves only that it was finished, and the time taken */
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', json: 'application/json', webp: 'image/webp', png: 'image/png', ico: 'image/x-icon' };
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', DAY = 86400;
 const now = () => Math.floor(Date.now() / 1000);
@@ -21,14 +37,26 @@ const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s
 
 async function session(req, env) {
   const m = /(?:^|;\s*)sid=([a-f0-9]{64})/.exec(req.headers.get('cookie') || ''); if (!m) return null;
-  return env.DB.prepare("SELECT s.id sid, s.class_id scope, u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires>? AND u.status='active'").bind(await sha(m[1]), now()).first();
+  const u = await env.DB.prepare("SELECT s.id sid, s.class_id scope, u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires>? AND u.status='active'").bind(await sha(m[1]), now()).first();
+  if (u && u.scope) { u.scopes = [...(u.scope > 0 ? [u.scope] : []), ...(await all(env, 'SELECT class_id c FROM session_scopes WHERE session_id=?', u.sid)).map(x => x.c)]; u.sj = JSON.stringify(u.scopes); }
+  return u;
 }
-async function signIn(env, userId, scope, url) {
-  const t = hex(crypto.getRandomValues(new Uint8Array(32)));
+/* a student who signs in with a PIN sees only the classes that this PIN opened */
+const may = (u, id) => !u.scope || u.scopes.includes(+id);
+const MINE = '(? IS NULL OR c.id IN (SELECT value FROM json_each(?)))';
+const scopeOps = (env, sid, ids) => ids.map(i => env.DB.prepare('INSERT OR IGNORE INTO session_scopes(session_id,class_id) VALUES(?,?)').bind(sid, i));
+async function signIn(env, userId, scopes, url) {
+  const scope = scopes ? -1 : null, t = hex(crypto.getRandomValues(new Uint8Array(32)));
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO sessions(id,user_id,class_id,expires) VALUES(?,?,?,?)').bind(await sha(t), userId, scope || null, now() + 30 * DAY),
+    env.DB.prepare('INSERT INTO sessions(id,user_id,class_id,expires) VALUES(?,?,?,?)').bind(await sha(t), userId, scope, now() + 30 * DAY), ...scopeOps(env, await sha(t), scopes || []),
     env.DB.prepare('UPDATE users SET last_seen=? WHERE id=?').bind(now(), userId)]);
   return json({ ok: 1 }, 200, { 'set-cookie': `sid=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${30 * DAY}${url.protocol === 'https:' ? '; Secure' : ''}` });
+}
+/* the same student on the same phone: add the class to the sign-in they already have */
+async function enter(req, env, userId, ids, url) {
+  const u = await session(req, env);
+  if (u && u.scope && u.id === userId) { await env.DB.batch(scopeOps(env, u.sid, ids.filter(i => !u.scopes.includes(i))).concat(env.DB.prepare('UPDATE users SET last_seen=? WHERE id=?').bind(now(), userId))); return json({ ok: 1 }); }
+  return signIn(env, userId, ids, url);
 }
 async function userFor(env, email, name) {
   await env.DB.prepare('INSERT OR IGNORE INTO users(email,name,created_at) VALUES(?,?,?)').bind(email, name || null, now()).run();
@@ -52,7 +80,7 @@ async function own(env, u, id) {
   if (!c) throw new Bad('Class not found.', 404); return c;
 }
 async function memberOf(env, u, classId) {
-  if (u.scope && u.scope !== +classId) throw new Bad('Class not found.', 404);
+  if (!may(u, classId)) throw new Bad('Class not found.', 404);
   const m = await env.DB.prepare('SELECT * FROM members WHERE class_id=? AND user_id=? AND removed_at IS NULL').bind(+classId || 0, u.id).first();
   if (!m) throw new Bad('Class not found.', 404); return m;
 }
@@ -63,10 +91,11 @@ async function brake(env, key, max, secs) {
 }
 const miss = (env, key) => env.DB.prepare('INSERT INTO login_fails(email,at) VALUES(?,?)').bind(key, now()).run();
 const net = async req => 'net:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 20);
-/* student PINs: salted with class and email, slow to compute */
-async function pinHash(classId, email, pin) {
+/* student PINs: slow to compute, salted with the email, so one PIN can open all of a student's classes.
+   A teacher who resets a PIN changes it for their own class only. (Old ones, p$, were salted per class.) */
+async function pinHash(email, pin, classId) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
-  return 'p$' + hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('aiprof|' + classId + '|' + email), iterations: 10000 }, k, 256));
+  return (classId ? 'p$' : 'q$') + hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('aiprof|' + (classId ? classId + '|' : '') + email), iterations: 10000 }, k, 256));
 }
 const domains = v => [...new Set(String(v || '').toLowerCase().split(/[\s,;]+/).map(x => x.replace(/^.*@/, '')).filter(x => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(x)))].slice(0, 5).join(',') || null;
 const okPin = p => /^\d{6}$/.test(p) && !/^(\d)\1+$/.test(p) && !'01234567890'.includes(p) && !'09876543210'.includes(p);
@@ -77,7 +106,9 @@ async function classByCode(req, env, code) {
   if (!c) { await miss(env, key); throw new Bad('No class has that code. Check it with your teacher.', 404); }
   return c;
 }
-function mayJoin(c, e) {
+/* join_open: 0 closed, 1 anyone with the class code (and the right email ending), 2 only emails on the teacher's list */
+async function mayJoin(env, c, e) {
+  if (c.join_open === 2) { if (!await env.DB.prepare('SELECT 1 x FROM roster WHERE class_id=? AND email=?').bind(c.id, e).first()) throw new Bad('This email is not on the class list. Use the email you gave your teacher, or ask your teacher to add this one.', 403); return; }
   if (!c.join_open) throw new Bad('Joining is closed for this class. Ask your teacher.', 403);
   if (!okDomain(c, e)) throw new Bad('Use your college email. It should end with ' + c.domains.split(',').join(' or ') + '.', 403);
 }
@@ -128,25 +159,27 @@ async function api(req, env, url) {
     const c = await classByCode(req, env, b.code);
     const m = await env.DB.prepare('SELECT m.removed_at FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=?').bind(c.id, e).first();
     if (m && m.removed_at) throw new Bad('Your teacher has removed you from this class.', 403);
-    if (!m) mayJoin(c, e);
+    if (!m) await mayJoin(env, c, e);
     const secs = m ? [] : await all(env, 'SELECT DISTINCT section FROM members WHERE class_id=? AND removed_at IS NULL AND section IS NOT NULL ORDER BY 1 LIMIT 12', c.id);
     return json({ known: !!m, sections: secs.map(x => x.section), class: { name: c.name, course: c.course, notice_name: c.notice_name, notice_contact: c.notice_contact, delete_on: c.delete_on } });
   }
   if (path === 'join/new' && post) {
     const e = mail(b.email); if (!okMail(e)) throw new Bad('Check the email address.');
-    const c = await classByCode(req, env, b.code), pin = str(b.pin, 12); mayJoin(c, e);
+    const c = await classByCode(req, env, b.code), pin = str(b.pin, 12); await mayJoin(env, c, e);
     if (!okPin(pin)) throw new Bad('Choose a PIN of 6 digits that is not simple, like 123456 or 111111.');
     if (!str(b.name, 80)) throw new Bad('Write your full name.');
     const u = await userFor(env, e, str(b.name, 80)); if (u.status !== 'active') throw new Bad('This account is not active.', 403);
     await addMember(env, c, u, b);
-    await env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(c.id, e, pin), c.id, e).run();
-    return signIn(env, u.id, c.id, url);
+    await env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(e, pin), c.id, e).run();
+    return enter(req, env, u.id, [c.id], url);
   }
-  if (path === 'login/pin' && post) {
-    const e = mail(b.email), c = await classByCode(req, env, b.code), key = `pin:${c.id}:${e}`.slice(0, 140); await brake(env, key, 8, 900);
-    const r = await env.DB.prepare("SELECT r.code_hash,u.id FROM roster r JOIN users u ON u.email=r.email JOIN members m ON m.class_id=r.class_id AND m.user_id=u.id AND m.removed_at IS NULL WHERE r.class_id=? AND r.email=? AND u.status='active'").bind(c.id, e).first();
-    if (!r || !r.code_hash || r.code_hash !== await pinHash(c.id, e, str(b.pin, 12))) { await miss(env, key); throw new Bad('That PIN does not match. If you forgot it, ask your teacher for a new one.', 401); }
-    return signIn(env, r.id, c.id, url);
+  if (path === 'login/pin' && post) { /* the class code is not needed: the PIN opens every class it belongs to */
+    const e = mail(b.email), key = `pin:${e}`.slice(0, 140), pin = str(b.pin, 12); await brake(env, key, 8, 900);
+    const l = await all(env, "SELECT r.class_id c,r.code_hash h,u.id FROM roster r JOIN users u ON u.email=r.email JOIN members m ON m.class_id=r.class_id AND m.user_id=u.id AND m.removed_at IS NULL JOIN classes c ON c.id=r.class_id WHERE r.email=? AND r.code_hash IS NOT NULL AND c.archived_at IS NULL AND u.status='active' ORDER BY r.class_id DESC", e);
+    const h = await pinHash(e, pin), ok = l.filter(r => r.h === h);
+    if (!ok.length) for (const r of l.filter(r => r.h.startsWith('p$')).slice(0, 3)) if (r.h === await pinHash(e, pin, r.c)) { ok.push(r); await env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(h, r.c, e).run(); }
+    if (!ok.length) { await miss(env, key); throw new Bad('That email and PIN do not match. If you forgot the PIN, ask your teacher for a new one.', 401); }
+    return enter(req, env, ok[0].id, ok.map(r => r.c), url);
   }
   /* teachers register with a college ID card; the owner checks it */
   if (path === 'teacher/register' && post) {
@@ -173,10 +206,11 @@ async function api(req, env, url) {
   if (path === 'me' && !u) return json({ user: null, google: env.GOOGLE_CLIENT_ID || null });
   if (!u) throw new Bad('Please sign in.', 401);
   if (path === 'me') {
-    const joined = await all(env, 'SELECT c.id,c.name,c.course,m.nickname FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL AND c.archived_at IS NULL AND (? IS NULL OR c.id=?)', u.id, u.scope, u.scope);
-    const invited = await all(env, 'SELECT c.id,c.name,c.course,c.notice_name,c.notice_contact,c.delete_on FROM roster r JOIN classes c ON c.id=r.class_id WHERE r.email=? AND c.archived_at IS NULL AND (? IS NULL OR c.id=?) AND NOT EXISTS(SELECT 1 FROM members m WHERE m.class_id=c.id AND m.user_id=?)', u.email, u.scope, u.scope, u.id);
-    const teaches = teach(u) ? await all(env, 'SELECT c.*, (SELECT count(*) FROM roster r WHERE r.class_id=c.id) listed, (SELECT count(*) FROM members m WHERE m.class_id=c.id AND m.removed_at IS NULL) joined FROM classes c WHERE teacher_id=? AND archived_at IS NULL ORDER BY id DESC', u.id) : [];
-    return json({ user: { email: u.email, name: u.name, role: u.scope ? 'student' : u.role }, joined, invited, teaches, google: env.GOOGLE_CLIENT_ID || null, sims: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.t])) });
+    const joined = await all(env, "SELECT c.id,c.name,c.course,c.college,c.term,m.nickname,(SELECT count(*) FROM assignments s WHERE s.class_id=c.id AND (s.opens_at IS NULL OR s.opens_at<=?) AND (s.section IS NULL OR lower(s.section)=lower(coalesce(m.section,''))) AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.assignment_id=s.id AND a.member_id=m.id AND a.finished_at IS NOT NULL)) todo,(SELECT count(*) FROM feedback f WHERE f.member_id=m.id AND f.opened_at IS NULL) unread " + 'FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL AND c.archived_at IS NULL AND ' + MINE + ' ORDER BY c.id DESC', now(), u.id, u.sj || null, u.sj || null);
+    const invited = u.scope ? [] : await all(env, 'SELECT c.id,c.name,c.course,c.notice_name,c.notice_contact,c.delete_on FROM roster r JOIN classes c ON c.id=r.class_id WHERE r.email=? AND c.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM members m WHERE m.class_id=c.id AND m.user_id=?)', u.email, u.id);
+    const teaches = teach(u) ? await all(env, 'SELECT c.*, (SELECT count(*) FROM roster r WHERE r.class_id=c.id) listed, (SELECT count(*) FROM members m WHERE m.class_id=c.id AND m.removed_at IS NULL) joined, (SELECT count(*) FROM assignments a WHERE a.class_id=c.id) nsims FROM classes c WHERE teacher_id=? ORDER BY id DESC', u.id) : [];
+    if (teaches.length) { const l = await all(env, 'SELECT DISTINCT a.class_id c,a.sim_id s FROM assignments a JOIN classes c ON c.id=a.class_id WHERE c.teacher_id=?', u.id); for (const c of teaches) c.simlist = l.filter(x => x.c === c.id).map(x => x.s); }
+    return json({ user: { email: u.email, name: u.name, role: u.scope ? 'student' : u.role }, joined, invited, teaches, google: env.GOOGLE_CLIENT_ID || null, sims: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.t])), scored: Object.keys(SIMS).filter(k => SIMS[k].max), play: Object.fromEntries(Object.entries(SIMS).map(([k, v]) => [k, v.p + v.f])) });
   }
   if (path === 'logout' && post) { await env.DB.prepare('DELETE FROM sessions WHERE id=?').bind(u.sid).run(); return json({ ok: 1 }, 200, { 'set-cookie': 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' }); }
   if (path === 'teachers' && post) {
@@ -209,17 +243,24 @@ async function api(req, env, url) {
   if (path === 'classes' && post) {
     if (!teach(u)) throw new Bad('Not allowed.', 403);
     const name = str(b.name, 80); if (!name) throw new Bad('Give the class a name.');
-    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains) VALUES(?,?,?,?,?,?,?,?,?,?,?) RETURNING id')
-      .bind(u.id, name, str(b.course, 80), rand(6), str(b.starts_on, 10) || null, str(b.ends_on, 10) || null, str(b.delete_on, 10) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now(), domains(b.domains)).first();
+    const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id')
+      .bind(u.id, name, str(b.course, 80), rand(6), str(b.starts_on, 10) || null, str(b.ends_on, 10) || null, str(b.delete_on, 10) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', now(), domains(b.domains), +b.join_open === 2 ? 2 : 1, str(b.college, 120) || null, str(b.term, 40) || null).first();
     return json({ id: r.id });
   }
   if (path === 'join' && post) {
     let c; /* already signed in with Google: by class code, or because the teacher listed this email */
     if (b.class_id && !norm(b.code)) { c = await env.DB.prepare('SELECT c.* FROM classes c JOIN roster r ON r.class_id=c.id WHERE c.id=? AND r.email=? AND c.archived_at IS NULL').bind(+b.class_id, u.email).first(); if (!c) throw new Bad('Class not found.', 404); }
-    else { c = await classByCode(req, env, b.code); mayJoin(c, u.email); }
-    if (u.scope && u.scope !== c.id) throw new Bad('Sign out first, then join with this class code.', 403);
+    else { c = await classByCode(req, env, b.code); await mayJoin(env, c, u.email); }
     await addMember(env, c, u, b);
+    if (u.scope) await env.DB.batch([...scopeOps(env, u.sid, [c.id]), env.DB.prepare("UPDATE roster SET code_hash=(SELECT r.code_hash FROM roster r WHERE r.email=roster.email AND r.class_id IN (SELECT value FROM json_each(?)) AND r.code_hash LIKE 'q$%' LIMIT 1) WHERE class_id=? AND email=?").bind(u.sj, c.id, u.email)]);
     return json({ id: c.id });
+  }
+  /* add one simulation to several classes at once */
+  if (path === 'library/add' && post) {
+    if (!teach(u)) throw new Bad('Not allowed.', 403); if (!SIMS[b.sim_id]) throw new Bad('Choose a simulation.');
+    const j = JSON.stringify((Array.isArray(b.classes) ? b.classes : []).map(Number).filter(Boolean).slice(0, 100)); if (j === '[]') throw new Bad('Choose at least one class.');
+    const r = await env.DB.prepare("INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at) SELECT c.id,?,'class',?,?,?,'after_finish','off',? FROM classes c WHERE c.teacher_id=? AND c.archived_at IS NULL AND c.id IN (SELECT value FROM json_each(?)) AND NOT EXISTS(SELECT 1 FROM assignments a WHERE a.class_id=c.id AND a.sim_id=? AND a.section IS NULL)").bind(b.sim_id, ts(b.opens_at), ts(b.due_at), Math.min(20, Math.max(1, +b.max_attempts || 3)), now(), u.id, j, b.sim_id).run();
+    return json({ added: r.meta.changes });
   }
   let m;
   if ((m = /^class\/(\d+)(?:\/([a-z]+))?$/.exec(path))) {
@@ -248,29 +289,47 @@ async function api(req, env, url) {
     }
     if (what === 'settings') {
       if (b.new_code) await env.DB.prepare('UPDATE classes SET code=? WHERE id=?').bind(rand(6), c.id).run();
-      else await env.DB.prepare('UPDATE classes SET join_open=?, domains=? WHERE id=?').bind(b.join_open ? 1 : 0, domains(b.domains), c.id).run();
+      else await env.DB.prepare('UPDATE classes SET join_open=?, domains=? WHERE id=?').bind([0, 1, 2].includes(+b.join_open) ? +b.join_open : 1, domains(b.domains), c.id).run();
       return json({ ok: 1 });
+    }
+    if (what === 'unlist') { /* only someone who has not joined; a member is removed instead */
+      const r = await env.DB.prepare('DELETE FROM roster WHERE class_id=? AND email=? AND NOT EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=roster.class_id AND u.email=roster.email) RETURNING email').bind(c.id, mail(b.email)).first();
+      if (!r) throw new Bad('That student has joined already. Remove them under Students.'); return json({ ok: 1 });
+    }
+    if (what === 'edit') {
+      const name = str(b.name, 80); if (!name) throw new Bad('Give the class a name.');
+      await env.DB.prepare('UPDATE classes SET name=?,course=?,college=?,term=?,notice_name=?,notice_contact=?,delete_on=? WHERE id=?').bind(name, str(b.course, 80) || null, str(b.college, 120) || null, str(b.term, 40) || null, str(b.notice_name, 80) || 'Your teacher', str(b.notice_contact, 120) || 'hey@aiprof.org.in', /^\d{4}-\d\d-\d\d$/.test(b.delete_on) ? b.delete_on : null, c.id).run(); return json({ ok: 1 });
+    }
+    if (what === 'copy') { /* same simulations and settings, no students */
+      const name = str(b.name, 80); if (!name) throw new Bad('Give the new class a name.');
+      const r = await env.DB.prepare('INSERT INTO classes(teacher_id,name,course,code,starts_on,ends_on,delete_on,notice_name,notice_contact,created_at,domains,join_open,college,term) SELECT teacher_id,?,course,?,starts_on,ends_on,delete_on,notice_name,notice_contact,?,domains,CASE WHEN join_open=2 THEN 2 ELSE 1 END,college,term FROM classes WHERE id=? RETURNING id').bind(name, rand(6), now(), c.id).first();
+      await env.DB.prepare('INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at,section) SELECT ?,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,?,section FROM assignments WHERE class_id=? ORDER BY id').bind(r.id, now(), c.id).run(); return json({ id: r.id });
+    }
+    if (what === 'archive') { await env.DB.prepare('UPDATE classes SET archived_at=? WHERE id=?').bind(b.on ? now() : null, c.id).run(); return json({ ok: 1 }); }
+    if (what === 'unassign') {
+      const r = await env.DB.prepare('DELETE FROM assignments WHERE id=? AND class_id=? AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.assignment_id=assignments.id) RETURNING id').bind(+b.id || 0, c.id).first();
+      if (!r) throw new Bad('Students have already played this, so it stays with their records.'); return json({ ok: 1 });
     }
     if (what === 'pin') {
       const r = await env.DB.prepare('SELECT u.id,u.email FROM members m JOIN users u ON u.id=m.user_id WHERE m.id=? AND m.class_id=?').bind(+b.id || 0, c.id).first(); if (!r) throw new Bad('Student not found.', 404);
       let pin; do pin = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0'); while (!okPin(pin));
-      await env.DB.batch([env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(c.id, r.email, pin), c.id, r.email), env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND class_id=?').bind(r.id, c.id), env.DB.prepare('DELETE FROM login_fails WHERE email=?').bind(`pin:${c.id}:${r.email}`.slice(0, 140))]);
+      await env.DB.batch([env.DB.prepare('UPDATE roster SET code_hash=? WHERE class_id=? AND email=?').bind(await pinHash(r.email, pin), c.id, r.email), env.DB.prepare('DELETE FROM session_scopes WHERE class_id=? AND session_id IN (SELECT id FROM sessions WHERE user_id=?)').bind(c.id, r.id), env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND class_id=?').bind(r.id, c.id), env.DB.prepare('DELETE FROM login_fails WHERE email=?').bind(`pin:${r.email}`.slice(0, 140))]);
       await log(env, u, 'pin-reset', c.id, r.email); return json({ pin });
     }
     if (what === 'members') { /* many at once: remove, restore, or move to another section or group */
       const j = JSON.stringify((Array.isArray(b.ids) ? b.ids : []).map(Number).filter(Boolean).slice(0, 500)), IN = 'class_id=? AND id IN (SELECT value FROM json_each(?))';
       if (j === '[]') throw new Bad('Choose at least one student.');
-      if (b.act === 'remove') await env.DB.batch([env.DB.prepare(`DELETE FROM sessions WHERE class_id=? AND user_id IN (SELECT user_id FROM members WHERE ${IN})`).bind(c.id, c.id, j), env.DB.prepare(`UPDATE members SET removed_at=? WHERE ${IN}`).bind(now(), c.id, j)]);
+      if (b.act === 'remove') await env.DB.prepare(`UPDATE members SET removed_at=? WHERE ${IN}`).bind(now(), c.id, j).run();
       else if (b.act === 'restore') await env.DB.prepare(`UPDATE members SET removed_at=NULL WHERE ${IN}`).bind(c.id, j).run();
       else if (b.act === 'move') { const s = str(b.section, 30) || null, g = str(b.group, 30) || null; if (!s && !g) throw new Bad('Write the new section or group.'); await env.DB.batch([env.DB.prepare(`UPDATE members SET section=coalesce(?,section), tutorial_group=coalesce(?,tutorial_group) WHERE ${IN}`).bind(s, g, c.id, j), env.DB.prepare('UPDATE roster SET section=m.section, tutorial_group=m.tutorial_group FROM members m, users u WHERE roster.class_id=? AND m.class_id=roster.class_id AND u.id=m.user_id AND roster.email=u.email').bind(c.id)]); }
       else throw new Bad('Not found.', 404);
       await log(env, u, 'students-' + b.act, c.id, j.slice(0, 200)); return json({ ok: 1 });
     }
     if (what === 'assign') {
-      const opens = ts(b.opens_at), due = ts(b.due_at), max = Math.min(20, Math.max(1, +b.max_attempts || 3)), lb = ['off', 'first', 'improved'].includes(b.leaderboard) ? b.leaderboard : 'off';
+      const opens = ts(b.opens_at), due = ts(b.due_at), max = Math.min(20, Math.max(1, +b.max_attempts || 3)), lb = ['off', 'first', 'improved'].includes(b.leaderboard) ? b.leaderboard : 'off', sec = str(b.section, 30) || null;
       if (opens && due && due <= opens) throw new Bad('The due date must be after the open date.');
-      if (b.id) await env.DB.prepare('UPDATE assignments SET opens_at=?,due_at=?,max_attempts=?,leaderboard=? WHERE id=? AND class_id=?').bind(opens, due, max, lb, +b.id, c.id).run();
-      else { if (!SIMS[b.sim_id]) throw new Bad('Choose a simulation.'); await env.DB.prepare("INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at) VALUES(?,?,'class',?,?,?,'after_finish',?,?)").bind(c.id, b.sim_id, opens, due, max, lb, now()).run(); }
+      if (b.id) await env.DB.prepare('UPDATE assignments SET opens_at=?,due_at=?,max_attempts=?,leaderboard=?,section=? WHERE id=? AND class_id=?').bind(opens, due, max, lb, sec, +b.id, c.id).run();
+      else { if (!SIMS[b.sim_id]) throw new Bad('Choose a simulation.'); await env.DB.prepare("INSERT INTO assignments(class_id,sim_id,sim_variant,opens_at,due_at,max_attempts,reveal,leaderboard,created_at,section) VALUES(?,?,'class',?,?,?,'after_finish',?,?,?)").bind(c.id, b.sim_id, opens, due, max, lb, now(), sec).run(); }
       return json({ ok: 1 });
     }
     if (what === 'member') {
@@ -290,11 +349,11 @@ async function api(req, env, url) {
     const me = await memberOf(env, u, m[1]), cid = me.class_id;
     const [cls, assignments, attempts, decisions, feedback, peers] = await Promise.all([
       env.DB.prepare('SELECT id,name,course,notice_name,notice_contact,delete_on FROM classes WHERE id=?').bind(cid).first(),
-      all(env, 'SELECT id,sim_id,opens_at,due_at,max_attempts,leaderboard FROM assignments WHERE class_id=? ORDER BY id', cid),
+      all(env, "SELECT id,sim_id,opens_at,due_at,max_attempts,leaderboard FROM assignments s WHERE class_id=? AND (section IS NULL OR lower(section)=lower(?) OR EXISTS(SELECT 1 FROM attempts a WHERE a.assignment_id=s.id AND a.member_id=?)) ORDER BY id", cid, me.section || '', me.id),
       all(env, `SELECT ${A_COLS} FROM attempts a WHERE a.member_id=? ORDER BY a.id`, me.id),
       all(env, 'SELECT d.* FROM decisions d JOIN attempts a ON a.id=d.attempt_id WHERE a.member_id=?', me.id),
       all(env, 'SELECT id,body,created_at,opened_at FROM feedback WHERE member_id=? ORDER BY id DESC', me.id),
-      all(env, 'SELECT a.assignment_id s,a.attempt_no n,a.member_id m,a.score,a.score_max x,mm.nickname k FROM attempts a JOIN assignments s ON s.id=a.assignment_id JOIN members mm ON mm.id=a.member_id WHERE s.class_id=? AND a.finished_at IS NOT NULL AND mm.removed_at IS NULL ORDER BY a.id', cid)]);
+      all(env, 'SELECT a.assignment_id s,a.attempt_no n,a.member_id m,a.score,a.score_max x,mm.nickname k FROM attempts a JOIN assignments s ON s.id=a.assignment_id JOIN members mm ON mm.id=a.member_id WHERE s.class_id=? AND a.finished_at IS NOT NULL AND a.score_max>0 AND mm.removed_at IS NULL ORDER BY a.id', cid)]);
     const pct = r => Math.max(0, r.score / r.x * 100), middle = {}, board = {};
     for (const s of assignments) {
       const mine = peers.filter(p => p.s === s.id), by = {}; mine.forEach(p => (by[p.m] = by[p.m] || []).push(p));
@@ -304,7 +363,7 @@ async function api(req, env, url) {
     }
     return json({ class: cls, me: { nickname: me.nickname }, assignments, attempts, decisions, feedback, middle, board, now: now() });
   }
-  if (path === 'feedback/open' && post) { await env.DB.prepare('UPDATE feedback SET opened_at=? WHERE id=? AND opened_at IS NULL AND member_id IN (SELECT id FROM members WHERE user_id=? AND (? IS NULL OR class_id=?))').bind(now(), +b.id || 0, u.id, u.scope, u.scope).run(); return json({ ok: 1 }); }
+  if (path === 'feedback/open' && post) { await env.DB.prepare('UPDATE feedback SET opened_at=? WHERE id=? AND opened_at IS NULL AND member_id IN (SELECT id FROM members WHERE user_id=? AND (? IS NULL OR class_id IN (SELECT value FROM json_each(?))))').bind(now(), +b.id || 0, u.id, u.sj || null, u.sj || null).run(); return json({ ok: 1 }); }
   if ((m = /^note\/(\d+)$/.exec(path)) && !post) {
     const s = await assignmentFor(env, u, m[1]);
     if (!await env.DB.prepare('SELECT 1 x FROM attempts WHERE assignment_id=? AND member_id=? AND finished_at IS NOT NULL').bind(s.id, s.member.id).first()) throw new Bad('Your learning note opens after you finish the simulation.', 403);
@@ -324,11 +383,11 @@ async function api(req, env, url) {
     const s = await assignmentFor(env, u, b.assignment), S = SIMS[s.sim_id], t = now();
     const a = await env.DB.prepare('SELECT * FROM attempts WHERE client_key=? AND assignment_id=? AND member_id=?').bind(str(b.key, 40), s.id, s.member.id).first();
     if (!a) throw new Bad('Attempt not found.', 404); if (a.finished_at) return json({ no: a.attempt_no, max: s.max_attempts, again: 1 });
-    if (typeof b.score !== 'number' || !(b.score >= S.min && b.score <= S.max)) throw new Bad('Score out of range.');
-    const parts = (Array.isArray(b.parts) ? b.parts : []).slice(0, 30).map((p, i) => ({ i, d: str(p.d, 160), c: str(p.c, 60), x: str(p.x, 300), p: Number.isFinite(p.p) ? p.p : null, m: Number.isFinite(p.m) ? p.m : null }));
+    if (S.max && (typeof b.score !== 'number' || !(b.score >= S.min && b.score <= S.max))) throw new Bad('Score out of range.');
+    const parts = (S.max && Array.isArray(b.parts) ? b.parts : []).slice(0, 30).map((p, i) => ({ i, d: str(p.d, 160), c: str(p.c, 60), x: str(p.x, 300), p: Number.isFinite(p.p) ? p.p : null, m: Number.isFinite(p.m) ? p.m : null }));
     const at = Math.min(t, Math.max(a.started_at, ts(b.finished_at) || t));
     await env.DB.batch([
-      env.DB.prepare('UPDATE attempts SET finished_at=?,score=?,score_max=?,active_seconds=?,late=?,offline=?,received_at=? WHERE id=? AND finished_at IS NULL').bind(at, b.score, S.max, Math.min(6 * 3600, Math.max(0, ts(b.seconds) || 0)), s.due_at && at > s.due_at ? 1 : 0, t - at > 60 ? 1 : 0, t, a.id),
+      env.DB.prepare('UPDATE attempts SET finished_at=?,score=?,score_max=?,active_seconds=?,late=?,offline=?,received_at=? WHERE id=? AND finished_at IS NULL').bind(at, S.max ? b.score : null, S.max || null, Math.min(6 * 3600, Math.max(0, ts(b.seconds) || 0)), s.due_at && at > s.due_at ? 1 : 0, t - at > 60 ? 1 : 0, t, a.id),
       env.DB.prepare("INSERT OR IGNORE INTO decisions(attempt_id,seq,decision,concept,choice,points,points_max) SELECT ?, value->>'i', value->>'d', value->>'c', value->>'x', value->>'p', value->>'m' FROM json_each(?)").bind(a.id, JSON.stringify(parts))]);
     return json({ no: a.attempt_no, max: s.max_attempts });
   }
@@ -336,7 +395,9 @@ async function api(req, env, url) {
 }
 async function assignmentFor(env, u, id) {
   const s = await env.DB.prepare('SELECT s.* FROM assignments s JOIN classes c ON c.id=s.class_id WHERE s.id=? AND c.archived_at IS NULL').bind(+id || 0).first();
-  if (!s) throw new Bad('Not found.', 404); s.member = await memberOf(env, u, s.class_id); return s;
+  if (!s) throw new Bad('Not found.', 404); s.member = await memberOf(env, u, s.class_id);
+  if (s.section && s.section.toLowerCase() !== (s.member.section || '').toLowerCase() && !await env.DB.prepare('SELECT 1 x FROM attempts WHERE assignment_id=? AND member_id=?').bind(s.id, s.member.id).first()) throw new Bad('This simulation is for another section.', 403);
+  return s;
 }
 async function site(env, path) {
   if (!/^[A-Za-z0-9_][A-Za-z0-9._/-]*$/.test(path) || path.includes('..')) throw new Bad('Not found.', 404);
@@ -345,17 +406,29 @@ async function site(env, path) {
   return new Response(r.body, { headers: { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': ext === 'html' || ext === 'json' ? 'no-store' : 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin' } });
 }
 async function play(req, env, url) {
-  const m = /^\/play\/(\d+)\/(.+)$/.exec(url.pathname), home = Response.redirect(url.origin + '/', 302); if (!m) return home;
+  const m = /^\/play\/(\d+|try)\/(.+)$/.exec(url.pathname), home = Response.redirect(url.origin + '/', 302); if (!m) return home;
   const u = await session(req, env); if (!u) return home;
+  if (m[1] === 'try') { /* a teacher plays as a student; nothing is saved */
+    const q = /^(SIM-\d{3})\/(.+)$/.exec(m[2]), T = q && SIMS[q[1]]; if (!T || !teach(u)) return home;
+    if (!q[2].endsWith('.html')) { if (!q[2].startsWith(T.p) && !q[2].startsWith('assets/')) throw new Bad('Not found.', 404); return site(env, q[2]); }
+    return q[2] === T.p + T.f ? game(env, q[2], { t: 1, u: u.id, o: T.max ? 0 : 1 }) : Response.redirect(url.origin + '/#/sims', 302);
+  }
   const s = await assignmentFor(env, u, m[1]), S = SIMS[s.sim_id];
-  if (!m[2].endsWith('.html')) { if (!m[2].startsWith(S.p) && !m[2].startsWith('assets/')) throw new Bad('Not found.', 404); return site(env, m[2]); }
+  if (!m[2].endsWith('.html')) { if (!m[2].startsWith(S.p) && !m[2].startsWith('assets/')) throw new Bad('Not found.', 404); const r = await site(env, m[2]); return !S.max && m[2].endsWith('.js') && m[2].startsWith(S.p) ? new Response(honest(await r.text()), { headers: r.headers }) : r; }
   if (m[2] !== S.p + S.f) return Response.redirect(url.origin + '/#/s/' + s.class_id, 302);
   if (s.opens_at && now() < s.opens_at) return Response.redirect(url.origin + '/#/s/' + s.class_id, 302);
-  const r = await site(env, m[2]); let t = await r.text();
+  return game(env, m[2], { a: s.id, c: s.class_id, m: s.member.id, u: u.id, o: S.max ? 0 : 1 });
+}
+/* pages written for public play say that nothing is sent; in a class that must be put right */
+const SEEN = 'your class record shows only that you finished, and the time taken';
+const honest = t => t.replace(/No accounts, no analytics(, no data transmitted|, nothing saved once you close this tab)?/g, 'In class, ' + SEEN).replace(/([Nn])othing (is )?sent anywhere/g, (x, n) => (n === 'N' ? 'Y' : 'y') + SEEN.slice(1)).replace(/Nothing is sent\b/g, 'Y' + SEEN.slice(1));
+async function game(env, path, conf) {
+  const r = await site(env, path); let t = await r.text();
   t = t.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '')
     .replace(/Nothing is sent anywhere, and no one, including your teacher, can see them unless you show them\./g, 'Each attempt you finish is saved to your class record, where your teacher can see it.')
     .replace(/(Saved on this phone only|Your code and record stay on this device)/g, 'Saved to your class record').replace(/nothing is sent anywhere/g, 'finished attempts are saved to your class record').replace(/Nothing is sent anywhere/g, 'Finished attempts are saved to your class record').replace(/(It is not a login and) is not sent anywhere/g, '$1 it only deals your cases');
-  const cfg = JSON.stringify({ a: s.id, c: s.class_id, m: s.member.id, k: S.k }).replace(/</g, '\\u003c');
+  if (conf.o && !conf.t) t = honest(t);
+  const cfg = JSON.stringify(conf).replace(/</g, '\\u003c');
   t = t.replace(/<head>/i, `<head><script>window.__CLASS=${cfg}</script><script src="/class-bridge.js"></script>`);
   return new Response(t, { headers: r.headers });
 }
@@ -380,12 +453,12 @@ export default {
   async scheduled(ev, env) {
     const t = now(), d = new Date().toISOString().slice(0, 10), gone = '(SELECT id FROM classes WHERE delete_on IS NOT NULL AND delete_on < ?)';
     await env.DB.batch([
-      env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(t), env.DB.prepare('DELETE FROM login_fails WHERE at<?').bind(t - DAY),
+      env.DB.prepare('DELETE FROM session_scopes WHERE session_id IN (SELECT id FROM sessions WHERE expires<?)').bind(t), env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(t), env.DB.prepare('DELETE FROM login_fails WHERE at<?').bind(t - DAY),
       env.DB.prepare("UPDATE teacher_requests SET photo=NULL, status='rejected', reason='No decision in 30 days.', decided_at=? WHERE status='pending' AND created_at<?").bind(t, t - 30 * DAY),
       env.DB.prepare(`DELETE FROM decisions WHERE attempt_id IN (SELECT a.id FROM attempts a JOIN assignments s ON s.id=a.assignment_id WHERE s.class_id IN ${gone})`).bind(d),
       env.DB.prepare(`DELETE FROM feedback WHERE class_id IN ${gone}`).bind(d),
       env.DB.prepare(`DELETE FROM attempts WHERE assignment_id IN (SELECT id FROM assignments WHERE class_id IN ${gone})`).bind(d),
-      ...['assignments', 'members', 'roster', 'consents', 'access_log', 'sessions'].map(x => env.DB.prepare(`DELETE FROM ${x} WHERE class_id IN ${gone}`).bind(d)),
+      ...['assignments', 'members', 'roster', 'consents', 'access_log', 'sessions', 'session_scopes'].map(x => env.DB.prepare(`DELETE FROM ${x} WHERE class_id IN ${gone}`).bind(d)),
       env.DB.prepare('DELETE FROM classes WHERE delete_on IS NOT NULL AND delete_on < ?').bind(d),
       env.DB.prepare("DELETE FROM users WHERE role='student' AND NOT EXISTS(SELECT 1 FROM members m WHERE m.user_id=users.id) AND coalesce(last_seen,created_at)<?").bind(t - 30 * DAY)]);
   }

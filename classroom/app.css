@@ -15,7 +15,7 @@ button,.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid va
 button.pri,.btn.pri{background:var(--mari);border-color:var(--mari);color:var(--ink)}button.q{border-color:transparent;background:none;text-decoration:underline;padding:0 6px}button:disabled{opacity:.5;cursor:default}
 label{display:block;font-weight:600;font-size:.92rem}label.in{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 input,select,textarea{font:inherit;color:inherit;width:100%;min-height:44px;padding:8px 10px;border:1px solid #8b8f98;border-radius:6px;background:#fff;margin-top:4px}
-input[type=checkbox]{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none}textarea{min-height:96px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none}textarea{min-height:96px}
 .fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 :focus-visible{outline:3px solid var(--mari);outline-offset:2px}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:0 0 16px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--led)}
@@ -33,3 +33,4 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--led);min-height:32px;f
 .note ul{padding-left:20px;margin:0}.note li{margin-bottom:6px}.qr svg{width:220px;height:220px}
 @media print{.top,.tabs,.noprint,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+button[aria-pressed=true]{background:var(--led);color:#fff}[hidden]{display:none!important}

@@ -15,6 +15,8 @@ async function setup(env) {
     await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)).concat(env.DB.prepare("INSERT INTO users(id,email,name,role,status,created_at,code_hash) VALUES(1,?,'Prof. H','owner','active',?,?)").bind(email.toLowerCase(), n, hash), demoSQL(1, n).map(s => env.DB.prepare(s)), env.DB.prepare('UPDATE classes SET join_open=0 WHERE id=9001'))); }
   const v = await env.DB.prepare("SELECT count(*) n FROM sqlite_master WHERE name='teacher_requests'").first();
   if (!v.n) await env.DB.batch([SCHEMA.find(s => s.includes('teacher_requests')), 'ALTER TABLE classes ADD COLUMN join_open INTEGER NOT NULL DEFAULT 1', 'ALTER TABLE classes ADD COLUMN domains TEXT', 'UPDATE classes SET join_open=0 WHERE id=9001'].map(s => env.DB.prepare(s)));
+  const v2 = await env.DB.prepare("SELECT count(*) n FROM sqlite_master WHERE name='session_scopes'").first();
+  if (!v2.n) await env.DB.batch([SCHEMA.find(s => s.includes('session_scopes')), 'ALTER TABLE classes ADD COLUMN college TEXT', 'ALTER TABLE classes ADD COLUMN term TEXT', 'ALTER TABLE assignments ADD COLUMN section TEXT'].map(s => env.DB.prepare(s)));
   ready = true;
 }
 const withBase = env => Object.assign({}, env, { SITE_BASE: env.SITE_BASE || 'https://raw.githubusercontent.com/theaiprof/aiprof-site/${sha}/' });
