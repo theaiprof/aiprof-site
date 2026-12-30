@@ -3,46 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher: make a class code | The AI Prof</title>
+<title>Start a team game | The AI Prof</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/sim.css">
+<style>
+.cc{max-width:460px;margin:0 auto;padding:16px 16px 32px}
+.cc label{display:block;font-weight:700;margin:14px 0 6px}
+.cc label small{font-weight:400;opacity:.7}
+.cc select,.cc input[type=number],.cc input[type=password]{box-sizing:border-box;width:100%;min-height:52px;padding:0 12px;font:inherit;border:1px solid var(--muted);border-radius:8px;background:#fff;color:#17202a}
+.cc .step{display:flex;gap:8px}
+.cc .step input{text-align:center;font-weight:700}
+.cc .step button{min-width:56px;min-height:52px;font-size:1.4rem;border:1px solid var(--muted);border-radius:8px;background:#fff;color:#17202a;cursor:pointer}
+.cc label.tick{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}
+.cc .wide{width:100%;min-height:54px}
+.cc .out{text-align:center}
+.cc #code{font:700 clamp(2rem,11vw,2.8rem) ui-monospace,monospace;letter-spacing:.06em;margin:4px 0 12px}
+.cc #qr{max-width:280px;margin:0 auto}
+</style>
 </head>
 <body>
 <header><a class="wm" href="../">The AI Prof</a></header>
-<main>
-<section class="card" id="gate">
-<p class="tag">Registered teachers</p>
-<h1 style="margin-top:8px">Log in as a teacher</h1>
-<p>Class codes for team games are made by teachers. Enter your teacher code. <a href="../teachers/#access">Get teacher access</a>.</p>
-<form id="gate-form">
-<label for="gate-code"><b>Your teacher code</b></label>
-<input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="display:block;width:100%;max-width:320px;min-height:48px;margin:6px 0 10px;padding:0 12px;font:inherit;letter-spacing:.06em;border:1px solid var(--muted);border-radius:4px">
-<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="gate-keep" style="width:20px;height:20px"> Remember me on this device (not on a shared or lab computer)</label>
-<div class="row"><button class="primary" id="gate-go">Open</button></div>
-<p id="gate-msg" role="alert" class="neg"></p>
-</form>
-</section>
-<div id="tool" hidden>
-<h1>Make a class code</h1>
-<p>For teachers, before a team game. The code fixes the number of teams. Each phone picks its team once; only your PIN releases it.</p>
-<div class="card">
-<p><label for="game"><b>Game</b></label><br><select id="game"></select></p>
-<p><label for="teams"><b>Number of teams</b></label><br><input id="teams" type="number" inputmode="numeric" value="7"></p>
-<p id="sizerow" hidden><label for="size"><b>Class size</b></label><br><input id="size" type="number" inputmode="numeric" value="60"></p>
-<p id="extrow" hidden><label><input type="checkbox" id="ext"> 90-minute version (D11, D12)</label></p>
-<p><label for="pin"><b>Your PIN</b> (4 to 6 digits; do not show it to the class)</label><br><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></p>
-<div class="row"><button class="primary" type="button" id="make">Make the code</button></div>
+<main class="cc">
+<h1>Start a team game</h1>
+<p class="meta">Make a code, put it on the screen, and students scan or type it. No login needed.</p>
+<form class="card" id="f" novalidate>
+<label for="game">Game</label><select id="game"></select>
+<label for="teams">Number of teams</label>
+<div class="step"><button type="button" data-d="-1" aria-label="One team fewer">&minus;</button><input id="teams" type="number" inputmode="numeric" value="7"><button type="button" data-d="1" aria-label="One team more">+</button></div>
+<div id="sizerow" hidden><label for="size">Class size</label><input id="size" type="number" inputmode="numeric" value="60"></div>
+<label class="tick" id="extrow" hidden><input type="checkbox" id="ext"> 90-minute version (D11, D12)</label>
+<label for="pin">Your PIN <small>4 to 6 digits, to release a phone</small></label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
 <p id="msg" role="alert" class="neg"></p>
-</div>
-<div class="card" id="out" hidden>
-<p><b>Put this on the board or projector. It works for 12 hours on each phone.</b></p>
-<p id="code" style="font:700 2.6rem ui-monospace,monospace;letter-spacing:.08em;margin:8px 0"></p>
-<div id="qr" style="max-width:280px"></div>
-<p><a id="link" href="#">Join link</a></p>
-</div>
-<p class="meta">This stops casual switching. It is not a security system: a student who clears the browser's data can join again, so check team numbers against your tent cards.</p>
-</div>
+<button class="primary wide" id="make">Show class code</button>
+</form>
+<section class="card out" id="out" hidden>
+<p class="meta">Scan to join, or type the code</p>
+<p id="code"></p>
+<div id="qr"></div>
+<p><a id="link" href="#">Open the join link</a></p>
+<p class="meta">Each phone picks its team once. Check numbers against your tent cards: clearing browser data lets a phone join again.</p>
+</section>
 </main>
 <script src="../assets/js/class-lock.js"></script>
 <script src="sim-018-kaun-lega/qr.js"></script>
@@ -53,7 +54,11 @@
   function rows() { var g = $('game').value; $('sizerow').hidden = !L.GAMES[g].size; $('extrow').hidden = g !== 'st'; $('out').hidden = true; }
   var q = /game=(\w+)/.exec(location.search); if (q && L.GAMES[q[1]]) $('game').value = q[1];
   $('game').addEventListener('change', rows); rows();
-  $('make').addEventListener('click', function () {
+  document.querySelectorAll('[data-d]').forEach(function (b) { b.addEventListener('click', function () {
+    var g = L.GAMES[$('game').value]; $('teams').value = Math.min(g.max, Math.max(g.min, (+$('teams').value || g.min) + +b.getAttribute('data-d'))); $('out').hidden = true;
+  }); });
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
     var k = $('game').value, g = L.GAMES[k], n = +$('teams').value, size = g.size ? +$('size').value : 0, pin = $('pin').value.trim();
     $('out').hidden = true;
     if (!(n >= g.min && n <= g.max && n % 1 === 0)) { $('msg').textContent = 'Teams must be ' + g.min + ' to ' + g.max + ' for this game.'; return; }
@@ -62,11 +67,10 @@
     $('msg').textContent = '';
     var code = L.make({ game: k, teams: n, size: size, ext: k === 'st' && $('ext').checked, pin: pin });
     var url = new URL(g.path + '#class=' + code, location.href).href;
-    $('code').textContent = code; $('link').href = url; $('out').hidden = false;
+    $('code').textContent = code; $('link').href = url; $('out').hidden = false; $('out').scrollIntoView({ behavior: 'smooth' });
     try { $('qr').innerHTML = QR.svg(url, { ecl: 'M', label: 'Join code for the team phone' }); } catch (e) { $('qr').textContent = 'QR could not be drawn. Show the code.'; }
   });
 })();
 </script>
-<script src="../assets/js/teacher-gate.js" data-root="../" data-path="simulations/sim-011-stranger-test/facilitator.html" data-reveal="tool"></script>
 </body>
 </html>

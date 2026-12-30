@@ -55,7 +55,7 @@
     var have = saved(game);
     if (have) { badge(game, have); done(have); return; }
     var m = /[#&]class=([A-Za-z0-9-]+)/.exec(location.hash || '');
-    var p = panel('<h1>' + GAMES[game].name + ': join your class</h1><label for="cl-code"><b>Class code</b> (your teacher shows it)</label>' +
+    var p = panel('<h1>' + GAMES[game].name + ': join your class</h1><label for="cl-code"><b>Class code</b> (on the screen)</label>' +
       '<input id="cl-code" style="' + FIELD + ';text-transform:uppercase" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">' +
       '<div id="cl-team"></div><p id="cl-msg" role="alert" style="color:#a32020"></p><button type="button" id="cl-go" style="' + BTN + ';background:#1d5c46;color:#fff">Join</button>');
     var code = p.querySelector('#cl-code'), box = p.querySelector('#cl-team'), msg = p.querySelector('#cl-msg'), go = p.querySelector('#cl-go');
