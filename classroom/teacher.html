@@ -32,7 +32,7 @@
 <form class="card" id="newf"><label for="cname">New class</label><input id="cname" maxlength="60" placeholder="BMS 6A" required><button class="primary">Create class</button></form>
 <div id="one" hidden>
 <label for="cls">Class</label><select id="cls"></select>
-<section class="card"><p class="meta">Class code to show students</p><p id="ccode"></p></section>
+<section class="card"><p class="meta">Class code: students type it at aiprof.org.in/join</p><p id="ccode"></p></section>
 <section class="card"><h2>Games</h2><p class="meta">Students see a game once you start it. Pause it to stop scores; Resume opens it again.</p><form id="gamef"><label for="gsel">Add a game</label><select id="gsel"></select><button>Add</button></form><div id="glist"></div></section>
 <section class="card" id="reqs" hidden><h2>Team changes to approve</h2><div id="rlist"></div></section>
 <form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><label class="tick"><input type="radio" name="mode" value="add" checked> Add to the existing list</label><label class="tick"><input type="radio" name="mode" value="replace"> Start a new list</label><p class="meta">Only emails on the list can join. Without a list, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
@@ -48,6 +48,6 @@
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
 </main>
 <script src="config.js"></script>
-<script src="classroom.js?v=3"></script>
+<script src="classroom.js?v=4"></script>
 </body>
 </html>

@@ -19,8 +19,8 @@
 <main class="jn">
 <h1>Join your class</h1>
 <form class="card" id="f" novalidate>
-<label for="code">Class code on the screen</label>
-<input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+<label for="code">Code from your teacher</label>
+<input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code">
 <p id="msg" role="alert" class="neg"></p>
 <button class="primary">Join</button>
 </form>
@@ -30,7 +30,10 @@
 <script>
 document.getElementById('f').addEventListener('submit', function (ev) {
   ev.preventDefault();
-  var o = ClassLock.read(document.getElementById('code').value);
+  var v = document.getElementById('code').value, c = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // 6 characters is a class code (sign in and join); 8 is a team game code (no sign-in).
+  if (c.length === 6) { location.href = '../classroom/#code=' + c; return; }
+  var o = ClassLock.read(v);
   if (!o) { document.getElementById('msg').textContent = 'That code is not right. Check the screen.'; return; }
   location.href = '../simulations/' + ClassLock.GAMES[o.game].path + '#class=' + o.code;
 });

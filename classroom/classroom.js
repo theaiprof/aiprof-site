@@ -134,11 +134,14 @@
     list.forEach(function (c) { $('cls').add(new Option(c.name + (c.closed ? ' (closed)' : ''), c.id)); });
     if (was && list.some(function (c) { return c.id === was; })) $('cls').value = was;
     pick();
+    // A class code typed on /join/ arrives in the address: fill it in, ready to join.
+    var m = !TEACH && /^#code=([A-Z0-9]{6})$/.exec(location.hash);
+    if (m && !list.some(function (c) { return c.code === m[1]; })) { $('joinf').hidden = false; $('code').value = m[1]; }
   }
 
   function form(id, fn) { if ($(id)) $(id).addEventListener('submit', function (ev) { ev.preventDefault(); say(''); fn(); }); }
   function refreshMe() { return call('me').then(show); }
-  form('joinf', function () { call('join', { code: $('code').value.trim(), nickname: $('nick').value }).then(function (j) { $('code').value = ''; show(j); }).catch(fail); });
+  form('joinf', function () { call('join', { code: $('code').value.trim(), nickname: $('nick').value }).then(function (j) { $('code').value = ''; history.replaceState(null, '', location.pathname); show(j); }).catch(fail); });
   form('teamf', function () { call('team', { classId: classId(), name: $('tname').value, emails: words('mates') }).then(function (j) { $('teamf').reset(); show(j); say('Team created.'); }).catch(fail); });
   form('reqf', function () { call('requestChange', { classId: classId(), name: $('rname').value, add: words('radd'), remove: words('rdrop') }).then(function (j) { $('reqf').reset(); $('change').open = false; show(j); say('Sent to your teacher.'); }).catch(fail); });
   form('gamef', function () { call('setGame', { classId: classId(), simId: $('gsel').value, state: 'add' }).then(function () { say('Game added. Press Start when class is ready.'); people(); }).catch(fail); });
