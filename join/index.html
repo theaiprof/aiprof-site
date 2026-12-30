@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your class | The AI Prof</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="../assets/sim.css">
+<style>
+.jn{max-width:420px;margin:0 auto;padding:16px 16px 32px}
+.jn label{display:block;font-weight:700;margin:0 0 6px}
+.jn input{box-sizing:border-box;width:100%;min-height:56px;padding:0 12px;margin-bottom:12px;font:700 1.6rem ui-monospace,monospace;text-transform:uppercase;text-align:center;border:1px solid var(--muted);border-radius:8px;background:#fff;color:#17202a}
+.jn button{width:100%;min-height:54px}
+</style>
+</head>
+<body>
+<header><a class="wm" href="../">The AI Prof</a></header>
+<main class="jn">
+<h1>Join your class</h1>
+<form class="card" id="f" novalidate>
+<label for="code">Class code on the screen</label>
+<input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+<p id="msg" role="alert" class="neg"></p>
+<button class="primary">Join</button>
+</form>
+<p>No code? <a href="../simulations/">Play a simulation on your own</a>.</p>
+</main>
+<script src="../assets/js/class-lock.js"></script>
+<script>
+document.getElementById('f').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var o = ClassLock.read(document.getElementById('code').value);
+  if (!o) { document.getElementById('msg').textContent = 'That code is not right. Check the screen.'; return; }
+  location.href = '../simulations/' + ClassLock.GAMES[o.game].path + '#class=' + o.code;
+});
+</script>
+</body>
+</html>
