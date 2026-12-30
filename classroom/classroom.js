@@ -12,6 +12,7 @@
   function fail(e) { say(e instanceof TypeError ? 'No connection. Try again.' : e.message, true); }
   // [id, name, folder, has a team page]
   var GAMES = [['sim-011','The Stranger Test','sim-011-stranger-test',1],['sim-018','Kaun Lega?','sim-018-kaun-lega',1],['sim-021','Cut Through','sim-021-cut-through',1],['sim-002','Zero-Sum Trading','sim-002-zero-sum-trading'],['sim-003',"Empty Rooms Don't Keep",'sim-003-empty-rooms'],['sim-004','Mind the Gap','sim-004-mind-the-gap'],['sim-005','Seven Ps, One Promise','sim-005-seven-ps'],['sim-006','Chai Cart Economics','sim-006-chai-cart'],['sim-007','The Kirana Ledger','sim-007-kirana-ledger'],['sim-008','Capital Call','sim-008-capital-call'],['sim-009','First Team','sim-009-first-team'],['sim-010','Last Berth','sim-010-last-berth'],['sim-012','Initiating Coverage','sim-012-initiating-coverage'],['sim-013','Tint War','sim-013-tint-war'],['sim-014','Review Cycle','sim-014-review-cycle'],['sim-015','Trace','sim-015-trace'],['sim-016','Cut the Crowd','sim-016-cut-the-crowd'],['sim-017','Ripple','sim-017-ripple'],['sim-019','Shelf Life','sim-019-shelf-life'],['sim-020','Gate to Galli','sim-020-gate-to-galli'],['sim-022','Costing Floor','sim-022-costing-floor']];
+  var SOLO = { 'sim-011': 'solo.html', 'sim-012': 'fingerprints.html', 'sim-013': 'eightquarters.html', 'sim-014': 'earlywarning.html' };
   function game(id) { return GAMES.filter(function (g) { return g[0] === id; })[0] || [id, id, '']; }
   function words(id) { return $(id).value.split(/[\s,;]+/).filter(Boolean); }
   if ($('gsel')) GAMES.forEach(function (g) { $('gsel').add(new Option(g[1] + (g[3] ? ' (team game)' : ''), g[0])); });
@@ -37,7 +38,7 @@
     call('board', { classId: id }).then(function (j) {
       if (id !== classId()) return;
       $('board').textContent = '';
-      [['Teams', j.teams]].forEach(function (g) {
+      [['Teams', j.teams], ['Individuals', j.individuals]].forEach(function (g) {
         $('board').appendChild(el('h3', g[0]));
         if (!g[1].length) return $('board').appendChild(el('p', 'No results yet.'));
         var t = document.createElement('table');
@@ -53,12 +54,16 @@
     else {
       $('nick2').value = c.nickname;
       $('team').textContent = c.team ? c.team.name + ': ' + c.team.emails.map(function (m) { return m + (c.team.invited.indexOf(m) > -1 ? ' (invited)' : ''); }).join(', ') : 'No team yet.';
-      $('teamf').hidden = !!c.team; $('change').hidden = !c.team; $('asked').hidden = !(c.team && c.team.asked);
+      $('teamf').hidden = !!c.team; $('change').hidden = !c.team;
+      $('tcode').textContent = c.team ? 'Team code: ' + c.team.code + '. Share it with a classmate; your teacher approves who joins.' : '';
+      $('codef').hidden = !!c.team; $('waiting').textContent = !c.team && c.waiting ? 'Waiting for your teacher to add you to ' + c.waiting + '.' : ''; $('asked').hidden = !(c.team && c.team.asked);
       var box = $('games'); box.textContent = '';
       if (!c.games.length) box.appendChild(el('p', 'Your teacher has not started a game yet.'));
       c.games.forEach(function (g) {
         var s = game(g.sim), p = el('p', s[1] + ' · '), a = el('a', g.open ? 'Play' : 'Closed. Read about it');
-        a.href = '../simulations/' + s[2] + '/' + (g.open && s[3] ? 'team.html' : ''); p.appendChild(a); box.appendChild(p);
+        a.href = '../simulations/' + s[2] + '/' + (g.open && s[3] ? 'team.html' : ''); p.appendChild(a);
+        if (g.open && SOLO[g.sim]) { var b = el('a', 'Play solo (your own points)'); b.href = '../simulations/' + s[2] + '/' + SOLO[g.sim]; p.appendChild(document.createTextNode(' · ')); p.appendChild(b); }
+        box.appendChild(p);
       });
     }
     board(); people();
@@ -80,7 +85,14 @@
         d.appendChild(button('Take off', function () { send('setGame', { simId: g.sim, state: 'remove' }); }));
         gl.appendChild(d);
       });
-      var rl = $('rlist'); rl.textContent = ''; $('reqs').hidden = !j.requests.length;
+      var rl = $('rlist'); rl.textContent = ''; $('reqs').hidden = !(j.requests.length + j.joins.length); $('allow').hidden = j.joins.length < 2;
+      j.joins.forEach(function (q) {
+        var d = el('div', ''); d.className = 'person';
+        d.appendChild(el('p', q.email + ' wants to join ' + q.team));
+        d.appendChild(button('Approve', function () { send('decideJoin', { email: q.email, approve: true }); }));
+        d.appendChild(button('Reject', function () { send('decideJoin', { email: q.email, approve: false }); }));
+        rl.appendChild(d);
+      });
       j.requests.forEach(function (q) {
         var d = el('div', ''); d.className = 'person';
         d.appendChild(el('p', [q.team + ' (asked by ' + q.by + ')', q.name ? 'New name: ' + q.name : '', q.added ? 'Add: ' + q.added : '', q.removed ? 'Remove: ' + q.removed : ''].filter(Boolean).join(' · ')));
@@ -143,6 +155,12 @@
   function refreshMe() { return call('me').then(show); }
   form('joinf', function () { call('join', { code: $('code').value.trim(), nickname: $('nick').value }).then(function (j) { $('code').value = ''; history.replaceState(null, '', location.pathname); show(j); }).catch(fail); });
   form('teamf', function () { call('team', { classId: classId(), name: $('tname').value, emails: words('mates') }).then(function (j) { $('teamf').reset(); show(j); say('Team created.'); }).catch(fail); });
+  if ($('allow')) $('allow').addEventListener('click', function () { call('decideJoin', { classId: classId(), all: true, approve: true }).then(function (j) { say(j.skipped.length ? 'Not added: ' + j.skipped.join(', ') : 'All approved.'); board(); people(); }).catch(fail); });
+  form('codef', function () { call('joinTeam', { classId: classId(), code: $('tjoin').value.trim() }).then(function (j) { $('codef').reset(); show(j); say('Sent to your teacher.'); }).catch(fail); });
+  form('autof', function () {
+    if (!confirm('Put every joined student without a team into new teams?')) return;
+    call('autoTeams', { classId: classId(), size: +$('asize').value, prefix: $('aprefix').value }).then(function (j) { say(j.students + ' students placed in ' + j.teams + ' teams.'); board(); people(); }).catch(fail);
+  });
   form('reqf', function () { call('requestChange', { classId: classId(), name: $('rname').value, add: words('radd'), remove: words('rdrop') }).then(function (j) { $('reqf').reset(); $('change').open = false; show(j); say('Sent to your teacher.'); }).catch(fail); });
   form('gamef', function () { call('setGame', { classId: classId(), simId: $('gsel').value, state: 'add' }).then(function () { say('Game added. Press Start when class is ready.'); people(); }).catch(fail); });
   form('teamsf', function () {

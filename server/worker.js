@@ -1,7 +1,7 @@
 /* The AI Prof classroom server (Cloudflare Worker + D1). Sign-in is Google only; no passwords are stored.
    Settings: GOOGLE_CLIENT_ID, OWNER_EMAILS (comma list), ORIGIN (the site). Binding: DB. MIT licence.
    Scores arrive from the student's browser, so they are leaderboard points, never marks. */
-const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-2])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
+const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], SOLO = ['sim-011', 'sim-012', 'sim-013', 'sim-014'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-2])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
 let jwks = null, jwksAt = 0;
 
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -48,6 +48,14 @@ function api(env) {
   // Only an accepted invite counts as being in a team.
   const teamOf = (classId, mail) => one('SELECT t.id, t.name FROM team_members m JOIN teams t ON t.id=m.team_id WHERE m.class_id=? AND m.email=? AND m.accepted_at IS NOT NULL', classId, mail);
   const invite = (teamId, classId, mail, by, accepted) => run('INSERT OR IGNORE INTO team_members (team_id,class_id,email,added_by,added_at,accepted_at) VALUES (?,?,?,?,?,?)', teamId, classId, mail, by, Date.now(), accepted ? Date.now() : null);
+  // The team's join code, made the first time someone needs it.
+  async function teamCode(classId, teamId) {
+    const t = await one('SELECT code FROM teams WHERE id=?', teamId);
+    if (t.code) return t.code;
+    let code; do code = rand(4, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'); while (await one('SELECT 1 x FROM teams WHERE class_id=? AND code=?', classId, code));
+    await run('UPDATE teams SET code=? WHERE id=?', code, teamId);
+    return code;
+  }
   const tidy = classId => run('DELETE FROM teams WHERE class_id=? AND id NOT IN (SELECT team_id FROM team_members) AND id NOT IN (SELECT team_id FROM team_attempts)', classId);
   async function join(cls, user, wanted) {
     const m = await member(cls.id, user.id);
@@ -65,6 +73,7 @@ function api(env) {
   async function forgetIn(classId, mail) {
     const u = await one('SELECT id FROM users WHERE email=?', mail);
     await run('DELETE FROM team_members WHERE class_id=? AND email=?', classId, mail);
+    await run('DELETE FROM joins WHERE class_id=? AND email=?', classId, mail);
     if (u) {
       const m = await one('SELECT id, removed_at FROM members WHERE class_id=? AND user_id=?', classId, u.id);
       if (m) {
@@ -114,9 +123,10 @@ function api(env) {
       const rows = await all('SELECT c.id, c.name, c.code, c.archived_at IS NOT NULL closed, m.nickname FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL AND ' + LISTED, u.id);
       for (const c of rows) {
         const t = await teamOf(c.id, u.email);
+        c.waiting = (await one('SELECT t.name FROM joins j JOIN teams t ON t.id=j.team_id WHERE j.class_id=? AND j.email=?', c.id, u.email))?.name || '';
         if (!t) { c.team = null; continue; }
         const mates = await all('SELECT email, accepted_at IS NULL invited FROM team_members WHERE team_id=?', t.id);
-        c.team = { ...t, emails: mates.map(x => x.email), invited: mates.filter(x => x.invited).map(x => x.email), asked: !!await one('SELECT 1 x FROM requests WHERE team_id=?', t.id) };
+        c.team = { ...t, code: await teamCode(c.id, t.id), emails: mates.map(x => x.email), invited: mates.filter(x => x.invited).map(x => x.email), asked: !!await one('SELECT 1 x FROM requests WHERE team_id=?', t.id) };
       }
       // Students see only games their teacher has started at least once.
       for (const c of rows) c.games = await all('SELECT sim_id sim, is_open open FROM assignments WHERE class_id=? AND opens_at IS NOT NULL ORDER BY sim_id', c.id);
@@ -227,6 +237,54 @@ function api(env) {
       await tidy(cls.id);
       return { ok: true };
     },
+    // A student asks to join a team with its code; the teacher approves it.
+    async joinTeam(body, u) {
+      const cls = await classFor(body.classId);
+      need(await member(cls.id, u.id), 403, 'Join the class first.');
+      need(!cls.archived_at, 403, 'This class is closed.');
+      need(!await teamOf(cls.id, u.email), 403, 'Your team is set. Ask your teacher to approve a change.');
+      const t = await one('SELECT id FROM teams WHERE class_id=? AND code=?', cls.id, clean(body.code, 8).toUpperCase());
+      need(t, 404, 'That team code is not right.');
+      await run('INSERT OR REPLACE INTO joins (class_id,email,team_id,at) VALUES (?,?,?,?)', cls.id, u.email, t.id, Date.now());
+      return this.me(null, u);
+    },
+    async decideJoin(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const list = body.all === true ? await all('SELECT email, team_id FROM joins WHERE class_id=?', cls.id) : await all('SELECT email, team_id FROM joins WHERE class_id=? AND email=?', cls.id, email(body.email));
+      need(list.length, 404, 'That request is gone.');
+      const skipped = [];
+      for (const q of list) {
+        if (body.approve === true) {
+          const full = (await one('SELECT COUNT(*) n FROM team_members WHERE team_id=?', q.team_id)).n >= 10;
+          if (full || !await allowed(cls, q.email) || await teamOf(cls.id, q.email)) skipped.push(q.email);
+          else {
+            await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, q.email);
+            await invite(q.team_id, cls.id, q.email, u.id, true);
+          }
+        }
+        await run('DELETE FROM joins WHERE class_id=? AND email=?', cls.id, q.email);
+      }
+      await tidy(cls.id);
+      return { skipped };
+    },
+    // Puts every joined student who has no team (and no pending invite) into new teams of about 'size'.
+    async autoTeams(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const size = Math.min(10, Math.max(2, Math.round(Number(body.size)) || 6)), prefix = clean(body.prefix, 16) || 'Team';
+      const free = (await all('SELECT u.email FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND m.removed_at IS NULL AND ' + LISTED + ' AND NOT EXISTS(SELECT 1 FROM team_members t WHERE t.class_id=m.class_id AND t.email=u.email)', cls.id)).map(x => x.email);
+      need(free.length, 400, 'Everyone who has joined already has a team or an invite.');
+      for (let i = free.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [free[i], free[j]] = [free[j], free[i]]; }
+      const count = Math.ceil(free.length / size);
+      let made = 0, no = 1;
+      for (let k = 0; k < count; k++) {
+        let name; do name = prefix + ' ' + no++; while (await one('SELECT 1 x FROM teams WHERE class_id=? AND name=?', cls.id, name));
+        await run('INSERT INTO teams (class_id,name,created_by,created_at) VALUES (?,?,?,?)', cls.id, name, u.id, Date.now());
+        const t = await one('SELECT id FROM teams WHERE class_id=? AND name=?', cls.id, name);
+        for (let i = k; i < free.length; i += count) { await invite(t.id, cls.id, free[i], u.id, true); await run('DELETE FROM joins WHERE class_id=? AND email=?', cls.id, free[i]); }
+        made++;
+      }
+      return { teams: made, students: free.length };
+    },
     // CSV lines of "email, team name": the teacher places students straight into teams.
     async setTeams(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
@@ -286,7 +344,8 @@ function api(env) {
       const waiting = await all('SELECT tm.email, t.name team, tm.accepted_at IS NULL invited FROM team_members tm JOIN teams t ON t.id=tm.team_id WHERE tm.class_id=? AND NOT EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=tm.class_id AND u.email=tm.email) ORDER BY tm.email', cls.id);
       const games = await all('SELECT sim_id sim, is_open open, opens_at IS NOT NULL started FROM assignments WHERE class_id=? ORDER BY sim_id', cls.id);
       const requests = await all('SELECT q.id, t.name team, u.email by, q.name, q.add_emails added, q.remove_emails removed FROM requests q JOIN teams t ON t.id=q.team_id JOIN users u ON u.id=q.asked_by WHERE q.class_id=? ORDER BY q.created_at', cls.id);
-      return { joined, waiting, games, requests };
+      const joins = await all('SELECT j.email, t.name team FROM joins j JOIN teams t ON t.id=j.team_id WHERE j.class_id=? ORDER BY j.at', cls.id);
+      return { joined, waiting, games, requests, joins };
     },
     async removeFromTeam(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
@@ -328,26 +387,29 @@ function api(env) {
       const cls = await classFor(body.classId), m = await member(cls.id, u.id);
       need(m, 403, 'Join the class first.');
       need(!cls.archived_at, 403, 'This class is closed.');
-      const sim = clean(body.simId, 20), score = Number(body.score), max = Number(body.max), key = u.id + ':' + clean(body.key, 40);
-      need(SIMS.includes(sim) && key.length > 6 && max > 0 && score >= 0 && score <= max, 400, 'Bad result.');
+      const sim = clean(body.simId, 20), score = Number(body.score), max = Number(body.max), solo = body.solo === true, part = clean(body.key, 40), key = u.id + ':' + cls.id + ':' + sim + (solo ? ':solo:' : ':') + part;
+      need((solo ? SOLO : SIMS).includes(sim) && part.length > 0 && max > 0 && score >= 0 && score <= max, 400, 'Bad result.');
       if (await one('SELECT 1 x FROM attempts WHERE client_key=?', key)) return { ok: true, repeat: true };
       const a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=? AND is_open=1', cls.id, sim);
       need(a, 403, 'Your teacher has not started this game.');
-      const t = await teamOf(cls.id, u.email);
-      need(t, 400, 'Form a team first.');
-      need((await one('SELECT COUNT(*) n FROM attempts x JOIN team_attempts y ON y.attempt_id=x.id WHERE x.assignment_id=? AND y.team_id=?', a.id, t.id)).n < TRIES, 429, 'No more tries for this game.');
+      const t = solo ? null : await teamOf(cls.id, u.email);
+      need(solo || t, 400, 'Form a team first.');
+      const used = solo ? await one('SELECT COUNT(*) n FROM attempts x WHERE x.assignment_id=? AND x.member_id=? AND NOT EXISTS(SELECT 1 FROM team_attempts y WHERE y.attempt_id=x.id)', a.id, m.id)
+        : await one('SELECT COUNT(*) n FROM attempts x JOIN team_attempts y ON y.attempt_id=x.id WHERE x.assignment_id=? AND y.team_id=?', a.id, t.id);
+      need(used.n < TRIES, 429, 'No more tries for this game.');
       const no = (await one('SELECT COALESCE(MAX(attempt_no),0)+1 n FROM attempts WHERE assignment_id=? AND member_id=?', a.id, m.id)).n;
       await run('INSERT INTO attempts (assignment_id,member_id,attempt_no,client_key,score,score_max,finished_at,received_at) VALUES (?,?,?,?,?,?,?,?)', a.id, m.id, no, key, score, max, Date.now(), Date.now());
-      await run('INSERT INTO team_attempts SELECT id,? FROM attempts WHERE client_key=?', t.id, key);
+      if (t) await run('INSERT INTO team_attempts SELECT id,? FROM attempts WHERE client_key=?', t.id, key);
       return { ok: true };
     },
-    // Team points only: the best percentage in each game, added up.
+    // Two separate tables, each the best percentage in each game, added up.
     async board(body, u) {
       const cls = await classFor(body.classId);
       if (!await member(cls.id, u.id)) teaches(u, cls);
       const base = 'FROM attempts a JOIN assignments s ON s.id=a.assignment_id LEFT JOIN team_attempts ta ON ta.attempt_id=a.id';
       const teams = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN teams t ON t.id=ta.team_id JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND m.removed_at IS NULL AND " + LISTED + " GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
-      return { teams };
+      const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL AND m.removed_at IS NULL AND " + LISTED + " GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
+      return { teams, individuals };
     },
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);

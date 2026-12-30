@@ -32,8 +32,9 @@
 <div id="in" hidden>
 <label for="cls">Class</label><select id="cls"></select>
 <section class="card"><h2>Your games</h2><div id="games"></div></section>
-<section class="card"><h2>Your team</h2><p id="team"></p>
-<form id="teamf"><label for="tname">Team name</label><input id="tname" maxlength="30" required><label for="mates">Teammates' college emails <small>one per line</small></label><textarea id="mates" rows="4" autocapitalize="off"></textarea><button class="primary">Create team</button><p class="meta">You do this once. Later changes need your teacher's approval.</p></form>
+<section class="card"><h2>Your team</h2><p id="team"></p><p id="tcode" class="meta"></p><p id="waiting" class="meta"></p>
+<form id="codef"><label for="tjoin">Have a team code from a classmate?</label><input id="tjoin" maxlength="4" autocapitalize="characters" autocomplete="off" required><button>Join that team</button></form>
+<form id="teamf"><p class="meta">Or create a new team:</p><label for="tname">Team name</label><input id="tname" maxlength="30" required><label for="mates">Teammates' college emails <small>one per line</small></label><textarea id="mates" rows="4" autocapitalize="off"></textarea><button class="primary">Create team</button><p class="meta">You do this once. Later changes need your teacher's approval.</p></form>
 <p id="asked" class="meta" hidden>A change is waiting for your teacher.</p>
 <details id="change"><summary>Ask to change the team</summary><form id="reqf"><label for="rname">New team name</label><input id="rname" maxlength="30"><label for="radd">Emails to add</label><textarea id="radd" rows="2" autocapitalize="off"></textarea><label for="rdrop">Emails to remove</label><textarea id="rdrop" rows="2" autocapitalize="off"></textarea><button>Send to teacher</button></form></details>
 </section>
@@ -45,6 +46,6 @@
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
 </main>
 <script src="config.js"></script>
-<script src="classroom.js?v=4"></script>
+<script src="classroom.js?v=5"></script>
 </body>
 </html>

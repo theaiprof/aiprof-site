@@ -60,6 +60,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 </div></header>
 <main id="main" tabindex="-1"><div id="view"></div></main>
 <footer>Early Warning, the solo game of SIM-014 Review Cycle. Every unit and figure is invented and illustrative. Your code and record stay on this device; nothing is sent anywhere.</footer>
+<script src="../../assets/js/class-score.js?v=1"></script>
 <script src="ew-engine.js"></script>
 <script>
 (function () {
@@ -130,6 +131,7 @@ code.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
     c.res.forEach(function (r) { counts[r.outcome] = (counts[r.outcome] || 0) + 1; });
     S.hist.unshift({ n: c.n, date: today(), total: tot, outcomes: c.res.map(function (r) { return r.outcome; }) });
     S.hist = S.hist.slice(0, 50); S.last = c; S.cur = null; save();
+    if (window.ClassScore) ClassScore.send('sim-014', tot, 500, S.code + '-' + c.n);
   }
 
   function play() {

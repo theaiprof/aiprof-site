@@ -34,8 +34,9 @@
 <label for="cls">Class</label><select id="cls"></select>
 <section class="card"><p class="meta">Class code: students type it at aiprof.org.in/join</p><p id="ccode"></p></section>
 <section class="card"><h2>Games</h2><p class="meta">Students see a game once you start it. Pause it to stop scores; Resume opens it again.</p><form id="gamef"><label for="gsel">Add a game</label><select id="gsel"></select><button>Add</button></form><div id="glist"></div></section>
-<section class="card" id="reqs" hidden><h2>Team changes to approve</h2><div id="rlist"></div></section>
+<section class="card" id="reqs" hidden><h2>Team changes to approve</h2><div id="rlist"></div><button type="button" id="allow" hidden>Approve all who want to join</button></section>
 <form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><label class="tick"><input type="radio" name="mode" value="add" checked> Add to the existing list</label><label class="tick"><input type="radio" name="mode" value="replace"> Start a new list</label><p class="meta">Only emails on the list can join. Without a list, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
+<form class="card" id="autof"><h2>Split the rest into teams</h2><label for="asize">Students per team</label><input id="asize" type="number" min="2" max="10" value="6" required><label for="aprefix">Team names start with</label><input id="aprefix" maxlength="16" value="Team"><button>Make teams</button><p class="meta">Takes students who have joined and have no team, at random across the whole class. Use the CSV below for tutorial groups.</p></form>
 <form class="card" id="teamsf"><h2>Make teams</h2><label for="tcsv">CSV file: email, team name</label><input type="file" id="tcsv" accept=".csv,text/csv,.txt"><label for="tpaste">Or paste lines</label><textarea id="tpaste" rows="3" autocapitalize="off" placeholder="name@college.ac.in, Team Red"></textarea><button>Place students</button><p class="meta">A student already in a team is moved.</p></form>
 <section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button> <button type="button" id="export">Download results (CSV)</button></section>
 <section class="card"><h2>Students</h2><div id="people"></div></section>
@@ -48,6 +49,6 @@
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
 </main>
 <script src="config.js"></script>
-<script src="classroom.js?v=4"></script>
+<script src="classroom.js?v=5"></script>
 </body>
 </html>
