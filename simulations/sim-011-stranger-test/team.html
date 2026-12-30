@@ -26,6 +26,7 @@
 <div class="bar"><div class="in"><span class="wm">The Stranger Test</span><span class="ctx" id="ctx">Team phone</span></div></div>
 <main id="app"></main>
 <footer>Varnoli Dairy Group is invented; every figure is illustrative. This page holds no dilemma text, only item numbers. Saved on this phone only: nothing is sent anywhere. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<script src="../../assets/js/class-lock.js"></script>
 <script src="varnoli.js"></script>
 <script src="st-engine.js"></script>
 <script>
@@ -33,7 +34,11 @@
   'use strict';
   var KEY = 'strangertest.team.v1', TTL = 12 * 3600 * 1000;
   var app = document.getElementById('app'), ctx = document.getElementById('ctx');
-  var S = load(), view = S.team ? 'stages' : 'start', pending = null;
+  var S = load(), view = S.team ? 'stages' : 'start', pending = null, LOCK = null;
+  function applyLock() {
+    if (S.team !== LOCK.team || S.ring !== LOCK.teams || S.ext !== LOCK.ext) S = blank();
+    S.team = LOCK.team; S.ring = LOCK.teams; S.ext = LOCK.ext; view = 'stages'; save();
+  }
 
   function blank() { return { v: 1, updated: Date.now(), team: null, ring: 12, ext: false, r1: rnd(), r2: rnd() }; }
   function rnd() { return { mgr: {}, locked: false, edited: false, auth: { first: null, sealed: {}, mcall: {}, slot: {}, line: {} }, shown: false }; }
@@ -46,7 +51,7 @@
     } catch (e) { return blank(); }
   }
   function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function clearPhone() { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); view = 'start'; render(); }
+  function clearPhone() { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); applyLock(); render(); }
 
   function ids(r) { return r === 1 ? ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'] : (S.ext ? ['D7', 'D8', 'D9', 'D10', 'D11', 'D12'] : ['D7', 'D8', 'D9', 'D10']); }
   function slotsFor(r) { return r === 1 ? 2 : 1; }
@@ -105,7 +110,8 @@
     var list = [['board', 'Boardroom'], ['seal1', 'Sealed calls 1'], ['mgr1', 'Manager Round 1'], ['auth1', 'Author Round 1'], ['rewrite', 'Rewrite'], ['seal2', 'Sealed calls 2'], ['mgr2', 'Manager Round 2'], ['auth2', 'Author Round 2'], ['summary', 'Summary']];
     return '<h1>Team ' + S.team + ': stages</h1><p class="note">The phone does not follow the projector. Open the stage your class is on.</p><div class="stack">' +
       list.map(function (s) { var st = stageStatus(s[0]); return '<button type="button" data-go="' + s[0] + '" style="justify-content:space-between"><span>' + s[1] + '</span><span class="note">' + st + '</span></button>'; }).join('') +
-      '</div><div class="row"><button type="button" class="link" data-go="start">Change team number or settings</button></div>' + safeLine();
+      '</div>' + safeLine() +
+      '<div class="card tight"><button class="danger" type="button" data-ask="clear">Clear this phone</button>' + confirmBox('clear', 'Clear this phone? Every entry on this page is deleted. Your team number stays.', 'Yes, clear it') + '</div>';
   }
   function paper(title, line, extra) {
     return '<h1>Your stage: ' + title + '</h1><div class="card"><p>' + line + '</p>' + (extra || '') + '</div>' + back();
@@ -292,7 +298,7 @@
     save();
     var y = window.scrollY; render(); window.scrollTo(0, y);
   });
-  render();
+  ClassLock.require('st', function (l) { LOCK = l; applyLock(); render(); });
 })();
 </script>
 </body>

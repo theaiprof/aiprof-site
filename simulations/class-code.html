@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher: make a class code | The AI Prof</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="../assets/sim.css">
+</head>
+<body>
+<header><a class="wm" href="../">The AI Prof</a></header>
+<main>
+<h1>Make a class code</h1>
+<p>For teachers, before a team game. The code fixes the number of teams. Each phone picks its team once; only your PIN releases it.</p>
+<div class="card">
+<p><label for="game"><b>Game</b></label><br><select id="game"></select></p>
+<p><label for="teams"><b>Number of teams</b></label><br><input id="teams" type="number" inputmode="numeric" value="7"></p>
+<p id="sizerow" hidden><label for="size"><b>Class size</b></label><br><input id="size" type="number" inputmode="numeric" value="60"></p>
+<p id="extrow" hidden><label><input type="checkbox" id="ext"> 90-minute version (D11, D12)</label></p>
+<p><label for="pin"><b>Your PIN</b> (4 to 6 digits; do not show it to the class)</label><br><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></p>
+<div class="row"><button class="primary" type="button" id="make">Make the code</button></div>
+<p id="msg" role="alert" class="neg"></p>
+</div>
+<div class="card" id="out" hidden>
+<p><b>Put this on the board or projector. It works for 12 hours on each phone.</b></p>
+<p id="code" style="font:700 2.6rem ui-monospace,monospace;letter-spacing:.08em;margin:8px 0"></p>
+<div id="qr" style="max-width:280px"></div>
+<p><a id="link" href="#">Join link</a></p>
+</div>
+<p class="meta">This stops casual switching. It is not a security system: a student who clears the browser's data can join again, so check team numbers against your tent cards.</p>
+</main>
+<script src="../assets/js/class-lock.js"></script>
+<script src="sim-018-kaun-lega/qr.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, L = ClassLock;
+  Object.keys(L.GAMES).forEach(function (k) { $('game').add(new Option(L.GAMES[k].name, k)); });
+  function rows() { var g = $('game').value; $('sizerow').hidden = !L.GAMES[g].size; $('extrow').hidden = g !== 'st'; $('out').hidden = true; }
+  var q = /game=(\w+)/.exec(location.search); if (q && L.GAMES[q[1]]) $('game').value = q[1];
+  $('game').addEventListener('change', rows); rows();
+  $('make').addEventListener('click', function () {
+    var k = $('game').value, g = L.GAMES[k], n = +$('teams').value, size = g.size ? +$('size').value : 0, pin = $('pin').value.trim();
+    $('out').hidden = true;
+    if (!(n >= g.min && n <= g.max && n % 1 === 0)) { $('msg').textContent = 'Teams must be ' + g.min + ' to ' + g.max + ' for this game.'; return; }
+    if (g.size && !(size >= 10 && size <= 150 && size % 1 === 0)) { $('msg').textContent = 'Class size must be 10 to 150.'; return; }
+    if (!/^\d{4,6}$/.test(pin)) { $('msg').textContent = 'Use a PIN of 4 to 6 digits.'; return; }
+    $('msg').textContent = '';
+    var code = L.make({ game: k, teams: n, size: size, ext: k === 'st' && $('ext').checked, pin: pin });
+    var url = new URL(g.path + '#class=' + code, location.href).href;
+    $('code').textContent = code; $('link').href = url; $('out').hidden = false;
+    try { $('qr').innerHTML = QR.svg(url, { ecl: 'M', label: 'Join code for the team phone' }); } catch (e) { $('qr').textContent = 'QR could not be drawn. Show the code.'; }
+  });
+})();
+</script>
+</body>
+</html>

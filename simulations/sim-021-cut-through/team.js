@@ -6,7 +6,12 @@
   var CT = window.CT, KEY = 'cutthrough.team.v1';
   var view = document.getElementById('view'), ctx = document.getElementById('ctx');
   var S = load();
-  var errs = {}, msg = '';
+  var errs = {}, msg = '', LOCK = null;
+  // The class code fixes class size and team count; the team number picks the usual brand if no brief QR did.
+  function applyLock() {
+    if (S.C !== LOCK.size) S.counts = CT.lensCounts(LOCK.size);
+    S.C = LOCK.size; S.N = LOCK.teams; if (!S.b) S.b = CT.DEAL[LOCK.team - 1]; save();
+  }
 
   function fresh(b) {
     var C = 60;
@@ -85,13 +90,12 @@
     return '<p class="eyebrow">T-0 Brief loaded</p><h1>' + (b ? esc(b.name) : 'Cut Through') + '</h1>' +
       (b ? '<p><span class="chip gold">' + esc(S.b) + '</span> ' + esc(CT.CATS[CT.catOf(S.b)].long) + (b.hi ? ' <span lang="hi">' + esc(b.hi) + '</span> <span class="note">(' + esc(b.tr) + ')</span>' : '') + '</p>' : '') + pick +
       '<div class="sheet"><p class="note">Copy these from the projector (P-1). They decide how many people your medium reaches.</p>' +
-      stepper('C', 'Class size', 'Students in the room today', S.C, errs.C) +
-      stepper('N', 'Number of teams', 'Usually class size divided by 6', S.N, errs.N) +
+      '<p>Class size ' + S.C + ', ' + S.N + ' teams (set by your class code).</p>' +
       stepper('s', 'Our team size', '4 to 6', S.s, errs.s) +
       '<div class="lbl">Lens counts (from P-1)</div>' +
       stepper('cT', 'T Town student', '', lc.T, errs.cT) + stepper('cS', 'S Town shopkeeper', '', lc.S, errs.cS) +
       stepper('cF', 'F Village farmer', '', lc.F, errs.cF) + stepper('cM', 'M Village young mother', '', lc.M, errs.cM) +
-      '<p class="note">Lens counts add up to ' + (lc.T + lc.S + lc.F + lc.M) + '. Suggested for ' + S.C + ': T ' + CT.lensCounts(S.C).T + ', S ' + CT.lensCounts(S.C).S + ', F ' + CT.lensCounts(S.C).F + ', M ' + CT.lensCounts(S.C).M + '; teams ' + N + '. <button type="button" class="link" id="reset0">Use these</button></p></div>' +
+      '<p class="note">Lens counts add up to ' + (lc.T + lc.S + lc.F + lc.M) + '. Suggested for ' + S.C + ': T ' + CT.lensCounts(S.C).T + ', S ' + CT.lensCounts(S.C).S + ', F ' + CT.lensCounts(S.C).F + ', M ' + CT.lensCounts(S.C).M + '. <button type="button" class="link" id="reset0">Use these</button></p></div>' +
       (msg ? '<p class="err" role="alert">' + esc(msg) + '</p>' : '') +
       '<div class="bottombar"><button type="button" class="primary" id="go0">Next: choose our medium</button></div>';
   };
@@ -300,7 +304,7 @@
     if (d.target) { S.target = d.target; save(); render(); return; }
     if (d.yn) { readInputs(); S.t2[d.yn] = d.val === '1'; save(); render(); return; }
     if (el.id === 'watchGo') { startWatch(); return; }
-    if (el.id === 'reset0') { readInputs(); S.counts = CT.lensCounts(S.C); S.N = CT.teamCount(S.C); errs = {}; save(); render(); return; }
+    if (el.id === 'reset0') { readInputs(); S.counts = CT.lensCounts(S.C); errs = {}; save(); render(); return; }
     if (el.id === 'go0') { if (validate0()) go('T1'); else render(); return; }
     if (el.id === 'go1') {
       keepKey(); errs = {};
@@ -365,10 +369,10 @@
   // A typed class size refreshes the suggested lens counts and team count when the box is left.
   view.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.num === 'C' && /^\d+$/.test(e.target.value.trim())) render(); });
   document.getElementById('newClass').addEventListener('click', function () {
-    if (confirm('Clear this phone\u2019s game and start a new class?')) { var bb = hashBrand() || null; S = fresh(bb); save(); render(); window.scrollTo(0, 0); }
+    if (confirm('Clear this phone\u2019s game and start a new class?')) { var bb = hashBrand() || null; S = fresh(bb); applyLock(); render(); window.scrollTo(0, 0); }
   });
   window.addEventListener('popstate', function (e) {
-    var to = e.state && e.state.ct; if (!to || !SCR[to] || to === S.scr) return;
+    var to = e.state && e.state.ct; if (!LOCK || !to || !SCR[to] || to === S.scr) return;
     // Forward through history may not skip a check: a later screen needs the brand, the medium and valid tallies.
     var ti = ORDER.indexOf(to), ok = true;
     if (ti >= 1 && !S.b) ok = false;
@@ -380,6 +384,5 @@
     go(to, true);
   });
   try { history.replaceState({ ct: S.scr }, '', location.href); } catch (e) { /* ignore */ }
-  save();
-  render();
+  ClassLock.require('ct', function (l) { LOCK = l; applyLock(); render(); });
 })();

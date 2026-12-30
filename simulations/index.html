@@ -140,7 +140,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
     }
     g[1].forEach(function(p){
       papers[p.k] = p;
-      og.appendChild(new Option(p.name + (p.code ? ', ' + p.code : '') + (p.ids.length ? ' (' + p.ids.length + ')' : ' (coming)'), p.k));
+      og.appendChild(new Option((p.code ? p.code + ' · ' : '') + p.name.replace('Principles of Marketing', 'Marketing Principles') + (p.ids.length ? ' (' + p.ids.length + ')' : ' (soon)'), p.k));
     });
     sel.appendChild(og);
   });

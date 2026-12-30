@@ -29,12 +29,12 @@
   <button type="button" data-go="restore">Rebuild our plan from its code</button>
   <button type="button" data-go="t1">Client brief</button>
   <button type="button" data-go="t2">Field guide</button>
-  <button type="button" data-go="t0">Change team number</button>
   <a class="btn" href="shadow.html">Solo mode instead</a>
   <button type="button" class="danger" data-go="reset">Clear this phone and start again</button>
   <button type="button" class="quiet" data-go="close">Close menu</button>
 </div></div></main></div>
 <footer>Kaun Lega? SIM-018 · Everything about the people and the scooter is invented and illustrative. Nothing leaves this phone.</footer>
+<script src="../../assets/js/class-lock.js"></script>
 <script src="kl-labels.js"></script>
 <script src="kl-engine.js"></script>
 <script>
@@ -42,7 +42,7 @@
   'use strict';
   var L = KLL, E = KL, KEY = 'kaunlega.team.v1';
   var app = document.getElementById('app');
-  var st = load();
+  var st = load(), LOCK = null;
   var scanStream = null, scanTimer = null;
 
   function load() {
@@ -198,7 +198,7 @@
   function render() {
     ctx();
     var s = st.screen;
-    if (!screens[s]) s = 't0';
+    if (!screens[s] || s === 't0') s = st.code ? 't7' : 't1';
     if (s !== 't0' && s !== 'restore' && !st.team) s = 't0';
     app.innerHTML = screens[s]();
     if (s === 't8') startScan();
@@ -243,7 +243,8 @@
     if (b.id === 'rcgo') {
       var r = E.decodePlan(document.getElementById('rc').value);
       if (!r.ok) { document.getElementById('rcerr').textContent = r.err; return; }
-      st.team = r.plan.team; st.draft = { cond: r.plan.cond, est: r.plan.est, claims: r.plan.claims, proof: r.plan.proof, basis: r.plan.basis };
+      if (r.plan.team !== st.team) { document.getElementById('rcerr').textContent = 'That code belongs to Team ' + r.plan.team + '.'; return; }
+      st.draft = { cond: r.plan.cond, est: r.plan.est, claims: r.plan.claims, proof: r.plan.proof, basis: r.plan.basis };
       st.code = r.code; go('t7'); return;
     }
   });
@@ -268,7 +269,7 @@
     if (g === 'close') return;
     if (g === 'reset') {
       if (!confirm('Clear the team number, plan and result on this phone?')) return;
-      try { localStorage.removeItem(KEY); } catch (er) {} st = load(); go('t0'); return;
+      try { localStorage.removeItem(KEY); } catch (er) {} st = load(); st.team = LOCK.team; go('t1'); return;
     }
     go(g);
   });
@@ -277,7 +278,7 @@
   function takeResult(text) {
     var rd = E.readPayload(text);
     if (!rd.ok) return rd.err;
-    if (st.team && rd.r.team !== st.team) return 'That code is for Team ' + rd.r.team + '. Wait for yours.';
+    if (rd.r.team !== st.team) return 'That code is for Team ' + rd.r.team + '. Wait for yours.';
     if (!st.team) st.team = rd.r.team;
     st.result = rd.payload; go('t9'); return '';
   }
@@ -309,6 +310,9 @@
     if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
   }
 
+  ClassLock.require('kl', function (l) {
+  LOCK = l;
+  if (st.team !== l.team) { if (st.team) { try { localStorage.removeItem(KEY); } catch (e) {} st = load(); } st.team = l.team; st.screen = 't1'; save(); }
   // A result arriving in the address (from the phone's camera app).
   if (/#r=/.test(location.hash)) {
     var h = location.hash;
@@ -317,13 +321,14 @@
     if (problem) { render(); var el = document.createElement('div'); el.className = 'card mari'; el.innerHTML = '<p class="err">' + esc(problem) + '</p>'; app.insertBefore(el, app.firstChild); }
   } else render();
   try { history.replaceState({ kl: st.screen }, '', location.pathname + location.search); } catch (e) {}
+  });
   window.addEventListener('popstate', function (e) {
-    if (!e.state || !e.state.kl || !screens[e.state.kl]) return;
+    if (!LOCK || !e.state || !e.state.kl || !screens[e.state.kl]) return;
     menu.classList.add('hidden'); app.classList.remove('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
     go(e.state.kl, true);
   });
   window.addEventListener('hashchange', function () {
-    if (!/#r=/.test(location.hash)) return;
+    if (!LOCK || !/#r=/.test(location.hash)) return;
     var hh = location.hash;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     var pr = takeResult(hh);
