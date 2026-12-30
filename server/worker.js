@@ -36,6 +36,7 @@ function api(env) {
 
   // A class with an uploaded list admits only that list; without one, college addresses (.edu, .ac.in, .edu.in).
   async function allowed(cls, mail) {
+    if (await one('SELECT 1 x FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=? AND m.removed_at IS NOT NULL', cls.id, mail)) return false;
     const listed = await one('SELECT 1 x FROM roster WHERE class_id=? AND email=?', cls.id, mail);
     if (listed) return true;
     const any = await one('SELECT 1 x FROM roster WHERE class_id=? LIMIT 1', cls.id);
@@ -46,6 +47,8 @@ function api(env) {
   async function join(cls, user, wanted) {
     let m = await member(cls.id, user.id);
     if (m) return m;
+    need(!cls.archived_at, 403, 'This class is closed.');
+    need(!await one('SELECT 1 x FROM members WHERE class_id=? AND user_id=?', cls.id, user.id), 403, 'Your teacher removed you from this class.');
     need(await allowed(cls, user.email), 403, 'This email is not on the class list.');
     const base = clean(wanted, 30) || clean(user.name, 30) || user.email.split('@')[0];
     let nick = base;
@@ -77,9 +80,9 @@ function api(env) {
       return { token, ...await this.me(null, u) };
     },
     async me(_, u) {
-      const rows = await all('SELECT c.id, c.name, c.code, m.nickname FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL', u.id);
+      const rows = await all('SELECT c.id, c.name, c.code, c.archived_at IS NOT NULL closed, m.nickname FROM members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND m.removed_at IS NULL', u.id);
       for (const c of rows) { const t = await teamOf(c.id, u.email); c.team = t ? { ...t, emails: (await all('SELECT email FROM team_members WHERE team_id=?', t.id)).map(x => x.email) } : null; }
-      const teaching = u.role === 'student' ? [] : await all(u.role === 'owner' ? 'SELECT id,name,code FROM classes' : 'SELECT id,name,code FROM classes WHERE teacher_id=?', ...(u.role === 'owner' ? [] : [u.id]));
+      const teaching = u.role === 'student' ? [] : await all(u.role === 'owner' ? 'SELECT id,name,code,archived_at IS NOT NULL closed FROM classes' : 'SELECT id,name,code,archived_at IS NOT NULL closed FROM classes WHERE teacher_id=?', ...(u.role === 'owner' ? [] : [u.id]));
       return { user: { email: u.email, name: u.name, role: u.role }, classes: rows, teaching };
     },
     async logout(_, u, token) { await run('DELETE FROM sessions WHERE token_hash=?', await sha(token)); return { ok: true }; },
@@ -118,6 +121,7 @@ function api(env) {
     async team(body, u) {
       const cls = await classFor(body.classId);
       need(await member(cls.id, u.id), 403, 'Join the class first.');
+      need(!cls.archived_at, 403, 'This class is closed.');
       let t = await teamOf(cls.id, u.email);
       const mates = [...new Set((body.emails || []).map(email).filter(m => m && m !== u.email))];
       for (const m of mates) {
@@ -143,9 +147,38 @@ function api(env) {
       await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, email(body.email));
       return { ok: true };
     },
+    async removeStudent(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const mail = email(body.email);
+      await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, mail);
+      const m = await one('SELECT m.id FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=?', cls.id, mail);
+      need(m, 404, 'That email has not joined this class.');
+      await run('UPDATE members SET removed_at=? WHERE id=?', Date.now(), m.id);
+      return { ok: true };
+    },
+    async restoreStudent(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const m = await one('SELECT m.id FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=? AND m.removed_at IS NOT NULL', cls.id, email(body.email));
+      need(m, 404, 'That email was not removed from this class.');
+      await run('UPDATE members SET removed_at=NULL WHERE id=?', m.id);
+      return { ok: true };
+    },
+    async removeTeacher(body, u) {
+      need(u.role === 'owner', 403, 'Owner only.');
+      const t = await one("SELECT id FROM users WHERE email=? AND role='teacher'", email(body.email));
+      need(t, 404, 'That email is not a teacher.');
+      await run("UPDATE users SET role='student' WHERE id=?", t.id);
+      return { ok: true };
+    },
+    async closeClass(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      await run('UPDATE classes SET archived_at=? WHERE id=?', body.open ? null : Date.now(), cls.id);
+      return this.me(null, u);
+    },
     async attempt(body, u) {
       const cls = await classFor(body.classId), m = await member(cls.id, u.id);
       need(m, 403, 'Join the class first.');
+      need(!cls.archived_at, 403, 'This class is closed.');
       const sim = clean(body.simId, 20), score = Number(body.score), max = Number(body.max), key = u.id + ':' + clean(body.key, 40);
       need(/^sim-\d{3}$/.test(sim) && key.length > 6 && max > 0 && score >= 0 && score <= max, 400, 'Bad result.');
       if (await one('SELECT 1 x FROM attempts WHERE client_key=?', key)) return { ok: true, repeat: true };
@@ -163,16 +196,16 @@ function api(env) {
       const cls = await classFor(body.classId);
       if (!await member(cls.id, u.id)) teaches(u, cls);
       const base = 'FROM attempts a JOIN assignments s ON s.id=a.assignment_id LEFT JOIN team_attempts ta ON ta.attempt_id=a.id';
-      const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
+      const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL AND m.removed_at IS NULL GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       const teams = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN teams t ON t.id=ta.team_id WHERE s.class_id=? GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       return { individuals, teams };
     },
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
-      const rows = await all('SELECT u.email, m.nickname, t.name team, s.sim_id, a.attempt_no, a.score, a.score_max, a.finished_at FROM members m JOIN users u ON u.id=m.user_id LEFT JOIN team_members tm ON tm.class_id=m.class_id AND tm.email=u.email LEFT JOIN teams t ON t.id=tm.team_id LEFT JOIN attempts a ON a.member_id=m.id LEFT JOIN assignments s ON s.id=a.assignment_id WHERE m.class_id=? ORDER BY u.email, a.finished_at', cls.id);
+      const rows = await all('SELECT u.email, m.nickname, m.removed_at IS NOT NULL removed, t.name team, s.sim_id, a.attempt_no, a.score, a.score_max, a.finished_at FROM members m JOIN users u ON u.id=m.user_id LEFT JOIN team_members tm ON tm.class_id=m.class_id AND tm.email=u.email LEFT JOIN teams t ON t.id=tm.team_id LEFT JOIN attempts a ON a.member_id=m.id LEFT JOIN assignments s ON s.id=a.assignment_id WHERE m.class_id=? ORDER BY u.email, a.finished_at', cls.id);
       // A leading =, +, - or @ would run as a formula when the file is opened in a spreadsheet.
       const cell = v => { let x = String(v ?? ''); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
-      const head = ['email', 'nickname', 'team', 'sim_id', 'attempt_no', 'score', 'score_max', 'finished_at'];
+      const head = ['email', 'nickname', 'removed', 'team', 'sim_id', 'attempt_no', 'score', 'score_max', 'finished_at'];
       return { csv: [head.join(','), ...rows.map(r => head.map(k => cell(k === 'finished_at' && r[k] ? new Date(r[k]).toISOString() : r[k])).join(','))].join('\n') };
     }
   };

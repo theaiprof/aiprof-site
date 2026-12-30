@@ -43,7 +43,7 @@
 
   function pick() {
     var c = current(); if (!c) return;
-    if (TEACH) $('ccode').textContent = c.code;
+    if (TEACH) { $('ccode').textContent = c.closed ? 'Closed' : c.code; $('close').textContent = c.closed ? 'Reopen this class' : 'Close this class'; }
     else {
       $('nick2').value = c.nickname;
       $('team').textContent = c.team ? c.team.name + ': ' + c.team.emails.join(', ') : 'No team yet.';
@@ -61,7 +61,7 @@
       var t = j.user.role !== 'student'; $('t').hidden = !t; $('notteacher').hidden = t; $('addt').hidden = j.user.role !== 'owner'; $('one').hidden = !list.length;
     } else { $('in').hidden = !list.length; $('joinf').hidden = !!list.length; }
     $('cls').textContent = '';
-    list.forEach(function (c) { $('cls').add(new Option(c.name, c.id)); });
+    list.forEach(function (c) { $('cls').add(new Option(c.name + (c.closed ? ' (closed)' : ''), c.id)); });
     if (was && list.some(function (c) { return c.id === was; })) $('cls').value = was;
     pick();
   }
@@ -73,8 +73,22 @@
   form('nickf', function () { call('nickname', { classId: classId(), nickname: $('nick2').value }).then(function (j) { show(j); say('Nickname changed.'); }).catch(fail); });
   form('newf', function () { call('createClass', { name: $('cname').value }).then(function (c) { $('cname').value = ''; return refreshMe().then(function () { $('cls').value = c.id; pick(); }); }).catch(fail); });
   form('csvf', function () { var id = classId(); $('csv').files[0].text().then(function (t) { return call('roster', { classId: id, csv: t }); }).then(function (j) { $('csvf').reset(); say(j.added + ' emails on the list.'); }).catch(fail); });
-  form('remf', function () { call('removeFromTeam', { classId: classId(), email: $('rem').value }).then(function () { $('remf').reset(); say('Removed.'); board(); }).catch(fail); });
-  form('addt', function () { call('addTeacher', { email: $('tmail').value }).then(function () { $('addt').reset(); say('Teacher added.'); }).catch(fail); });
+  var SAID = { removeFromTeam: 'Removed from the team.', removeStudent: 'Removed from the class.', restoreStudent: 'They can use the class again.', addTeacher: 'Teacher added.', removeTeacher: 'Teacher removed.' };
+  function action(id, first, body) {
+    if ($(id)) $(id).addEventListener('submit', function (ev) {
+      ev.preventDefault(); say('');
+      var name = ev.submitter && ev.submitter.name || first, b = body();
+      if ((name === 'removeStudent' || name === 'removeTeacher') && !confirm((name === 'removeStudent' ? 'Remove from this class: ' : 'Remove teacher: ') + b.email + '?')) return;
+      call(name, b).then(function () { $(id).reset(); say(SAID[name]); board(); }).catch(fail);
+    });
+  }
+  action('remf', 'removeFromTeam', function () { return { classId: classId(), email: $('rem').value }; });
+  action('addt', 'addTeacher', function () { return { email: $('tmail').value }; });
+  if ($('close')) $('close').addEventListener('click', function () {
+    var c = current();
+    if (!c.closed && !confirm('Close ' + c.name + '? No one can join, change teams or add scores until you reopen it.')) return;
+    call('closeClass', { classId: c.id, open: !!c.closed }).then(function (j) { show(j); say(c.closed ? 'Class reopened.' : 'Class closed.'); }).catch(fail);
+  });
   $('cls').addEventListener('change', pick);
   $('refresh').addEventListener('click', board);
   if ($('more')) $('more').addEventListener('click', function () { $('joinf').hidden = false; $('joinf').scrollIntoView(); });

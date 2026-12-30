@@ -24,9 +24,10 @@
 <section class="card"><p class="meta">Class code to show students</p><p id="ccode"></p></section>
 <form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><p class="meta">With a list, only those emails can join. Without one, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
 <section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button> <button type="button" id="export">Download results (CSV)</button></section>
-<form class="card" id="remf"><label for="rem">Remove a student from their team</label><input id="rem" type="email" required><button>Remove</button></form>
+<form class="card" id="remf"><label for="rem">Student's email</label><input id="rem" type="email" required><button name="removeFromTeam">Remove from team</button> <button name="removeStudent">Remove from class</button> <button name="restoreStudent">Let them back in</button></form>
+<p><button type="button" id="close">Close this class</button></p>
 </div>
-<form class="card" id="addt" hidden><label for="tmail">Add a teacher (Google email)</label><input id="tmail" type="email" required><button>Add teacher</button></form>
+<form class="card" id="addt" hidden><label for="tmail">Teacher's Google email</label><input id="tmail" type="email" required><button name="addTeacher">Add teacher</button> <button name="removeTeacher">Remove teacher</button></form>
 </div>
 </div>
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
