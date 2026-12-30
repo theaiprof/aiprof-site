@@ -11,6 +11,19 @@
 <body>
 <header><a class="wm" href="../">The AI Prof</a></header>
 <main>
+<section class="card" id="gate">
+<p class="tag">Registered teachers</p>
+<h1 style="margin-top:8px">Log in as a teacher</h1>
+<p>Class codes for team games are made by teachers. Enter your teacher code. <a href="../teachers/#access">Get teacher access</a>.</p>
+<form id="gate-form">
+<label for="gate-code"><b>Your teacher code</b></label>
+<input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="display:block;width:100%;max-width:320px;min-height:48px;margin:6px 0 10px;padding:0 12px;font:inherit;letter-spacing:.06em;border:1px solid var(--muted);border-radius:4px">
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="gate-keep" style="width:20px;height:20px"> Remember me on this device (not on a shared or lab computer)</label>
+<div class="row"><button class="primary" id="gate-go">Open</button></div>
+<p id="gate-msg" role="alert" class="neg"></p>
+</form>
+</section>
+<div id="tool" hidden>
 <h1>Make a class code</h1>
 <p>For teachers, before a team game. The code fixes the number of teams. Each phone picks its team once; only your PIN releases it.</p>
 <div class="card">
@@ -29,6 +42,7 @@
 <p><a id="link" href="#">Join link</a></p>
 </div>
 <p class="meta">This stops casual switching. It is not a security system: a student who clears the browser's data can join again, so check team numbers against your tent cards.</p>
+</div>
 </main>
 <script src="../assets/js/class-lock.js"></script>
 <script src="sim-018-kaun-lega/qr.js"></script>
@@ -53,5 +67,6 @@
   });
 })();
 </script>
+<script src="../assets/js/teacher-gate.js" data-root="../" data-path="simulations/sim-011-stranger-test/facilitator.html" data-reveal="tool"></script>
 </body>
 </html>

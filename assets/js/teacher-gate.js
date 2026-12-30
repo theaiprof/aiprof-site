@@ -14,7 +14,12 @@
   }
   function msg(t){ $('gate-msg').textContent = t; $('gate-go').disabled = false; $('gate-go').textContent = 'Open'; }
   function show(key, no){
-    return dec(key, $('locked').textContent, rel).then(function(bytes){
+    // data-reveal: the page itself is not encrypted. The sign-in is proved against a locked page (data-path), then the tool is shown.
+    var reveal = me.dataset.reveal;
+    var data = reveal ? fetch(root + rel).then(function(r){ return r.text(); }).then(function(t){ return new DOMParser().parseFromString(t, 'text/html').getElementById('locked').textContent; })
+                      : Promise.resolve($('locked').textContent);
+    return data.then(function(d){ return dec(key, d, rel); }).then(function(bytes){
+      if (reveal){ $('gate').hidden = true; $(reveal).hidden = false; return; }
       var html = new TextDecoder().decode(bytes), hash = location.hash;
       var bar = '<div id="teacher-bar" style="background:#17202A;color:#fff;font:14px/1.5 sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between"><span>Teacher copy ' + (no ? 'no. ' + no : '(owner)') + '. Contains answers: please do not share with students.</span><span><a style="color:#fff" href="' + root + 'teachers/notes/">All teaching notes</a> · <a style="color:#fff" href="#" onclick="try{sessionStorage.removeItem(\'' + KEY + '\');localStorage.removeItem(\'' + KEY + '\')}catch(e){}location.reload();return false">Sign out</a></span></div>';
       html = html.replace(/<body[^>]*>/, function(m){ return m + bar; });

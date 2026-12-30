@@ -132,17 +132,13 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
   var chips = document.getElementById('stages'), res = document.getElementById('results'), count = document.getElementById('count'), stage = '';
   function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var papers = {}, order = C.subjects.map(function(x){ return x.k; });
+  // One flat list of short paper names; papers with no simulation yet are left out (search still finds them).
+  var SHORT = {dsc6: 'Marketing Principles', dsc4: 'Cost Accounting', dsc12: 'HR Management', dsc1: 'Management Fundamentals'}, urlSubj = '';
   C.papers.forEach(function(g){
-    var og = document.createElement('optgroup'); og.label = g[0];
-    if (order.indexOf(g[0]) >= 0){
-      var all = C.sims.filter(function(s){ return s.status !== 'Coming soon' && s.subjects.indexOf(g[0]) >= 0; }).length;
-      if (all) og.appendChild(new Option('All ' + g[0] + ' (' + all + ')', 's:' + g[0]));
-    }
     g[1].forEach(function(p){
       papers[p.k] = p;
-      og.appendChild(new Option((p.code ? p.code + ' · ' : '') + p.name.replace('Principles of Marketing', 'Marketing Principles') + (p.ids.length ? ' (' + p.ids.length + ')' : ' (soon)'), p.k));
+      if (p.ids.length) sel.appendChild(new Option(SHORT[p.k] || p.name, p.k));
     });
-    sel.appendChild(og);
   });
   chips.innerHTML = [''].concat(C.stages).map(function(k){ return '<button type="button" class="chip" data-s="' + k + '">' + (k || 'All') + '</button>'; }).join('');
   function setStage(k){
@@ -172,7 +168,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
       + (rel.length ? group('Related, from other papers', rel) : '');
   }
   function apply(){
-    var term = q.value.trim(), v = sel.value, subj = v.indexOf('s:') === 0 ? v.slice(2) : '';
+    var term = q.value.trim(), v = sel.value, subj = v ? '' : urlSubj;
     var opt = {subject: subj, level: lvl.value, runtime: rt.value, stage: stage};
     var p = term ? C.paperFor(term) : papers[v];
     var filtered = !!(stage || lvl.value || rt.value);
@@ -207,14 +203,14 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
     } catch (e) {}
   }
   var t; q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(function(){ if (q.value.trim()) sel.value = ''; apply(); }, 120); });
-  sel.addEventListener('change', function(){ q.value = ''; apply(); });
+  sel.addEventListener('change', function(){ q.value = ''; urlSubj = ''; apply(); });
   [lvl, rt].forEach(function(el){ el.addEventListener('change', apply); });
   document.querySelectorAll('.hint').forEach(function(b){ b.addEventListener('click', function(){ q.value = b.dataset.q; sel.value = ''; apply(); q.focus(); }); });
   try {
     var pq = new URLSearchParams(location.search);
     if (pq.get('q')) q.value = pq.get('q');
     else if (papers[pq.get('paper')]) sel.value = pq.get('paper');
-    else if (pq.get('subject')) sel.value = 's:' + pq.get('subject');
+    else if (pq.get('subject')) urlSubj = pq.get('subject');
     setStage(pq.get('stage') || '');
   } catch (e) { setStage(''); }
   apply();
