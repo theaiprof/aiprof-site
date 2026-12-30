@@ -163,8 +163,8 @@ function api(env) {
       const cls = await classFor(body.classId);
       if (!await member(cls.id, u.id)) teaches(u, cls);
       const base = 'FROM attempts a JOIN assignments s ON s.id=a.assignment_id LEFT JOIN team_attempts ta ON ta.attempt_id=a.id';
-      const individuals = await all(`SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best ${base} JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name`, cls.id);
-      const teams = await all(`SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best ${base} JOIN teams t ON t.id=ta.team_id WHERE s.class_id=? GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name`, cls.id);
+      const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
+      const teams = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN teams t ON t.id=ta.team_id WHERE s.class_id=? GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       return { individuals, teams };
     },
     async export(body, u) {
