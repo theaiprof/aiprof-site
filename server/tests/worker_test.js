@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import worker from '../worker.js';
 const sql = new DatabaseSync(':memory:');
-for (const f of ['../schema.sql', '../migration-002.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
+for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const stmt = (q, a = []) => ({ bind: (...x) => stmt(q, x), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k1' };
@@ -19,14 +19,14 @@ async function call(name, body, token, origin = env.ORIGIN) {
   return { s: r.status, ...await r.json() };
 }
 const is = (what, ok) => { ok ? pass++ : (fail++, console.log('FAIL', what)); };
-const login = async (mail, extra) => call('login', { credential: await cred(mail, extra) });
+const login = async (mail, extra) => call('login', { credential: await cred(mail, extra), agreed: true });
 
 const owner = await login('owner@gmail.com'); is('owner signs in', owner.user?.role === 'owner');
 is('unlisted gmail refused', (await login('x@gmail.com')).s === 403);
 is('wrong audience refused', (await login('a@cbs.du.ac.in', { aud: 'other' })).s === 401);
 is('expired refused', (await login('a@cbs.du.ac.in', { exp: 1 })).s === 401);
 const good = await cred('a@cbs.du.ac.in');
-is('tampered refused', (await call('login', { credential: good.split('.')[0] + '.' + enc({ email: 'owner@gmail.com' }) + '.' + good.split('.')[2] })).s === 401);
+is('tampered refused', (await call('login', { agreed: true, credential: good.split('.')[0] + '.' + enc({ email: 'owner@gmail.com' }) + '.' + good.split('.')[2] })).s === 401);
 is('other website refused', (await call('me', {}, owner.token, 'https://evil.example')).s === 403);
 is('no token refused', (await call('me', {}, 'nothing')).s === 401);
 is('inherited name is not a route', (await call('toString', {}, owner.token)).s === 404);
@@ -41,8 +41,12 @@ const j = await call('join', { code: cls.code.toLowerCase(), nickname: 'Ace' }, 
 is('cannot export', (await call('export', { classId: cls.id }, a.token)).s === 403);
 is('team with outsider refused', (await call('team', { classId: cls.id, name: 'Falcons', emails: ['z@gmail.com'] }, a.token)).s === 400);
 const t = await call('team', { classId: cls.id, name: 'Falcons', emails: ['B@cbs.du.ac.in', 'a@cbs.du.ac.in'] }, a.token); is('team made', t.classes?.[0].team.emails.length === 2);
-const b = await login('b@cbs.du.ac.in'); is('teammate lands in team without a code', b.classes?.[0]?.team?.name === 'Falcons');
-const c = await login('c@cbs.du.ac.in'); await call('join', { code: cls.code }, c.token);
+const b = await login('b@cbs.du.ac.in'); is('invite does not enrol anyone', b.classes.length === 0 && b.invites?.[0]?.team === 'Falcons');
+is('accept needs a nickname', (await call('respond', { classId: cls.id, accept: true }, b.token)).s === 400);
+is('accepted invite joins class and team', (await call('respond', { classId: cls.id, accept: true, nickname: 'Bee' }, b.token)).classes?.[0]?.team?.name === 'Falcons');
+const c = await login('c@cbs.du.ac.in'); is('blank nickname refused', (await call('join', { code: cls.code }, c.token)).s === 400);
+is('email as nickname refused', (await call('join', { code: cls.code, nickname: 'c@cbs.du.ac.in' }, c.token)).s === 400);
+await call('join', { code: cls.code, nickname: 'Cee' }, c.token);
 is('cannot take a member of another team', (await call('team', { classId: cls.id, name: 'Owls', emails: ['b@cbs.du.ac.in'] }, c.token)).s === 409);
 is('team name unique, any case', (await call('team', { classId: cls.id, name: 'falcons' }, c.token)).s === 409);
 is('nickname unique', (await call('nickname', { classId: cls.id, nickname: 'Ace' }, c.token)).s === 409);
@@ -66,7 +70,7 @@ const csv = (await call('export', { classId: cls.id }, owner.token)).csv; is('ex
 const c2 = await call('createClass', { name: 'BMS 6C' }, owner.token);
 is('CSV upload', (await call('roster', { classId: c2.id, csv: 'name,email\nX,x@gmail.com\nY,y@cbs.du.ac.in\n' }, owner.token)).added === 2);
 const x = await login('x@gmail.com'); is('listed gmail signs in', x.user?.role === 'student');
-is('listed joins', (await call('join', { code: c2.code }, x.token)).s === 200);
+is('listed joins', (await call('join', { code: c2.code, nickname: 'Ex' }, x.token)).s === 200);
 is('list excludes other college emails', (await call('join', { code: c2.code }, c.token)).s === 403);
 
 await call('addTeacher', { email: 't@gmail.com' }, owner.token);
@@ -74,7 +78,7 @@ const tt = await login('t@gmail.com'); is('teacher signs in', tt.user?.role === 
 is('teacher cannot read another teacher\'s class', (await call('export', { classId: cls.id }, tt.token)).s === 403);
 await call('removeFromTeam', { classId: cls.id, email: 'b@cbs.du.ac.in' }, owner.token);
 is('teacher can remove from team', (await call('me', {}, b.token)).classes[0].team === null);
-const e = await login('e@cbs.du.ac.in'); await call('join', { code: cls.code }, e.token);
+const e = await login('e@cbs.du.ac.in'); await call('join', { code: cls.code, nickname: 'Eee' }, e.token);
 is('student cannot remove a student', (await call('removeStudent', { classId: cls.id, email: 'c@cbs.du.ac.in' }, e.token)).s === 403);
 is('other teacher cannot remove', (await call('removeStudent', { classId: cls.id, email: 'e@cbs.du.ac.in' }, tt.token)).s === 403);
 is('remove student', (await call('removeStudent', { classId: cls.id, email: 'c@cbs.du.ac.in' }, owner.token)).ok);
@@ -98,4 +102,34 @@ is('owner cannot be removed as teacher', (await call('removeTeacher', { email: '
 await call('removeTeacher', { email: 't@gmail.com' }, owner.token);
 is('removed teacher loses rights', (await call('createClass', { name: 'x' }, tt.token)).s === 403);
 await call('logout', {}, b.token); is('logout ends session', (await call('me', {}, b.token)).s === 401);
+
+is('agreement is required', (await call('login', { credential: await cred('g@cbs.du.ac.in') })).s === 400);
+is('sign-in lasts 12 hours', sql.prepare('SELECT MAX(expires_at) m FROM sessions').get().m <= Date.now() + 12 * 36e5);
+const k = await call('createClass', { name: 'K' }, owner.token);
+const p1 = await login('p@cbs.du.ac.in'), q1 = await login('q@other.ac.in');
+await call('join', { code: k.code, nickname: 'Pee' }, p1.token);
+is('invented game refused', (await call('attempt', { classId: k.id, simId: 'sim-999', score: 1, max: 1, key: 'zzzz' }, p1.token)).s === 400);
+let last; for (let i = 0; i < 11; i++) last = await call('attempt', { classId: k.id, simId: 'sim-021', score: 1, max: 1, key: 'try-' + i }, p1.token);
+is('tries are capped', last.s === 429);
+await call('team', { classId: k.id, name: 'Jokers', emails: ['q@other.ac.in'] }, p1.token);
+is('pending invite is marked', (await call('me', {}, p1.token)).classes[0].team.invited.includes('q@other.ac.in'));
+is('invitee can decline', (await call('respond', { classId: k.id, accept: false }, q1.token)).invites.length === 0 && (await call('me', {}, q1.token)).classes.length === 0);
+is('can leave a team', (await call('leaveTeam', { classId: k.id }, p1.token)).classes[0].team === null);
+await call('roster', { classId: k.id, csv: 'someone@cbs.du.ac.in' }, owner.token);
+is('list removes outsiders already in', (await call('me', {}, p1.token)).classes.length === 0 && (await call('board', { classId: k.id }, owner.token)).individuals.length === 0);
+is('member list flags them', (await call('members', { classId: k.id }, owner.token)).joined[0].listed === 0);
+await call('roster', { classId: k.id, csv: 'p@cbs.du.ac.in' }, owner.token);
+is('corrected list restores them', (await call('me', {}, p1.token)).classes.length === 1);
+is('student cannot list or erase', (await call('members', { classId: k.id }, p1.token)).s === 403 && (await call('eraseStudent', { classId: k.id, email: 'p@cbs.du.ac.in' }, p1.token)).s === 403);
+is('student deletes own data', (await call('deleteMe', {}, p1.token)).ok);
+is('nothing left of them', !sql.prepare("SELECT 1 x FROM users WHERE email='p@cbs.du.ac.in' OR name='p'").get() && !sql.prepare('SELECT 1 x FROM members WHERE class_id=?').get(k.id));
+is('their session is over', (await call('me', {}, p1.token)).s === 401);
+const p2 = await login('p@cbs.du.ac.in'); is('can come back fresh', (await call('join', { code: k.code, nickname: 'Pee' }, p2.token)).classes?.length === 1);
+await call('removeStudent', { classId: k.id, email: 'p@cbs.du.ac.in' }, owner.token); await call('deleteMe', {}, p2.token);
+const p3 = await login('p@cbs.du.ac.in'); is('self-delete does not undo a removal', (await call('join', { code: k.code, nickname: 'Pee' }, p3.token)).s === 403);
+await call('restoreStudent', { classId: k.id, email: 'p@cbs.du.ac.in' }, owner.token);
+is('teacher can still let them back', (await call('join', { code: k.code, nickname: 'Pee' }, p3.token)).classes?.length === 1);
+is('teacher erases a student', (await call('eraseStudent', { classId: k.id, email: 'p@cbs.du.ac.in' }, owner.token)).ok && !sql.prepare("SELECT 1 x FROM users WHERE email='p@cbs.du.ac.in'").get());
+is('team creator can be erased', (await call('eraseStudent', { classId: cls.id, email: 'a@cbs.du.ac.in' }, owner.token)).ok);
+is('foreign keys intact', sql.prepare('PRAGMA foreign_key_check').all().length === 0);
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

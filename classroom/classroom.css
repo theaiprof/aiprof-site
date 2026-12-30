@@ -8,3 +8,7 @@
 .cr #ccode{font:700 2.4rem ui-monospace,monospace;letter-spacing:.1em;margin:0}
 .cr table{width:100%;border-collapse:collapse;margin-bottom:12px}
 .cr td,.cr th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--muted);overflow-wrap:anywhere}
+
+.tick{display:flex;gap:10px;align-items:flex-start;min-height:44px}.tick input{width:22px;height:22px;min-height:22px;margin:2px 0 0;flex:none}
+.person{border-top:1px solid #ccc;padding:8px 0;overflow-wrap:anywhere}.person p{margin:0 0 6px}.person button{margin:0 6px 6px 0}
+#signin ul{padding-left:20px}

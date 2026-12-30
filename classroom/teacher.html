@@ -14,7 +14,18 @@
 <main class="cr">
 <h1>Teacher dashboard</h1>
 <p id="msg" role="alert"></p>
-<div id="signin" hidden><p>Sign in with your college Google account.</p><div id="gbtn"></div></div>
+<div id="signin" hidden>
+<section class="card"><h2>Before you sign in</h2>
+<ul>
+<li><b>Stored:</b> your Google name, email and account ID, your class, nickname and team, the emails of teammates you invite, game scores and sign-in times.</li>
+<li><b>Who sees it:</b> your class teacher and the site owner. Classmates see only nicknames, team names and points. Teammates see each other's email.</li>
+<li><b>Used only</b> to run your class. Never sold or used for advertising.</li>
+<li><b>Deleting:</b> students can delete their data on the classroom page at any time. A teacher's class list, and a scrambled note of any removal, stay.</li>
+</ul>
+<p><a href="../about/#privacy">Full privacy note</a></p>
+<label class="tick"><input type="checkbox" id="agree"> I have read this and agree.</label></section>
+<div id="gbtn" hidden></div>
+<p class="meta">On a shared computer, sign out of this page and of Google when you finish.</p></div>
 <div id="app" hidden>
 <p id="notteacher" hidden>This account is not a teacher account.</p>
 <div id="t" hidden>
@@ -22,16 +33,16 @@
 <div id="one" hidden>
 <label for="cls">Class</label><select id="cls"></select>
 <section class="card"><p class="meta">Class code to show students</p><p id="ccode"></p></section>
-<form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><p class="meta">With a list, only those emails can join. Without one, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
+<form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><p class="meta">A new file replaces the old list. Anyone not on it is shut out until a list includes them. Without a list, any .edu or .ac.in email with the code can join.</p><button>Upload list</button></form>
 <section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button> <button type="button" id="export">Download results (CSV)</button></section>
-<form class="card" id="remf"><label for="rem">Student's email</label><input id="rem" type="email" required><button name="removeFromTeam">Remove from team</button> <button name="removeStudent">Remove from class</button> <button name="restoreStudent">Let them back in</button></form>
+<section class="card"><h2>Students</h2><div id="people"></div></section>
+<details><summary>Someone removed is not in the list?</summary><form class="card" id="restf"><label for="rest">Their email</label><input id="rest" type="email" required><button>Let them back in</button></form></details>
 <p><button type="button" id="close">Close this class</button></p>
 </div>
 <form class="card" id="addt" hidden><label for="tmail">Teacher's Google email</label><input id="tmail" type="email" required><button name="addTeacher">Add teacher</button> <button name="removeTeacher">Remove teacher</button></form>
 </div>
 </div>
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
-<details class="meta"><summary>What is stored</summary><p>Your Google name and email, class, team, the emails of teammates you add, game scores and sign-in times. Your teacher can see and export all of it. Classmates see only nicknames, team names and points. It is kept until you ask your teacher to delete it.</p></details>
 </main>
 <script src="config.js"></script>
 <script src="classroom.js"></script>
