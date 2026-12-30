@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My classroom | The AI Prof</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="classroom.css">
+</head>
+<body data-mode="student">
+<header><a class="wm" href="../">The AI Prof</a></header>
+<main class="cr">
+<h1>My classroom</h1>
+<p id="msg" role="alert"></p>
+<div id="signin" hidden><p>Sign in with your college Google account.</p><div id="gbtn"></div></div>
+<div id="app" hidden>
+<form class="card" id="joinf"><label for="code">Class code</label><input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" required><label for="nick">Nickname <small>shown on the leaderboard</small></label><input id="nick" maxlength="30"><button class="primary">Join class</button></form>
+<div id="in" hidden>
+<label for="cls">Class</label><select id="cls"></select>
+<section class="card"><h2>Your team</h2><p id="team"></p>
+<form id="teamf"><div id="tnamerow"><label for="tname">Team name</label><input id="tname" maxlength="30"></div><label for="mates">Teammates' college emails <small>one per line</small></label><textarea id="mates" rows="4" autocapitalize="off"></textarea><button class="primary">Save team</button></form>
+<p class="meta">Teammates you add can sign in and are placed in the team automatically.</p></section>
+<section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button></section>
+<form class="card" id="nickf"><label for="nick2">Your nickname</label><input id="nick2" maxlength="30" required><button>Change</button></form>
+<details class="meta"><summary>Join another class</summary><button type="button" id="more">Enter a class code</button></details>
+</div>
+</div>
+<p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
+<details class="meta"><summary>What is stored</summary><p>Your Google name and email, class, team, the emails of teammates you add, game scores and sign-in times. Your teacher can see and export all of it. Classmates see only nicknames, team names and points. It is kept until you ask your teacher to delete it.</p></details>
+</main>
+<script src="config.js"></script>
+<script src="classroom.js"></script>
+</body>
+</html>

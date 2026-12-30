@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher dashboard | The AI Prof</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<link rel="stylesheet" href="../assets/sim.css">
+<link rel="stylesheet" href="classroom.css">
+</head>
+<body data-mode="teacher">
+<header><a class="wm" href="../">The AI Prof</a></header>
+<main class="cr">
+<h1>Teacher dashboard</h1>
+<p id="msg" role="alert"></p>
+<div id="signin" hidden><p>Sign in with your college Google account.</p><div id="gbtn"></div></div>
+<div id="app" hidden>
+<p id="notteacher" hidden>This account is not a teacher account.</p>
+<div id="t" hidden>
+<form class="card" id="newf"><label for="cname">New class</label><input id="cname" maxlength="60" placeholder="BMS 6A" required><button class="primary">Create class</button></form>
+<div id="one" hidden>
+<label for="cls">Class</label><select id="cls"></select>
+<section class="card"><p class="meta">Class code to show students</p><p id="ccode"></p></section>
+<form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><p class="meta">With a list, only those emails can join. Without one, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
+<section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button> <button type="button" id="export">Download results (CSV)</button></section>
+<form class="card" id="remf"><label for="rem">Remove a student from their team</label><input id="rem" type="email" required><button>Remove</button></form>
+</div>
+<form class="card" id="addt" hidden><label for="tmail">Add a teacher (Google email)</label><input id="tmail" type="email" required><button>Add teacher</button></form>
+</div>
+</div>
+<p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
+<details class="meta"><summary>What is stored</summary><p>Your Google name and email, class, team, the emails of teammates you add, game scores and sign-in times. Your teacher can see and export all of it. Classmates see only nicknames, team names and points. It is kept until you ask your teacher to delete it.</p></details>
+</main>
+<script src="config.js"></script>
+<script src="classroom.js"></script>
+</body>
+</html>
