@@ -1,7 +1,7 @@
 /* The AI Prof classroom server (Cloudflare Worker + D1). Sign-in is Google only; no passwords are stored.
    Settings: GOOGLE_CLIENT_ID, OWNER_EMAILS (comma list), ORIGIN (the site). Binding: DB. MIT licence.
    Scores arrive from the student's browser, so they are leaderboard points, never marks. */
-const HOUR = 36e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], TRIES = 10, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
+const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-2])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
 let jwks = null, jwksAt = 0;
 
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -106,7 +106,7 @@ function api(env) {
       await run('UPDATE users SET agreed_at=?, last_seen=? WHERE id=?', Date.now(), Date.now(), u.id);
       await run('DELETE FROM sessions WHERE expires_at<?', Date.now());
       const token = rand(40, 'abcdefghijklmnopqrstuvwxyz0123456789');
-      await run('INSERT INTO sessions VALUES (?,?,?)', await sha(token), u.id, Date.now() + 12 * HOUR);
+      await run('INSERT INTO sessions VALUES (?,?,?)', await sha(token), u.id, Date.now() + 120 * DAY);
       await run('INSERT INTO access_log (user_id,action,at) VALUES (?,?,?)', u.id, 'login', Date.now());
       return { token, ...await this.me(null, u) };
     },
@@ -116,11 +116,14 @@ function api(env) {
         const t = await teamOf(c.id, u.email);
         if (!t) { c.team = null; continue; }
         const mates = await all('SELECT email, accepted_at IS NULL invited FROM team_members WHERE team_id=?', t.id);
-        c.team = { ...t, emails: mates.map(x => x.email), invited: mates.filter(x => x.invited).map(x => x.email) };
+        c.team = { ...t, emails: mates.map(x => x.email), invited: mates.filter(x => x.invited).map(x => x.email), asked: !!await one('SELECT 1 x FROM requests WHERE team_id=?', t.id) };
       }
+      // Students see only games their teacher has started at least once.
+      for (const c of rows) c.games = await all('SELECT sim_id sim, is_open open FROM assignments WHERE class_id=? AND opens_at IS NOT NULL ORDER BY sim_id', c.id);
       const invites = [];
-      for (const i of await all('SELECT tm.class_id classId, c.name, t.name team, b.email by FROM team_members tm JOIN classes c ON c.id=tm.class_id JOIN teams t ON t.id=tm.team_id JOIN users b ON b.id=tm.added_by WHERE tm.email=? AND tm.accepted_at IS NULL AND c.archived_at IS NULL', u.email)) {
-        if (await allowed({ id: i.classId }, u.email)) invites.push({ ...i, member: !!await member(i.classId, u.id) });
+      for (const i of await all('SELECT tm.class_id classId, c.name, t.name team, b.email by, tm.accepted_at IS NOT NULL fixed FROM team_members tm JOIN classes c ON c.id=tm.class_id JOIN teams t ON t.id=tm.team_id JOIN users b ON b.id=tm.added_by WHERE tm.email=? AND c.archived_at IS NULL', u.email)) {
+        const inClass = !!await member(i.classId, u.id);
+        if ((!i.fixed || !inClass) && await allowed({ id: i.classId }, u.email)) invites.push({ ...i, member: inClass });
       }
       const teaching = u.role === 'student' ? [] : await all(u.role === 'owner' ? 'SELECT id,name,code,archived_at IS NOT NULL closed FROM classes' : 'SELECT id,name,code,archived_at IS NOT NULL closed FROM classes WHERE teacher_id=?', ...(u.role === 'owner' ? [] : [u.id]));
       return { user: { email: u.email, name: u.name, role: u.role }, classes: rows, teaching, invites };
@@ -143,8 +146,8 @@ function api(env) {
       const cls = await classFor(body.classId); teaches(u, cls);
       const found = [...new Set(String(body.csv || '').toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/g) || [])];
       need(found.length && found.length <= 500, 400, 'The file needs 1 to 500 email addresses.');
-      // The new file replaces the old list, so a wrong address is corrected by uploading again.
-      await db.batch([db.prepare('DELETE FROM roster WHERE class_id=?').bind(cls.id), ...found.map(m => db.prepare('INSERT OR IGNORE INTO roster (class_id,email) VALUES (?,?)').bind(cls.id, m))]);
+      // 'add' keeps the old list; otherwise the new file replaces it, so a wrong address is corrected by uploading again.
+      await db.batch([...(body.mode === 'add' ? [] : [db.prepare('DELETE FROM roster WHERE class_id=?').bind(cls.id)]), ...found.map(m => db.prepare('INSERT OR IGNORE INTO roster (class_id,email) VALUES (?,?)').bind(cls.id, m))]);
       return { added: found.length };
     },
     async join(body, u) {
@@ -164,48 +167,107 @@ function api(env) {
       need(await member(cls.id, u.id), 403, 'Join the class first.');
       need(!cls.archived_at, 403, 'This class is closed.');
       let t = await teamOf(cls.id, u.email);
+      need(!t, 403, 'Your team is set. Ask your teacher to approve a change.');
       const mates = [...new Set((body.emails || []).map(email).filter(m => m && m !== u.email))];
       need(mates.length <= 9, 400, 'A team can have 10 members at most.');
-      const current = t ? (await all('SELECT email FROM team_members WHERE team_id=?', t.id)).map(x => x.email) : [u.email];
       for (const m of mates) {
-        if (current.includes(m)) continue;
         need(await allowed(cls, m), 400, m + ' is not on the class list or a college email.');
         need(!await one('SELECT 1 x FROM team_members WHERE class_id=? AND email=?', cls.id, m), 409, m + ' is already in or invited to a team.');
       }
-      need(current.length + mates.filter(m => !current.includes(m)).length <= 10, 400, 'A team can have 10 members at most.');
-      if (!t) {
-        const name = clean(body.name, 30); need(name.length >= 2, 400, 'Choose a team name.');
-        need(!await one('SELECT 1 x FROM teams WHERE class_id=? AND name=?', cls.id, name), 409, 'That team name is taken.');
-        await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, u.email);
-        await run('INSERT INTO teams (class_id,name,created_by,created_at) VALUES (?,?,?,?)', cls.id, name, u.id, Date.now());
-        t = await one('SELECT id,name FROM teams WHERE class_id=? AND name=?', cls.id, name);
-        await invite(t.id, cls.id, u.email, u.id, true);
-      }
+      const name = clean(body.name, 30); need(name.length >= 2, 400, 'Choose a team name.');
+      need(!await one('SELECT 1 x FROM teams WHERE class_id=? AND name=?', cls.id, name), 409, 'That team name is taken.');
+      await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, u.email);
+      await run('INSERT INTO teams (class_id,name,created_by,created_at) VALUES (?,?,?,?)', cls.id, name, u.id, Date.now());
+      t = await one('SELECT id,name FROM teams WHERE class_id=? AND name=?', cls.id, name);
+      await invite(t.id, cls.id, u.email, u.id, true);
       for (const m of mates) await invite(t.id, cls.id, m, u.id, false);
       await tidy(cls.id);
       return this.me(null, u);
     },
     async respond(body, u) {
       const cls = await classFor(body.classId);
-      need(await one('SELECT 1 x FROM team_members WHERE class_id=? AND email=? AND accepted_at IS NULL', cls.id, u.email), 404, 'That invite is gone.');
+      const row = await one('SELECT accepted_at FROM team_members WHERE class_id=? AND email=?', cls.id, u.email);
+      need(row && !(row.accepted_at && await member(cls.id, u.id)), 404, 'That invite is gone.');
       if (body.accept === true) {
         need(!cls.archived_at, 403, 'This class is closed.');
         await join(cls, u, body.nickname);
-        await run('UPDATE team_members SET accepted_at=? WHERE class_id=? AND email=?', Date.now(), cls.id, u.email);
-      } else { await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, u.email); await tidy(cls.id); }
+        await run('UPDATE team_members SET accepted_at=COALESCE(accepted_at,?) WHERE class_id=? AND email=?', Date.now(), cls.id, u.email);
+      } else {
+        need(!row.accepted_at, 403, 'Your teacher set this team.');
+        await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, u.email); await tidy(cls.id);
+      }
       return this.me(null, u);
     },
-    async leaveTeam(body, u) {
+    // A new name or new members wait for the teacher.
+    async requestChange(body, u) {
       const cls = await classFor(body.classId);
+      need(await member(cls.id, u.id), 403, 'Join the class first.');
       need(!cls.archived_at, 403, 'This class is closed.');
-      await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, u.email);
-      await tidy(cls.id);
+      const t = await teamOf(cls.id, u.email); need(t, 400, 'Form a team first.');
+      const list = v => [...new Set((v || []).map(email).filter(m => m.includes('@')))].slice(0, 9);
+      const name = clean(body.name, 30), add = list(body.add), drop = list(body.remove);
+      need(name.length >= 2 || add.length || drop.length, 400, 'Say what should change.');
+      await run('INSERT OR REPLACE INTO requests (class_id,team_id,asked_by,name,add_emails,remove_emails,created_at) VALUES (?,?,?,?,?,?,?)', cls.id, t.id, u.id, name.length >= 2 ? name : null, add.join(' '), drop.join(' '), Date.now());
       return this.me(null, u);
     },
-    async deleteMe(_, u) {
-      need(u.role === 'student', 403, 'Teacher accounts are removed by the site owner.');
-      for (const c of await all('SELECT class_id FROM members WHERE user_id=? UNION SELECT class_id FROM team_members WHERE email=?', u.id, u.email)) await forgetIn(c.class_id, u.email);
-      await wipe(u.email);
+    async decide(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const q = await one('SELECT * FROM requests WHERE id=? AND class_id=?', body.id, cls.id); need(q, 404, 'That request is gone.');
+      if (body.approve === true) {
+        const add = String(q.add_emails || '').split(' ').filter(Boolean), drop = String(q.remove_emails || '').split(' ').filter(Boolean);
+        need(!q.name || !await one('SELECT 1 x FROM teams WHERE class_id=? AND name=? AND id<>?', cls.id, q.name, q.team_id), 409, 'That team name is taken. Reject the request.');
+        for (const m of add) need(await allowed(cls, m) && !await one('SELECT 1 x FROM team_members WHERE class_id=? AND email=? AND team_id<>?', cls.id, m, q.team_id), 409, m + ' is not eligible or is in another team.');
+        const now = (await all('SELECT email FROM team_members WHERE team_id=?', q.team_id)).map(x => x.email);
+        need(new Set([...now.filter(m => !drop.includes(m)), ...add]).size <= 10, 400, 'A team can have 10 members at most.');
+        if (q.name) await run('UPDATE teams SET name=? WHERE id=?', q.name, q.team_id);
+        for (const m of drop) await run('DELETE FROM team_members WHERE team_id=? AND email=?', q.team_id, m);
+        for (const m of add) await invite(q.team_id, cls.id, m, u.id, false);
+      }
+      await run('DELETE FROM requests WHERE id=?', q.id);
+      await tidy(cls.id);
+      return { ok: true };
+    },
+    // CSV lines of "email, team name": the teacher places students straight into teams.
+    async setTeams(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const rows = [];
+      for (const line of String(body.csv || '').split(/\r?\n/)) {
+        const cells = line.split(/[,;\t]/).map(x => x.trim().replace(/^"|"$/g, ''));
+        const i = cells.findIndex(x => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(x));
+        const name = i < 0 ? '' : clean(cells.find((x, j) => j !== i && x.length), 30);
+        if (name) rows.push([email(cells[i]), name]);
+      }
+      need(rows.length && rows.length <= 500, 400, 'Each line needs an email and a team name (1 to 500 lines).');
+      const hasList = !!await one('SELECT 1 x FROM roster WHERE class_id=? LIMIT 1', cls.id), skipped = [];
+      let placed = 0;
+      for (const [mail, name] of rows) {
+        if (await banned(cls.id, mail) || await one('SELECT 1 x FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.email=? AND m.removed_at IS NOT NULL', cls.id, mail)) { skipped.push(mail + ' (removed)'); continue; }
+        if (!hasList && !COLLEGE.test(mail)) { skipped.push(mail + ' (not a college email)'); continue; }
+        let t = await one('SELECT id FROM teams WHERE class_id=? AND name=?', cls.id, name);
+        if (!t) { await run('INSERT INTO teams (class_id,name,created_by,created_at) VALUES (?,?,?,?)', cls.id, name, u.id, Date.now()); t = await one('SELECT id FROM teams WHERE class_id=? AND name=?', cls.id, name); }
+        if ((await one('SELECT COUNT(*) n FROM team_members WHERE team_id=? AND email<>?', t.id, mail)).n >= 10) { skipped.push(mail + ' (team full)'); continue; }
+        if (hasList) await run('INSERT OR IGNORE INTO roster (class_id,email) VALUES (?,?)', cls.id, mail);
+        await run('DELETE FROM team_members WHERE class_id=? AND email=?', cls.id, mail);
+        await invite(t.id, cls.id, mail, u.id, true);
+        placed++;
+      }
+      await tidy(cls.id);
+      return { placed, skipped };
+    },
+    // Teacher: add a game, start or pause it, or take it off (only if no one has a score in it).
+    async setGame(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const sim = clean(body.simId, 20); need(ASSIGN.test(sim) && ['add', 'start', 'pause', 'remove'].includes(body.state), 400, 'Bad game.');
+      let a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=?', cls.id, sim);
+      if (body.state === 'remove') {
+        need(a, 404, 'That game is not on this class.');
+        need(!await one('SELECT 1 x FROM attempts WHERE assignment_id=?', a.id), 409, 'It has scores. Pause it instead.');
+        await run('DELETE FROM assignments WHERE id=?', a.id);
+        return { ok: true };
+      }
+      if (!a) { await run('INSERT INTO assignments (class_id,sim_id,created_at) VALUES (?,?,?)', cls.id, sim, Date.now()); a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=?', cls.id, sim); }
+      if (body.state === 'start') await run('UPDATE assignments SET is_open=1, opens_at=COALESCE(opens_at,?) WHERE id=?', Date.now(), a.id);
+      if (body.state === 'pause') await run('UPDATE assignments SET is_open=0 WHERE id=?', a.id);
       return { ok: true };
     },
     async eraseStudent(body, u) {
@@ -221,8 +283,10 @@ function api(env) {
     async members(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
       const joined = await all('SELECT u.email, m.nickname, m.removed_at IS NOT NULL removed, ' + LISTED + ' listed, t.name team, tm.accepted_at IS NULL invited FROM members m JOIN users u ON u.id=m.user_id LEFT JOIN team_members tm ON tm.class_id=m.class_id AND tm.email=u.email LEFT JOIN teams t ON t.id=tm.team_id WHERE m.class_id=? ORDER BY u.email', cls.id);
-      const waiting = await all('SELECT tm.email, t.name team FROM team_members tm JOIN teams t ON t.id=tm.team_id WHERE tm.class_id=? AND NOT EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=tm.class_id AND u.email=tm.email) ORDER BY tm.email', cls.id);
-      return { joined, waiting };
+      const waiting = await all('SELECT tm.email, t.name team, tm.accepted_at IS NULL invited FROM team_members tm JOIN teams t ON t.id=tm.team_id WHERE tm.class_id=? AND NOT EXISTS(SELECT 1 FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=tm.class_id AND u.email=tm.email) ORDER BY tm.email', cls.id);
+      const games = await all('SELECT sim_id sim, is_open open, opens_at IS NOT NULL started FROM assignments WHERE class_id=? ORDER BY sim_id', cls.id);
+      const requests = await all('SELECT q.id, t.name team, u.email by, q.name, q.add_emails added, q.remove_emails removed FROM requests q JOIN teams t ON t.id=q.team_id JOIN users u ON u.id=q.asked_by WHERE q.class_id=? ORDER BY q.created_at', cls.id);
+      return { joined, waiting, games, requests };
     },
     async removeFromTeam(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
@@ -267,24 +331,23 @@ function api(env) {
       const sim = clean(body.simId, 20), score = Number(body.score), max = Number(body.max), key = u.id + ':' + clean(body.key, 40);
       need(SIMS.includes(sim) && key.length > 6 && max > 0 && score >= 0 && score <= max, 400, 'Bad result.');
       if (await one('SELECT 1 x FROM attempts WHERE client_key=?', key)) return { ok: true, repeat: true };
-      let a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=?', cls.id, sim);
-      if (!a) { await run("INSERT INTO assignments (class_id,sim_id,leaderboard,created_at) VALUES (?,?,'on',?)", cls.id, sim, Date.now()); a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=?', cls.id, sim); }
-      const t = body.asTeam ? await teamOf(cls.id, u.email) : null;
-      need(!body.asTeam || t, 400, 'Form a team first.');
+      const a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=? AND is_open=1', cls.id, sim);
+      need(a, 403, 'Your teacher has not started this game.');
+      const t = await teamOf(cls.id, u.email);
+      need(t, 400, 'Form a team first.');
+      need((await one('SELECT COUNT(*) n FROM attempts x JOIN team_attempts y ON y.attempt_id=x.id WHERE x.assignment_id=? AND y.team_id=?', a.id, t.id)).n < TRIES, 429, 'No more tries for this game.');
       const no = (await one('SELECT COALESCE(MAX(attempt_no),0)+1 n FROM attempts WHERE assignment_id=? AND member_id=?', a.id, m.id)).n;
-      need(no <= TRIES, 429, 'No more tries for this game.');
       await run('INSERT INTO attempts (assignment_id,member_id,attempt_no,client_key,score,score_max,finished_at,received_at) VALUES (?,?,?,?,?,?,?,?)', a.id, m.id, no, key, score, max, Date.now(), Date.now());
-      if (t) await run('INSERT INTO team_attempts SELECT id,? FROM attempts WHERE client_key=?', t.id, key);
+      await run('INSERT INTO team_attempts SELECT id,? FROM attempts WHERE client_key=?', t.id, key);
       return { ok: true };
     },
-    // Points: the best percentage in each game, added up. Teams and individuals are ranked apart.
+    // Team points only: the best percentage in each game, added up.
     async board(body, u) {
       const cls = await classFor(body.classId);
       if (!await member(cls.id, u.id)) teaches(u, cls);
       const base = 'FROM attempts a JOIN assignments s ON s.id=a.assignment_id LEFT JOIN team_attempts ta ON ta.attempt_id=a.id';
-      const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL AND m.removed_at IS NULL AND " + LISTED + " GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       const teams = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN teams t ON t.id=ta.team_id JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND m.removed_at IS NULL AND " + LISTED + " GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
-      return { individuals, teams };
+      return { teams };
     },
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);

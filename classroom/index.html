@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/sim.css">
-<link rel="stylesheet" href="classroom.css?v=2">
+<link rel="stylesheet" href="classroom.css?v=3">
 </head>
 <body data-mode="student">
 <header><a class="wm" href="../">The AI Prof</a></header>
@@ -20,7 +20,7 @@
 <li><b>Stored:</b> your Google name, email and account ID, your class, nickname and team, the emails of teammates you invite, game scores and sign-in times.</li>
 <li><b>Who sees it:</b> your class teacher and the site owner. Classmates see only nicknames, team names and points. Teammates see each other's email.</li>
 <li><b>Used only</b> to run your class. Never sold or used for advertising.</li>
-<li><b>Deleting:</b> students can delete their data on this page at any time. A teacher's class list, and a scrambled note of any removal, stay.</li>
+<li><b>Deleting:</b> ask your teacher to delete your data.</li>
 </ul>
 <p><a href="../about/#privacy">Full privacy note</a></p>
 <label class="tick"><input type="checkbox" id="agree"> I have read this and agree.</label></section>
@@ -31,19 +31,20 @@
 <form class="card" id="joinf"><label for="code">Class code</label><input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" required><label for="nick">Nickname <small>shown on the leaderboard</small></label><input id="nick" maxlength="30" required minlength="2"><button class="primary">Join class</button></form>
 <div id="in" hidden>
 <label for="cls">Class</label><select id="cls"></select>
+<section class="card"><h2>Your games</h2><div id="games"></div></section>
 <section class="card"><h2>Your team</h2><p id="team"></p>
-<button type="button" id="leave">Leave this team</button>
-<form id="teamf"><div id="tnamerow"><label for="tname">Team name</label><input id="tname" maxlength="30"></div><label for="mates">Teammates' college emails <small>one per line</small></label><textarea id="mates" rows="4" autocapitalize="off"></textarea><button class="primary">Send invites</button></form>
-<p class="meta">Teammates you invite sign in here and choose Join or Decline.</p></section>
+<form id="teamf"><label for="tname">Team name</label><input id="tname" maxlength="30" required><label for="mates">Teammates' college emails <small>one per line</small></label><textarea id="mates" rows="4" autocapitalize="off"></textarea><button class="primary">Create team</button><p class="meta">You do this once. Later changes need your teacher's approval.</p></form>
+<p id="asked" class="meta" hidden>A change is waiting for your teacher.</p>
+<details id="change"><summary>Ask to change the team</summary><form id="reqf"><label for="rname">New team name</label><input id="rname" maxlength="30"><label for="radd">Emails to add</label><textarea id="radd" rows="2" autocapitalize="off"></textarea><label for="rdrop">Emails to remove</label><textarea id="rdrop" rows="2" autocapitalize="off"></textarea><button>Send to teacher</button></form></details>
+</section>
 <section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button></section>
 <form class="card" id="nickf"><label for="nick2">Your nickname</label><input id="nick2" maxlength="30" required><button>Change</button></form>
 <details class="meta"><summary>Join another class</summary><button type="button" id="more">Enter a class code</button></details>
 </div>
 </div>
-<p id="erase" hidden><button type="button" class="link" id="deleteme">Delete my data</button></p>
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
 </main>
 <script src="config.js"></script>
-<script src="classroom.js?v=2"></script>
+<script src="classroom.js?v=3"></script>
 </body>
 </html>

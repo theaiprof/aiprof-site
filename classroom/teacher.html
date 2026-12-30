@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/sim.css">
-<link rel="stylesheet" href="classroom.css?v=2">
+<link rel="stylesheet" href="classroom.css?v=3">
 </head>
 <body data-mode="teacher">
 <header><a class="wm" href="../">The AI Prof</a></header>
@@ -20,7 +20,7 @@
 <li><b>Stored:</b> your Google name, email and account ID, your class, nickname and team, the emails of teammates you invite, game scores and sign-in times.</li>
 <li><b>Who sees it:</b> your class teacher and the site owner. Classmates see only nicknames, team names and points. Teammates see each other's email.</li>
 <li><b>Used only</b> to run your class. Never sold or used for advertising.</li>
-<li><b>Deleting:</b> students can delete their data on the classroom page at any time. A teacher's class list, and a scrambled note of any removal, stay.</li>
+<li><b>Deleting:</b> ask your teacher to delete your data.</li>
 </ul>
 <p><a href="../about/#privacy">Full privacy note</a></p>
 <label class="tick"><input type="checkbox" id="agree"> I have read this and agree.</label></section>
@@ -33,7 +33,10 @@
 <div id="one" hidden>
 <label for="cls">Class</label><select id="cls"></select>
 <section class="card"><p class="meta">Class code to show students</p><p id="ccode"></p></section>
-<form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><p class="meta">A new file replaces the old list. Anyone not on it is shut out until a list includes them. Without a list, any .edu or .ac.in email with the code can join.</p><button>Upload list</button></form>
+<section class="card"><h2>Games</h2><p class="meta">Students see a game once you start it. Pause it to stop scores; Resume opens it again.</p><form id="gamef"><label for="gsel">Add a game</label><select id="gsel"></select><button>Add</button></form><div id="glist"></div></section>
+<section class="card" id="reqs" hidden><h2>Team changes to approve</h2><div id="rlist"></div></section>
+<form class="card" id="csvf"><label for="csv">Class list (CSV with emails)</label><input type="file" id="csv" accept=".csv,text/csv,.txt" required><label class="tick"><input type="radio" name="mode" value="add" checked> Add to the existing list</label><label class="tick"><input type="radio" name="mode" value="replace"> Start a new list</label><p class="meta">Only emails on the list can join. Without a list, any .edu or .ac.in email with the code can.</p><button>Upload list</button></form>
+<form class="card" id="teamsf"><h2>Make teams</h2><label for="tcsv">CSV file: email, team name</label><input type="file" id="tcsv" accept=".csv,text/csv,.txt"><label for="tpaste">Or paste lines</label><textarea id="tpaste" rows="3" autocapitalize="off" placeholder="name@college.ac.in, Team Red"></textarea><button>Place students</button><p class="meta">A student already in a team is moved.</p></form>
 <section class="card"><h2>Leaderboard</h2><div id="board"></div><button type="button" id="refresh">Refresh</button> <button type="button" id="export">Download results (CSV)</button></section>
 <section class="card"><h2>Students</h2><div id="people"></div></section>
 <details><summary>Someone removed is not in the list?</summary><form class="card" id="restf"><label for="rest">Their email</label><input id="rest" type="email" required><button>Let them back in</button></form></details>
@@ -45,6 +48,6 @@
 <p class="meta" id="who" hidden><span></span> · <button type="button" class="link" id="out">Sign out</button></p>
 </main>
 <script src="config.js"></script>
-<script src="classroom.js?v=2"></script>
+<script src="classroom.js?v=3"></script>
 </body>
 </html>
