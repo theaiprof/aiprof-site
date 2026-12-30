@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import worker from '../worker.js';
 const sql = new DatabaseSync(':memory:');
-for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql', '../migration-004.sql', '../migration-005.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
+for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql', '../migration-004.sql', '../migration-005.sql', '../migration-006.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const stmt = (q, a = []) => ({ bind: (...x) => stmt(q, x), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k1' };
@@ -188,6 +188,30 @@ is('team creator can be erased', (await call('eraseStudent', { classId: cls.id, 
   const sizes = sql.prepare('SELECT COUNT(*) n FROM team_members WHERE class_id=? GROUP BY team_id ORDER BY n').all(id).map(x => x.n);
   is('auto split places the 13 others', auto.students === 13 && auto.teams === 3 && sizes.join() === '2,4,4,5');
   is('nothing left to split', (await call('autoTeams', { classId: id }, owner.token)).s === 400);
+}
+{
+  const c = await call('createClass', { name: 'Stages' }, owner.token), id = c.id;
+  const p = await login('s1@cbs.du.ac.in'), q = await login('s2@cbs.du.ac.in');
+  for (const [i, x] of [p, q].entries()) await call('join', { code: c.code, nickname: 'S' + i }, x.token);
+  const put = (tok, run, solo, score, sim = 'sim-011') => call('stage', { classId: id, simId: sim, key: run, solo, stages: [{ stage: 'Round 1 fidelity', score, max: 6, detail: '=cmd' }] }, tok);
+  is('stage refused before start', (await put(p.token, 'r1', true, 3)).s === 403);
+  for (const sim of ['sim-011', 'sim-018']) await call('setGame', { classId: id, simId: sim, state: 'start' }, owner.token);
+  is('team stage needs a team', (await put(p.token, 'r1', false, 3)).s === 400);
+  await call('team', { classId: id, name: 'Kites', emails: [] }, p.token);
+  is('team stage saved', (await put(p.token, 'r1', false, 3)).ok);
+  is('team stage without a score', (await call('stage', { classId: id, simId: 'sim-018', key: 't1', stages: [{ stage: 'Reached', score: null, max: null }] }, p.token)).ok);
+  is('same stage again replaces', (await put(p.token, 'r1', false, 4)).ok && sql.prepare('SELECT COUNT(*) n FROM stages WHERE class_id=?').get(id).n === 2);
+  is('student cannot read stages', (await call('exportStages', { classId: id }, p.token)).s === 403);
+  is('student cannot read curve', (await call('exportCurve', { classId: id }, p.token)).s === 403);
+  is('other teacher cannot read stages', (await call('exportStages', { classId: id }, tt.token)).s === 403);
+  is('signed out cannot read stages', (await call('exportStages', { classId: id })).s === 401);
+  const st = (await call('exportStages', { classId: id }, owner.token)).csv;
+  is('stages export', st.split('\n').length === 3 && st.includes('"Kites"') && st.includes('"67"') && st.includes('"\'=cmd"'));
+  for (const [run, score] of [['a', 2], ['b', 5]]) await call('attempt', { classId: id, simId: 'sim-011', score, max: 10, key: run, solo: true }, q.token);
+  const cv = (await call('exportCurve', { classId: id }, owner.token)).csv.split('\n');
+  is('curve shows change from first try', cv.length === 3 && cv[2].includes('"2","50","30"'));
+  await call('eraseStudent', { classId: id, email: 's1@cbs.du.ac.in' }, owner.token);
+  is('erasing removes stages', sql.prepare('SELECT COUNT(*) n FROM stages WHERE class_id=?').get(id).n === 0);
 }
 is('foreign keys intact', sql.prepare('PRAGMA foreign_key_check').all().length === 0);
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

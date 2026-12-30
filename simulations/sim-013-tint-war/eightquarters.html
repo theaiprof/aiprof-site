@@ -28,7 +28,7 @@
 <div class="bar"><div class="in"><a class="wm" href="index.html">Eight Quarters</a><span class="ctx" id="ctx">Solo · Tint War</span></div></div>
 <main id="app"><noscript><p>This page needs JavaScript. Everything stays on your phone.</p></noscript></main>
 <footer>Every business, move and figure in Eight Quarters is invented and illustrative; no real company figures are used. The true lines are in this page by design: the solo shares nothing with the classroom game's cards, countries or key. <a href="index.html">About Tint War</a>. Saved on this phone. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
-<script src="../../assets/js/class-score.js?v=1"></script>
+<script src="../../assets/js/class-score.js?v=2"></script>
 <script src="eq-engine.js"></script>
 <script>
 (function () {
@@ -346,7 +346,7 @@
           op.drawn = EQ.blank(ni); op.moved = [false, false, false, false, false, false, false, false]; op.why = null; sel = 1; typed = false;
           stage('case'); return;
         }
-        lastResult = EQ.finishSheet(rec); save(); go('result'); if (!TEST && window.ClassScore) ClassScore.send('sim-013', lastResult.total, 40, rec.code + '-s' + lastResult.n); window.AIPROFNote && AIPROFNote.done(); return;
+        lastResult = EQ.finishSheet(rec); save(); go('result'); if (!TEST && window.ClassScore) ClassScore.report({ sim: 'sim-013', solo: true, run: rec.code + '-s' + lastResult.n, score: lastResult.total, max: 40, stages: lastResult.items.map(function (x, i) { return ['Case ' + (i + 1), x.total, 10, 'hope gap=' + x.hope]; }) }); window.AIPROFNote && AIPROFNote.done(); return;
       }
       if (g === 'copy') {
         var ta = document.getElementById('bk'), done = function () { var c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; };

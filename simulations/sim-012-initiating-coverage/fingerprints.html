@@ -28,7 +28,7 @@
 <div class="bar"><div class="in"><a class="wm" href="index.html">Fingerprints</a><span class="ctx" id="ctx">Solo · Initiating Coverage</span></div></div>
 <main id="app"><noscript><p>This page needs JavaScript. Everything stays on your phone.</p></noscript></main>
 <footer>Figures in the tables are illustrative; event facts are real and dated. Keys are in this page by design: the solo shares nothing with the classroom game's key. <a href="index.html">About Initiating Coverage</a>. Saved on this phone. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
-<script src="../../assets/js/class-score.js?v=1"></script>
+<script src="../../assets/js/class-score.js?v=2"></script>
 <script src="fp-engine.js"></script>
 <script>
 (function () {
@@ -350,7 +350,7 @@
         FP.recompute(rec); confirmBox = null; proofNo = a.fileNo;
         if (save()) go('proof'); else render();
         if (g === 'signYes' && window.AIPROFNote) AIPROFNote.done();
-        if (g === 'signYes' && !TEST && window.ClassScore) ClassScore.send('sim-012', a.score.total, 50, rec.code + '-f' + a.fileNo);
+        if (g === 'signYes' && !TEST && window.ClassScore) ClassScore.report({ sim: 'sim-012', solo: true, run: rec.code + '-f' + a.fileNo, score: a.score.total, max: 50, stages: [['Desk 1 Lineup', a.score.d1, 25], ['Desk 2 Shift', a.score.d2, 10], ['Desk 3 Gap', a.score.d3, 10], ['Desk 4 Place', a.score.d4, 5]] });
         return;
       }
       if (g === 'copy') {

@@ -1,5 +1,5 @@
 /* SIM-021 Cut Through: the team phone (screens T-0 to T-8, spec S05 and S06).
-   The phone turns sticky counts into a ladder. Nothing leaves the phone: state is kept in localStorage
+   The phone turns sticky counts into a ladder. Results reach the teacher only if the phone is signed in to the classroom. State is kept in localStorage
    under cutthrough.team.v1 and cleared by "New class". MIT licence. */
 (function () {
   'use strict';
@@ -135,8 +135,13 @@
       stepper('mv', 'Village message right (mv)', 'Of nv: message right', t.mv, errs.mv) + '</div></details>' +
       '<div class="bottombar"><button type="button" class="primary" id="go3">See our ladder</button><button type="button" class="quiet" data-go="T2">Back</button></div>';
   };
+  // Touch results go to the class record when this phone is signed in to the classroom.
+  function record(touch, names, values, detail) {
+    if (window.ClassScore) ClassScore.report({ sim: 'sim-021', run: S.b + '-' + ClassScore.today(), stages: names.map(function (n, i) { return ['Touch ' + touch + ' ' + n, values[i + 1], values[0], detail]; }) });
+  }
   SCR.T4 = function () {
     var r = t1Result();
+    record(1, ['Noticed', 'Linked', 'Decoded', 'Knew action'], [r.E, r.R, r.K, r.D, r.A], 'medium=' + S.medium + '; lost at=' + r.step);
     return '<p class="eyebrow">T-4 Ladder 1</p><h1>What Bhoomipur took away</h1><div class="meant">You meant: ' + esc(S.keyLine) + '</div>' +
       '<p class="lost-h" role="status">Where you lost them: ' + r.step + '</p><p>' + esc(r.stepText) + '</p>' +
       ladderHTML(r, ['Exposed', 'Noticed', 'Linked', 'Decoded', 'Knew action'], r.step) +
@@ -192,6 +197,7 @@
   };
   SCR.T7 = function () {
     var r1 = t1Result(), r2 = t2Result(r1);
+    record(2, ['Noticed', 'Linked', 'Decoded', 'Will do'], [r2.E, r2.R, r2.K, r2.D, r2.Y], 'tools=' + S.tools.join('+') + '; lost at=' + r2.step);
     var rows = [['Exposed', r1.E, r2.E, null], ['Noticed', r1.R, r2.R, 0], ['Linked', r1.K, r2.K, 1], ['Decoded', r1.D, r2.D, 2], ['Knew action / Will do', r1.A, r2.Y, 3]];
     var tbl = '<div class="tbl"><table class="cmp"><caption class="sr">Touch 1 and Touch 2 ladders</caption><tr><th>Step</th><th>Touch 1</th><th>Touch 2</th><th>Change in the step %</th></tr>' + rows.map(function (rw) {
       var i = rw[3], c = i === null ? null : r2.change[i];

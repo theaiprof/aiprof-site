@@ -33,10 +33,11 @@
   <button type="button" class="danger" data-go="reset">Clear this phone and start again</button>
   <button type="button" class="quiet" data-go="close">Close menu</button>
 </div></div></main></div>
-<footer>Kaun Lega? SIM-018 · Everything about the people and the scooter is invented and illustrative. Nothing leaves this phone.</footer>
+<footer>Kaun Lega? SIM-018 · Everything about the people and the scooter is invented and illustrative. If this phone is signed in to My classroom, your team result also goes to your teacher.</footer>
 <script src="../../assets/js/class-lock.js"></script>
 <script src="kl-labels.js"></script>
 <script src="kl-engine.js"></script>
+<script src="../../assets/js/class-score.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -163,6 +164,7 @@
     var rd = E.readPayload(st.result);
     if (!rd.ok) return '<h1>No result yet</h1><p class="err">' + esc(rd.err) + '</p><div class="stack"><button type="button" class="primary" data-go="t8">Scan results</button></div>';
     var r = rd.r, S = E.SEGS, pct = function (a, b) { return b ? Math.round(100 * a / b) : 0; };
+    if (window.ClassScore && st.team === r.team) ClassScore.report({ sim: 'sim-018', run: 't' + r.team + '-' + ClassScore.today(), stages: [['Target reached', r.reached, r.size, 'estimate %=' + r.est], ['Bought from us', r.you, r.size, 'rival=' + r.rival + '; old=' + r.old + '; family no=' + r.family], ['After three months', r.delighted + r.satisfied, r.delighted + r.satisfied + r.disappointed + r.misled, 'delighted=' + r.delighted + '; misled=' + r.misled + '; diagnosis=' + r.diag]] });
     var h = '<p class="eyebrow">Team ' + r.team + ' result</p><h1>What the room did with your plan</h1>';
     if (!r.size && !r.est && !r.reached && !(r.you + r.rival + r.old + r.family + r.notyet + r.unreached)) {
       h += '<div class="card mari"><p>Your team had no plan in the market, or nobody in the room met your target, so you reached no one.</p></div>';

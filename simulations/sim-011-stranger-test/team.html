@@ -25,10 +25,11 @@
 <body>
 <div class="bar"><div class="in"><span class="wm">The Stranger Test</span><span class="ctx" id="ctx">Team phone</span></div></div>
 <main id="app"></main>
-<footer>Varnoli Dairy Group is invented; every figure is illustrative. This page holds no dilemma text, only item numbers. Saved on this phone only: nothing is sent anywhere. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
+<footer>Varnoli Dairy Group is invented; every figure is illustrative. This page holds no dilemma text, only item numbers. Saved on this phone: unless it is signed in to My classroom, nothing is sent anywhere. Content CC BY-NC-SA 4.0, code MIT. The AI Prof · aiprof.org.in</footer>
 <script src="../../assets/js/class-lock.js"></script>
 <script src="varnoli.js"></script>
 <script src="st-engine.js"></script>
+<script src="../../assets/js/class-score.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -75,7 +76,7 @@
       return '<button type="button" data-k="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '"' + (dis ? ' disabled' : '') + '>' + o[1] + '</button>';
     }).join('') + '</div>';
   }
-  function safeLine() { return '<p class="safe"><b>Saved on this phone only.</b> Only your team number, the number of teams and the codes you tap are kept, never names or card text. They clear themselves 12 hours after the last change.</p>'; }
+  function safeLine() { return '<p class="safe"><b>Saved on this phone.</b> If it is signed in to My classroom, your results also go to your teacher. Only your team number, the number of teams and the codes you tap are kept, never names or card text. They clear themselves 12 hours after the last change.</p>'; }
   function back() { return '<div class="row"><button type="button" data-go="stages">All stages</button></div>'; }
 
   // ---------- screens ----------
@@ -186,6 +187,7 @@
   }
   function readout(r) {
     var list = ids(r), prev = prevFor(r), o = ST.authorReadout(r, list, S['r' + r].auth, prev);
+    if (window.ClassScore && authComplete(r)) ClassScore.report({ sim: 'sim-011', run: 't' + S.team + '-r' + r + '-' + ClassScore.today(), score: o.fidelity, max: o.isVoid ? 0 : o.of, stages: [['Round ' + r + ' fidelity', o.fidelity, o.of, 'covered=' + o.coverage + '; void=' + (o.isVoid ? 'yes' : 'no') + '; built=' + o.builtLabel + '; intended=' + o.intendedLabel]] });
     var h = '<h1>Readout, Round ' + r + '</h1>';
     h += '<div class="card"><p>Fidelity</p><p class="big">' + o.fidelity + ' / ' + o.of + '</p><p><b>Write this on your card’s corner.</b></p>' +
       (o.isVoid ? '<p class="err"><b>VOID: your slip broke the minimum. Tape your cards in the Void column.</b></p>' : '') + '</div>';

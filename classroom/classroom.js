@@ -156,6 +156,11 @@
   form('joinf', function () { call('join', { code: $('code').value.trim(), nickname: $('nick').value }).then(function (j) { $('code').value = ''; history.replaceState(null, '', location.pathname); show(j); }).catch(fail); });
   form('teamf', function () { call('team', { classId: classId(), name: $('tname').value, emails: words('mates') }).then(function (j) { $('teamf').reset(); show(j); say('Team created.'); }).catch(fail); });
   if ($('allow')) $('allow').addEventListener('click', function () { call('decideJoin', { classId: classId(), all: true, approve: true }).then(function (j) { say(j.skipped.length ? 'Not added: ' + j.skipped.join(', ') : 'All approved.'); board(); people(); }).catch(fail); });
+  [['export', 'export', 'results'], ['dstages', 'exportStages', 'stages'], ['dcurve', 'exportCurve', 'learning-curve']].forEach(function (x) {
+    if ($(x[0])) $(x[0]).addEventListener('click', function () { call(x[1], { classId: classId() }).then(function (j) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([j.csv], { type: 'text/csv' })); a.download = x[2] + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }).catch(fail); });
+  });
   form('codef', function () { call('joinTeam', { classId: classId(), code: $('tjoin').value.trim() }).then(function (j) { $('codef').reset(); show(j); say('Sent to your teacher.'); }).catch(fail); });
   form('autof', function () {
     if (!confirm('Put every joined student without a team into new teams?')) return;

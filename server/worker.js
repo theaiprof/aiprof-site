@@ -56,7 +56,7 @@ function api(env) {
     await run('UPDATE teams SET code=? WHERE id=?', code, teamId);
     return code;
   }
-  const tidy = classId => run('DELETE FROM teams WHERE class_id=? AND id NOT IN (SELECT team_id FROM team_members) AND id NOT IN (SELECT team_id FROM team_attempts)', classId);
+  const tidy = classId => run('DELETE FROM teams WHERE class_id=? AND id NOT IN (SELECT team_id FROM team_members) AND id NOT IN (SELECT team_id FROM team_attempts) AND id NOT IN (SELECT team_id FROM stages WHERE team_id IS NOT NULL)', classId);
   async function join(cls, user, wanted) {
     const m = await member(cls.id, user.id);
     if (m) return m;
@@ -402,6 +402,42 @@ function api(env) {
       if (t) await run('INSERT INTO team_attempts SELECT id,? FROM attempts WHERE client_key=?', t.id, key);
       return { ok: true };
     },
+    // What happened at each stage of a game. Written by the student's device, read only by the teacher.
+    async stage(body, u) {
+      const cls = await classFor(body.classId), m = await member(cls.id, u.id);
+      need(m, 403, 'Join the class first.');
+      need(!cls.archived_at, 403, 'This class is closed.');
+      const sim = clean(body.simId, 20), solo = body.solo === true, key = clean(body.key, 40), list = Array.isArray(body.stages) ? body.stages : [];
+      need((solo ? SOLO : SIMS).includes(sim) && key && list.length >= 1 && list.length <= 20, 400, 'Bad result.');
+      need(await one('SELECT 1 x FROM assignments WHERE class_id=? AND sim_id=? AND is_open=1', cls.id, sim), 403, 'Your teacher has not started this game.');
+      const t = solo ? null : await teamOf(cls.id, u.email);
+      need(solo || t, 400, 'Form a team first.');
+      need((await one('SELECT COUNT(*) n FROM stages WHERE class_id=? AND member_id=? AND sim_id=?', cls.id, m.id, sim)).n + list.length <= 600, 429, 'No more results for this game.');
+      const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
+      for (const s of list) {
+        const name = clean(s.stage, 40); need(name, 400, 'Bad result.');
+        await run('INSERT OR REPLACE INTO stages (class_id,member_id,team_id,sim_id,run,stage,score,max,detail,at) VALUES (?,?,?,?,?,?,?,?,?,?)', cls.id, m.id, t ? t.id : null, sim, key, name, num(s.score), num(s.max), clean(s.detail, 300), Date.now());
+      }
+      return { ok: true };
+    },
+    async exportStages(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const rows = await all('SELECT u.email, m.nickname, t.name team, s.sim_id, s.run, s.stage, s.score, s.max, s.detail, s.at FROM stages s JOIN members m ON m.id=s.member_id JOIN users u ON u.id=m.user_id LEFT JOIN teams t ON t.id=s.team_id WHERE s.class_id=? ORDER BY s.sim_id, t.name, u.email, s.at', cls.id);
+      return { csv: csv(['email', 'nickname', 'team', 'sim_id', 'run', 'stage', 'score', 'max', 'percent', 'detail', 'time'], rows.map(r => ({ ...r, percent: r.max > 0 && r.score !== null ? Math.round(100 * r.score / r.max) : '', time: new Date(r.at).toISOString() }))) };
+    },
+    // One row per try, in order, for each student (solo) or team: the learning curve.
+    async exportCurve(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const rows = await all('SELECT u.email, t.name team, s.sim_id, a.score, a.score_max, a.finished_at FROM attempts a JOIN assignments s ON s.id=a.assignment_id JOIN members m ON m.id=a.member_id JOIN users u ON u.id=m.user_id LEFT JOIN team_attempts x ON x.attempt_id=a.id LEFT JOIN teams t ON t.id=x.team_id WHERE s.class_id=? ORDER BY a.finished_at, a.id', cls.id);
+      const seen = new Map(), out = [];
+      for (const r of rows) {
+        const who = r.team ? 'team:' + r.team : r.email, k = who + '|' + r.sim_id, pct = Math.round(100 * r.score / r.score_max);
+        const p = seen.get(k) || { n: 0, first: pct }; p.n++; seen.set(k, p);
+        out.push({ who: r.team || r.email, mode: r.team ? 'team' : 'solo', sim_id: r.sim_id, try: p.n, percent: pct, change_from_first: pct - p.first, time: new Date(r.finished_at).toISOString() });
+      }
+      out.sort((a, b) => (a.sim_id + a.mode + a.who).localeCompare(b.sim_id + b.mode + b.who) || a.try - b.try);
+      return { csv: csv(['who', 'mode', 'sim_id', 'try', 'percent', 'change_from_first', 'time'], out) };
+    },
     // Two separate tables, each the best percentage in each game, added up.
     async board(body, u) {
       const cls = await classFor(body.classId);
@@ -414,12 +450,16 @@ function api(env) {
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
       const rows = await all('SELECT u.email, m.nickname, m.removed_at IS NOT NULL removed, t.name team, s.sim_id, a.attempt_no, a.score, a.score_max, a.finished_at FROM members m JOIN users u ON u.id=m.user_id LEFT JOIN team_members tm ON tm.class_id=m.class_id AND tm.email=u.email AND tm.accepted_at IS NOT NULL LEFT JOIN teams t ON t.id=tm.team_id LEFT JOIN attempts a ON a.member_id=m.id LEFT JOIN assignments s ON s.id=a.assignment_id WHERE m.class_id=? ORDER BY u.email, a.finished_at', cls.id);
-      // A leading =, +, - or @ would run as a formula when the file is opened in a spreadsheet.
-      const cell = v => { let x = String(v ?? ''); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
       const head = ['email', 'nickname', 'removed', 'team', 'sim_id', 'attempt_no', 'score', 'score_max', 'finished_at'];
-      return { csv: [head.join(','), ...rows.map(r => head.map(k => cell(k === 'finished_at' && r[k] ? new Date(r[k]).toISOString() : r[k])).join(','))].join('\n') };
+      return { csv: csv(head, rows.map(r => ({ ...r, finished_at: r.finished_at ? new Date(r.finished_at).toISOString() : '' }))) };
     }
   };
+}
+
+// A leading =, +, - or @ would run as a formula when the file is opened in a spreadsheet.
+function csv(head, rows) {
+  const cell = v => { let x = String(v ?? ''); if (/^[=+\-@\t\r]/.test(x) && typeof v !== 'number') x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  return [head.join(','), ...rows.map(r => head.map(k => cell(r[k])).join(','))].join('\n');
 }
 
 export default {
