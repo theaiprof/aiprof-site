@@ -1,0 +1,52 @@
+/* SIM-023 Kaveri Fresh. Site tokens, system fonts, made for one phone in one hand. */
+.kf{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#fff;--muted:#5A6270;--rule:#D8D2C4;--bad:#9B2C2C;--soft:#EDE9DF;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;min-height:100vh}
+.kf *{box-sizing:border-box;min-width:0}
+.kf h1,.kf h2,.kf h3{font-family:"Iowan Old Style",Charter,Georgia,serif;line-height:1.2;margin:0 0 .4rem}
+.kf h1{font-size:1.45rem}.kf h2{font-size:1.2rem}.kf h3{font-size:1.02rem}
+.kf p{margin:.4rem 0}
+.kf a{color:var(--ledger)}
+.kf .wrap{max-width:720px;margin:0 auto;padding:12px 14px 56px}
+.kf .wide{max-width:980px}
+.kf .bar{position:sticky;top:var(--kf-top,0);z-index:5;background:var(--ledger);color:#fff}
+.kf .bar .in{max-width:720px;margin:0 auto;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kf .bar b{display:block}
+.kf .bar small{display:block;color:#d7e6df}
+.kf .clock{font:700 1.9rem/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kf .clock.low{color:#ffd27a}
+.kf .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin:12px 0}
+.kf .card.now{border:2px solid var(--marigold)}
+.kf .muted{color:var(--muted)}
+.kf .small{font-size:.87rem}
+.kf button,.kf .btn{min-height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.kf button.primary,.kf .btn.primary{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+.kf button.danger{border-color:var(--bad);color:var(--bad)}
+.kf button:disabled{opacity:.45;cursor:not-allowed}
+.kf button.on{background:var(--ledger);color:#fff}
+.kf :focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.kf .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.kf .stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.kf .stack button{width:100%;justify-content:space-between}
+.kf textarea,.kf select{width:100%;font:inherit;padding:10px;border:1px solid var(--muted);border-radius:8px;background:#fff;color:var(--ink)}
+.kf textarea{min-height:104px;resize:vertical}
+.kf select{min-height:44px}
+.kf label.field{display:block;font-weight:700;margin-top:6px}
+.kf .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.kf .opts button{min-height:64px;padding:8px 10px;font-weight:600;font-size:.9rem;line-height:1.35;color:var(--ink);border-color:var(--muted);display:block;text-align:left}
+.kf .opts button.on{background:var(--ledger);border-color:var(--ledger);color:#fff}
+.kf .paper{background:#fffdf5;border-left:4px solid var(--ledger);padding:10px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.kf table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
+.kf th,.kf td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.kf th{background:var(--soft)}
+.kf .scroll{overflow-x:auto}
+.kf details{background:#fff;border:1px solid var(--rule);border-radius:10px;margin:12px 0}
+.kf summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:48px}
+.kf details>div{padding:0 14px 14px}
+.kf ul,.kf ol{padding-left:20px;margin:6px 0}
+.kf .in-ok{color:var(--ledger);font-weight:700}
+.kf .in-no{color:var(--bad);font-weight:700}
+.kf .tag{display:inline-block;font-size:.76rem;font-weight:700;border-radius:4px;padding:1px 7px;border:1px solid var(--bad);color:var(--bad)}
+.kf .score{font:700 2.8rem/1.1 "Iowan Old Style",Charter,Georgia,serif}
+.kf .msg{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:8px;padding:12px 14px}
+.kf .veil{position:fixed;inset:0;z-index:40;background:rgba(23,32,42,.82);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.kf.away .wrap,.kf.away .bar{filter:blur(14px);pointer-events:none}
+.kf [hidden]{display:none!important}

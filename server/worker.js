@@ -1,7 +1,9 @@
 /* The AI Prof classroom server (Cloudflare Worker + D1). Sign-in is Google only; no passwords are stored.
    Settings: GOOGLE_CLIENT_ID, OWNER_EMAILS (comma list), ORIGIN (the site). Binding: DB. MIT licence.
    Scores arrive from the student's browser, so they are leaderboard points, never marks. */
-const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], SOLO = ['sim-011', 'sim-012', 'sim-013', 'sim-014'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-2])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
+import * as KF from './game.js';
+const KFID = 'sim-023';
+const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], SOLO = ['sim-011', 'sim-012', 'sim-013', 'sim-014'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-3])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
 let jwks = null, jwksAt = 0;
 
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -83,6 +85,8 @@ function api(env) {
         await run('DELETE FROM members WHERE id=?', m.id);
       }
       await run('DELETE FROM consents WHERE class_id=? AND user_id=?', classId, u.id);
+      for (const r of await all('SELECT gt.game_id g, gt.team_id t FROM game_teams gt JOIN games x ON x.id=gt.game_id WHERE x.class_id=?', classId))
+        await kfSave(r.g, r.t, s => { for (const role of KF.rolesOf(s, u.id)) delete s.seats[role]; delete s.away[u.id]; });
     }
     await tidy(classId);
   }
@@ -97,6 +101,52 @@ function api(env) {
   }
   const classFor = async id => { const c = await one('SELECT * FROM classes WHERE id=?', id); need(c, 404, 'No such class.'); return c; };
   const teaches = (user, cls) => need(user.role === 'owner' || (user.role === 'teacher' && cls.teacher_id === user.id), 403, 'Teachers only.');
+
+  // Kaveri Fresh. A team's play is one row. A write goes through only if nobody else wrote in between.
+  const kfGame = classId => one('SELECT * FROM games WHERE class_id=? AND sim_id=? ORDER BY id DESC LIMIT 1', classId, KFID);
+  const kfLive = classId => one('SELECT 1 x FROM assignments WHERE class_id=? AND sim_id=? AND is_open=1', classId, KFID);
+  async function kfSave(gameId, teamId, change) {
+    for (let i = 0; i < 12; i++) {
+      const row = await one('SELECT state, v FROM game_teams WHERE game_id=? AND team_id=?', gameId, teamId);
+      const s = row ? JSON.parse(row.state) : KF.fresh();
+      change(s);
+      const next = JSON.stringify(s);
+      if (row && next === row.state) return s;
+      const r = row ? await run('UPDATE game_teams SET state=?, v=v+1 WHERE game_id=? AND team_id=? AND v=?', next, gameId, teamId, row.v)
+        : await run('INSERT OR IGNORE INTO game_teams (game_id,team_id,state) VALUES (?,?,?)', gameId, teamId, next);
+      if ((r.meta ? r.meta.changes : r.changes) === 1) return s;
+      await new Promise(done => setTimeout(done, 5 + Math.random() * 40));
+    }
+    throw new Bad(409, 'Busy. Try again.');
+  }
+  const kfPeople = (classId, teamId) => all('SELECT u.id uid, m.nickname nick FROM team_members t JOIN users u ON u.email=t.email JOIN members m ON m.user_id=u.id AND m.class_id=t.class_id WHERE t.class_id=? AND t.team_id=? AND t.accepted_at IS NOT NULL AND m.removed_at IS NULL AND ' + LISTED + ' ORDER BY m.nickname', classId, teamId);
+  // Brings a team up to date: frees seats left by people who moved away, starts or moves the clock.
+  const kfTick = (game, teamId, people, now, change) => kfSave(game.id, teamId, s => {
+    if (s.step === 'lobby') for (const r of KF.ROLES) if (s.seats[r] && !people.some(p => p.uid === s.seats[r])) delete s.seats[r];
+    try { change ? change(s) : KF.advance(s, game.mode, now); } catch (e) { if (e instanceof KF.Refused) throw new Bad(409, e.message); throw e; }
+  });
+  const kfNames = (s, people) => Object.fromEntries(KF.ROLES.map(r => [r, s.seats[r] ? (people.find(p => p.uid === s.seats[r])?.nick || 'left the team') : null]));
+  async function kfMine(classId, u) {
+    const cls = await classFor(classId), game = await kfGame(cls.id);
+    const m = await member(cls.id, u.id); need(m, 403, 'Join the class first.');
+    const t = await teamOf(cls.id, u.email);
+    return { cls, game, t, live: !!await kfLive(cls.id) && !cls.archived_at };
+  }
+  async function kfReply(cls, game, t, u, live, s, people) {
+    const out = { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed, live }, team: t.name, me: u.id, view: KF.view(s, u.id), names: kfNames(s, people) };
+    const a = s.away[u.id]; if (a) out.left = { times: a.times };
+    return out;
+  }
+  async function kfRows(cls, game) {
+    const teams = await all('SELECT id, name FROM teams WHERE class_id=? ORDER BY length(name), name', cls.id), out = [], now = Date.now();
+    for (const t of teams) {
+      const people = await kfPeople(cls.id, t.id);
+      const row = await one('SELECT 1 x FROM game_teams WHERE game_id=? AND team_id=?', game.id, t.id);
+      if (!people.length && !row) continue;
+      out.push({ t, people, s: row ? await kfTick(game, t.id, people, now) : KF.fresh() });
+    }
+    return out;
+  }
 
   return {
     async login(body) {
@@ -446,6 +496,80 @@ function api(env) {
       const teams = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT t.name name, t.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN teams t ON t.id=ta.team_id JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND m.removed_at IS NULL AND " + LISTED + " GROUP BY t.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       const individuals = await all("SELECT name, ROUND(SUM(best)) points, COUNT(*) games FROM (SELECT m.nickname name, m.id k, MAX(100.0*a.score/a.score_max) best " + base + " JOIN members m ON m.id=a.member_id WHERE s.class_id=? AND ta.team_id IS NULL AND m.removed_at IS NULL AND " + LISTED + " GROUP BY m.id, s.sim_id) GROUP BY k ORDER BY points DESC, name", cls.id);
       return { teams, individuals };
+    },
+    // ---- Kaveri Fresh: student ----
+    async kfGet(body, u) {
+      const { cls, game, t, live } = await kfMine(body.classId, u);
+      if (!game || !t) return { now: Date.now(), game: null, team: t ? t.name : null };
+      const people = await kfPeople(cls.id, t.id);
+      return kfReply(cls, game, t, u, live, await kfTick(game, t.id, people, Date.now()), people);
+    },
+    async kfDo(body, u) {
+      const { cls, game, t, live } = await kfMine(body.classId, u);
+      need(game, 403, 'Your teacher has not opened the game.');
+      need(t, 400, 'Form or join a team first, on My classroom.');
+      need(live || body.name === 'left' || body.name === 'back', 403, 'Your teacher has closed the game.');
+      const people = await kfPeople(cls.id, t.id), now = Date.now();
+      const s = await kfTick(game, t.id, people, now, s => KF.act(s, game.mode, now, u.id, clean(body.name, 12), body));
+      return kfReply(cls, game, t, u, live, s, people);
+    },
+    // Everyone in the class sees who has sent what, round by round. Choices appear when the teacher reveals them.
+    async kfBoard(body, u) {
+      const cls = await classFor(body.classId);
+      if (!await member(cls.id, u.id)) teaches(u, cls);
+      const game = await kfGame(cls.id);
+      if (!game) return { now: Date.now(), game: null, teams: [] };
+      const teams = (await kfRows(cls, game)).map(({ t, people, s }) => {
+        const r = s.step === 'done' && game.revealed ? KF.score(s) : null;
+        return { name: t.name, step: s.step, ends: s.ends, left: s.left, names: kfNames(s, people), rounds: KF.rounds(s), done: s.step === 'done',
+          result: r && { choices: r.choices, expect: s.policy.expect, gap: r.gap, points: r.points, wrong: r.wrong, met: r.met } };
+      });
+      return { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed }, teams };
+    },
+    // ---- Kaveri Fresh: teacher ----
+    async kfTeach(body, u) {
+      const cls = await classFor(body.classId); teaches(u, cls);
+      const name = clean(body.name, 12), now = Date.now();
+      let game = await kfGame(cls.id);
+      if (name === 'open') {
+        need(!cls.archived_at, 403, 'This class is closed.');
+        need(['written', 'talk'].includes(body.mode), 400, 'Choose a version.');
+        await run('INSERT INTO games (class_id,sim_id,mode,created_at) VALUES (?,?,?,?)', cls.id, KFID, body.mode, now);
+        await run('INSERT OR IGNORE INTO assignments (class_id,sim_id,created_at) SELECT ?,?,? WHERE NOT EXISTS(SELECT 1 FROM assignments WHERE class_id=? AND sim_id=?)', cls.id, KFID, now, cls.id, KFID);
+        await run('UPDATE assignments SET is_open=1, opens_at=COALESCE(opens_at,?) WHERE class_id=? AND sim_id=?', now, cls.id, KFID);
+        game = await kfGame(cls.id);
+      }
+      if (!game) return { now, game: null, teams: [] };
+      if (name === 'delete') {
+        await run('DELETE FROM game_teams WHERE game_id IN (SELECT id FROM games WHERE class_id=? AND sim_id=?)', cls.id, KFID);
+        await run('DELETE FROM games WHERE class_id=? AND sim_id=?', cls.id, KFID);
+        await run('UPDATE assignments SET is_open=0 WHERE class_id=? AND sim_id=?', cls.id, KFID);
+        return { now, game: null, teams: [] };
+      }
+      if (name === 'reveal') { await run('UPDATE games SET revealed=? WHERE id=?', body.on === false ? 0 : 1, game.id); game = await kfGame(cls.id); }
+      if (['pause', 'resume', 'minute', 'next', 'restart', 'seat'].includes(name)) {
+        const one_team = ['next', 'restart', 'seat'].includes(name);
+        need(!one_team || body.teamId, 400, 'Choose a team.');
+        for (const t of await all('SELECT id FROM teams WHERE class_id=?', cls.id)) {
+          if (body.teamId && t.id !== Number(body.teamId)) continue;
+          const people = await kfPeople(cls.id, t.id);
+          if (!people.length) continue;
+          if (name === 'seat' && body.uid) need(people.some(p => p.uid === Number(body.uid)), 400, 'That student is not in this team.');
+          await kfTick(game, t.id, people, now, s => KF.steer(s, game.mode, now, name, { role: body.role, uid: body.uid ? Number(body.uid) : null }));
+        }
+      }
+      const rows = await kfRows(cls, game);
+      if (name === 'csv') {
+        const head = ['team', 'version', 'step', 'points_out_of_20', 'choices', 'board_expected', 'gap', 'targets_met', 'gone_wrong', 'missed', 'left_page', 'policy', 'plan'];
+        return { csv: csv(head, rows.map(({ t, people, s }) => {
+          const r = KF.score(s), nick = id => people.find(p => p.uid === +id)?.nick || 'left the team';
+          return { team: t.name, version: game.mode, step: s.step, points_out_of_20: s.step === 'done' ? r.points : '', choices: s.picks.map((c, i) => (i + 1) + (c || '-')).join(' '), board_expected: s.policy.expect.map((c, i) => (i + 1) + (c || '-')).join(' '), gap: s.step === 'done' ? r.gap : '', targets_met: s.step === 'done' ? r.met : '', gone_wrong: s.step === 'done' ? r.wrong.join('; ') : '', missed: s.step === 'done' ? r.missed.map(x => KF.NAMES[x]).join('; ') : '', left_page: Object.entries(s.away).map(([id, a]) => nick(id) + ' ' + a.times + 'x ' + Math.round(a.ms / 1000) + 's').join('; '), policy: s.policy.text, plan: s.plan.final };
+        })) };
+      }
+      return { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed, live: !!await kfLive(cls.id) }, teams: rows.map(({ t, people, s }) => ({
+        id: t.id, name: t.name, people, step: s.step, ends: s.ends, left: s.left, seats: s.seats, names: kfNames(s, people), rounds: KF.rounds(s), waiting: KF.waiting(s), clash: s.clash,
+        away: Object.entries(s.away).map(([id, a]) => ({ nick: people.find(p => p.uid === +id)?.nick || 'left the team', times: a.times, ms: a.ms, since: a.since })),
+        policy: s.policy.text, plan: s.plan.final, result: s.step === 'done' ? KF.score(s) : null, expect: s.policy.expect })) };
     },
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);

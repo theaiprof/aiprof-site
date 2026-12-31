@@ -1,0 +1,232 @@
+/* SIM-023 Kaveri Fresh: the rules of the live team game. No database and no screen code here,
+   so the Worker and the tests run exactly the same rules. MIT licence; game text CC BY-NC-SA 4.0. */
+export const ROLES = ['board', 'bh', 'mkt', 'ops', 'fin'];
+export const NAMES = { board: 'Board', bh: 'Business Head', mkt: 'Marketing Head', ops: 'Operations Head', fin: 'Finance Head' };
+export const HEADS = ['mkt', 'ops', 'fin'];
+export const MINE = { mkt: [0, 1], ops: [2, 3], fin: [4, 5] };
+export const STEPS = { lobby: 'Picking roles', read: 'Read the facts', board: 'Board writes the policy', plan: 'Business Head writes the plan', check: 'Function heads read the plan', talk1: 'Board and Business Head talk', talk2: 'Whole team talks', choose: 'Function heads choose', done: 'Finished' };
+export const MINUTES = { written: { read: 7, board: 6, plan: 7, choose: 8 }, talk: { read: 7, board: 6, plan: 7, check: 3, talk1: 3, talk2: 5, choose: 3 } };
+export const LIMIT = { policy: 40, plan: 50 };
+export const GRACE = 4000;
+
+export const FACTS = {
+  intro: 'Kaveri Fresh sells snacks and ready-to-cook food. Sales are ₹140 crore a year: ₹101 crore through neighbourhood shops and ₹39 crore online through 10-minute delivery apps. Online is growing fast.',
+  rows: [
+    ['Online campaign', 'Big: costs ₹10 crore, online sales +₹10 crore', 'Small: costs ₹3 crore, online sales +₹4 crore'],
+    ['Online discounts', 'Yes: online +₹4 crore, shop sales −₹6 crore', 'No: no change'],
+    ['Recipe', 'No preservatives: costs ₹4 crore, food lasts 30 days', 'Natural stabiliser: costs ₹1 crore, food lasts 90 days, cannot be called preservative-free'],
+    ['Products sold online', '12: costs ₹3 crore, online sales +₹4 crore', '4: costs nothing'],
+    ['Unsold stock in shops', 'Take it back: costs ₹2 crore', 'Refuse: shop sales −₹3 crore, or −₹8 crore if food lasts 30 days'],
+    ['Budget', '₹12 crore, own cash', '₹20 crore, with a bank loan']
+  ],
+  wrong: [
+    ['Out of money', 'total spend is more than the budget'],
+    ['Rotting stock', '30-day food (3A) and shops cannot return it (5B)'],
+    ['Wasted campaign', 'big campaign (1A) with only 4 products (4B). Online sales then fall by ₹4 crore']
+  ]
+};
+export const OWNERS = 'The investors want fast growth this year. The founder wants food with no preservatives. The family dislikes bank loans. The shopkeepers built this company. You may not be able to please all four. Decide what matters most.';
+export const TARGETS = {
+  board: 'Say what matters most, in your policy.',
+  bh: 'Total sales up by ₹10 crore or more.',
+  mkt: 'Online sales up by ₹12 crore or more.',
+  ops: 'Choices 3 and 4 cost ₹4 crore or less together.',
+  fin: 'Total spend fits the budget, and no loan unless spend is above ₹12 crore.'
+};
+/* What the company does when a function head sends nothing: the low-spend option. */
+export const DRIFT = ['B', 'B', 'B', 'B', 'B', 'A'];
+
+export const fresh = () => ({ seats: {}, step: 'lobby', ends: null, left: null, ready: {}, policy: { text: '', expect: [null, null, null, null, null, null], sent: false }, plan: { text: '', final: '', sent: false }, picks: [null, null, null, null, null, null], sent: {}, clash: [], seen: {}, away: {} });
+
+export const words = t => String(t || '').trim().split(/\s+/).filter(Boolean);
+export const cut = (t, n) => { const w = words(t); return w.length > n ? w.slice(0, n).join(' ') : String(t || '').trim(); };
+/* The kit's rule: no choice numbers or A/B letters on paper. */
+export const names_a_choice = t => /\b[1-6]\s*[-.:)]?\s*[AB]\b|\b(choice|option)s?\s*(no\.?\s*)?([1-6]|[AB])\b/.test(String(t || '').replace(/\b(choice|option)/gi, w => w.toLowerCase()));
+
+export const rolesOf = (s, uid) => ROLES.filter(r => s.seats[r] === uid);
+export const full = s => ROLES.every(r => s.seats[r]);
+
+function everyoneDone(s) {
+  if (s.step === 'read') return ROLES.every(r => s.ready[r]);
+  if (s.step === 'board') return s.policy.sent;
+  if (s.step === 'plan') return s.plan.sent;
+  if (s.step === 'check') return HEADS.every(r => s.seen[r]);
+  if (s.step === 'choose') return HEADS.every(r => s.sent[r]);
+  return false;
+}
+function nextStep(s, mode) {
+  if (s.step === 'read') return 'board';
+  if (s.step === 'board') return 'plan';
+  if (s.step === 'plan') return mode === 'talk' ? 'check' : 'choose';
+  if (s.step === 'check') return s.clash.length ? 'talk1' : 'choose';
+  if (s.step === 'talk1') return 'talk2';
+  if (s.step === 'talk2') return 'choose';
+  return 'done';
+}
+function minutes(s, mode, step) {
+  /* In the talk version with no CLASH, the function heads get the time the talk would have taken. */
+  if (mode === 'talk' && step === 'choose' && !s.clash.length) return 5;
+  return MINUTES[mode][step];
+}
+/* Whatever is typed when a step closes is what goes forward. */
+function lock(s) {
+  if (s.step === 'plan' || s.step === 'talk2') { const t = cut(s.plan.text, LIMIT.plan); if (t) s.plan.final = t; }
+  if (s.step === 'board') s.policy.text = cut(s.policy.text, LIMIT.policy);
+}
+function move(s, mode, from) {
+  lock(s);
+  s.step = nextStep(s, mode);
+  s.ends = s.step === 'done' ? null : from + minutes(s, mode, s.step) * 60000;
+  if (s.left !== null) s.left = null;
+}
+/* Starts a full team's clock, and moves past every step whose time is over or whose work is all in. */
+export function advance(s, mode, now) {
+  if (s.step === 'lobby') { if (full(s)) { s.step = 'read'; s.ends = now + MINUTES[mode].read * 60000; } return s; }
+  for (let i = 0; i < 12 && s.step !== 'done' && s.left === null; i++) {
+    if (everyoneDone(s)) move(s, mode, now);
+    else if (now >= s.ends + GRACE) move(s, mode, s.ends + GRACE);
+    else break;
+  }
+  return s;
+}
+
+export class Refused extends Error {}
+const must = (ok, msg) => { if (!ok) throw new Refused(msg); };
+
+/* One action by one student. uid is who is signed in; the role they act in must be theirs. */
+export function act(s, mode, now, uid, name, body = {}) {
+  advance(s, mode, now);
+  const mine = rolesOf(s, uid), role = body.role;
+  if (name === 'take') {
+    must(ROLES.includes(role), 'No such role.');
+    must(s.step === 'lobby', 'The game has started. Ask your teacher to change roles.');
+    must(!s.seats[role] || s.seats[role] === uid, 'A teammate already has that role.');
+    must(!mine.length || mine[0] === role, 'You already have a role. Give it up first.');
+    s.seats[role] = uid;
+    return advance(s, mode, now);
+  }
+  if (name === 'drop') {
+    must(s.step === 'lobby', 'The game has started. Ask your teacher to change roles.');
+    for (const r of mine) delete s.seats[r];
+    return s;
+  }
+  if (name === 'left' || name === 'back') {
+    if (!mine.length || s.step === 'lobby' || s.step === 'done') return s;
+    const a = s.away[uid] || (s.away[uid] = { times: 0, ms: 0, since: null });
+    if (name === 'left') { if (a.since === null) { a.since = now; a.times++; } }
+    else if (a.since !== null) { a.ms += now - a.since; a.since = null; }
+    return s;
+  }
+  must(mine.includes(role), 'That is not your role.');
+  must(body.step === s.step, 'Time is up for that step.');
+  const send = body.send === true;
+  if (name === 'ready') { must(s.step === 'read', 'Time is up for that step.'); s.ready[role] = true; }
+  else if (name === 'policy') {
+    must(role === 'board' && s.step === 'board', 'Not your turn.');
+    must(!s.policy.sent, 'Already sent. It cannot be changed.');
+    s.policy.text = String(body.text || '').slice(0, 600);
+    if (Array.isArray(body.expect)) s.policy.expect = [0, 1, 2, 3, 4, 5].map(i => ['A', 'B'].includes(body.expect[i]) ? body.expect[i] : null);
+    if (send) {
+      must(words(s.policy.text).length, 'Write the policy first.');
+      must(words(s.policy.text).length <= LIMIT.policy, 'The policy can have 40 words at most.');
+      must(!names_a_choice(s.policy.text), 'Do not write choice numbers or A and B in the policy.');
+      must(s.policy.expect.every(Boolean), 'Mark A or B for all six choices you expect.');
+      s.policy.sent = true;
+    }
+  } else if (name === 'plan') {
+    const talking = s.step === 'talk1' || s.step === 'talk2';
+    must(role === 'bh' && (s.step === 'plan' || talking), 'Not your turn.');
+    must(talking || !s.plan.sent, 'Already sent. It cannot be changed.');
+    s.plan.text = String(body.text || '').slice(0, 800);
+    if (send) {
+      must(words(s.plan.text).length, 'Write the plan first.');
+      must(words(s.plan.text).length <= LIMIT.plan, 'The plan can have 50 words at most.');
+      must(!names_a_choice(s.plan.text), 'Do not write choice numbers or A and B in the plan.');
+      s.plan.sent = true; s.plan.final = s.plan.text.trim();
+    }
+  } else if (name === 'clash') {
+    must(mode === 'talk', 'This version has no CLASH.');
+    must((role === 'bh' && s.step === 'plan' && !s.plan.sent) || (HEADS.includes(role) && s.step === 'check' && !s.seen[role]), 'Not now.');
+    if (!s.clash.includes(role)) s.clash.push(role);
+    if (s.step === 'check') s.seen[role] = true;
+  } else if (name === 'follow') {
+    must(HEADS.includes(role) && s.step === 'check', 'Not now.');
+    s.seen[role] = true;
+  } else if (name === 'pick') {
+    must(HEADS.includes(role) && s.step === 'choose', 'Not your turn.');
+    must(!s.sent[role], 'Already sent. It cannot be changed.');
+    for (const i of MINE[role]) if (body.picks && ['A', 'B'].includes(body.picks[i])) s.picks[i] = body.picks[i];
+    if (send) { must(MINE[role].every(i => s.picks[i]), 'Make both choices first.'); s.sent[role] = true; }
+  } else must(false, 'Unknown action.');
+  return advance(s, mode, now);
+}
+
+/* Teacher controls for one team. */
+export function steer(s, mode, now, name, body = {}) {
+  advance(s, mode, now);
+  const running = s.step !== 'lobby' && s.step !== 'done';
+  if (name === 'pause') { if (running && s.left === null) s.left = Math.max(0, s.ends - now); }
+  else if (name === 'resume') { if (running && s.left !== null) { s.ends = now + s.left; s.left = null; } }
+  else if (name === 'minute') { if (running) { if (s.left !== null) s.left += 60000; else s.ends = Math.max(s.ends, now) + 60000; } }
+  else if (name === 'next') { if (running) move(s, mode, now); }
+  else if (name === 'seat') {
+    must(ROLES.includes(body.role), 'No such role.');
+    if (body.uid) s.seats[body.role] = body.uid; else delete s.seats[body.role];
+  } else if (name === 'restart') { const seats = s.seats; Object.assign(s, fresh()); s.seats = seats; }
+  else must(false, 'Unknown action.');
+  return advance(s, mode, now);
+}
+
+/* Who still has to send something in this step. */
+export function waiting(s) {
+  if (s.step === 'lobby') return ROLES.filter(r => !s.seats[r]);
+  if (s.step === 'read') return ROLES.filter(r => !s.ready[r]);
+  if (s.step === 'board') return s.policy.sent ? [] : ['board'];
+  if (s.step === 'plan') return s.plan.sent ? [] : ['bh'];
+  if (s.step === 'check') return HEADS.filter(r => !s.seen[r]);
+  if (s.step === 'choose') return HEADS.filter(r => !s.sent[r]);
+  return [];
+}
+const PAST = { board: ['plan', 'check', 'talk1', 'talk2', 'choose', 'done'], plan: ['check', 'talk1', 'talk2', 'choose', 'done'], choose: ['done'] };
+/* Round by round: 'in', 'missed', 'working' or '' (not reached). */
+export function rounds(s) {
+  const state = (step, ok) => PAST[step].includes(s.step) ? (ok ? 'in' : 'missed') : s.step === step ? (ok ? 'in' : 'working') : '';
+  const out = { board: state('board', !!words(s.policy.text).length && (PAST.board.includes(s.step) ? s.policy.expect.every(Boolean) : s.policy.sent)), bh: state('plan', PAST.plan.includes(s.step) ? !!s.plan.final : s.plan.sent) };
+  for (const r of HEADS) out[r] = state('choose', PAST.choose.includes(s.step) ? MINE[r].every(i => s.picks[i]) : !!s.sent[r]);
+  return out;
+}
+
+export function score(s) {
+  const c = [0, 1, 2, 3, 4, 5].map(i => s.picks[i] || DRIFT[i]), a = i => c[i] === 'A';
+  const wasted = a(0) && !a(3), rotting = a(2) && !a(4);
+  const online = (a(0) ? 10 : 4) + (a(1) ? 4 : 0) + (a(3) ? 4 : 0) - (wasted ? 4 : 0);
+  const shop = (a(1) ? -6 : 0) + (a(4) ? 0 : a(2) ? -8 : -3);
+  const spend = (a(0) ? 10 : 3) + (a(2) ? 4 : 1) + (a(3) ? 3 : 0) + (a(4) ? 2 : 0);
+  const budget = a(5) ? 12 : 20, total = online + shop;
+  const wrong = [spend > budget && 'Out of money', rotting && 'Rotting stock', wasted && 'Wasted campaign'].filter(Boolean);
+  const targets = { bh: total >= 10, mkt: online >= 12, ops: (a(2) ? 4 : 1) + (a(3) ? 3 : 0) <= 4, fin: spend <= budget && (a(5) || spend > 12) };
+  const matched = [0, 1, 2, 3, 4, 5].filter(i => s.picks[i] && s.policy.expect[i] === s.picks[i]).length;
+  const r = rounds({ ...s, step: 'done' }), missed = ROLES.filter(x => r[x] === 'missed');
+  const met = Object.values(targets).filter(Boolean).length;
+  const parts = { intent: matched, targets: 2 * met, safe: 2 * (3 - wrong.length), missed: -2 * missed.length };
+  return { choices: c, online, shop, total, spend, budget, wrong, targets, met, matched, gap: 6 - matched, missed, parts, points: Math.max(0, parts.intent + parts.targets + parts.safe + parts.missed) };
+}
+
+/* What one signed-in student may see. Each role gets only its own papers until the game is finished. */
+export function view(s, uid) {
+  const mine = rolesOf(s, uid), has = r => mine.includes(r), done = s.step === 'done', talking = s.step === 'talk1' || s.step === 'talk2';
+  const v = { step: s.step, ends: s.ends, left: s.left, mine, taken: ROLES.filter(r => s.seats[r]), waiting: waiting(s), rounds: rounds(s), ready: Object.keys(s.ready), clash: s.clash.length > 0 };
+  v.targets = Object.fromEntries(mine.map(r => [r, TARGETS[r]]));
+  if (has('board')) v.owners = OWNERS;
+  if (has('board') || done || (has('bh') && PAST.board.includes(s.step))) v.policy = { text: s.policy.text, sent: s.policy.sent };
+  if (has('board') || done) v.expect = s.policy.expect;
+  if (has('bh') && (s.step === 'plan' || talking)) v.draft = s.plan.text;
+  if (has('bh')) v.planSent = s.plan.sent;
+  const reads = done || (has('bh') && PAST.plan.includes(s.step)) || (HEADS.some(has) && ['check', 'talk1', 'talk2', 'choose'].includes(s.step)) || (mine.length && s.step === 'talk2') || (has('board') && talking);
+  if (reads) v.plan = s.plan.final;
+  v.picks = [0, 1, 2, 3, 4, 5].map(i => done || HEADS.some(r => has(r) && MINE[r].includes(i)) ? s.picks[i] : null);
+  v.sent = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.sent[r]]));
+  v.seen = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.seen[r]]));
+  if (done) v.result = score(s);
+  return v;
+}

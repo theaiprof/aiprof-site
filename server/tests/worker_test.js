@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import worker from '../worker.js';
 const sql = new DatabaseSync(':memory:');
-for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql', '../migration-004.sql', '../migration-005.sql', '../migration-006.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
+for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql', '../migration-004.sql', '../migration-005.sql', '../migration-006.sql', '../migration-007.sql']) sql.exec(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const stmt = (q, a = []) => ({ bind: (...x) => stmt(q, x), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k1' };
