@@ -41,7 +41,11 @@ export const fresh = () => ({ seats: {}, step: 'lobby', ends: null, left: null, 
 export const words = t => String(t || '').trim().split(/\s+/).filter(Boolean);
 export const cut = (t, n) => { const w = words(t); return w.length > n ? w.slice(0, n).join(' ') : String(t || '').trim(); };
 /* The kit's rule: no choice numbers or A/B letters on paper. */
-export const names_a_choice = t => /\b[1-6]\s*[-.:)]?\s*[AB]\b|\b(choice|option)s?\s*(no\.?\s*)?([1-6]|[AB])\b/.test(String(t || '').replace(/\b(choice|option)/gi, w => w.toLowerCase()));
+/* "1A", "1a", "3 B", "choice 2" or "option A"; not "2 a day". */
+const CODE = /\b[1-6][-.:)]?[ABab]\b|\b[1-6]\s+[AB]\b|\b(?:[Cc]hoice|CHOICE|[Oo]ption|OPTION)s?\s*(?:[Nn]o\.?\s*)?(?:[1-6]|[AB])\b/g;
+export const names_a_choice = t => new RegExp(CODE.source).test(String(t || ''));
+/* Text that is sent by the clock has not passed the check, so the codes are blanked out. */
+export const mask = t => String(t || '').replace(CODE, '___');
 
 export const rolesOf = (s, uid) => ROLES.filter(r => s.seats[r] === uid);
 export const full = s => ROLES.every(r => s.seats[r]);
@@ -70,8 +74,8 @@ function minutes(s, mode, step) {
 }
 /* Whatever is typed when a step closes is what goes forward. */
 function lock(s) {
-  if (s.step === 'plan' || s.step === 'talk2') { const t = cut(s.plan.text, LIMIT.plan); if (t) s.plan.final = t; }
-  if (s.step === 'board') s.policy.text = cut(s.policy.text, LIMIT.policy);
+  if (s.step === 'plan' || s.step === 'talk2') { const t = mask(cut(s.plan.text, LIMIT.plan)); if (t) s.plan.final = t; }
+  if (s.step === 'board') s.policy.text = mask(cut(s.policy.text, LIMIT.policy));
 }
 function move(s, mode, from) {
   lock(s);
@@ -172,7 +176,7 @@ export function steer(s, mode, now, name, body = {}) {
   else if (name === 'seat') {
     must(ROLES.includes(body.role), 'No such role.');
     if (body.uid) s.seats[body.role] = body.uid; else delete s.seats[body.role];
-  } else if (name === 'restart') { const seats = s.seats; Object.assign(s, fresh()); s.seats = seats; }
+  } else if (name === 'restart') { const seats = s.seats, run = (s.run || 0) + 1; Object.assign(s, fresh()); s.seats = seats; s.run = run; }
   else must(false, 'Unknown action.');
   return advance(s, mode, now);
 }
@@ -215,7 +219,7 @@ export function score(s) {
 /* What one signed-in student may see. Each role gets only its own papers until the game is finished. */
 export function view(s, uid) {
   const mine = rolesOf(s, uid), has = r => mine.includes(r), done = s.step === 'done', talking = s.step === 'talk1' || s.step === 'talk2';
-  const v = { step: s.step, ends: s.ends, left: s.left, mine, taken: ROLES.filter(r => s.seats[r]), waiting: waiting(s), rounds: rounds(s), ready: Object.keys(s.ready), clash: s.clash.length > 0 };
+  const v = { step: s.step, run: s.run || 0, ends: s.ends, left: s.left, mine, taken: ROLES.filter(r => s.seats[r]), waiting: waiting(s), rounds: rounds(s), ready: Object.keys(s.ready), clash: s.clash.length > 0, clashBy: s.clash.slice() };
   v.targets = Object.fromEntries(mine.map(r => [r, TARGETS[r]]));
   if (has('board')) v.owners = OWNERS;
   if (has('board') || done || (has('bh') && PAST.board.includes(s.step))) v.policy = { text: s.policy.text, sent: s.policy.sent };
@@ -227,6 +231,7 @@ export function view(s, uid) {
   v.picks = [0, 1, 2, 3, 4, 5].map(i => done || HEADS.some(r => has(r) && MINE[r].includes(i)) ? s.picks[i] : null);
   v.sent = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.sent[r]]));
   v.seen = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.seen[r]]));
-  if (done) v.result = score(s);
+  /* The end of the game opens every paper, for the debrief. */
+  if (done) { v.result = score(s); v.targets = TARGETS; v.owners = OWNERS; }
   return v;
 }

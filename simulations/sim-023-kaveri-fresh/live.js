@@ -5,7 +5,11 @@ let token = '';
 try { token = localStorage.getItem('aiprof.classroom.token') || ''; } catch (e) {}
 function api(name, body, keepalive) {
   return fetch(C.api + '/' + name, { method: 'POST', keepalive: !!keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body || {}) })
-    .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error); return j; }));
+    .then(r => r.json().then(j => {
+      if (r.status === 401) note('Your sign-in has ended. Sign in again, then come back.', home, 'Sign in');
+      if (!r.ok) throw new Error(j.error);
+      return j;
+    }));
 }
 function note(text, href, label) {
   root.innerHTML = '';

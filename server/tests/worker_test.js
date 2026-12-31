@@ -7,7 +7,7 @@ for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql'
 const stmt = (q, a = []) => ({ bind: (...x) => stmt(q, x), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k1' };
-const env = { DB: { prepare: q => stmt(q), batch: async s => { for (const x of s) await x.run(); } }, GOOGLE_CLIENT_ID: 'cid', OWNER_EMAILS: 'owner@gmail.com', ORIGIN: 'https://aiprof.org.in', TEST_JWKS: { keys: [jwk] } };
+const env = { DB: { prepare: q => stmt(q), batch: async s => { const out = []; for (const x of s) out.push(await x.run()); return out; } }, GOOGLE_CLIENT_ID: 'cid', OWNER_EMAILS: 'owner@gmail.com', ORIGIN: 'https://aiprof.org.in', TEST_JWKS: { keys: [jwk] } };
 const enc = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 async function cred(mail, extra = {}) {
   const head = enc({ alg: 'RS256', kid: 'k1' }) + '.' + enc({ aud: 'cid', iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, email_verified: true, email: mail, sub: 'sub-' + mail, name: mail.split('@')[0], ...extra });

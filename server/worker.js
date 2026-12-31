@@ -5,6 +5,7 @@ import * as KF from './game.js';
 const KFID = 'sim-023';
 const DAY = 864e5, SIMS = ['sim-011', 'sim-018', 'sim-021'], SOLO = ['sim-011', 'sim-012', 'sim-013', 'sim-014'], TRIES = 10, ASSIGN = /^sim-0(0[2-9]|1\d|2[0-3])$/, COLLEGE = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac\.in|edu\.in)$/i;
 let jwks = null, jwksAt = 0;
+const boards = new Map();
 
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const text = u => new TextDecoder().decode(u);
@@ -85,8 +86,8 @@ function api(env) {
         await run('DELETE FROM members WHERE id=?', m.id);
       }
       await run('DELETE FROM consents WHERE class_id=? AND user_id=?', classId, u.id);
-      for (const r of await all('SELECT gt.game_id g, gt.team_id t FROM game_teams gt JOIN games x ON x.id=gt.game_id WHERE x.class_id=?', classId))
-        await kfSave(r.g, r.t, s => { for (const role of KF.rolesOf(s, u.id)) delete s.seats[role]; delete s.away[u.id]; });
+      const rows = await all('SELECT gt.game_id g, gt.team_id t FROM game_teams gt JOIN games x ON x.id=gt.game_id WHERE x.class_id=?', classId);
+      if (rows.length) await kfSave(rows, s => { for (const role of KF.rolesOf(s, u.id)) delete s.seats[role]; delete s.away[u.id]; });
     }
     await tidy(classId);
   }
@@ -103,28 +104,46 @@ function api(env) {
   const teaches = (user, cls) => need(user.role === 'owner' || (user.role === 'teacher' && cls.teacher_id === user.id), 403, 'Teachers only.');
 
   // Kaveri Fresh. A team's play is one row. A write goes through only if nobody else wrote in between.
+  // The free plan allows 50 database queries a request, so a whole class is read and written in a few.
   const kfGame = classId => one('SELECT * FROM games WHERE class_id=? AND sim_id=? ORDER BY id DESC LIMIT 1', classId, KFID);
   const kfLive = classId => one('SELECT 1 x FROM assignments WHERE class_id=? AND sim_id=? AND is_open=1', classId, KFID);
-  async function kfSave(gameId, teamId, change) {
-    for (let i = 0; i < 12; i++) {
-      const row = await one('SELECT state, v FROM game_teams WHERE game_id=? AND team_id=?', gameId, teamId);
-      const s = row ? JSON.parse(row.state) : KF.fresh();
-      change(s);
-      const next = JSON.stringify(s);
-      if (row && next === row.state) return s;
-      const r = row ? await run('UPDATE game_teams SET state=?, v=v+1 WHERE game_id=? AND team_id=? AND v=?', next, gameId, teamId, row.v)
-        : await run('INSERT OR IGNORE INTO game_teams (game_id,team_id,state) VALUES (?,?,?)', gameId, teamId, next);
-      if ((r.meta ? r.meta.changes : r.changes) === 1) return s;
-      await new Promise(done => setTimeout(done, 5 + Math.random() * 40));
+  const changed = r => (r.meta ? r.meta.changes : r.changes) === 1;
+  // keys: [{g, t}] rows to change. make: a row that does not exist yet is created.
+  async function kfSave(keys, change, make) {
+    const done = new Map();
+    let todo = keys;
+    for (let i = 0; i < 12 && todo.length; i++) {
+      const games = [...new Set(todo.map(k => k.g))], rows = await all('SELECT game_id g, team_id t, state, v FROM game_teams WHERE game_id IN (' + games.map(() => '?').join(',') + ')', ...games);
+      const writes = [], keyed = [];
+      for (const k of todo) {
+        const row = rows.find(r => r.g === k.g && r.t === k.t);
+        if (!row && !make) continue;
+        const s = row ? JSON.parse(row.state) : KF.fresh();
+        change(s, k);
+        const next = JSON.stringify(s);
+        done.set(k.g + ':' + k.t, s);
+        if (row && next === row.state) continue;
+        writes.push(row ? db.prepare('UPDATE game_teams SET state=?, v=v+1 WHERE game_id=? AND team_id=? AND v=?').bind(next, k.g, k.t, row.v)
+          : db.prepare('INSERT OR IGNORE INTO game_teams (game_id,team_id,state) VALUES (?,?,?)').bind(k.g, k.t, next));
+        keyed.push(k);
+      }
+      if (!writes.length) return done;
+      const results = await db.batch(writes);
+      todo = keyed.filter((k, n) => !changed(results[n]));
+      if (todo.length) await new Promise(ok => setTimeout(ok, 5 + Math.random() * 40));
     }
-    throw new Bad(409, 'Busy. Try again.');
+    need(!todo.length, 409, 'Busy. Try again.');
+    return done;
   }
-  const kfPeople = (classId, teamId) => all('SELECT u.id uid, m.nickname nick FROM team_members t JOIN users u ON u.email=t.email JOIN members m ON m.user_id=u.id AND m.class_id=t.class_id WHERE t.class_id=? AND t.team_id=? AND t.accepted_at IS NOT NULL AND m.removed_at IS NULL AND ' + LISTED + ' ORDER BY m.nickname', classId, teamId);
+  // Every accepted, present student in the class's teams, in one query.
+  const kfEveryone = classId => all('SELECT t.team_id team, u.id uid, m.nickname nick FROM team_members t JOIN users u ON u.email=t.email JOIN members m ON m.user_id=u.id AND m.class_id=t.class_id WHERE t.class_id=? AND t.accepted_at IS NOT NULL AND m.removed_at IS NULL AND ' + LISTED + ' ORDER BY m.nickname', classId);
+  const kfPeople = async (classId, teamId) => (await kfEveryone(classId)).filter(p => p.team === teamId).map(({ uid, nick }) => ({ uid, nick }));
   // Brings a team up to date: frees seats left by people who moved away, starts or moves the clock.
-  const kfTick = (game, teamId, people, now, change) => kfSave(game.id, teamId, s => {
+  const kfMove = (game, people, now, change) => s => {
     if (s.step === 'lobby') for (const r of KF.ROLES) if (s.seats[r] && !people.some(p => p.uid === s.seats[r])) delete s.seats[r];
     try { change ? change(s) : KF.advance(s, game.mode, now); } catch (e) { if (e instanceof KF.Refused) throw new Bad(409, e.message); throw e; }
-  });
+  };
+  const kfTick = async (game, teamId, people, now, change) => (await kfSave([{ g: game.id, t: teamId }], kfMove(game, people, now, change), true)).get(game.id + ':' + teamId);
   const kfNames = (s, people) => Object.fromEntries(KF.ROLES.map(r => [r, s.seats[r] ? (people.find(p => p.uid === s.seats[r])?.nick || 'left the team') : null]));
   async function kfMine(classId, u) {
     const cls = await classFor(classId), game = await kfGame(cls.id);
@@ -137,15 +156,23 @@ function api(env) {
     const a = s.away[u.id]; if (a) out.left = { times: a.times };
     return out;
   }
-  async function kfRows(cls, game) {
-    const teams = await all('SELECT id, name FROM teams WHERE class_id=? ORDER BY length(name), name', cls.id), out = [], now = Date.now();
-    for (const t of teams) {
-      const people = await kfPeople(cls.id, t.id);
-      const row = await one('SELECT 1 x FROM game_teams WHERE game_id=? AND team_id=?', game.id, t.id);
-      if (!people.length && !row) continue;
-      out.push({ t, people, s: row ? await kfTick(game, t.id, people, now) : KF.fresh() });
+  // All teams of the class, brought up to date. steer: a teacher's action on the teams in 'only' (or all).
+  async function kfRows(cls, game, steer, only) {
+    const teams = await all('SELECT id, name FROM teams WHERE class_id=? ORDER BY length(name), name', cls.id), now = Date.now();
+    const everyone = await kfEveryone(cls.id), of = id => everyone.filter(p => p.team === id);
+    const started = new Set((await all('SELECT team_id t FROM game_teams WHERE game_id=?', game.id)).map(r => r.t));
+    if (steer) {
+      const keys = teams.filter(t => of(t.id).length && (!only || t.id === only)).map(t => ({ g: game.id, t: t.id }));
+      await kfSave(keys, (s, k) => kfMove(game, of(k.t), now, x => KF.steer(x, game.mode, now, steer.name, steer.body))(s), true);
     }
-    return out;
+    const keys = teams.filter(t => started.has(t.id) || (steer && of(t.id).length)).map(t => ({ g: game.id, t: t.id }));
+    const states = await kfSave(keys, (s, k) => kfMove(game, of(k.t), now)(s));
+    return teams.filter(t => of(t.id).length || started.has(t.id)).map(t => ({ t, people: of(t.id), s: states.get(game.id + ':' + t.id) || KF.fresh() }));
+  }
+  // Pausing or restarting the game on the dashboard holds or releases every clock.
+  async function kfClocks(cls, name) {
+    const game = await kfGame(cls.id);
+    if (game) await kfRows(cls, game, { name, body: {} });
   }
 
   return {
@@ -376,6 +403,7 @@ function api(env) {
       if (!a) { await run('INSERT INTO assignments (class_id,sim_id,created_at) VALUES (?,?,?)', cls.id, sim, Date.now()); a = await one('SELECT id FROM assignments WHERE class_id=? AND sim_id=?', cls.id, sim); }
       if (body.state === 'start') await run('UPDATE assignments SET is_open=1, opens_at=COALESCE(opens_at,?) WHERE id=?', Date.now(), a.id);
       if (body.state === 'pause') await run('UPDATE assignments SET is_open=0 WHERE id=?', a.id);
+      if (sim === KFID && (body.state === 'start' || body.state === 'pause')) await kfClocks(cls, body.state === 'start' ? 'resume' : 'pause');
       return { ok: true };
     },
     async eraseStudent(body, u) {
@@ -517,6 +545,8 @@ function api(env) {
     async kfBoard(body, u) {
       const cls = await classFor(body.classId);
       if (!await member(cls.id, u.id)) teaches(u, cls);
+      const kept = boards.get(cls.id);
+      if (kept && kept.db === db && Date.now() - kept.at < 5000) return { ...kept.body, now: Date.now() };
       const game = await kfGame(cls.id);
       if (!game) return { now: Date.now(), game: null, teams: [] };
       const teams = (await kfRows(cls, game)).map(({ t, people, s }) => {
@@ -524,12 +554,15 @@ function api(env) {
         return { name: t.name, step: s.step, ends: s.ends, left: s.left, names: kfNames(s, people), rounds: KF.rounds(s), done: s.step === 'done',
           result: r && { choices: r.choices, expect: s.policy.expect, gap: r.gap, points: r.points, wrong: r.wrong, met: r.met } };
       });
-      return { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed }, teams };
+      const out = { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed }, teams };
+      boards.set(cls.id, { db, at: Date.now(), body: out });
+      return out;
     },
     // ---- Kaveri Fresh: teacher ----
     async kfTeach(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);
       const name = clean(body.name, 12), now = Date.now();
+      if (name !== 'get') boards.delete(cls.id);
       let game = await kfGame(cls.id);
       if (name === 'open') {
         need(!cls.archived_at, 403, 'This class is closed.');
@@ -547,18 +580,15 @@ function api(env) {
         return { now, game: null, teams: [] };
       }
       if (name === 'reveal') { await run('UPDATE games SET revealed=? WHERE id=?', body.on === false ? 0 : 1, game.id); game = await kfGame(cls.id); }
+      let steer = null, only = null;
       if (['pause', 'resume', 'minute', 'next', 'restart', 'seat'].includes(name)) {
         const one_team = ['next', 'restart', 'seat'].includes(name);
         need(!one_team || body.teamId, 400, 'Choose a team.');
-        for (const t of await all('SELECT id FROM teams WHERE class_id=?', cls.id)) {
-          if (body.teamId && t.id !== Number(body.teamId)) continue;
-          const people = await kfPeople(cls.id, t.id);
-          if (!people.length) continue;
-          if (name === 'seat' && body.uid) need(people.some(p => p.uid === Number(body.uid)), 400, 'That student is not in this team.');
-          await kfTick(game, t.id, people, now, s => KF.steer(s, game.mode, now, name, { role: body.role, uid: body.uid ? Number(body.uid) : null }));
-        }
+        only = body.teamId ? Number(body.teamId) : null;
+        if (name === 'seat' && body.uid) need((await kfPeople(cls.id, only)).some(p => p.uid === Number(body.uid)), 400, 'That student is not in this team.');
+        steer = { name, body: { role: body.role, uid: body.uid ? Number(body.uid) : null } };
       }
-      const rows = await kfRows(cls, game);
+      const rows = await kfRows(cls, game, steer, only);
       if (name === 'csv') {
         const head = ['team', 'version', 'step', 'points_out_of_20', 'choices', 'board_expected', 'gap', 'targets_met', 'gone_wrong', 'missed', 'left_page', 'policy', 'plan'];
         return { csv: csv(head, rows.map(({ t, people, s }) => {

@@ -33,9 +33,12 @@
 .kf .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
 .kf .opts button{min-height:64px;padding:8px 10px;font-weight:600;font-size:.9rem;line-height:1.35;color:var(--ink);border-color:var(--muted);display:block;text-align:left}
 .kf .opts button.on{background:var(--ledger);border-color:var(--ledger);color:#fff}
+.kf .fact{border-top:1px solid var(--rule);padding:8px 0}
+.kf .fact p{margin:2px 0;font-size:.92rem}
+.kf th,.kf td{overflow-wrap:break-word}
 .kf .paper{background:#fffdf5;border-left:4px solid var(--ledger);padding:10px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .kf table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
-.kf th,.kf td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.kf th,.kf td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
 .kf th{background:var(--soft)}
 .kf .scroll{overflow-x:auto}
 .kf details{background:#fff;border:1px solid var(--rule);border-radius:10px;margin:12px 0}

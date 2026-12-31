@@ -9,7 +9,7 @@ for (const f of ['../schema.sql', '../migration-002.sql', '../migration-003.sql'
 const stmt = (q, a = []) => ({ bind: (...x) => stmt(q, x), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
 const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'k1' };
-const env = { DB: { prepare: q => stmt(q), batch: async s => { for (const x of s) await x.run(); } }, GOOGLE_CLIENT_ID: 'cid', OWNER_EMAILS: 'owner@gmail.com', ORIGIN: 'https://aiprof.org.in', TEST_JWKS: { keys: [jwk] } };
+const env = { DB: { prepare: q => stmt(q), batch: async s => { const out = []; for (const x of s) out.push(await x.run()); return out; } }, GOOGLE_CLIENT_ID: 'cid', OWNER_EMAILS: 'owner@gmail.com', ORIGIN: 'https://aiprof.org.in', TEST_JWKS: { keys: [jwk] } };
 const enc = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 async function login(mail) {
   const head = enc({ alg: 'RS256', kid: 'k1' }) + '.' + enc({ aud: 'cid', iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, email_verified: true, email: mail, sub: 'sub-' + mail, name: mail.split('@')[0] });
@@ -77,6 +77,7 @@ is('classmates do not see the flag', !JSON.stringify(await call('kfBoard', { cla
 await act('c', 'pick', { picks: ['A', 'A'], send: true });
 is('a function head sees only own choices', (await get('d')).view.picks.every(p => p === null));
 is('choices cannot be changed', (await act('c', 'pick', { picks: ['B', 'B'] })).s === 409);
+clock += 6000; /* the class board is kept for five seconds */
 let board = await call('kfBoard', { classId }, kid.g.token), row = board.teams.find(x => x.name === 'Red');
 is('class board shows who has sent', row.rounds.mkt === 'in' && row.rounds.ops === 'working' && row.names.mkt === 'Cnick' && !row.result);
 await act('d', 'pick', { picks: [null, null, 'B', 'A'] });
@@ -112,6 +113,40 @@ await teach('next', { teamId: (await red()).id }); is('teacher can end a step', 
 await teach('restart', { teamId: (await red()).id }); is('restart keeps the seats and starts again', (await get('a')).view.step === 'read');
 is('erase removes the student seat', (await call('eraseStudent', { classId, email: 'a@cbs.du.ac.in' }, owner.token)).ok && !(await red()).seats.board);
 await teach('delete'); is('delete removes every run', sql.prepare('SELECT COUNT(*) n FROM games').get().n === 0 && sql.prepare('SELECT COUNT(*) n FROM game_teams').get().n === 0);
+
+/* a full section: 14 teams of five, within the free plan's 50 queries a request (a batch counts as one) */
+let used = 0, most = 0;
+const prepare = env.DB.prepare, batch = env.DB.batch;
+env.DB.prepare = q => { const count = o => ({ bind: (...x) => count(o.bind(...x)), first: () => (used++, o.first()), all: () => (used++, o.all()), run: () => (used++, o.run()), raw: o }); return count(prepare(q)); };
+env.DB.batch = async list => { used++; return batch(list.map(x => x.raw)); };
+const counted = async fn => { used = 0; const r = await fn(); most = Math.max(most, used); return r; };
+const big = await call('createClass', { name: 'Big' }, owner.token), many = [];
+for (let i = 0; i < 70; i++) { const k = await login('s' + i + '@cbs.du.ac.in'); await call('join', { code: big.code, nickname: 'S' + i }, k.token); many.push(k); }
+await call('setTeams', { classId: big.id, csv: many.map((k, i) => 's' + i + '@cbs.du.ac.in, T' + Math.floor(i / 5)).join('\n') }, owner.token);
+const bt = (name, extra = {}) => counted(() => call('kfTeach', { classId: big.id, name, ...extra }, owner.token));
+await bt('open', { mode: 'written' });
+for (let i = 0; i < 70; i++) await counted(() => call('kfDo', { classId: big.id, name: 'take', role: KF.ROLES[i % 5] }, many[i].token));
+is('all 14 teams start', (await bt('get')).teams.filter(x => x.step === 'read').length === 14);
+wait(7);
+let all14 = await bt('get'); is('14 clocks move in one request', all14.s === 200 && all14.teams.every(x => x.step === 'board'));
+all14 = await bt('pause'); is('pause reaches all 14', all14.teams.every(x => x.left !== null));
+all14 = await bt('resume'); is('resume reaches all 14', all14.teams.every(x => x.left === null));
+await bt('minute');
+is('class board for a full section', (await counted(() => call('kfBoard', { classId: big.id }, many[0].token))).teams.length === 14);
+await counted(() => call('setGame', { classId: big.id, simId: 'sim-023', state: 'pause' }, owner.token));
+is('pausing on the dashboard stops every clock', (await bt('get')).teams.every(x => x.left !== null));
+await counted(() => call('setGame', { classId: big.id, simId: 'sim-023', state: 'start' }, owner.token));
+is('and starting releases them', (await bt('get')).teams.every(x => x.left === null));
+await bt('csv');
+await counted(() => call('eraseStudent', { classId: big.id, email: 's3@cbs.du.ac.in' }, owner.token));
+is('no request goes over 50 queries (most was ' + most + ')', most <= 50);
+console.log('most queries in one request:', most);
+
+/* codes typed but not sent are blanked when the clock sends them */
+const k = KF.fresh(); for (const r of KF.ROLES) k.seats[r] = r;
+KF.advance(k, 'written', 0); k.step = 'plan'; k.ends = 0; k.plan.text = 'do 1a then 3 B and choice 4, keep 2 a day';
+KF.advance(k, 'written', 10000);
+is('codes are blanked, plain words kept', k.plan.final === 'do ___ then ___ and ___, keep 2 a day');
 
 Date.now = real;
 console.log(pass + ' passed, ' + fail + ' failed');

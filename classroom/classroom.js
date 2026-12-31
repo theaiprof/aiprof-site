@@ -83,6 +83,7 @@
         d.appendChild(el('p', game(g.sim)[1] + ' · ' + (g.open ? 'Running' : g.started ? 'Paused' : 'Not started')));
         d.appendChild(button(g.open ? 'Pause' : g.started ? 'Resume' : 'Start', function () { send('setGame', { simId: g.sim, state: g.open ? 'pause' : 'start' }); }));
         d.appendChild(button('Take off', function () { send('setGame', { simId: g.sim, state: 'remove' }); }));
+        if (g.sim === 'sim-023') { var k = el('a', 'Open the game’s teacher screen'); k.href = '../simulations/sim-023-kaveri-fresh/teacher.html?class=' + id; d.appendChild(document.createTextNode(' ')); d.appendChild(k); }
         gl.appendChild(d);
       });
       var rl = $('rlist'); rl.textContent = ''; $('reqs').hidden = !(j.requests.length + j.joins.length); $('allow').hidden = j.joins.length < 2;
