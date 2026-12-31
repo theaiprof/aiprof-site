@@ -153,7 +153,6 @@ function api(env) {
   }
   async function kfReply(cls, game, t, u, live, s, people) {
     const out = { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed, live }, team: t.name, me: u.id, view: KF.view(s, u.id), names: kfNames(s, people) };
-    const a = s.away[u.id]; if (a) out.left = { times: a.times };
     return out;
   }
   // All teams of the class, brought up to date. steer: a teacher's action on the teams in 'only' (or all).
@@ -593,12 +592,12 @@ function api(env) {
         const head = ['team', 'version', 'step', 'points_out_of_20', 'choices', 'board_expected', 'gap', 'targets_met', 'gone_wrong', 'missed', 'left_page', 'policy', 'plan'];
         return { csv: csv(head, rows.map(({ t, people, s }) => {
           const r = KF.score(s), nick = id => people.find(p => p.uid === +id)?.nick || 'left the team';
-          return { team: t.name, version: game.mode, step: s.step, points_out_of_20: s.step === 'done' ? r.points : '', choices: s.picks.map((c, i) => (i + 1) + (c || '-')).join(' '), board_expected: s.policy.expect.map((c, i) => (i + 1) + (c || '-')).join(' '), gap: s.step === 'done' ? r.gap : '', targets_met: s.step === 'done' ? r.met : '', gone_wrong: s.step === 'done' ? r.wrong.join('; ') : '', missed: s.step === 'done' ? r.missed.map(x => KF.NAMES[x]).join('; ') : '', left_page: Object.entries(s.away).map(([id, a]) => nick(id) + ' ' + a.times + 'x ' + Math.round(a.ms / 1000) + 's').join('; '), policy: s.policy.text, plan: s.plan.final };
+          return { team: t.name, version: game.mode, step: s.step, points_out_of_20: s.step === 'done' ? r.points : '', choices: s.picks.map((c, i) => (i + 1) + (c || '-')).join(' '), board_expected: s.policy.expect.map((c, i) => (i + 1) + (c || '-')).join(' '), gap: s.step === 'done' ? r.gap : '', targets_met: s.step === 'done' ? r.met : '', gone_wrong: s.step === 'done' ? r.wrong.join('; ') : '', missed: s.step === 'done' ? r.missed.map(x => KF.NAMES[x]).join('; ') : '', left_page: KF.exits(s, now).map(a => nick(a.uid) + ' ' + a.times + 'x ' + Math.round(a.ms / 1000) + 's').join('; '), policy: s.policy.text, plan: s.plan.final };
         })) };
       }
       return { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed, live: !!await kfLive(cls.id) }, teams: rows.map(({ t, people, s }) => ({
         id: t.id, name: t.name, people, step: s.step, ends: s.ends, left: s.left, seats: s.seats, names: kfNames(s, people), rounds: KF.rounds(s), waiting: KF.waiting(s), clash: s.clash,
-        away: Object.entries(s.away).map(([id, a]) => ({ nick: people.find(p => p.uid === +id)?.nick || 'left the team', times: a.times, ms: a.ms, since: a.since })),
+        away: KF.exits(s, Date.now()).map(a => ({ nick: people.find(p => p.uid === a.uid)?.nick || 'left the team', times: a.times, ms: a.ms, since: a.since })),
         policy: s.policy.text, plan: s.plan.final, result: s.step === 'done' ? KF.score(s) : null, expect: s.policy.expect })) };
     },
     async export(body, u) {

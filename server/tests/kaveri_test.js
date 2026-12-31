@@ -72,7 +72,7 @@ is('left the page is recorded', (await act('c', 'left')).s === 200);
 clock += 20000; await act('c', 'back');
 await act('c', 'left'); clock += 3000; await act('c', 'back');
 t = await red(); const flag = t.away.find(a => a.nick === 'Cnick');
-is('teacher sees two exits and the seconds', flag.times === 2 && flag.ms === 23000);
+is('a 3 second slip is not flagged', flag.times === 1 && flag.ms === 20000);
 is('classmates do not see the flag', !JSON.stringify(await call('kfBoard', { classId }, kid.g.token)).includes('away'));
 await act('c', 'pick', { picks: ['A', 'A'], send: true });
 is('a function head sees only own choices', (await get('d')).view.picks.every(p => p === null));
@@ -93,7 +93,7 @@ is('class sees no choices before reveal', !board.teams.find(x => x.name === 'Red
 await teach('reveal'); board = await call('kfBoard', { classId }, kid.g.token);
 is('class sees choices after reveal', board.teams.find(x => x.name === 'Red').result.choices.join('') === 'AABABA');
 const out = (await teach('csv')).csv;
-is('CSV has the team and the exits', out.includes('"Red"') && out.includes('Cnick 2x 23s'));
+is('CSV has the team and the exits', out.includes('"Red"') && out.includes('Cnick 1x 20s'));
 
 /* talk on CLASH, and a role handed over for an absent student */
 await teach('open', { mode: 'talk' });
@@ -141,6 +141,21 @@ await bt('csv');
 await counted(() => call('eraseStudent', { classId: big.id, email: 's3@cbs.du.ac.in' }, owner.token));
 is('no request goes over 50 queries (most was ' + most + ')', most <= 50);
 console.log('most queries in one request:', most);
+
+/* false flags */
+{ const g = KF.fresh(); for (const r of KF.ROLES) g.seats[r] = r.length + r.charCodeAt(0);
+  KF.advance(g, 'written', 0);
+  const id = g.seats.mkt, say = (now, name, body) => KF.act(g, 'written', now, id, name, body), seen = now => KF.exits(g, now)[0];
+  say(1000, 'left', { n: 1 }); is('nobody is out in the first 5 seconds', !seen(5000));
+  is('after that the teacher sees them out', seen(7000).since === 1000 && seen(7000).times === 1);
+  say(3000, 'back', { n: 1, ms: 2000 }); is('a short slip leaves nothing', !seen(9000));
+  say(9000, 'left', { n: 1 }); is('a late copy of an old exit is ignored', !seen(60000));
+  say(20000, 'back', { n: 2, ms: 8000 }); is('a long absence counts even if the exit never arrived', seen(20000).times === 1 && seen(20000).ms === 8000);
+  say(21000, 'back', { n: 2, ms: 8000 }); is('a repeated return is counted once', seen(21000).times === 1);
+  say(30000, 'left', { n: 3 }); say(31000, 'back', {}); is('a quick reload is not flagged', seen(31000).times === 1);
+  say(40000, 'left', { n: 4 }); g.step = 'choose'; g.ends = 90000; KF.advance(g, 'written', 100000);
+  is('the end of the game closes an open absence', g.step === 'done' && seen(500000).times === 2 && seen(500000).since === null);
+}
 
 /* codes typed but not sent are blanked when the clock sends them */
 const k = KF.fresh(); for (const r of KF.ROLES) k.seats[r] = r;

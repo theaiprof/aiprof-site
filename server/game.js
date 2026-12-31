@@ -8,6 +8,8 @@ export const STEPS = { lobby: 'Picking roles', read: 'Read the facts', board: 'B
 export const MINUTES = { written: { read: 7, board: 6, plan: 7, choose: 8 }, talk: { read: 7, board: 6, plan: 7, check: 3, talk1: 3, talk2: 5, choose: 3 } };
 export const LIMIT = { policy: 40, plan: 50 };
 export const GRACE = 4000;
+/* Shorter absences, such as a banner tapped away, are not flagged. */
+export const AWAY_MIN = 5000;
 
 export const FACTS = {
   intro: 'Kaveri Fresh sells snacks and ready-to-cook food. Sales are ₹140 crore a year: ₹101 crore through neighbourhood shops and ₹39 crore online through 10-minute delivery apps. Online is growing fast.',
@@ -80,6 +82,8 @@ function lock(s) {
 function move(s, mode, from) {
   lock(s);
   s.step = nextStep(s, mode);
+  /* The game is over: an absence still open is closed here. */
+  if (s.step === 'done') for (const a of Object.values(s.away)) if (a.since !== null) { const ms = from - a.since; if (ms >= AWAY_MIN) { a.times++; a.ms += ms; } a.since = null; a.last = a.n || a.last; }
   s.ends = s.step === 'done' ? null : from + minutes(s, mode, s.step) * 60000;
   if (s.left !== null) s.left = null;
 }
@@ -115,10 +119,16 @@ export function act(s, mode, now, uid, name, body = {}) {
     return s;
   }
   if (name === 'left' || name === 'back') {
-    if (!mine.length || s.step === 'lobby' || s.step === 'done') return s;
-    const a = s.away[uid] || (s.away[uid] = { times: 0, ms: 0, since: null });
-    if (name === 'left') { if (a.since === null) { a.since = now; a.times++; } }
-    else if (a.since !== null) { a.ms += now - a.since; a.since = null; }
+    if (!mine.length || s.step === 'lobby') return s;
+    /* n numbers each absence, so a message that arrives late or twice is not counted again. */
+    const n = Number(body.n) || 0, a = s.away[uid] || { times: 0, ms: 0, since: null, n: 0, last: 0 };
+    if (n && n <= a.last) return s;
+    if (name === 'left') { if (s.step !== 'done' && a.since === null) s.away[uid] = { ...a, since: now, n }; return s; }
+    const open = a.since !== null;
+    if (!open && s.step === 'done') return s;
+    const ms = Number.isFinite(body.ms) ? Math.max(0, body.ms) : open ? now - a.since : 0;
+    const counts = ms >= AWAY_MIN;
+    if (open || counts) s.away[uid] = { times: a.times + (counts ? 1 : 0), ms: a.ms + (counts ? ms : 0), since: null, n: 0, last: n || a.n || a.last };
     return s;
   }
   must(mine.includes(role), 'That is not your role.');
@@ -164,6 +174,9 @@ export function act(s, mode, now, uid, name, body = {}) {
   } else must(false, 'Unknown action.');
   return advance(s, mode, now);
 }
+
+/* Who has been away long enough to flag, including anyone who is out right now. */
+export const exits = (s, now) => Object.entries(s.away).map(([uid, a]) => { const cur = a.since === null ? 0 : now - a.since, out = cur >= AWAY_MIN; return { uid: +uid, times: a.times + (out ? 1 : 0), ms: a.ms + (out ? cur : 0), since: out ? a.since : null }; }).filter(x => x.times);
 
 /* Teacher controls for one team. */
 export function steer(s, mode, now, name, body = {}) {

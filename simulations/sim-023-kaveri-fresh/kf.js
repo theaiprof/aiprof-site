@@ -1,5 +1,5 @@
 /* SIM-023 Kaveri Fresh: the screens for students, the teacher and the class board. MIT licence. */
-import { ROLES, NAMES, HEADS, MINE, STEPS, LIMIT, FACTS, TARGETS, words } from '../../server/game.js';
+import { ROLES, NAMES, HEADS, MINE, STEPS, LIMIT, AWAY_MIN, FACTS, TARGETS, words } from '../../server/game.js';
 
 const WRITES = { board: 'Policy (up to 40 words) and the six choices you expect', bh: 'Plan (up to 50 words)', mkt: 'Choices 1 and 2', ops: 'Choices 3 and 4', fin: 'Choices 5 and 6' };
 const READS = { board: 'Facts and the owners’ note', bh: 'Facts and the policy', mkt: 'Facts and the plan', ops: 'Facts and the plan', fin: 'Facts and the plan' };
@@ -16,8 +16,9 @@ const at = (step, mode) => ({ read: 1, board: 2, plan: 3, check: 4, talk1: 4, ta
 const pickName = (i, x) => x ? x + ' · ' + FACTS.rows[i][x === 'A' ? 1 : 2].split(':')[0] : 'not marked';
 const DEBRIEF = ['Board: which word in your policy was read differently from what you meant?', 'Business Head: what did you add or drop?', 'Function heads: did you follow the paper or your target?', 'Class: the Board’s marks are the intended strategy. The six choices are the realised strategy. Where did they part?', 'Did talking remove the conflict, or only make it visible?'];
 const SCORE_RULES = ['1 point for each of the six choices that matches what your Board expected (up to 6).', '2 points for each private target met (up to 8).', '2 points for each problem you avoid: out of money, rotting stock, wasted campaign (up to 6).', 'Minus 2 for the whole team for each role that sends nothing or leaves it half done.'];
-const NO_LEAVING = 'Do not leave this page while you play. If you switch to another app or tab, the screen blurs and your teacher sees it.';
-const STORED = 'Saved for this class: your role, what your team writes and chooses, and each time you leave this page and for how long. Your teacher can delete it.';
+const STAY = 'Stay on this page until the scores show. If you switch apps or tabs, or lock your phone, for 5 seconds or more, your teacher sees it.';
+const BEFORE = ['Turn on Do Not Disturb, so calls and messages do not pop up.', 'Set your screen to stay on for as long as your phone allows, and keep it charged.', 'Do not pull down notifications, open other apps or reload this page while you play.'];
+const STORED = 'Saved for this class: your role, what your team writes and chooses, and each time you leave this page for 5 seconds or more. Your teacher can delete it.';
 
 function h(tag, attrs, ...kids) {
   const n = document.createElement(tag);
@@ -38,7 +39,7 @@ const whoList = () => h('ol', null, ROLES.map(r => h('li', null, h('b', null, NA
 
 /* api(name, body) returns a promise. classId() says which class. root is an element with class "kf". */
 export function start({ root, screen, api, classId, poll = true }) {
-  let data = null, offset = 0, sig = '', timer = 0, tick = 0, role = null, dead = false, flushed = '', armed = '', away = false, busy = 0, waitingDraft = null, round = '', tab = 'game', boardData = null, boardAt = 0, lock = null;
+  let data = null, offset = 0, sig = '', timer = 0, tick = 0, role = null, dead = false, flushed = '', armed = '', away = false, awayAt = 0, unsent = null, agreed = false, busy = 0, waitingDraft = null, round = '', tab = 'game', boardData = null, boardAt = 0, lock = null;
   const typed = {}, open = {};
   const bar = h('div', { class: 'bar', hidden: true }), wrap = h('div', { class: 'wrap' + (screen === 'student' ? '' : ' wide') }), msg = h('div', { class: 'msg', role: 'alert', hidden: true });
   let veil = null, msgTimer = 0;
@@ -74,6 +75,7 @@ export function start({ root, screen, api, classId, poll = true }) {
     if (dead) return;
     const next = () => { if (poll && !dead) { clearTimeout(timer); timer = setTimeout(load, wait()); } };
     if (busy) return next();
+    sendBack();
     if (screen === 'student' && tab === 'board' && Date.now() - boardAt > 9000) loadBoard();
     return call(READ, {}).then(next);
   }
@@ -191,10 +193,12 @@ export function start({ root, screen, api, classId, poll = true }) {
     if (v.step === 'lobby') {
       const free = ROLES.filter(r => !d.names[r]).length;
       out.push(card(h('h2', null, 'Your team runs Kaveri Fresh, a snack company'), h('p', null, 'The top person writes a policy. It travels down on paper, and others must act on it. The company and every number are invented.')),
+        h('div', { class: 'card' }, h('h2', null, 'Before you pick a role'), list(BEFORE), h('p', null, h('b', null, STAY)),
+          h('ul', null, h('li', null, 'Once you send something, you cannot change it.'), h('li', null, data.game.mode === 'talk' ? 'No talking, unless someone raises CLASH.' : 'No talking until the scores.')),
+          v.mine.length ? null : h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: agreed, onchange: e => { agreed = e.target.checked; render(true); } }), h('span', null, 'I have read this and turned on Do Not Disturb.'))),
         h('div', { class: 'card now' }, h('h2', null, v.mine.length ? 'You are the ' + NAMES[v.mine[0]] : 'Pick one role'),
-          h('ul', null, h('li', null, h('b', null, NO_LEAVING)), h('li', null, 'Once you send something, you cannot change it.'), h('li', null, data.game.mode === 'talk' ? 'No talking, unless someone raises CLASH.' : 'No talking until the scores.')),
           h('p', null, 'The clock starts when all five roles are taken. Still free: ' + free + '.'),
-          h('div', { class: 'stack' }, ROLES.map(r => h('button', { type: 'button', class: v.mine.includes(r) ? 'on' : '', disabled: !!d.names[r] || v.mine.length > 0, onclick: () => call('kfDo', { name: 'take', role: r }) }, h('span', null, NAMES[r]), h('span', null, d.names[r] || 'free')))),
+          h('div', { class: 'stack' }, ROLES.map(r => h('button', { type: 'button', class: v.mine.includes(r) ? 'on' : '', disabled: !!d.names[r] || v.mine.length > 0 || !agreed, onclick: () => call('kfDo', { name: 'take', role: r }) }, h('span', null, NAMES[r]), h('span', null, d.names[r] || 'free')))),
           v.mine.length ? [h('p', null, TURN[v.mine[0]]), h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => call('kfDo', { name: 'drop' }) }, 'Give up my role'))] : null,
           h('p', { class: 'small muted' }, 'Someone missing? Ask your teacher to give that role to a teammate.'),
           h('p', { class: 'small muted' }, STORED)),
@@ -211,7 +215,7 @@ export function start({ root, screen, api, classId, poll = true }) {
     if (v.owners && role === 'board') out.push(details('owners', 'Owners’ note (only you see this)', true, h('p', null, v.owners)));
     out.push(reading ? card(h('h3', null, 'Company facts'), facts()) : details('facts', 'Company facts', false, facts()));
     if (reading) out.push(h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', onclick: () => { send('ready'); window.scrollTo(0, 0); } }, 'I have read them')));
-    out.push(card(h('h3', null, 'Your team'), h('ul', null, ROLES.map(r => h('li', null, NAMES[r] + ': ' + (d.names[r] || 'free') + ' ', stamp(v.rounds[r]))))), h('p', { class: 'small muted' }, NO_LEAVING));
+    out.push(card(h('h3', null, 'Your team'), h('ul', null, ROLES.map(r => h('li', null, NAMES[r] + ': ' + (d.names[r] || 'free') + ' ', stamp(v.rounds[r]))))), h('p', { class: 'small muted' }, STAY));
     return out;
   }
   const stamp = s => s === 'in' ? h('span', { class: 'in-ok' }, '✓ sent') : s === 'missed' ? h('span', { class: 'in-no' }, '✗ not sent') : s === 'working' ? h('span', { class: 'muted' }, 'working') : null;
@@ -222,8 +226,8 @@ export function start({ root, screen, api, classId, poll = true }) {
   const opener = () => h('div', { class: 'row' }, ['written', 'talk'].map(m => twice('open-' + m, m === 'written' ? 'Open: written only' : 'Open: talk on CLASH', 'Tap again to open', () => teach('open', { mode: m }), 'primary')));
   function teacher() {
     const d = data;
-    const how = details('how', 'How to run it', !d.game, list(['On the teacher dashboard, set Students per team to 5 and press Make teams.', 'Read the rules aloud first. Each team’s clock starts by itself once it is full.', 'Open the game below and pick a version. Written only: no talking at all. Talk on CLASH: a CLASH opens a 3 minute and then a 5 minute talk.', 'Students open My classroom, press Play on Kaveri Fresh and pick a role. A team’s clock starts when its five roles are taken.', 'Watch this screen. If someone is absent, give their role to a teammate here.', 'When the teams finish, show the results to the class, then debrief.'], 'ol'),
-      h('p', { class: 'small muted' }, '“Left the page” can also be a phone call, a message or a locked screen. Treat it as a flag to check, not proof. Some split screen and pop-up assistants are not caught.'));
+    const how = details('how', 'How to run it', !d.game, list(['On the teacher dashboard, set Students per team to 5 and press Make teams.', 'Read the rules aloud first and ask everyone to turn on Do Not Disturb. Each team’s clock starts by itself once it is full.', 'Open the game below and pick a version. Written only: no talking at all. Talk on CLASH: a CLASH opens a 3 minute and then a 5 minute talk.', 'Students open My classroom, press Play on Kaveri Fresh and pick a role. A team’s clock starts when its five roles are taken.', 'Watch this screen. If someone is absent, give their role to a teammate here.', 'When the teams finish, show the results to the class, then debrief.'], 'ol'),
+      h('p', { class: 'small muted' }, '“Left the page” counts only 5 seconds or more. A call that rings through, a phone that locks or dies, or a system pop-up can still set it off, so treat it as a flag to check, not proof. Some split screen and pop-up assistants are not caught.'));
     if (!d.game) return [how, card(h('h2', null, 'Open the game'), opener())];
     const out = [how, card(h('h2', null, 'Whole class: ' + (d.game.mode === 'talk' ? 'talk on CLASH' : 'written only')), h('div', { class: 'row' },
       h('button', { type: 'button', onclick: () => teach('pause') }, 'Pause all'), h('button', { type: 'button', onclick: () => teach('resume') }, 'Resume all'), h('button', { type: 'button', onclick: () => teach('minute') }, '+1 minute for all'),
@@ -308,21 +312,29 @@ export function start({ root, screen, api, classId, poll = true }) {
   function left() {
     if (screen !== 'student' || away || !playing() || root.closest('[hidden]')) return;
     if (waitingDraft) waitingDraft(true);
-    away = true; root.classList.add('away');
-    api('kfDo', { classId: classId(), name: 'left' }, true).catch(() => {});
+    away = true; awayAt = Date.now(); root.classList.add('away');
+    api('kfDo', { classId: classId(), name: 'left', n: awayAt }, true).catch(() => {});
+  }
+  /* The return is sent again until it arrives, so a weak signal does not leave a student marked as out. */
+  function sendBack() {
+    const mine = unsent;
+    if (mine) api('kfDo', { classId: classId(), name: 'back', ...mine }).then(() => { if (unsent === mine) unsent = null; }).catch(() => {});
   }
   function back() {
     if (!away || document.hidden) return;
     away = false; awake();
-    api('kfDo', { classId: classId(), name: 'back' }).catch(() => {});
+    const ms = Date.now() - awayAt;
+    unsent = { n: awayAt, ms }; sendBack();
     if (veil) return;
+    /* A short slip is not flagged, so the game simply comes back. */
+    if (ms < AWAY_MIN) { root.classList.remove('away'); load(); return; }
     veil = h('div', { class: 'veil', role: 'alertdialog' }, h('h2', null, 'You left the game page'), h('p', null, 'Your teacher can see this.'), h('button', { type: 'button', class: 'primary', onclick: () => { veil.remove(); veil = null; root.classList.remove('away'); load(); } }, 'Go back to the game'));
     root.append(veil);
   }
   const hide = () => document.hidden ? left() : back();
-  if (screen === 'student') { document.addEventListener('visibilitychange', hide); window.addEventListener('blur', left); window.addEventListener('focus', back); window.addEventListener('pagehide', left); }
+  if (screen === 'student') { document.addEventListener('visibilitychange', hide); window.addEventListener('blur', left); window.addEventListener('focus', back); window.addEventListener('pagehide', left); document.addEventListener('pointerdown', back); document.addEventListener('keydown', back); }
 
   /* A reload while away closes the open record. */
   if (screen === 'student') api('kfDo', { classId: classId(), name: 'back' }).catch(() => {}).then(load); else load();
-  return { refresh: load, left, back, stop() { dead = true; if (lock) lock.release().catch(() => {}); clearInterval(second); clearTimeout(timer); clearTimeout(tick); document.removeEventListener('visibilitychange', hide); window.removeEventListener('blur', left); window.removeEventListener('focus', back); window.removeEventListener('pagehide', left); root.classList.remove('away'); } };
+  return { refresh: load, left, back, stop() { dead = true; if (lock) lock.release().catch(() => {}); clearInterval(second); clearTimeout(timer); clearTimeout(tick); document.removeEventListener('visibilitychange', hide); window.removeEventListener('blur', left); window.removeEventListener('focus', back); window.removeEventListener('pagehide', left); document.removeEventListener('pointerdown', back); document.removeEventListener('keydown', back); root.classList.remove('away'); } };
 }
