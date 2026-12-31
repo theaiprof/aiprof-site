@@ -6,7 +6,9 @@ export const HEADS = ['mkt', 'ops', 'fin'];
 export const MINE = { mkt: [0, 1], ops: [2, 3], fin: [4, 5] };
 export const STEPS = { lobby: 'Picking roles', read: 'Read the facts', board: 'Board writes the policy', plan: 'Business Head writes the plan', check: 'Function heads read the plan', talk1: 'Board and Business Head talk', talk2: 'Whole team talks', choose: 'Function heads choose', done: 'Finished' };
 export const MINUTES = { written: { read: 7, board: 6, plan: 7, choose: 8 }, talk: { read: 7, board: 6, plan: 7, check: 3, talk1: 3, talk2: 5, choose: 3 } };
-export const LIMIT = { policy: 40, plan: 50 };
+export const LIMIT = { policy: 40, plan: 50, guess: 40 };
+/* Who writes a private guess at the policy while waiting, and until which step. */
+export const GUESSERS = { bh: ['board'], mkt: ['board', 'plan'], ops: ['board', 'plan'], fin: ['board', 'plan'] };
 export const GRACE = 4000;
 /* Shorter absences, such as a banner tapped away, are not flagged. */
 export const AWAY_MIN = 5000;
@@ -38,7 +40,7 @@ export const TARGETS = {
 /* What the company does when a function head sends nothing: the low-spend option. */
 export const DRIFT = ['B', 'B', 'B', 'B', 'B', 'A'];
 
-export const fresh = () => ({ seats: {}, step: 'lobby', ends: null, left: null, ready: {}, policy: { text: '', expect: [null, null, null, null, null, null], sent: false }, plan: { text: '', final: '', sent: false }, picks: [null, null, null, null, null, null], sent: {}, clash: [], seen: {}, away: {} });
+export const fresh = () => ({ seats: {}, step: 'lobby', ends: null, left: null, ready: {}, policy: { text: '', expect: [null, null, null, null, null, null], sent: false, marked: false }, guess: {}, plan: { text: '', final: '', sent: false }, picks: [null, null, null, null, null, null], sent: {}, clash: [], seen: {}, away: {} });
 
 export const words = t => String(t || '').trim().split(/\s+/).filter(Boolean);
 export const cut = (t, n) => { const w = words(t); return w.length > n ? w.slice(0, n).join(' ') : String(t || '').trim(); };
@@ -55,7 +57,7 @@ export const full = s => ROLES.every(r => s.seats[r]);
 function everyoneDone(s) {
   if (s.step === 'read') return ROLES.every(r => s.ready[r]);
   if (s.step === 'board') return s.policy.sent;
-  if (s.step === 'plan') return s.plan.sent;
+  if (s.step === 'plan') return s.plan.sent && s.policy.marked;
   if (s.step === 'check') return HEADS.every(r => s.seen[r]);
   if (s.step === 'choose') return HEADS.every(r => s.sent[r]);
   return false;
@@ -139,14 +141,24 @@ export function act(s, mode, now, uid, name, body = {}) {
     must(role === 'board' && s.step === 'board', 'Not your turn.');
     must(!s.policy.sent, 'Already sent. It cannot be changed.');
     s.policy.text = String(body.text || '').slice(0, 600);
-    if (Array.isArray(body.expect)) s.policy.expect = [0, 1, 2, 3, 4, 5].map(i => ['A', 'B'].includes(body.expect[i]) ? body.expect[i] : null);
     if (send) {
       must(words(s.policy.text).length, 'Write the policy first.');
       must(words(s.policy.text).length <= LIMIT.policy, 'The policy can have 40 words at most.');
       must(!names_a_choice(s.policy.text), 'Do not write choice numbers or A and B in the policy.');
-      must(s.policy.expect.every(Boolean), 'Mark A or B for all six choices you expect.');
       s.policy.sent = true;
     }
+  } else if (name === 'expect') {
+    /* Marked only once the policy is locked, so the list of choices cannot shape the policy. */
+    must(role === 'board' && s.step === 'plan', 'Not your turn.');
+    must(!s.policy.marked, 'Already sent. It cannot be changed.');
+    if (Array.isArray(body.expect)) s.policy.expect = [0, 1, 2, 3, 4, 5].map(i => ['A', 'B'].includes(body.expect[i]) ? body.expect[i] : null);
+    if (send) { must(s.policy.expect.every(Boolean), 'Mark A or B for all six choices you expect.'); s.policy.marked = true; }
+  } else if (name === 'guess') {
+    must(GUESSERS[role]?.includes(s.step), 'Time is up for that step.');
+    must(!s.guess[role]?.sent, 'Already locked.');
+    const text = String(body.text || '').slice(0, 600);
+    if (send) { must(words(text).length, 'Write your guess first.'); must(words(text).length <= LIMIT.guess, 'A guess can have 40 words at most.'); }
+    s.guess[role] = { text, sent: send };
   } else if (name === 'plan') {
     const talking = s.step === 'talk1' || s.step === 'talk2';
     must(role === 'bh' && (s.step === 'plan' || talking), 'Not your turn.');
@@ -188,7 +200,15 @@ export function steer(s, mode, now, name, body = {}) {
   else if (name === 'next') { if (running) move(s, mode, now); }
   else if (name === 'seat') {
     must(ROLES.includes(body.role), 'No such role.');
-    if (body.uid) s.seats[body.role] = body.uid; else delete s.seats[body.role];
+    if (body.uid) {
+      /* Only the three function heads can be doubled up, or a handover would vanish. */
+      const other = rolesOf(s, body.uid).filter(r => r !== body.role);
+      if (!HEADS.includes(body.role) || !other.every(r => HEADS.includes(r))) for (const r of other) delete s.seats[r];
+      s.seats[body.role] = body.uid;
+    } else delete s.seats[body.role];
+  } else if (name === 'clear') {
+    /* The teacher's call that a flag was innocent, such as a phone call. */
+    const a = s.away[body.uid]; if (a) s.away[body.uid] = { times: 0, ms: 0, since: null, n: 0, last: a.n || a.last };
   } else if (name === 'restart') { const seats = s.seats, run = (s.run || 0) + 1; Object.assign(s, fresh()); s.seats = seats; s.run = run; }
   else must(false, 'Unknown action.');
   return advance(s, mode, now);
@@ -199,16 +219,18 @@ export function waiting(s) {
   if (s.step === 'lobby') return ROLES.filter(r => !s.seats[r]);
   if (s.step === 'read') return ROLES.filter(r => !s.ready[r]);
   if (s.step === 'board') return s.policy.sent ? [] : ['board'];
-  if (s.step === 'plan') return s.plan.sent ? [] : ['bh'];
+  if (s.step === 'plan') return [!s.policy.marked && 'board', !s.plan.sent && 'bh'].filter(Boolean);
   if (s.step === 'check') return HEADS.filter(r => !s.seen[r]);
   if (s.step === 'choose') return HEADS.filter(r => !s.sent[r]);
   return [];
 }
 const PAST = { board: ['plan', 'check', 'talk1', 'talk2', 'choose', 'done'], plan: ['check', 'talk1', 'talk2', 'choose', 'done'], choose: ['done'] };
-/* Round by round: 'in', 'missed', 'working' or '' (not reached). */
+/* Round by round: 'in', 'missed', 'working' or '' (not reached). The Board's round is the policy and its six marks. */
 export function rounds(s) {
   const state = (step, ok) => PAST[step].includes(s.step) ? (ok ? 'in' : 'missed') : s.step === step ? (ok ? 'in' : 'working') : '';
-  const out = { board: state('board', !!words(s.policy.text).length && (PAST.board.includes(s.step) ? s.policy.expect.every(Boolean) : s.policy.sent)), bh: state('plan', PAST.plan.includes(s.step) ? !!s.plan.final : s.plan.sent) };
+  const written = !!words(s.policy.text).length, marked = s.policy.expect.every(Boolean);
+  const board = s.step === 'board' ? (s.policy.sent ? 'in' : 'working') : s.step === 'plan' ? (!written ? 'missed' : s.policy.marked ? 'in' : 'working') : PAST.plan.includes(s.step) ? (written && marked ? 'in' : 'missed') : '';
+  const out = { board, bh: state('plan', PAST.plan.includes(s.step) ? !!s.plan.final : s.plan.sent) };
   for (const r of HEADS) out[r] = state('choose', PAST.choose.includes(s.step) ? MINE[r].every(i => s.picks[i]) : !!s.sent[r]);
   return out;
 }
@@ -224,9 +246,10 @@ export function score(s) {
   const targets = { bh: total >= 10, mkt: online >= 12, ops: (a(2) ? 4 : 1) + (a(3) ? 3 : 0) <= 4, fin: spend <= budget && (a(5) || spend > 12) };
   const matched = [0, 1, 2, 3, 4, 5].filter(i => s.picks[i] && s.policy.expect[i] === s.picks[i]).length;
   const r = rounds({ ...s, step: 'done' }), missed = ROLES.filter(x => r[x] === 'missed');
-  const met = Object.values(targets).filter(Boolean).length;
-  const parts = { intent: matched, targets: 2 * met, safe: 2 * (3 - wrong.length), missed: -2 * missed.length };
-  return { choices: c, online, shop, total, spend, budget, wrong, targets, met, matched, gap: 6 - matched, missed, parts, points: Math.max(0, parts.intent + parts.targets + parts.safe + parts.missed) };
+  /* The team is scored on the Board's intent and on staying out of trouble. Targets are each holder's own. */
+  const parts = { intent: 2 * matched, safe: 3 - wrong.length, missed: -2 * missed.length };
+  const own = Object.fromEntries(Object.entries(targets).map(([x, met]) => [x, met && !missed.includes(x)]));
+  return { choices: c, online, shop, total, spend, budget, wrong, targets, own, matched, gap: 6 - matched, missed, parts, points: Math.max(0, parts.intent + parts.safe + parts.missed) };
 }
 
 /* What one signed-in student may see. Each role gets only its own papers until the game is finished. */
@@ -237,6 +260,8 @@ export function view(s, uid) {
   if (has('board')) v.owners = OWNERS;
   if (has('board') || done || (has('bh') && PAST.board.includes(s.step))) v.policy = { text: s.policy.text, sent: s.policy.sent };
   if (has('board') || done) v.expect = s.policy.expect;
+  if (has('board')) v.marked = s.policy.marked;
+  v.guess = Object.fromEntries(mine.filter(r => GUESSERS[r]).map(r => [r, s.guess[r] || { text: '', sent: false }]));
   if (has('bh') && (s.step === 'plan' || talking)) v.draft = s.plan.text;
   if (has('bh')) v.planSent = s.plan.sent;
   const reads = done || (has('bh') && PAST.plan.includes(s.step)) || (HEADS.some(has) && ['check', 'talk1', 'talk2', 'choose'].includes(s.step)) || (mine.length && s.step === 'talk2') || (has('board') && talking);
@@ -244,7 +269,12 @@ export function view(s, uid) {
   v.picks = [0, 1, 2, 3, 4, 5].map(i => done || HEADS.some(r => has(r) && MINE[r].includes(i)) ? s.picks[i] : null);
   v.sent = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.sent[r]]));
   v.seen = Object.fromEntries(mine.filter(r => HEADS.includes(r)).map(r => [r, !!s.seen[r]]));
-  /* The end of the game opens every paper, for the debrief. */
-  if (done) { v.result = score(s); v.targets = TARGETS; v.owners = OWNERS; }
+  /* At the end a team sees its papers and guesses, and each student only their own target.
+     Everyone's targets and the owners' note stay on the teacher's screen, so they do not pass to the next group. */
+  if (done) {
+    const { targets, own, ...team } = score(s);
+    v.result = { ...team, own: Object.fromEntries(mine.filter(r => r in own).map(r => [r, own[r]])) };
+    v.guesses = Object.fromEntries(Object.entries(s.guess).filter(([, g]) => words(g.text).length).map(([r, g]) => [r, g.text]));
+  }
   return v;
 }

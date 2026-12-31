@@ -551,7 +551,7 @@ function api(env) {
       const teams = (await kfRows(cls, game)).map(({ t, people, s }) => {
         const r = s.step === 'done' && game.revealed ? KF.score(s) : null;
         return { name: t.name, step: s.step, ends: s.ends, left: s.left, names: kfNames(s, people), rounds: KF.rounds(s), done: s.step === 'done',
-          result: r && { choices: r.choices, expect: s.policy.expect, gap: r.gap, points: r.points, wrong: r.wrong, met: r.met } };
+          result: r && { choices: r.choices, expect: s.policy.expect, gap: r.gap, points: r.points, wrong: r.wrong } };
       });
       const out = { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed }, teams };
       boards.set(cls.id, { db, at: Date.now(), body: out });
@@ -580,8 +580,8 @@ function api(env) {
       }
       if (name === 'reveal') { await run('UPDATE games SET revealed=? WHERE id=?', body.on === false ? 0 : 1, game.id); game = await kfGame(cls.id); }
       let steer = null, only = null;
-      if (['pause', 'resume', 'minute', 'next', 'restart', 'seat'].includes(name)) {
-        const one_team = ['next', 'restart', 'seat'].includes(name);
+      if (['pause', 'resume', 'minute', 'next', 'restart', 'seat', 'clear'].includes(name)) {
+        const one_team = ['next', 'restart', 'seat', 'clear'].includes(name);
         need(!one_team || body.teamId, 400, 'Choose a team.');
         only = body.teamId ? Number(body.teamId) : null;
         if (name === 'seat' && body.uid) need((await kfPeople(cls.id, only)).some(p => p.uid === Number(body.uid)), 400, 'That student is not in this team.');
@@ -589,16 +589,16 @@ function api(env) {
       }
       const rows = await kfRows(cls, game, steer, only);
       if (name === 'csv') {
-        const head = ['team', 'version', 'step', 'points_out_of_20', 'choices', 'board_expected', 'gap', 'targets_met', 'gone_wrong', 'missed', 'left_page', 'policy', 'plan'];
+        const head = ['team', 'version', 'step', 'points_out_of_15', 'choices', 'board_expected', 'gap', 'own_targets_met', 'gone_wrong', 'missed', 'left_page', 'policy', 'plan', 'guesses'];
         return { csv: csv(head, rows.map(({ t, people, s }) => {
           const r = KF.score(s), nick = id => people.find(p => p.uid === +id)?.nick || 'left the team';
-          return { team: t.name, version: game.mode, step: s.step, points_out_of_20: s.step === 'done' ? r.points : '', choices: s.picks.map((c, i) => (i + 1) + (c || '-')).join(' '), board_expected: s.policy.expect.map((c, i) => (i + 1) + (c || '-')).join(' '), gap: s.step === 'done' ? r.gap : '', targets_met: s.step === 'done' ? r.met : '', gone_wrong: s.step === 'done' ? r.wrong.join('; ') : '', missed: s.step === 'done' ? r.missed.map(x => KF.NAMES[x]).join('; ') : '', left_page: KF.exits(s, now).map(a => nick(a.uid) + ' ' + a.times + 'x ' + Math.round(a.ms / 1000) + 's').join('; '), policy: s.policy.text, plan: s.plan.final };
+          return { team: t.name, version: game.mode, step: s.step, points_out_of_15: s.step === 'done' ? r.points : '', choices: s.picks.map((c, i) => (i + 1) + (c || '-')).join(' '), board_expected: s.policy.expect.map((c, i) => (i + 1) + (c || '-')).join(' '), gap: s.step === 'done' ? r.gap : '', own_targets_met: s.step === 'done' ? Object.entries(r.own).filter(([, met]) => met).map(([x]) => KF.NAMES[x] + ' (' + (people.find(p => p.uid === s.seats[x])?.nick || 'left the team') + ')').join('; ') : '', gone_wrong: s.step === 'done' ? r.wrong.join('; ') : '', missed: s.step === 'done' ? r.missed.map(x => KF.NAMES[x]).join('; ') : '', left_page: KF.exits(s, now).map(a => nick(a.uid) + ' ' + a.times + 'x ' + Math.round(a.ms / 1000) + 's').join('; '), policy: s.policy.text, plan: s.plan.final, guesses: Object.entries(s.guess).map(([x, g]) => KF.NAMES[x] + ': ' + g.text).join(' | ') };
         })) };
       }
       return { now: Date.now(), game: { id: game.id, mode: game.mode, revealed: !!game.revealed, live: !!await kfLive(cls.id) }, teams: rows.map(({ t, people, s }) => ({
         id: t.id, name: t.name, people, step: s.step, ends: s.ends, left: s.left, seats: s.seats, names: kfNames(s, people), rounds: KF.rounds(s), waiting: KF.waiting(s), clash: s.clash,
-        away: KF.exits(s, Date.now()).map(a => ({ nick: people.find(p => p.uid === a.uid)?.nick || 'left the team', times: a.times, ms: a.ms, since: a.since })),
-        policy: s.policy.text, plan: s.plan.final, result: s.step === 'done' ? KF.score(s) : null, expect: s.policy.expect })) };
+        away: KF.exits(s, Date.now()).map(a => ({ uid: a.uid, nick: people.find(p => p.uid === a.uid)?.nick || 'left the team', times: a.times, ms: a.ms, since: a.since })),
+        policy: s.policy.text, plan: s.plan.final, guesses: s.guess, result: s.step === 'done' ? KF.score(s) : null, expect: s.policy.expect })) };
     },
     async export(body, u) {
       const cls = await classFor(body.classId); teaches(u, cls);

@@ -26,7 +26,7 @@ let clock = Date.now(); const real = Date.now; Date.now = () => clock; const wai
 
 /* the kit's score sheet */
 let good = 0;
-for (let n = 0; n < 64; n++) { const s = KF.fresh(); s.picks = [0, 1, 2, 3, 4, 5].map(i => (n >> i) & 1 ? 'B' : 'A'); const r = KF.score(s); if (r.met === 4 && !r.wrong.length) good++; }
+for (let n = 0; n < 64; n++) { const s = KF.fresh(); s.picks = [0, 1, 2, 3, 4, 5].map(i => (n >> i) & 1 ? 'B' : 'A'); const r = KF.score(s); if (Object.values(r.targets).every(Boolean) && !r.wrong.length) good++; }
 is('only 3 of 64 meet every target with nothing wrong', good === 3);
 is('choice names caught', KF.names_a_choice('Do 1A now') && KF.names_a_choice('choose option B') && !KF.names_a_choice('Grow online with 12 products in a year'));
 
@@ -61,7 +61,15 @@ is('all ready moves to the Board', (await get('a')).view.step === 'board');
 is('only the Board writes the policy', (await act('b', 'policy', { role: 'board', text: 'x' })).s === 409);
 is('choice letters refused', (await act('a', 'policy', { text: 'Do 1A', expect: 'AAAAAA'.split(''), send: true })).s === 409);
 is('41 words refused', (await act('a', 'policy', { text: 'w '.repeat(41), expect: 'AAAAAA'.split(''), send: true })).s === 409);
-await act('a', 'policy', { text: 'Grow online fast and keep shopkeepers', expect: 'AABAAB'.split(''), send: true });
+is('the Board cannot mark choices before the policy is locked', (await act('a', 'expect', { expect: 'AAAAAA'.split('') })).s === 409);
+is('function heads and the Business Head can guess while they wait', (await act('c', 'guess', { text: 'Grow fast', send: true })).s === 200 && (await act('b', 'guess', { text: 'Keep shops', send: true })).s === 200);
+is('a locked guess cannot change', (await act('c', 'guess', { text: 'other' })).s === 409);
+is('the Board does not guess', (await act('a', 'guess', { text: 'x' })).s === 409);
+await act('a', 'policy', { text: 'Grow online fast and keep shopkeepers', send: true });
+is('a guess is private until the end', (await get('a')).view.guesses === undefined && !JSON.stringify((await get('d')).view).includes('Grow fast'));
+is('Business Head cannot guess once the policy is in front of them', (await act('b', 'guess', { text: 'late' })).s === 409);
+await act('a', 'expect', { expect: 'AABAAB'.split(''), send: true });
+is('marks cannot be changed', (await act('a', 'expect', { expect: 'BBBBBB'.split('') })).s === 409);
 is('Business Head now reads the policy', (await get('b')).view.policy.text.startsWith('Grow'));
 is('function heads never see the policy', (await get('c')).view.policy === undefined && (await get('c')).view.expect === undefined);
 is('policy cannot be changed', (await act('a', 'policy', { step: 'board', text: 'new' })).s === 409);
@@ -86,7 +94,10 @@ await teach('resume'); await teach('minute'); wait(8); is('the added minute hold
 wait(1); const end = (await get('a')).view;
 is('finished', end.step === 'done');
 is('typed choices count, nothing typed is missed', end.result.choices.join('') === 'AABABA' && end.result.missed.join() === 'fin');
-is('score adds up', end.result.matched === 4 && end.result.points === Math.max(0, end.result.parts.intent + end.result.parts.targets + end.result.parts.safe - 2));
+is('two points a match, one a problem avoided, targets kept out of the team score', end.result.matched === 4 && end.result.parts.intent === 8 && end.result.points === Math.max(0, 8 + end.result.parts.safe - 2));
+is('a student sees only their own target', Object.keys(end.result.own).join() === 'board'.slice(0, 0) && Object.keys((await get('c')).view.result.own).join() === 'mkt' && !('targets' in end.result) && Object.keys((await get('c')).view.targets).join() === 'mkt');
+is('the owners note stays with the Board', !!(await get('a')).view.owners && !(await get('c')).view.owners);
+is('guesses open at the end', (await get('d')).view.guesses.mkt === 'Grow fast');
 is('the team sees its score', (await get('f')).view.result.points === end.result.points);
 board = await call('kfBoard', { classId }, kid.g.token);
 is('class sees no choices before reveal', !board.teams.find(x => x.name === 'Red').result);
@@ -101,8 +112,10 @@ for (const w of 'abcd') await act(w, 'take');
 const c = (await red()).people.find(p => p.nick === 'Cnick').uid;
 await teach('seat', { teamId: (await red()).id, role: 'fin', uid: c });
 is('teacher gives the fifth role to a teammate', (await get('c')).view.mine.join() === 'mkt,fin' && (await get('c')).view.step === 'read');
-wait(7); await act('a', 'policy', { text: 'Stay safe', expect: 'BBBBBA'.split(''), send: true });
+wait(7); await act('a', 'policy', { text: 'Stay safe', send: true });
 await act('b', 'plan', { text: 'Spend little', send: true });
+is('the plan step waits for the Board marks', (await get('c')).view.step === 'plan');
+await act('a', 'expect', { expect: 'BBBBBA'.split(''), send: true });
 is('talk version has a check step', (await get('c')).view.step === 'check');
 await act('c', 'clash'); await act('d', 'follow'); await act('c', 'follow', { role: 'fin' });
 is('CLASH opens the talk', (await get('a')).view.step === 'talk1');
@@ -155,6 +168,16 @@ console.log('most queries in one request:', most);
   say(30000, 'left', { n: 3 }); say(31000, 'back', {}); is('a quick reload is not flagged', seen(31000).times === 1);
   say(40000, 'left', { n: 4 }); g.step = 'choose'; g.ends = 90000; KF.advance(g, 'written', 100000);
   is('the end of the game closes an open absence', g.step === 'done' && seen(500000).times === 2 && seen(500000).since === null);
+}
+
+/* who can be doubled up, and clearing a flag */
+{ const g = KF.fresh(); g.seats = { board: 1, bh: 2, mkt: 3, ops: 4 };
+  const seat = (role, uid) => KF.steer(g, 'written', 0, 'seat', { role, uid });
+  seat('fin', 3); is('a function head can hold two head roles', g.seats.mkt === 3 && g.seats.fin === 3);
+  seat('bh', 1); is('one student never holds Board and Business Head', g.seats.bh === 1 && !g.seats.board);
+  seat('board', 3); is('moving a function head to Board frees their head roles', g.seats.board === 3 && !g.seats.mkt && !g.seats.fin);
+  g.away[3] = { times: 2, ms: 30000, since: null, n: 0, last: 9 }; KF.steer(g, 'written', 0, 'clear', { uid: 3 });
+  is('the teacher can clear a flag', KF.exits(g, 0).length === 0);
 }
 
 /* codes typed but not sent are blanked when the clock sends them */
