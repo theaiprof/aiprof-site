@@ -162,3 +162,8 @@ footer.site{background:#0C0C0C;color:#fff;border-top:6px solid #FF4F1F;margin-to
 .pb-facts{padding-left:20px;color:var(--muted);font-size:.95rem}.pb-facts li{margin-bottom:4px}
 @media (max-width:820px){.pb-page{grid-template-columns:minmax(0,1fr)}.pb-page-bit{width:110px}}
 body:has(#pb-chat-inline) .pbc-launch{display:none}
+
+/* library: keep the search, level chips and results close together */
+main>section[aria-label="Filters"]{padding-bottom:0}
+main>section[aria-label="Filters"]+section#results{padding-top:0}
+#results .group-h:first-of-type{margin-top:18px}

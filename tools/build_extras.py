@@ -14,8 +14,8 @@ def page(path, title, desc, nav, body, css='', js='', lang='en'):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} — The AI Prof</title>
 <meta name="description" content="{e(desc)}">
-<link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
-<link rel="stylesheet" href="{up}assets/site.css?v=20270103">
+<link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg?v=20270103">
+<link rel="stylesheet" href="{up}assets/site.css?v=20270103b">
 <style>
 main section{{padding:28px 0}}main h2{{font-size:1.5rem;margin-bottom:10px}}main h3{{font-size:1.1rem;margin:18px 0 6px}}
 .narrow{{max-width:42em}}.box{{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:14px 0}}
@@ -27,7 +27,7 @@ p.ln{{display:flex;gap:8px;margin:16px 0 0}}p.ln::after{{content:"";flex:1;min-w
 {css}</style>
 </head>
 <body>
-<header class="site"><div class="wrap bar"><a class="wm" href="{up}"><img src="{up}assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
+<header class="site"><div class="wrap bar"><a class="wm" href="{up}"><img src="{up}assets/img/logo-mark.svg?v=20270103" alt="" width="28" height="28">The AI Prof</a>
 <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav class="primary" id="nav-primary" aria-label="Primary">{n}</nav></div></header>
 <main class="wrap">
@@ -88,7 +88,7 @@ R9 = 'Teaching material © 2026 The AI Prof, all rights reserved. Registered tea
 if os.path.isdir(os.path.join(ROOT, 'teacher-src')):
     d = os.path.join(ROOT, 'teacher-src/cases/lab'); os.makedirs(d, exist_ok=True)
     h = markdown.markdown(open(os.path.join(d, 'note.md')).read(), extensions=['tables', 'sane_lists']).replace('<table>', '<div class="tbl"><table>').replace('</table>', '</table></div>')
-    open(os.path.join(d, 'teaching-note.html'), 'w').write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Teaching note: Student Case Lab</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">\n<link rel="stylesheet" href="../../assets/sim.css?v=20270103">\n<style>main{{padding-bottom:28px}}h2{{margin-top:1.8rem}}.tbl{{overflow-x:auto;margin:8px 0 14px}}.tbl table{{width:100%;border-collapse:collapse;background:#fff}}.tbl th,.tbl td{{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}}</style>\n</head>\n<body>\n<header><a class="wm" href="../../">The AI Prof</a><h1 style="width:100%;margin-top:8px">Teaching note: Student Case Lab</h1></header>\n<main>\n<p class="note"><a href="./">Student kit</a></p>\n{h}\n</main>\n<footer>{R9}</footer>\n</body>\n</html>\n')
+    open(os.path.join(d, 'teaching-note.html'), 'w').write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Teaching note: Student Case Lab</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg?v=20270103">\n<link rel="stylesheet" href="../../assets/sim.css?v=20270103">\n<style>main{{padding-bottom:28px}}h2{{margin-top:1.8rem}}.tbl{{overflow-x:auto;margin:8px 0 14px}}.tbl table{{width:100%;border-collapse:collapse;background:#fff}}.tbl th,.tbl td{{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}}</style>\n</head>\n<body>\n<header><a class="wm" href="../../">The AI Prof</a><h1 style="width:100%;margin-top:8px">Teaching note: Student Case Lab</h1></header>\n<main>\n<p class="note"><a href="./">Student kit</a></p>\n{h}\n</main>\n<footer>{R9}</footer>\n</body>\n</html>\n')
 
 # ---------------------------------------------------------------- 2. Class in 10 minutes
 ten = '''<section><p class="kicker">For teachers</p><h1 style="font-size:2.1rem">Class in 10 minutes</h1><p class="lede narrow">Nothing ready? Choose three things and get one activity you can start now.</p>

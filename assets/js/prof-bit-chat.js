@@ -13,7 +13,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function load(src, cb){ var s = document.createElement('script'); s.src = base + src; s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
   function ready(cb){ var n = 0; function done(){ if (++n === 2) cb(); }
-    if (window.AIPROF) done(); else load('assets/data/catalogue.js?v=20270103', done);
+    if (window.AIPROF) done(); else load('assets/data/catalogue.js?v=20270103b', done);
     if (window.ProfBit) done(); else load('assets/js/prof-bit.js?v=20270103', done); }
 
   var GLOSS = [
