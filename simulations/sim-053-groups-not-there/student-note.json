@@ -1,0 +1,25 @@
+{
+ "idea": "A grouping method always gives you groups. Your job is to ask whether they are there.",
+ "points": [
+  "<b>Distance depends on units.</b> A measure with large numbers will drown one with small numbers unless you put them on one scale.",
+  "<b>More groups always explain more.</b> Look for the point after which the gain becomes small.",
+  "<b>Ask for the groups again.</b> Real groups return in another half of the data. Accidents usually do not.",
+  "<b>Coming back is needed, not enough.</b> A single line of numbers can be cut the same way every time and still hold no kinds of people.",
+  "<b>A group matters when you do something different for it.</b>",
+  "<b>PG: begin from many starting points,</b> and keep the tightest answer.",
+  "<b>PG: compare with people who got nothing.</b> Otherwise you take credit for what would have happened anyway."
+ ],
+ "check": [
+  [
+   "A gym groups members by age in years and income in rupees, unscaled. What will decide the groups?",
+   "Income. Its differences run into thousands, and a gap of 30 years counts as only 30."
+  ],
+  [
+   "An app asks for 5 groups in a list of random phone numbers. Will it find them?",
+   "Yes, five. That says nothing about the phone numbers."
+  ]
+ ],
+ "apply": "Look at a loyalty card or an app that calls you “gold” or “new”. What does it do differently for you?",
+ "retry": "In What if?, change only the scale. Watch the table “Who was really in each group”.",
+ "word": "ace45e7b3c3e2287"
+}

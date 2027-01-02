@@ -1,0 +1,26 @@
+{
+ "idea": "A number is information only if it could change what you do, in time to do it.",
+ "points": [
+  "<b>Ask what you would do if the number moved.</b> If nothing, do not read it.",
+  "<b>Complete figures often come late.</b> Early, partial ones are better for running a day.",
+  "<b>Adding up hides differences.</b> An average can look calm while one part is in trouble.",
+  "<b>A figure that mixes good and bad news tells you neither.</b>",
+  "<b>People change before money does.</b> Look for figures that move first.",
+  "<b>Attention is limited.</b> More pages can mean later decisions.",
+  "<b>PG: every limit makes two mistakes:</b> alarms for nothing, and silence when it matters.",
+  "<b>PG: speed and accuracy have a price each.</b> Compare it with the cost of a day’s delay."
+ ],
+ "check": [
+  [
+   "A principal gets one figure a day: average attendance of the whole college, 81%. One class has fallen from 80% to 30%. Will she notice?",
+   "Probably not. One class in forty moves the average by little more than one point."
+  ],
+  [
+   "An app sends a shop owner 25 alerts a day. Most are nothing. What will happen to the important one?",
+   "It will be read late or not at all. The cost of false alarms is attention."
+  ]
+ ],
+ "apply": "Ask someone who manages a place which number they read first each morning, and what it made them do last week.",
+ "retry": "In What if?, keep your three figures and change only how the report shows them.",
+ "word": "69e2783ff11cbe2b"
+}

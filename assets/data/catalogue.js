@@ -9,10 +9,13 @@
     {k:'Marketing', d:'Customers, pricing, positioning, services and brands', areas:['Services Marketing','Marketing Management','Consumer Behaviour','Retail','Digital Marketing']},
     {k:'Finance', d:'Investing, markets, valuation and money decisions', areas:['Investments','Corporate Finance','Financial Markets','Banking']},
     {k:'Strategy', d:'Competition, positioning and big business choices', areas:['Business Strategy','Entrepreneurship']},
-    {k:'Operations', d:'Capacity, queues, supply chains and quality', areas:['Service Operations','Supply Chain']},
+    {k:'Operations', d:'Capacity, queues, supply chains and quality', areas:['Service Operations','Supply Chain','Operations Management']},
     {k:'HR and OB', d:'People, teams, motivation and organisations', areas:['Human Resources','Organisational Behaviour']},
     {k:'Economics', d:'Markets, demand, game theory and policy', areas:['Microeconomics','Managerial Economics']},
-    {k:'Accounting', d:'Costs, statements and control', areas:['Cost Accounting','Financial Accounting']}
+    {k:'Accounting', d:'Costs, statements and control', areas:['Cost Accounting','Financial Accounting']},
+    {k:'Analytics and statistics', d:'Probability, data, models and what they can’t tell you', areas:['Business Statistics','Business Analytics']},
+    {k:'Law and ethics', d:'Contracts, risk, fairness and the rules of business', areas:['Business Law','Business Ethics']},
+    {k:'IT and systems', d:'Information, reports and systems that people use', areas:['Management Information Systems']}
   ];
   var SIMS = [
     {id:'SIM-002', title:'Zero-Sum Trading', href:'simulations/sim-002-zero-sum-trading/', play:'simulations/sim-002-zero-sum-trading/play.html',
@@ -162,6 +165,41 @@
      teaches:['contribution','key factor','relevant cost','opportunity cost','make or buy','special order pricing','dropping a product','activity-based costing','shadow price'],
      courses:['Cost and Management Accounting (DU DSC 4), Units 2 and 5','Management Accounting','Cost Accounting','Quantitative Techniques: shadow price'],
      keywords:['cost accounting','management accounting','costing','marginal costing','absorption costing','full cost','contribution','key factor','limiting factor','bottleneck','theory of constraints','relevant cost','avoidable cost','sunk cost','opportunity cost','make or buy','outsourcing','special order','export order','dropping a product line','shut down','product profitability','product mix','activity based costing','abc','cost driver','set up cost','cross subsidy','overtime','capacity','shadow price','factory','tiffin','manufacturing','dsc 4','cma']},
+    {id:'SIM-051', guide:'email', title:'Pull the Card', href:'simulations/sim-051-pull-the-card/', play:'simulations/sim-051-pull-the-card/play.html',
+     subjects:['Operations'], area:'Operations Management', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'20–35 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim051.svg', thumbAlt:'Three kitchen stations with a card between each, one samosa marked red, from Pull the Card',
+     summary:'Set the rules for a three-person samosa kitchen in Indore: what starts work, how big a tray is, how many trays may wait and who tastes. Then the day runs, tray by tray, and the salt goes wrong. PG adds a helper and a way to prevent the fault.',
+     teaches:['push and pull', 'kanban', 'lean production', 'work in process', 'batch size', 'waste', 'quality at the source', 'bottleneck'],
+     courses:['Operations Management (DU DSC 18), Unit 1', 'Production and Operations Management'],
+     keywords:['operations management', 'pom', 'production', 'lean', 'lean production', 'kanban', 'two card kanban', 'pull system', 'pull logic', 'push system', 'just in time', 'jit', 'work in process', 'wip', 'batch size', 'lot size', 'waste', 'muda', 'toyota production system', 'bottleneck', 'quality', 'quality at the source', 'defect', 'prevention', 'inspection', 'kitchen', 'samosa', 'food', 'dsc 18']},
+    {id:'SIM-052', guide:'email', title:'The Rare Fault', href:'simulations/sim-052-rare-fault/', play:'simulations/sim-052-rare-fault/play.html',
+     subjects:['Analytics and statistics', 'Operations'], area:'Business Statistics', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'15–30 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim052.svg', thumbAlt:'A beeping machine beside 48 packets, a few marked red, from The Rare Fault',
+     summary:'A machine that is 95% accurate beeps at a packet of chilli powder. Is it really leaking? Read the beep, set the dial, choose which packets to check and decide on a second look. PG adds the count of beeps and a choice between a better machine and a repair.',
+     teaches:['conditional probability', 'Bayes theorem', 'base rate', 'sensitivity and specificity', 'false alarms', 'independent evidence', 'empirical rule'],
+     courses:['Statistics for Business Decisions (DU DSC 2), Unit 3', 'Business Statistics', 'Quantitative Methods'],
+     keywords:['statistics', 'business statistics', 'probability', 'conditional probability', 'bayes', 'bayes theorem', 'prior probability', 'posterior probability', 'base rate', 'base rate fallacy', 'false positive', 'false negative', 'false alarm', 'sensitivity', 'specificity', 'binomial', 'standard deviation', 'empirical rule', 'z score', 'quality control', 'testing', 'factory', 'packing', 'spices', 'dsc 2']},
+    {id:'SIM-053', guide:'email', title:'Groups That Were Not There', href:'simulations/sim-053-groups-not-there/', play:'simulations/sim-053-groups-not-there/play.html',
+     subjects:['Analytics and statistics', 'Marketing'], area:'Business Analytics', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'20–35 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim053.svg', thumbAlt:'One scatter chart with three clear groups and one with none, from Groups That Were Not There',
+     summary:'Group the members of a Nagpur bookshop with k-means that really runs on your phone. Choose the scale, the number of groups and the offers. Then meet a second list that has no groups in it. PG adds random starts and a comparison group.',
+     teaches:['clustering', 'k-means', 'standardising', 'choosing k', 'cluster stability', 'acting on segments', 'comparison group'],
+     courses:['Business Analytics (DU DSC 7), Unit 4', 'Marketing Analytics', 'Data Mining'],
+     keywords:['analytics', 'business analytics', 'clustering', 'cluster analysis', 'k means', 'kmeans', 'machine learning', 'unsupervised learning', 'segmentation', 'customer segmentation', 'distance', 'euclidean distance', 'scaling', 'normalisation', 'standardisation', 'elbow method', 'number of clusters', 'stability', 'random data', 'a b test', 'control group', 'incrementality', 'local optimum', 'loyalty', 'bookshop', 'data mining', 'dsc 7']},
+    {id:'SIM-054', guide:'email', title:'When the Truck Turned Over', href:'simulations/sim-054-truck-turned-over/', play:'simulations/sim-054-truck-turned-over/play.html',
+     subjects:['Law and ethics', 'Operations'], area:'Business Law', level:['UG','PG'], stage:'Mid', status:'New', runtime:'browser', minutes:'20–35 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim054.svg', thumbAlt:'An overturned truck of mangoes beside a signed contract, from When the Truck Turned Over',
+     summary:'Write the contract for a truck of mangoes from Devgad to Pune: when ownership passes, who bears the risk, whose name is on the receipt, and insurance. Then the load is lost at six different points. PG adds payment terms and a bankrupt buyer.',
+     teaches:['passing of property', 'risk', 'right of disposal', 'Sale of Goods Act 1930', 'insurance', 'unpaid seller', 'stoppage in transit'],
+     courses:['Legal Aspects of Business (DU DSC 14), Unit 2', 'Business Laws', 'Legal Environment of Business'],
+     keywords:['law', 'business law', 'legal aspects', 'sale of goods', 'sale of goods act', 'contract', 'contract of sale', 'passing of property', 'transfer of ownership', 'title', 'risk', 'right of disposal', 'carrier', 'transporter', 'delivery', 'insurance', 'unpaid seller', 'lien', 'stoppage in transit', 'resale', 'perishable goods', 'insolvency', 'bankrupt', 'cheque', 'agriculture', 'mango', 'farmers', 'dsc 14']},
+    {id:'SIM-055', guide:'email', title:'Three Numbers', href:'simulations/sim-055-three-numbers/', play:'simulations/sim-055-three-numbers/play.html',
+     subjects:['IT and systems', 'Operations'], area:'Management Information Systems', level:['UG','PG'], stage:'Basic', status:'New', runtime:'browser', minutes:'15–30 min', players:'Solo or pairs',
+     thumb:'assets/img/card-thumb-sim055.svg', thumbAlt:'Six small shops, one marked red, and a phone with three figures, from Three Numbers',
+     summary:'Manage six milk shops in Surat with ten minutes a day to read a report. Choose three figures and how the report shows them. Four weeks pass, three things go wrong, and nobody rings to tell you. PG adds limits, and speed against accuracy.',
+     teaches:['relevance of information', 'timeliness', 'exception reporting', 'information overload', 'aggregation', 'leading measures', 'false alarms'],
+     courses:['Management Information Systems (DU DSC 20), Unit 1', 'Management Control Systems'],
+     keywords:['mis', 'management information system', 'information', 'information for decision making', 'report', 'reporting', 'dashboard', 'kpi', 'key performance indicator', 'metrics', 'exception report', 'management by exception', 'information overload', 'relevance', 'timeliness', 'accuracy', 'average', 'aggregation', 'leading indicator', 'vanity metric', 'alert', 'control limits', 'retail', 'milk', 'dairy', 'dsc 20']},
     {id:'SIM-001', title:'Reality Engine', href:'simulations/', play:null,
      subjects:['Strategy','Finance'], area:'Business Strategy', level:['PG'], stage:'Advanced', status:'Coming soon', runtime:'prompt', minutes:'', players:'Teams',
      thumb:null, thumbAlt:'',
@@ -195,19 +233,19 @@
       P('dsc9', 'Organisational Behaviour', {code:'DSC 9', ids:['SIM-009'], also:['organizational behaviour','organizational behavior']}),
       P('dsc12', 'Human Resource Management', {code:'DSC 12', ids:['SIM-009'], also:['hrm']})]],
     ['Operations', [
-      P('dsc18', 'Operations Management', {code:'DSC 18', related:['SIM-022','SIM-003','SIM-010'], also:['forecasting','scheduling','kanban','lean production']})]],
+      P('dsc18', 'Operations Management', {code:'DSC 18', ids:['SIM-051'], related:['SIM-022','SIM-003','SIM-010'], also:['forecasting','scheduling','kanban','lean production']})]],
     ['Management basics', [
       P('dsc1', 'Fundamentals of Management', {code:'DSC 1', ids:['SIM-009','SIM-011'], also:['principles of management']})]],
     ['Analytics and statistics', [
-      P('dsc2', 'Statistics for Business Decisions', {code:'DSC 2', also:['statistics','business statistics']}),
-      P('dsc7', 'Business Analytics', {code:'DSC 7', also:['analytics']}),
+      P('dsc2', 'Statistics for Business Decisions', {code:'DSC 2', ids:['SIM-052'], also:['statistics','business statistics']}),
+      P('dsc7', 'Business Analytics', {code:'DSC 7', ids:['SIM-053'], also:['analytics']}),
       P('dsc10', 'Quantitative Techniques', {code:'DSC 10', related:['SIM-022'], also:['operations research']})]],
     ['Law and ethics', [
       P('dsc13', 'Business Ethics and Governance', {code:'DSC 13', also:['business ethics','ethics','corporate governance']}),
-      P('dsc14', 'Legal Aspects of Business', {code:'DSC 14', also:['business law','law']})]],
+      P('dsc14', 'Legal Aspects of Business', {code:'DSC 14', ids:['SIM-054'], also:['business law','law']})]],
     ['Entrepreneurship and IT', [
       P('dsc19', 'Start-up Development', {code:'DSC 19', also:['entrepreneurship','startup development']}),
-      P('dsc20', 'Management Information Systems', {code:'DSC 20'})]]
+      P('dsc20', 'Management Information Systems', {code:'DSC 20', ids:['SIM-055'], also:['mis']})]]
   ];
   var STOP = ' a an the of in on for to and or with about me my i we you your do does have has is are any some show find give list want need looking search simulation simulations sim sims game games topic topics something related teach teaching course class subject please can could tell what which there ';
   var SYN = {'7p':'7ps','sevenps':'seven ps','hr':'hr and ob','ob':'hr and ob','stocks':'stock','hotels':'hotel','markets':'market','prices':'pricing','price':'pricing','mktg':'marketing','fin':'finance','ops':'operations','econ':'economics','servqal':'servqual'};

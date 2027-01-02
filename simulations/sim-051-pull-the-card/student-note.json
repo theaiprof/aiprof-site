@@ -1,0 +1,24 @@
+{
+ "idea": "Work that waits looks like safety. It is also where faults hide.",
+ "points": [
+  "<b>Push or pull is about the signal.</b> Under push, a plan starts the work. Under pull, the next person’s need starts it.",
+  "<b>A card is a limit.</b> It sets how much can wait between two steps. Count units: cards multiplied by batch size.",
+  "<b>Some stock protects you.</b> With none at all, every small stop spreads down the line.",
+  "<b>More stock delays the news.</b> The longer the queue, the later someone finds the fault.",
+  "<b>PG: help the slowest step or nobody.</b> Speeding any other step makes the queue longer.",
+  "<b>PG: preventing and finding are different jobs.</b> Finding has to be done again every day."
+ ],
+ "check": [
+  [
+   "A tailor’s shop keeps 5 cards between cutting and stitching. Each bundle holds 12 shirts. How many shirts can wait there?",
+   "Up to 60. If a cutting mistake is noticed only at stitching, up to 60 may have it."
+  ],
+  [
+   "A canteen cooks 200 plates by 11 because the cook is free. Lunch starts at 12:30. Push or pull?",
+   "Push: the cook’s free time started the work, not a hungry customer."
+  ]
+ ],
+ "apply": "Watch a counter for fifteen minutes. Find where things wait. What would happen if half as many could wait there?",
+ "retry": "In What if?, change only the tray size. Then put it back and change only the cards. Do they do the same job?",
+ "word": "7b7bd34ff72fdb3c"
+}
