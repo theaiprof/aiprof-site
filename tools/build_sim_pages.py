@@ -17,7 +17,7 @@ HEAD = '''<!doctype html>
 {extra}</head>
 <body>
 '''
-FOOT = '<footer>{id} v{ver} (December 2026) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Fictional business and data · No accounts, no analytics.</footer>\n</body>\n</html>\n'
+FOOT = '<footer>{id} v{ver} ({date}) · The AI Prof · aiprof.org.in · Content CC BY-NC-SA 4.0, code MIT · Fictional business and data · No accounts, no analytics.</footer>\n</body>\n</html>\n'
 
 TFOOT = FOOT.replace('Content CC BY-NC-SA 4.0, code MIT', 'Teaching material © 2026 The AI Prof, all rights reserved. Registered teachers may print and use it with their own classes; please do not repost it')
 
@@ -32,7 +32,7 @@ def play(s):
   <p class="sub">{s['id']} · {e(s['title'])} · v{s['ver']} · <a href="./">Brief and rubric</a></p>
 </header>
 <main id="sim-main" data-mode="play"><noscript><p class="card">This simulation needs JavaScript turned on in your browser.</p></noscript></main>
-''' + FOOT.format(id=s['id'], ver=s['ver']))
+''' + FOOT.format(id=s['id'], ver=s['ver'], date=s.get('date', 'December 2026')))
 
 def teach(s, d):
     """The teaching note is teacher-only: written to teacher-src/ (git-ignored), then encrypted by tools/teacher.js."""
@@ -46,7 +46,7 @@ def teach(s, d):
   <p class="sub noprint"><a href="concept-tests.html">Concept tests</a>: two short pre and post forms with an answer key, to check what students learned from the session (draft, not yet piloted).</p>
 </header>
 <main id="sim-main" data-mode="teach"></main>
-''' + TFOOT.format(id=s['id'], ver=s['ver']))
+''' + TFOOT.format(id=s['id'], ver=s['ver'], date=s.get('date', 'December 2026')))
 
 PAGE_CSS = '''<link rel="stylesheet" href="../../assets/sim.css">
 <style>
@@ -71,8 +71,8 @@ def index(s):
   <p>{s['lede']}</p>
   <p class="meta" style="margin:4px 0 0">Concepts: {e(s['concepts'])}</p>
   <p class="tags"><span>UG and PG levels</span><span>Solo or pairs</span><span>In browser</span><span>No login</span><span>Offline once loaded</span><span>Rule-based, not AI</span></p>
-  <a class="cta" href="play.html">Play the simulation</a><a class="cta alt" href="#brief">Read the student brief</a>
-  <p class="meta noprint">Teaching this? Registered teachers can open the <a href="teaching-note.html">teaching note</a> (needs a teacher code). <a href="../../teachers/#access">Get teacher access</a>.</p>
+{f'  <p class="meta"><strong>Not yet tested in class.</strong> {s["untested"]}</p>' + chr(10) if s.get('untested') else ''}  <a class="cta" href="play.html">Play the simulation</a><a class="cta alt" href="#brief">Read the student brief</a>
+  <p class="meta noprint">Teaching this? {'Its <a href="teaching-note.html">teaching note</a> is not on the site yet; registered teachers can ask for it by email.' if s.get('untested') else 'Registered teachers can open the <a href="teaching-note.html">teaching note</a> (needs a teacher code).'} <a href="../../teachers/#access">Get teacher access</a>.</p>
 </header>
 <main>
 <nav class="toc" aria-label="On this page"><a href="#theory">1 Theory</a> · <a href="#tool">2 Tool</a> · <a href="#reality">3 Reality</a> · <a href="#brief">Student brief</a> · <a href="#note">Learning note</a> · <a href="#rubric">Rubric</a> · <a href="#licence">Licence</a></nav>
@@ -109,9 +109,9 @@ def index(s):
 <p class="meta">The simulation verdict should not count for more than 10% of any mark. A student who reaches the top verdict by guessing should score lower than one who misses it and explains precisely why.</p>
 <h2 id="licence">Licence</h2>
 <p>Text, brief and rubric on this page: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Simulation code: MIT. Reuse and adapt freely for non-commercial teaching; share adaptations under the same licence; credit "The AI Prof — aiprof.org.in". The teaching note is not under this licence: it is for registered teachers and their own classes. All businesses, people and data in the simulation are fictional.</p>
-<p class="meta">Version {s['ver']} (December 2026). Feedback: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></p>
+<p class="meta">Version {s['ver']} ({s.get('date', 'December 2026')}). Feedback: <a href="mailto:hey@aiprof.org.in">hey@aiprof.org.in</a></p>
 </main>
-''' + FOOT.format(id=s['id'], ver=s['ver']))
+''' + FOOT.format(id=s['id'], ver=s['ver'], date=s.get('date', 'December 2026')))
 
 for s in SIMS:
     d = os.path.join(ROOT, s['slug'])

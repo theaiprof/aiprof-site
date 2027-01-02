@@ -1,0 +1,26 @@
+{
+ "idea": "Who owns the goods and who bears the loss are two questions. A contract that answers only one has answered the other without telling you.",
+ "points": [
+  "<b>Risk follows ownership unless you agree otherwise</b> (section 26).",
+  "<b>Ownership passes when the parties intend.</b> If they say nothing, the Act has rules for guessing the intention.",
+  "<b>Handing goods to a transporter for the buyer normally passes ownership,</b> unless the seller keeps the right of disposal (sections 23 and 25).",
+  "<b>The party whose delay causes a loss bears it.</b>",
+  "<b>Clauses work on each other.</b> One paper, such as a receipt, can undo what another clause says.",
+  "<b>Insure what would be your loss.</b> Insurance costs more than the average loss, so use it where a loss would be too big.",
+  "<b>PG: an unpaid seller can stop goods in transit if the buyer is insolvent,</b> but not after the buyer has taken them.",
+  "<b>This is a simplified picture of the law.</b> For a real contract, ask a lawyer."
+ ],
+ "check": [
+  [
+   "You buy a cupboard. The shop agrees that it is yours, and will deliver on Sunday. On Saturday the shop floods. Nothing was said about risk. Whose loss, by the general rule?",
+   "The cupboard was a particular item, ready, and sold. Ownership had passed, so by the general rule of the 1930 Act the loss is yours. Consumer law and the shop’s own terms may still protect you."
+  ],
+  [
+   "A seller sends goods by transporter and keeps the receipt in his own name until he is paid. Has ownership passed?",
+   "Normally not. He has kept the right of disposal."
+  ]
+ ],
+ "apply": "Read the delivery terms of one online order. Find the sentence that says who bears loss on the way. If there is none, which rule would decide?",
+ "retry": "In What if?, change only the name on the truck receipt. Which of the six points change hands?",
+ "word": "d8fc453e86e12299"
+}

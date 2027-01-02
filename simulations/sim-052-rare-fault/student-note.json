@@ -1,0 +1,25 @@
+{
+ "idea": "How often a test is right, and how often its alarm is right, are two different questions.",
+ "points": [
+  "<b>Start with how common the thing is.</b> This is the base rate. Without it, no test result can be read.",
+  "<b>Count, do not multiply percentages in your head.</b> Imagine 10,000 cases and sort them.",
+  "<b>A dial trades one mistake for another.</b> Fewer misses bring more false alarms.",
+  "<b>The same alarm means more in a place where the fault is common.</b>",
+  "<b>A second opinion helps if it can be wrong in its own way.</b>",
+  "<b>PG: every count moves.</b> The standard deviation says how much movement is ordinary.",
+  "<b>PG: fewer faults can beat a better test.</b>"
+ ],
+ "check": [
+  [
+   "In a hostel of 1,000 rooms, 5 have a real fire risk. An alarm finds all 5 and also rings in 2% of safe rooms. It rings. How likely is a real risk?",
+   "About 5 out of 25: the 2% of 995 safe rooms is about 20 false alarms. So about 1 in 5."
+  ],
+  [
+   "A bank’s computer marks a payment as strange. To be sure, a clerk presses “check again” on the same computer. What is wrong?",
+   "The same rules will mark it again. A call to the customer is a different kind of evidence."
+  ]
+ ],
+ "apply": "Find an alarm that people ignore. Estimate how often it is real. Is the alarm too sensitive, or is the real thing too rare?",
+ "retry": "In What if?, change only which packets are checked. The machine is the same. Does a beep mean the same?",
+ "word": "5645e3aa4ca71386"
+}
