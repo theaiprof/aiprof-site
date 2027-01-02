@@ -24,7 +24,7 @@ TFOOT = FOOT.replace('Content CC BY-NC-SA 4.0, code MIT', 'Teaching material © 
 def e(s): return html.escape(s, quote=True)
 
 def play(s):
-    extra = '<link rel="stylesheet" href="../../assets/sim.css?v=20270103">\n<script src="../../assets/js/prof-bit.js?v=20270103" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/student-note.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
+    extra = '<link rel="stylesheet" href="../../assets/sim.css?v=20270104">\n<script src="../../assets/js/prof-bit.js?v=20270103" defer></script>\n<script src="model.js" defer></script>\n<script src="config.js" defer></script>\n<script src="../../assets/js/student-note.js" defer></script>\n<script src="../../assets/js/sim-engine.js" defer></script>\n'
     return (HEAD.format(title=e(f"{s['title']} — {s['id']} — Play"), desc=e(s['desc']), extra=extra)
         + f'''<header>
   <a class="wm" href="../../">The AI Prof</a>
@@ -37,7 +37,7 @@ def play(s):
 def teach(s, d):
     """The teaching note is teacher-only: written to teacher-src/ (git-ignored), then encrypted by tools/teacher.js."""
     inline = lambda p: '<script>\n' + open(p, encoding='utf-8').read().replace('</script', '<\\/script') + '</script>\n'
-    extra = '<link rel="stylesheet" href="../../assets/sim.css?v=20270103">\n<meta name="robots" content="noindex">\n<script src="model.js"></script>\n<script src="config.js"></script>\n<script src="../../assets/js/sim-engine.js"></script>\n' + inline(os.path.join(d, 'teach.js')) + inline(os.path.join(SRC, '_shared', 'sim-teach.js'))
+    extra = '<link rel="stylesheet" href="../../assets/sim.css?v=20270104">\n<meta name="robots" content="noindex">\n<script src="model.js"></script>\n<script src="config.js"></script>\n<script src="../../assets/js/sim-engine.js"></script>\n' + inline(os.path.join(d, 'teach.js')) + inline(os.path.join(SRC, '_shared', 'sim-teach.js'))
     return (HEAD.format(title=e(f"Teaching note: {s['title']} ({s['id']})"), desc=e('Teaching note for ' + s['title'] + '. Contains answers.'), extra=extra)
         + f'''<header>
   <a class="wm" href="../../">The AI Prof</a>
@@ -48,7 +48,7 @@ def teach(s, d):
 <main id="sim-main" data-mode="teach"></main>
 ''' + TFOOT.format(id=s['id'], ver=s['ver'], date=s.get('date', 'December 2026')))
 
-PAGE_CSS = '''<link rel="stylesheet" href="../../assets/sim.css?v=20270103">
+PAGE_CSS = '''<link rel="stylesheet" href="../../assets/sim.css?v=20270104">
 <style>
 header{display:block}h1{font-size:1.75rem;margin:.25rem 0 .5rem}main h2{font-size:1.35rem;margin:2rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--rule)}
 header,main,footer{max-width:760px}.meta{color:var(--muted);font-size:.9rem}

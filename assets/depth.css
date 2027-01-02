@@ -1,0 +1,48 @@
+/* Depth: the theme is a line with layers under it. Back layer is chart paper, middle is the line,
+   front is the card you act on. Loaded after site.css on the main pages. */
+body{background:linear-gradient(var(--soft),var(--soft))}
+main>section,main>div,main.wrap>section{position:relative}
+:root{--lift:0 1px 2px rgba(12,12,12,.06),0 18px 40px -26px rgba(12,12,12,.38);--lift-2:0 2px 4px rgba(12,12,12,.08),0 30px 60px -28px rgba(12,12,12,.45)}
+
+header.site{box-shadow:0 10px 30px -24px rgba(12,12,12,.6)}
+.scroll-line{position:absolute;left:0;right:0;bottom:-1.5px;height:4px;background:var(--marigold);transform-origin:0 50%;transform:scaleX(0)}
+
+.card,.request-box,.code-box,.tile{box-shadow:var(--lift)}
+.card{border-radius:16px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+a.card:hover{transform:translateY(-6px);box-shadow:var(--lift-2)}
+.cover{margin:-22px -22px 4px;height:150px;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:13px 13px 0 0;overflow:hidden;
+  background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 25px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/25px 100%,#0C0C0C}
+.cover svg{width:72%;height:76%;transition:transform .35s ease}
+a.card:hover .cover svg{transform:scale(1.08) translateY(-3px)}
+
+.rise{opacity:0;transform:translateY(28px)}
+.rise.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+a.card.rise.in:hover{transform:translateY(-6px);transition-delay:0ms}
+
+/* page heads: ink, chart grid, one drawn line */
+.depth-head{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 100%,#0C0C0C}
+.depth-head>*{position:relative;z-index:1}
+.depth-head .head-line{position:absolute;z-index:0;right:0;bottom:0;width:min(70%,760px);height:100%;opacity:.9;pointer-events:none}
+.head-line path{fill:none;stroke:#FF4F1F;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.depth-head .lede,.depth-head .muted,.depth-head p{color:#E4E4E0}
+.depth-head a:not(.cta){color:#fff}
+.depth-head .cta.outline{border-color:#fff;color:#fff}.depth-head .cta.outline:hover{background:#fff;color:#0C0C0C}
+.depth-head .cta.solid-ledger{background:#FF4F1F;border-color:#FF4F1F;color:#0C0C0C}
+.depth-head .cta.solid-ledger:hover{background:#fff;border-color:#fff}
+.depth-head .join-form input{background:#fff;color:#0C0C0C;border-color:#fff}
+.depth-head .join-msg{color:#FF8A66}
+.depth-head.tall{padding-bottom:56px}
+.overlap{margin-top:-52px;position:relative;z-index:2}
+
+@media (max-width:640px){.depth-head .head-line{width:100%;opacity:.35}}
+@media (prefers-reduced-motion:no-preference){
+  .head-line path{stroke-dasharray:1;animation:drawline 1.4s cubic-bezier(.3,.6,.2,1) both}
+}
+@keyframes drawline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.card,.cover svg{transition:none}a.card:hover{transform:none}a.card:hover .cover svg{transform:none}}
+@media print{.rise{opacity:1!important;transform:none!important}.scroll-line,.head-line{display:none}}
+
+.depth-head label,.depth-head .lib-hint,.depth-head .lib-search label{color:#E4E4E0}
+.depth-head .lib-hint .hint{background:#1F1F22;border-color:#4A4A50;color:#fff}
+.depth-head input[type=search],.depth-head select{background:#fff;color:#0C0C0C;border-color:#fff}

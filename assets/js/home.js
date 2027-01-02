@@ -16,27 +16,116 @@
     });
   });
 
-  /* The hotel decision (invented: 40 rooms, 900 rupees to serve a room, 60,000 rupees a day to run). */
+  /* Today's decision: three invented businesses, one a day, and any of them on request. */
+  var DAYS = [
+    {key:'Hotel', base:282, zero:240, from:62, zeroLabel:'Break-even', note:'An invented hotel. A room costs ₹900 to serve, and the hotel costs ₹60,000 a day to run.',
+     ask:'Your 40-room hotel fills 16 rooms at ₹4,000 a night and loses ₹10,400 a day in the monsoon. What do you do?',
+     now:[['16 rooms × ₹3,100 (₹4,000 less ₹900)','₹49,600'],['Running cost for the day','−₹60,000'],['Result for the day','−₹10,400']],
+     idea:'Perishable capacity and rate fences', idea_p:'An unsold room night is gone for good. A hotel can sell it cheaper to a separate kind of buyer without cutting the price for everyone.',
+     sim:['simulations/sim-003-empty-rooms/','Run the whole hotel year'],
+     moves:[
+       {b:'Cut the price to ₹3,000', y:304, r:'You now lose ₹13,800 a day.', w:'Six more rooms filled, but every room earned ₹1,000 less. The lower price for everyone cost you more than the new guests brought in.', sum:[['22 rooms × ₹2,100 (₹3,000 less ₹900)','₹46,200'],['Running cost for the day','−₹60,000'],['Result for the day','−₹13,800']]},
+       {b:'Hold at ₹4,000', y:282, r:'You still lose ₹10,400 a day.', w:'You protected your price, and 24 rooms stayed empty. An empty room tonight cannot be sold tomorrow.', sum:[['16 rooms × ₹3,100','₹49,600'],['Running cost for the day','−₹60,000'],['Result for the day','−₹10,400']]},
+       {b:'Sell 12 rooms to a company', y:215, r:'You now make ₹6,200 a day.', w:'The company pays ₹2,800 a room. You lose two regular guests and fill twelve rooms. Different buyers paying different prices is called a rate fence.', sum:[['14 regular rooms × ₹3,100','₹43,400'],['12 company rooms × ₹1,900 (₹2,800 less ₹900)','₹22,800'],['Running cost for the day','−₹60,000'],['Result for the day','₹6,200']]}
+     ]},
+    {key:'Chai stall', base:150, zero:300, from:60, zeroLabel:'Break-even', note:'An invented stall. A cup costs ₹6 to make, and rent and a helper cost ₹1,200 a day.',
+     ask:'Your chai stall sells 200 cups a day at ₹15 and earns ₹600 a day. Would you change the price?',
+     now:[['200 cups × ₹9 (₹15 less ₹6)','₹1,800'],['Rent and helper','−₹1,200'],['Result for the day','₹600']],
+     idea:'Contribution and price elasticity', idea_p:'What matters is what each sale leaves after its own cost, times how many you sell. Sales and profit can move in opposite directions.',
+     sim:['simulations/sim-006-chai-cart/','Run the cart for a semester'],
+     moves:[
+       {b:'Raise it to ₹18', y:120, r:'You now earn ₹720 a day.', w:'You sell 40 fewer cups and still gain, because each cup now leaves ₹12 instead of ₹9.', sum:[['160 cups × ₹12 (₹18 less ₹6)','₹1,920'],['Rent and helper','−₹1,200'],['Result for the day','₹720']]},
+       {b:'Stay at ₹15', y:150, r:'You still earn ₹600 a day.', w:'Nothing changed: 200 cups, and ₹9 left over from each one.', sum:[['200 cups × ₹9','₹1,800'],['Rent and helper','−₹1,200'],['Result for the day','₹600']]},
+       {b:'Cut it to ₹12', y:210, r:'Sales jump, and profit falls to ₹360.', w:'You sell 60 more cups, but each one leaves only ₹6 instead of ₹9.', sum:[['260 cups × ₹6 (₹12 less ₹6)','₹1,560'],['Rent and helper','−₹1,200'],['Result for the day','₹360']]}
+     ]},
+    {key:'Bakery', base:158, zero:320, from:80, zeroLabel:'Break-even', note:'An invented bakery. A loaf costs ₹25 to bake, sells for ₹60 and is thrown away if unsold.',
+     ask:'Your bakery bakes 120 loaves a day. Buyers want 40, 80 or 120, each equally often. How many do you bake?',
+     now:[['80 loaves sold on average × ₹60','₹4,800'],['120 loaves baked × ₹25','−₹3,000'],['Result on an average day','₹1,800']],
+     idea:'The newsvendor problem', idea_p:'Make one more only while the chance of selling it is worth more than the cost of wasting it.',
+     sim:['simulations/?subject=Operations','Try the operations simulations'],
+     moves:[
+       {b:'Bake 40', y:194, r:'Average profit falls to ₹1,400.', w:'You never waste a loaf, and you turn buyers away on two days in three.', sum:[['40 loaves sold × ₹60','₹2,400'],['40 loaves baked × ₹25','−₹1,000'],['Result on an average day','₹1,400']]},
+       {b:'Bake 80', y:140, r:'Average profit rises to ₹2,000.', w:'You waste a little on slow days and miss some sales on busy ones. On average, that is the best of the three.', sum:[['About 67 loaves sold × ₹60','₹4,000'],['80 loaves baked × ₹25','−₹2,000'],['Result on an average day','₹2,000']]},
+       {b:'Keep baking 120', y:158, r:'Average profit stays at ₹1,800.', w:'You never miss a sale, and you throw bread away on two days in three.', sum:[['80 loaves sold on average × ₹60','₹4,800'],['120 loaves baked × ₹25','−₹3,000'],['Result on an average day','₹1,800']]}
+     ]}
+  ];
   var hotel = $('#hotel');
   if (hotel) {
-    var MOVES = {
-      cut: {d:'M700 282C880 290 1100 296 1440 296', r:'You now lose ₹13,800 a day.', w:'Six more rooms filled, but every room earned ₹1,000 less. The lower price for everyone cost you more than the new guests brought in.'},
-      hold: {d:'M700 282C880 282 1100 282 1440 282', r:'You still lose ₹10,400 a day.', w:'You protected your price, and 24 rooms stayed empty. An empty room tonight cannot be sold tomorrow.'},
-      corp: {d:'M700 282C880 268 1060 215 1440 215', r:'You now make ₹6,200 a day.', w:'The company pays ₹2,800 a room. You lose two regular guests and fill twelve rooms. Different buyers paying different prices is called a rate fence.'}
+    var svg = $('.line-box svg', hotel), line = $('.chosen', hotel), btns = $$('.moves button', hotel);
+    var today = Math.floor((Date.now() + 19800000) / 86400000) % DAYS.length, cur = today, D;
+    var days = $('#days', hotel);
+    days.innerHTML = DAYS.map(function(d, i){ return '<button type="button" data-day="' + i + '" aria-pressed="false">' + d.key + '</button>'; }).join('');
+    days.hidden = false;
+    var curve = function(from, to, y){ return 'M' + from + ' ' + y[0] + 'C' + (from + 180) + ' ' + (y[0] + (y[1] - y[0]) * .15) + ' ' + (to - 380) + ' ' + y[1] + ' ' + to + ' ' + y[1]; };
+    var past = function(d){ var mid = (d.from + d.base) / 2; return 'M0 ' + d.from + 'C130 ' + (d.from + 8) + ' 190 ' + (mid - 22) + ' 320 ' + mid + 'S560 ' + (d.base - 6) + ' 700 ' + d.base; };
+    var rows = function(list){
+      $('#l-money tbody').innerHTML = list.map(function(r, i){
+        var last = i === list.length - 1;
+        return '<tr>' + (last ? '<th scope="row">' + esc(r[0]) + '</th>' : '<td>' + esc(r[0]) + '</td>') + '<td>' + esc(r[1]) + '</td></tr>';
+      }).join('');
     };
-    var line = $('.chosen', hotel), open = $('.open', hotel);
-    $$('.moves button', hotel).forEach(function(b){
+    var replay = function(el){ el.classList.remove('draw'); void el.getBoundingClientRect(); el.classList.add('draw'); };
+    var show = function(i){
+      cur = i; D = DAYS[i];
+      $('#day-label', hotel).textContent = i === today ? 'Today’s decision' : 'Another decision';
+      $$('button', days).forEach(function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-day') === i); });
+      $('#ask', hotel).textContent = D.ask;
+      btns.forEach(function(b, k){ b.textContent = D.moves[k].b; b.setAttribute('aria-pressed', 'false'); });
+      $('.zero', svg).setAttribute('d', 'M0 ' + D.zero + 'h1440');
+      $('.past', svg).setAttribute('d', past(D)); $('.past-glow', svg).setAttribute('d', past(D));
+      D.moves.forEach(function(m, k){ var o = $('.o' + k, svg); o.setAttribute('d', curve(700, 1440, [D.base, m.y])); o.classList.remove('dim', 'hint'); });
+      line.setAttribute('d', ''); replay($('.past', svg));
+      var top = (D.base / 360 * 100) + '%';
+      $('.dot', hotel).style.top = top; $('.lab-now', hotel).style.top = 'calc(' + top + ' + 16px)';
+      $('.lab-zero', hotel).style.top = 'calc(' + (D.zero / 360 * 100) + '% + 6px)';
+      $('#hotel-result', hotel).textContent = 'Three choices. Three different futures.';
+      $('#hotel-why', hotel).textContent = 'Make your call and watch the line. Then go under it, layer by layer.';
+      $('#hotel-note', hotel).textContent = D.note;
+      $('#hotel-next', hotel).hidden = true;
+      $('#l-move').textContent = 'You have not moved yet.';
+      $('#l-move-p').textContent = 'Pick a move above. Until then, the layers below show where the business stands today.';
+      rows(D.now);
+      $('#l-idea').textContent = D.idea; $('#l-idea-p').textContent = D.idea_p;
+      $('#l-sim').href = D.sim[0]; $('#l-sim').textContent = D.sim[1];
+    };
+    days.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) show(+b.getAttribute('data-day')); });
+    btns.forEach(function(b, k){
+      var peek = function(on){ var o = $('.o' + k, svg); o.classList.toggle('hint', on); };
+      b.addEventListener('pointerenter', function(){ peek(true); }); b.addEventListener('pointerleave', function(){ peek(false); });
+      b.addEventListener('focus', function(){ peek(true); }); b.addEventListener('blur', function(){ peek(false); });
       b.addEventListener('click', function(){
-        var m = MOVES[b.getAttribute('data-move')];
-        $$('.moves button', hotel).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        open.setAttribute('visibility', 'hidden');
-        line.classList.remove('draw'); void line.getBoundingClientRect();
-        line.setAttribute('d', m.d); line.classList.add('draw');
+        var m = D.moves[k];
+        btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        D.moves.forEach(function(_, j){ var o = $('.o' + j, svg); o.classList.remove('hint'); o.classList.toggle('dim', j !== k); });
+        line.setAttribute('d', curve(700, 1440, [D.base, m.y])); replay(line);
         $('#hotel-result', hotel).textContent = m.r;
         $('#hotel-why', hotel).textContent = m.w;
         $('#hotel-next', hotel).hidden = false;
+        $('#l-move').textContent = m.b + '.';
+        $('#l-move-p').textContent = m.r + ' ' + m.w;
+        rows(m.sum);
       });
     });
+    show(today);
+  }
+
+  /* A running line of what is new, from the catalogue and the news index. It can be paused. */
+  var tape = $('.tape');
+  if (tape) {
+    var items = [];
+    var sims = window.AIPROF ? window.AIPROF.sims.filter(function(s){ return s.play && s.status !== 'Coming soon'; }) : [];
+    sims.slice().sort(function(a, b){ return b.id.localeCompare(a.id); }).slice(0, 4).forEach(function(s){ items.push(['New simulation', s.title, s.href]); });
+    var cards = window.PULSE && window.PULSE.cards ? window.PULSE.cards.slice().sort(function(a, b){ return b.date.localeCompare(a.date); }).slice(0, 4) : [];
+    cards.forEach(function(c){ items.push(['Real world', c.title, 'reality/' + c.slug + '/']); });
+    if (items.length) {
+      var li = function(x, copy){ return '<li' + (copy ? ' class="copy" aria-hidden="true"' : '') + '><a href="' + esc(x[2]) + '"' + (copy ? ' tabindex="-1"' : '') + '><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</a></li>'; };
+      $('.tape-run', tape).innerHTML = items.map(function(x){ return li(x); }).join('') + items.map(function(x){ return li(x, true); }).join('');
+      tape.hidden = false;
+      var pb = $('.tape-btn', tape);
+      pb.addEventListener('click', function(){
+        var on = tape.classList.toggle('paused'); pb.setAttribute('aria-pressed', on); pb.textContent = on ? 'Play' : 'Pause';
+      });
+    }
   }
 
   /* Students | Teachers. #students and #teachers open the matching side. */
@@ -65,22 +154,8 @@
     if (n) el.textContent = n + (n === 1 ? ' simulation' : ' simulations');
   });
 
-  /* Subjects, each drawn as the chart that subject is known by. */
-  var K = 'fill="currentColor"', O = 'fill="#FF4F1F"';
-  function dots(x, ys, f){ return ys.map(function(y){ return '<circle cx="' + x + '" cy="' + y + '" r="8" ' + f + '/>'; }).join(''); }
-  var ys = [20, 48, 76, 104];
-  var SHAPE = {
-    'Marketing': dots(12, ys, K) + dots(40, ys, K) + dots(86, ys, O) + dots(114, ys, O) + dots(160, ys, K),
-    'Strategy': '<path d="M8 62h150M83 8v108" stroke="currentColor" stroke-width="5"/><circle cx="42" cy="90" r="14" ' + K + '/><circle cx="122" cy="34" r="20" ' + O + '/>',
-    'Finance': '<path d="M8 76h168" stroke="currentColor" stroke-width="4"/><path d="M14 42h28v34H14zM98 54h28v22H98zM140 78h28v30h-28z" ' + K + '/><path d="M56 12h28v64H56z" ' + O + '/>',
-    'Operations': '<path d="M8 40h170" stroke="currentColor" stroke-width="5" stroke-dasharray="12 8"/><path d="M10 112C52 112 62 16 96 16s46 96 82 96" fill="none" stroke="#FF4F1F" stroke-width="8" stroke-linecap="round"/>',
-    'HR and OB': '<path d="M92 28v34M28 98V62h128v36M92 62v36" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="92" cy="22" r="16" ' + O + '/><circle cx="28" cy="102" r="14" ' + K + '/><circle cx="92" cy="102" r="14" ' + K + '/><circle cx="156" cy="102" r="14" ' + K + '/>',
-    'Economics': '<path d="M16 14c40 58 90 86 158 94" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M16 108c50-6 106-38 150-94" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="88" cy="77" r="13" ' + O + '/>',
-    'Accounting': '<path d="M8 18h172M94 18v96" stroke="currentColor" stroke-width="6"/><path d="M20 44h60M20 70h44M20 96h54" stroke="currentColor" stroke-width="10"/><path d="M108 44h60M108 70h44M108 96h54" stroke="#FF4F1F" stroke-width="10"/>',
-    'Analytics and statistics': '<path d="M8 108h172" stroke="currentColor" stroke-width="4"/><path d="M10 104c46-2 50-90 84-90s38 88 84 90" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M132 66v42" stroke="#FF4F1F" stroke-width="8"/>',
-    'Law and ethics': '<path d="M92 14v92M60 110h64M30 30h124" stroke="currentColor" stroke-width="6" fill="none"/><path d="M30 32L10 74h40zM154 32l-20 42h40z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 74a22 14 0 0 0 44 0z" ' + O + '/><path d="M132 74a22 14 0 0 0 44 0z" ' + K + '/>',
-    'IT and systems': '<path d="M10 14h50v40H10zM72 14h50v40H72zM134 14h40v40h-40zM10 66h112v44H10z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M134 66h40v44h-40z" ' + O + '/><path d="M22 96l24-16 22 8 40-18" fill="none" stroke="#FF4F1F" stroke-width="6"/>'
-  };
+  /* Subjects, each drawn as the chart that subject is known by (depth.js). */
+  var SHAPE = window.APSHAPE || {};
   var shapes = $('#shapes');
   if (shapes && C) {
     shapes.innerHTML = C.subjects.map(function(s){
@@ -95,7 +170,7 @@
   if (fresh && live.length) {
     var newest = live.slice().sort(function(a, b){ return b.id.localeCompare(a.id); }).slice(0, 3);
     fresh.innerHTML = newest.map(function(s){
-      return '<a class="card" href="' + esc(s.href) + '">' + (s.thumb ? '<div class="thumb"><img src="' + esc(s.thumb) + '" alt="' + esc(s.thumbAlt || '') + '" width="900" height="333" loading="lazy"></div>' : '')
+      return '<a class="card" href="' + esc(s.href) + '">' + (s.thumb ? '<div class="thumb"><img src="' + esc(s.thumb) + '" alt="' + esc(s.thumbAlt || '') + '" width="900" height="333" loading="lazy"></div>' : (window.APCOVER ? APCOVER(s.subjects[0]) : ''))
         + '<div class="card-tags"><span class="stage stage-' + s.stage.toLowerCase() + '">' + esc(s.stage) + '</span><span class="meta">' + esc(s.subjects[0]) + ' · ' + esc(s.minutes || '') + '</span></div><h3>' + esc(s.title) + '</h3><p>' + esc(s.summary) + '</p></a>';
     }).join('');
   }
@@ -108,6 +183,47 @@
       var d = c.date.split('-');
       return '<li><small>' + (+d[2]) + ' ' + MONTHS[+d[1] - 1] + ' ' + d[0] + ' · ' + esc(c.typeLabel) + '</small><a href="reality/' + esc(c.slug) + '/">' + esc(c.title) + '</a></li>';
     }).join('');
+  }
+
+  /* Counts on the join band, read from the same data. */
+  var N = {sims: live.length, subjects: C ? C.subjects.filter(function(s){ return live.some(function(m){ return m.subjects.indexOf(s.k) >= 0; }); }).length : 0, stories: window.PULSE && PULSE.cards ? PULSE.cards.length : 0};
+  $$('[data-count]').forEach(function(el){ var n = N[el.getAttribute('data-count')]; if (n) el.textContent = n; });
+  if (window.APREVEAL) APREVEAL($$('.shapes > a, .cards > *, .headlines li'));
+
+  /* Students: choosing a level lists its simulations right there. */
+  var ladder = $$('.ladder a'), out = $('#level-out');
+  if (out && live.length) {
+    ladder.forEach(function(a){
+      var k = (a.getAttribute('href').split('stage=')[1] || '');
+      a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'level-out');
+      a.addEventListener('click', function(e){
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        ladder.forEach(function(x){ x.setAttribute('aria-expanded', x === a ? 'true' : 'false'); });
+        var list = live.filter(function(s){ return s.stage === k; });
+        $('#level-h').textContent = k + ': ' + list.length + ' simulations';
+        $('#level-list').innerHTML = list.map(function(s){
+          return '<a class="card" href="../' + esc(s.href) + '">' + (window.APCOVER ? APCOVER(s.subjects[0]) : '') + '<span class="meta">' + esc(s.subjects[0]) + (s.minutes ? ' · ' + esc(s.minutes) : '') + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.summary) + '</p></a>';
+        }).join('');
+        $('#level-all').href = a.getAttribute('href'); out.hidden = false; $('#level-h').focus();
+      });
+    });
+  }
+
+  /* Teachers: drag through the suggested hour. */
+  var walk = $('#walk');
+  if (walk) {
+    var steps = $$('.hour li'), r = $('#walk-r'), sec = walk.parentNode;
+    var SAY = ['Share the brief and a class code. Students read it; you take questions on the rules only.',
+      'Students decide on their phones or in a lab. Watch where they hesitate, and hold the theory back.',
+      'Debrief with the teaching note. Ask why they chose it, then grade the reflection with the rubric.'];
+    var step = function(){
+      var m = +r.value, i = m < 10 ? 0 : m < 40 ? 1 : 2;
+      $('#walk-min').textContent = 'Minute ' + m; $('#walk-say').textContent = SAY[i];
+      steps.forEach(function(li, k){ li.classList.toggle('on', k === i); });
+    };
+    walk.hidden = false; step();
+    r.addEventListener('input', function(){ sec.classList.add('walking'); step(); });
   }
 
   /* Students: the manager's desk. All firms and numbers are invented. */

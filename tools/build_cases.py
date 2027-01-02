@@ -30,7 +30,7 @@ def page(title, desc, crumb, h1, body, robots=''):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {robots}<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg?v=20270103">
-<link rel="stylesheet" href="../../assets/sim.css?v=20270103">
+<link rel="stylesheet" href="../../assets/sim.css?v=20270104">
 {CSS}
 </head>
 <body>

@@ -164,6 +164,6 @@ footer.site{background:#0C0C0C;color:#fff;border-top:6px solid #FF4F1F;margin-to
 body:has(#pb-chat-inline) .pbc-launch{display:none}
 
 /* library: keep the search, level chips and results close together */
-main>section[aria-label="Filters"]{padding-bottom:0}
-main>section[aria-label="Filters"]+section#results{padding-top:0}
+section[aria-label="Filters"]{padding-bottom:0}
+section[aria-label="Filters"]+section#results{padding-top:0}
 #results .group-h:first-of-type{margin-top:18px}

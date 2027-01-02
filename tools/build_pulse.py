@@ -187,7 +187,7 @@ def head(title, desc, depth, extra=''):
 <meta name="theme-color" content="#0C0C0C">
 <link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg?v=20270103">
 <link rel="manifest" href="{up}reality/manifest.webmanifest">
-<link rel="stylesheet" href="{up}assets/site.css?v=20270103b">
+<link rel="stylesheet" href="{up}assets/site.css?v=20270104">
 <link rel="stylesheet" href="{up}assets/pulse.css">
 <script src="{up}assets/js/pulse-theme.js"></script>
 {extra}</head>

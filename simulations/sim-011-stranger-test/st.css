@@ -2,7 +2,7 @@
 :root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--marigold:#FF4F1F;--card:#FFFFFF;--muted:#55575C;--rule:#DEDEDA;--bad:#9B2C2C;--good:#12703F;--soft:#ECECE8;--grey:#686E77}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
 h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0 0 .4rem}
 h1{font-size:1.45rem}h2{font-size:1.25rem}h3{font-size:1.05rem;margin-top:1rem}
 a{color:var(--ledger)}

@@ -2,7 +2,7 @@
 catalogue change:  python3 tools/seo.py
 It is idempotent: it rewrites only what sits between <!-- seo:start --> and <!-- seo:end -->, sim-page titles,
 the library's crawlable list, sitemap.xml, robots.txt and llms.txt. Source of truth: assets/data/catalogue.js."""
-import glob, html, json, os, re, subprocess, datetime
+import glob, html, json, os, re, subprocess, datetime, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://aiprof.org.in/'
@@ -125,3 +125,8 @@ lines += ['', '## More', '', f'- [Prof Bit\u2019s Railway]({SITE}railway/): the 
 lines += ['', '## For students', '', f'- [Students]({SITE}students/): join a class with a code, try three business decisions and play simulations alone.', '', '## For teachers', '', f'- [Teachers]({SITE}teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.', f'- [Ask Prof Bit]({SITE}prof-bit/): find a simulation by topic, or ask what a concept means.', f'- [About]({SITE}about/): the initiative, licence and how to contribute. Contact: hey@aiprof.org.in', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines))
 print('pages:', len(pages), '| sitemap urls:', len(sitemap))
+
+# Every simulation, case and class page keeps the shared frame, even after it is regenerated.
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import frame
+frame.main()

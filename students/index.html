@@ -8,11 +8,13 @@
 <meta name="theme-color" content="#0C0C0C">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg?v=20270103">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20270103b">
-<link rel="stylesheet" href="../assets/home.css?v=20270103b">
+<link rel="stylesheet" href="../assets/site.css?v=20270104">
+<link rel="stylesheet" href="../assets/home.css?v=20270104">
+<link rel="stylesheet" href="../assets/depth.css?v=20270104">
 <script src="../assets/data/catalogue.js?v=20270103b" defer></script>
+<script src="../assets/js/depth.js?v=20270104" defer></script>
 <script src="../assets/js/class-lock.js?v=20270103" defer></script>
-<script src="../assets/js/home.js?v=20270103" defer></script>
+<script src="../assets/js/home.js?v=20270104" defer></script>
 <script src="../assets/js/prof-bit-chat.js?v=20270103" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/students/">
@@ -48,7 +50,7 @@
   </div>
 </header>
 <main>
-  <div class="wrap page-head">
+  <div class="depth-head tall" data-line="students"><div class="wrap page-head">
     <h1>You’re the manager now.</h1>
     <div>
       <p class="lede" style="margin-bottom:16px">Try a decision here, then run the full simulation. Have a code from your teacher? Type it below.</p>
@@ -59,8 +61,9 @@
           </form>
     </div>
   </div>
-  <section style="padding-top:8px" aria-label="Three decisions">
-    <div class="wrap desk">
+  </div>
+  <section style="padding-top:0" aria-label="Three decisions">
+    <div class="wrap desk overlap">
       <div class="tile t-ink" id="credit">
         <p class="who-dept" style="color:#FF8A66">Accounting</p>
         <h2>Sell on credit, and watch the cash.</h2>
@@ -110,6 +113,7 @@
         <a href="../simulations/?stage=Mid"><b>Mid</b><span>Apply a framework and make trade-offs.</span><em data-stage-count="Mid">See the simulations</em></a>
         <a href="../simulations/?stage=Advanced"><b>Advanced</b><span>Judge under uncertainty, with rivals or clashing goals.</span><em data-stage-count="Advanced">See the simulations</em></a>
       </div>
+      <div id="level-out" hidden><h3 id="level-h" tabindex="-1"></h3><div class="cards" id="level-list"></div><p><a class="link-strong" id="level-all" href="../simulations/">Open these in the library</a></p></div>
     </div>
   </section>
 

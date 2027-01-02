@@ -1,19 +1,19 @@
 /* SIM-014 Review Cycle: shared styles for review.html, chair.html, earlywarning.html and the public pages.
    A board-report look: warm paper, slate masthead, a copper rule (tamra, copper), tabular figures. System fonts only. */
-:root{--paper:#F7F5F0;--ink:#1A1D24;--slate:#26323F;--slate2:#3B4A5A;--copper:#A24A1E;--copper-soft:#F4E6DC;--rule:#D9D4CA;--card:#FFFFFF;
---muted:#545B66;--green:#1D6B3A;--green-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6;--red:#A3221B;--red-bg:#FBE4E1;--focus:#C9731F}
+:root{--paper:#F4F4F1;--ink:#1A1D24;--slate:#26323F;--slate2:#3B4A5A;--copper:#B4310A;--copper-soft:#FFEDE7;--rule:#DEDEDA;--card:#FFFFFF;
+--muted:#545B66;--green:#1D6B3A;--green-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6;--red:#A3221B;--red-bg:#FBE4E1;--focus:#2F6BFF}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
 h1,h2,h3{line-height:1.2;margin:0 0 .45rem;letter-spacing:-.01em}
 h1{font-size:1.45rem;font-weight:800}h2{font-size:1.2rem;font-weight:800}h3{font-size:1.05rem;font-weight:700;margin-top:1rem}
 a{color:var(--copper)}
 p{margin:.45rem 0}
-.mast{background:var(--slate);color:#fff;border-bottom:4px solid var(--copper)}
+.mast{background:var(--slate);color:#fff;border-bottom:4px solid #FF4F1F}
 .mast .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .mast .wm{color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em}
-.mast .ctx{font-size:1rem;color:#D5DCE4}
-.mast button{min-height:44px;color:#fff;border-color:#8FA0B2;background:transparent}
+.mast .ctx{font-size:1rem;color:#D6D6D2}
+.mast button{min-height:44px;color:#fff;border-color:#77777D;background:transparent}
 main{max-width:760px;margin:0 auto;padding:14px 16px 72px}
 footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:1rem;color:var(--muted);border-top:1px solid var(--rule)}
 .eyebrow{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);margin:0 0 4px}
@@ -23,7 +23,7 @@ footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:1rem;color
 .big{font-size:2.4rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 button,.btn{min-height:48px;padding:0 18px;border-radius:4px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
-button.primary,.btn.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+button.primary,.btn.primary{background:var(--marigold,#FF4F1F);border-color:var(--marigold,#FF4F1F);color:#0C0C0C}
 button.quiet{border-color:var(--rule);color:var(--ink)}
 button.link{border:none;background:none;min-height:44px;padding:0 4px;text-decoration:underline;font-weight:600;color:var(--copper)}
 button:disabled{opacity:.45;cursor:not-allowed}

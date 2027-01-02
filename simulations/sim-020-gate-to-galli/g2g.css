@@ -1,19 +1,19 @@
 /* SIM-020 Gate to Galli: styles for the landing page, console (projector), ledger and Rate List (phones) and print.
    Same look as the rest of the site: warm paper, slate masthead, copper rule, system fonts only. */
-:root{--paper:#F7F5F0;--ink:#1A1D24;--slate:#26323F;--slate2:#3B4A5A;--copper:#A24A1E;--copper-soft:#F4E6DC;--rule:#D9D4CA;--card:#FFFFFF;
---muted:#545B66;--green:#1D6B3A;--green-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6;--red:#A3221B;--red-bg:#FBE4E1;--focus:#C9731F}
+:root{--paper:#F4F4F1;--ink:#1A1D24;--slate:#26323F;--slate2:#3B4A5A;--copper:#B4310A;--copper-soft:#FFEDE7;--rule:#DEDEDA;--card:#FFFFFF;
+--muted:#545B66;--green:#1D6B3A;--green-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6;--red:#A3221B;--red-bg:#FBE4E1;--focus:#2F6BFF}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
 h1,h2,h3{line-height:1.2;margin:0 0 .45rem;letter-spacing:-.01em}
 h1{font-size:1.45rem;font-weight:800}h2{font-size:1.2rem;font-weight:800}h3{font-size:1.05rem;font-weight:700;margin-top:1rem}
 a{color:var(--copper)}
 p{margin:.45rem 0}
-.mast{background:var(--slate);color:#fff;border-bottom:4px solid var(--copper)}
+.mast{background:var(--slate);color:#fff;border-bottom:4px solid #FF4F1F}
 .mast .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .mast .wm{color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em}
-.mast .ctx{font-size:1rem;color:#D5DCE4}
-.mast button{min-height:44px;color:#fff;border-color:#8FA0B2;background:transparent}
+.mast .ctx{font-size:1rem;color:#D6D6D2}
+.mast button{min-height:44px;color:#fff;border-color:#77777D;background:transparent}
 main{max-width:760px;margin:0 auto;padding:14px 16px 72px}
 footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:1rem;color:var(--muted);border-top:1px solid var(--rule)}
 .eyebrow{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);margin:0 0 4px}
@@ -23,7 +23,7 @@ footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:1rem;color
 .big{font-size:2.4rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 button,.btn{min-height:48px;padding:0 18px;border-radius:4px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
-button.primary,.btn.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+button.primary,.btn.primary{background:var(--marigold,#FF4F1F);border-color:var(--marigold,#FF4F1F);color:#0C0C0C}
 button.quiet{border-color:var(--rule);color:var(--ink)}
 button.link{border:none;background:none;min-height:44px;padding:0 4px;text-decoration:underline;font-weight:600;color:var(--copper)}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -75,7 +75,7 @@ details>div{padding:0 14px 12px}
     --green:#7FD39A;--green-bg:#183224;--amber:#F2C46B;--amber-bg:#3A2E14;--red:#FF9C93;--red-bg:#3B1E1C}
   body.phone .mast{background:#0E1115}
   body.phone button,body.phone .btn{background:var(--card);color:var(--ink);border-color:var(--slate2)}
-  body.phone button.primary,body.phone .btn.primary{background:var(--copper);border-color:var(--copper);color:#15181D}
+  body.phone button.primary,body.phone .btn.primary{background:var(--marigold,#FF4F1F);border-color:var(--marigold,#FF4F1F);color:#0C0C0C}
   body.phone table{background:var(--card)}
   body.phone input,body.phone select{background:var(--card);color:var(--ink)}
   body.phone .tile{background:var(--card);color:var(--ink)}
@@ -132,7 +132,7 @@ table.stick th:first-child,table.stick td:first-child{position:sticky;left:0;bac
 .legend li{display:flex;gap:8px;align-items:center;margin:4px 0}
 .legend b{display:inline-block;width:18px;height:18px;border:1px solid var(--slate);flex:none}
 .p-floor{background:var(--slate2)}.p-maker{background:repeating-linear-gradient(45deg,var(--copper) 0 5px,#E7B497 5px 10px)}
-.p-log{background:#8A8F98}.p-l1{background:#D9D4CA}.p-l2{background:repeating-linear-gradient(90deg,#B9B2A4 0 4px,#E6E1D6 4px 8px)}.p-l3{background:repeating-linear-gradient(0deg,#9C9486 0 4px,#E6E1D6 4px 8px)}
+.p-log{background:#8A8F98}.p-l1{background:#DEDEDA}.p-l2{background:repeating-linear-gradient(90deg,#B9B2A4 0 4px,#E6E1D6 4px 8px)}.p-l3{background:repeating-linear-gradient(0deg,#9C9486 0 4px,#E6E1D6 4px 8px)}
 .ledgert tbody th{text-transform:none;letter-spacing:0;color:var(--ink);font-weight:700;border-bottom:1px solid var(--rule)}
 @media (max-width:480px){table.stack-ph thead{display:none}table.stack-ph tr{display:block;border-bottom:2px solid var(--slate);padding:6px 0}
   table.stack-ph td{display:flex;justify-content:space-between;gap:12px;border:none;padding:3px 4px;text-align:right}
@@ -177,7 +177,7 @@ body.proj.inv input,body.proj.inv select{background:#111;color:#fff;border-color
 .proj .map div{border:2px solid var(--slate);border-radius:4px;padding:8px 12px;background:var(--card);font-size:24px}
 .proj .map b{display:block;font-size:26px;letter-spacing:.06em}
 .proj .overlay{position:fixed;inset:0;background:var(--paper);z-index:20;overflow:auto;padding:16px 28px 120px}
-.proj svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.proj svg text{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .proj .ticks{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.proj .ticks h2{grid-column:1/-1}
 .proj .ticks label{display:flex;gap:14px;align-items:center;min-height:52px;font-size:28px}
 .proj .ticks input{width:30px;height:30px}
