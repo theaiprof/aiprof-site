@@ -20,7 +20,7 @@ body{font-size:28px}
 .bar .in>div:last-child{display:flex;gap:8px;align-items:center}
 .bar select{width:auto;max-width:20em}
 .bar button,.bar select{min-height:44px;color:#fff;border-color:#9DC3B4;background:transparent;font-size:18px;padding:0 12px}
-.bar select option{color:#17202A}
+.bar select option{color:#0C0C0C}
 .bar .t{font-weight:800;font-size:20px}
 .timer{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .timer.low{color:var(--bad)}
@@ -159,14 +159,14 @@ body.large .news,body.large .prompt{font-size:60px}
     for (var t = 1; t <= 8; t++) {
       var x = pl + (t - 0.5) * cw;
       out += '<rect x="' + x + '" y="' + pt + '" width="' + cw + '" height="' + (H - pt - pb) + '" fill="' + fills[st[t - 1]] + '"/>';
-      out += '<text x="' + (x + cw / 2) + '" y="' + (pt - 8) + '" text-anchor="middle" font-size="' + (big ? 26 : 18) + '" font-weight="700" fill="#17202A">' + st[t - 1] + '</text>';
+      out += '<text x="' + (x + cw / 2) + '" y="' + (pt - 8) + '" text-anchor="middle" font-size="' + (big ? 26 : 18) + '" font-weight="700" fill="#0C0C0C">' + st[t - 1] + '</text>';
     }
     var pts = all.map(function (v, t) { return (pl + t * cw) + ',' + (pt + (H - pt - pb) * (1 - v / max)); });
-    out += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#1E5A47" stroke-width="' + (big ? 5 : 3) + '"/>';
+    out += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0C0C0C" stroke-width="' + (big ? 5 : 3) + '"/>';
     all.forEach(function (v, t) {
       var x = pl + t * cw;
-      out += '<text x="' + x + '" y="' + (H - 10) + '" text-anchor="middle" font-size="' + (big ? 22 : 17) + '" fill="#17202A">' + t + '</text>';
-      if (big) out += '<text x="' + x + '" y="' + (pt + (H - pt - pb) * (1 - v / max) - 10) + '" text-anchor="middle" font-size="20" fill="#17202A">' + n(v) + '</text>';
+      out += '<text x="' + x + '" y="' + (H - 10) + '" text-anchor="middle" font-size="' + (big ? 22 : 17) + '" fill="#0C0C0C">' + t + '</text>';
+      if (big) out += '<text x="' + x + '" y="' + (pt + (H - pt - pb) * (1 - v / max) - 10) + '" text-anchor="middle" font-size="20" fill="#0C0C0C">' + n(v) + '</text>';
     });
     out += '<text x="4" y="' + (pt + 14) + '" font-size="' + (big ? 20 : 16) + '" fill="#545B66">' + n(max) + '</text>';
     return out + '</svg>';
@@ -199,7 +199,7 @@ body.large .news,body.large .prompt{font-size:60px}
   };
   P[3] = function () {
     return '<h1>Build</h1><div class="board"><svg viewBox="0 0 420 420" width="420" role="img" aria-label="Product Board: three rings">' +
-      '<circle cx="210" cy="210" r="200" fill="#FBEBD2" stroke="#17202A" stroke-width="5"/><circle cx="210" cy="210" r="135" fill="#E3EFE9" stroke="#17202A" stroke-width="5"/><circle cx="210" cy="210" r="60" fill="#fff" stroke="#17202A" stroke-width="5"/>' +
+      '<circle cx="210" cy="210" r="200" fill="#FBEBD2" stroke="#0C0C0C" stroke-width="5"/><circle cx="210" cy="210" r="135" fill="#E3EFE9" stroke="#0C0C0C" stroke-width="5"/><circle cx="210" cy="210" r="60" fill="#fff" stroke="#0C0C0C" stroke-width="5"/>' +
       '<text x="210" y="205" text-anchor="middle" font-size="22" font-weight="800">CORE</text><text x="210" y="230" text-anchor="middle" font-size="16">1 strip</text>' +
       '<text x="210" y="105" text-anchor="middle" font-size="22" font-weight="800">ACTUAL</text><text x="210" y="300" text-anchor="middle" font-size="16">Quality 1 \u00b7 Features 0 to 3 \u00b7 Design 1</text>' +
       '<text x="210" y="40" text-anchor="middle" font-size="22" font-weight="800">AUGMENTED</text><text x="210" y="385" text-anchor="middle" font-size="16">Services 0 to 4</text></svg>' +

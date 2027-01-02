@@ -2,7 +2,7 @@
 .cr [hidden]{display:none!important}
 .cr label{display:block;font-weight:700;margin:12px 0 6px}
 .cr label small{font-weight:400;opacity:.7}
-.cr input,.cr select,.cr textarea{box-sizing:border-box;width:100%;min-height:48px;padding:8px 12px;margin-bottom:8px;font:inherit;border:1px solid var(--muted);border-radius:8px;background:#fff;color:#17202a}
+.cr input,.cr select,.cr textarea{box-sizing:border-box;width:100%;min-height:48px;padding:8px 12px;margin-bottom:8px;font:inherit;border:1px solid var(--muted);border-radius:8px;background:#fff;color:#0C0C0C}
 .cr button{min-height:44px}
 .cr button.link{min-height:0;border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer}
 .cr #ccode{font:700 2.4rem ui-monospace,monospace;letter-spacing:.1em;margin:0}

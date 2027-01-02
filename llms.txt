@@ -71,6 +71,10 @@ Short cards on recent company moves, each tied to strategy theory, with up to th
 - [Class in 10 minutes](https://aiprof.org.in/teachers/ten/): one ready classroom activity by subject, time and phones.
 - [Student Case Lab](https://aiprof.org.in/cases/lab/): a kit for student teams to write a one-page case.
 
+## For students
+
+- [Students](https://aiprof.org.in/students/): join a class with a code, try three business decisions and play simulations alone.
+
 ## For teachers
 
 - [Teachers](https://aiprof.org.in/teachers/): how to run a first simulation in class, and how to get teacher access to the teaching notes.

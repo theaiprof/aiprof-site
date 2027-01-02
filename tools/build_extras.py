@@ -5,8 +5,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 e = lambda s: html.escape(s, quote=True)
 def page(path, title, desc, nav, body, css='', js='', lang='en'):
     up = '../' * path.count('/')
-    links = [('simulations/', 'Simulations'), ('reality/', 'Reality'), ('cases/', 'Cases'), ('teachers/', 'Teachers'), ('about/', 'About')]
-    n = ''.join(f'<a href="{up}{h}"{" aria-current=page" if h == nav else ""}>{t}</a>' for h, t in links)
+    links = [('students/', 'Students'), ('teachers/', 'Teachers'), ('simulations/', 'Simulations'), ('reality/', 'Reality'), ('cases/', 'Cases'), ('about/', 'About')]
+    n = ''.join(f'<a href="{up}{h}"{" aria-current=page" if h == nav else ""}>{t}</a>' for h, t in links) + f'<a class="join" href="{up}join/">Join class</a>'
     out = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -15,14 +15,14 @@ def page(path, title, desc, nav, body, css='', js='', lang='en'):
 <title>{e(title)} — The AI Prof</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v=20270103">
 <style>
 main section{{padding:28px 0}}main h2{{font-size:1.5rem;margin-bottom:10px}}main h3{{font-size:1.1rem;margin:18px 0 6px}}
 .narrow{{max-width:42em}}.box{{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:14px 0}}
 .muted{{color:var(--muted)}}textarea,input[type=number]{{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink)}}
 p.ln{{display:flex;gap:8px;margin:16px 0 0}}p.ln::after{{content:"";flex:1;min-width:60px;border-bottom:1px solid var(--ink)}}textarea{{min-height:84px;resize:vertical}}input[type=number]{{min-height:48px}}label{{display:block;font-weight:600;margin:12px 0 4px}}label small{{font-weight:400;color:var(--muted);display:block}}
-.btn{{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}}
-.btn.go{{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}}main li{{margin-bottom:6px}}:focus-visible{{outline:3px solid var(--marigold);outline-offset:2px}}
+.btn{{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}}
+.btn.go{{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}}main li{{margin-bottom:6px}}:focus-visible{{outline:3px solid #2F6BFF;outline-offset:2px}}
 @media print{{header.site,footer.site,.noprint{{display:none!important}}body{{background:#fff;font-size:11pt}}.box{{border:1px solid #999;break-inside:avoid}}.pb{{break-before:page}}}}
 {css}</style>
 </head>
@@ -88,7 +88,7 @@ R9 = 'Teaching material © 2026 The AI Prof, all rights reserved. Registered tea
 if os.path.isdir(os.path.join(ROOT, 'teacher-src')):
     d = os.path.join(ROOT, 'teacher-src/cases/lab'); os.makedirs(d, exist_ok=True)
     h = markdown.markdown(open(os.path.join(d, 'note.md')).read(), extensions=['tables', 'sane_lists']).replace('<table>', '<div class="tbl"><table>').replace('</table>', '</table></div>')
-    open(os.path.join(d, 'teaching-note.html'), 'w').write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Teaching note: Student Case Lab</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">\n<link rel="stylesheet" href="../../assets/sim.css">\n<style>main{{padding-bottom:28px}}h2{{margin-top:1.8rem}}.tbl{{overflow-x:auto;margin:8px 0 14px}}.tbl table{{width:100%;border-collapse:collapse;background:#fff}}.tbl th,.tbl td{{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}}</style>\n</head>\n<body>\n<header><a class="wm" href="../../">The AI Prof</a><h1 style="width:100%;margin-top:8px">Teaching note: Student Case Lab</h1></header>\n<main>\n<p class="note"><a href="./">Student kit</a></p>\n{h}\n</main>\n<footer>{R9}</footer>\n</body>\n</html>\n')
+    open(os.path.join(d, 'teaching-note.html'), 'w').write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Teaching note: Student Case Lab</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">\n<link rel="stylesheet" href="../../assets/sim.css?v=20270103">\n<style>main{{padding-bottom:28px}}h2{{margin-top:1.8rem}}.tbl{{overflow-x:auto;margin:8px 0 14px}}.tbl table{{width:100%;border-collapse:collapse;background:#fff}}.tbl th,.tbl td{{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}}</style>\n</head>\n<body>\n<header><a class="wm" href="../../">The AI Prof</a><h1 style="width:100%;margin-top:8px">Teaching note: Student Case Lab</h1></header>\n<main>\n<p class="note"><a href="./">Student kit</a></p>\n{h}\n</main>\n<footer>{R9}</footer>\n</body>\n</html>\n')
 
 # ---------------------------------------------------------------- 2. Class in 10 minutes
 ten = '''<section><p class="kicker">For teachers</p><h1 style="font-size:2.1rem">Class in 10 minutes</h1><p class="lede narrow">Nothing ready? Choose three things and get one activity you can start now.</p>
@@ -98,7 +98,7 @@ ten = '''<section><p class="kicker">For teachers</p><h1 style="font-size:2.1rem"
 ten_js = '''<script src="activities.js"></script><script>
 (function(){var A=window.TEN,$=function(i){return document.getElementById(i)},i=0,L=[];
 var S=[];A.forEach(function(a){a.s.forEach(function(x){if(S.indexOf(x)<0)S.push(x)})});S.sort();$('s').innerHTML=S.map(function(x){return '<option>'+x+'</option>'}).join('');
-try{var q=new URLSearchParams(location.search).get('subject');if(q&&S.indexOf(q)>=0)$('s').value=q}catch(e){}
+try{var P0=new URLSearchParams(location.search),q=P0.get('subject'),mm=P0.get('minutes');if(q&&S.indexOf(q)>=0)$('s').value=q;if(mm==='15'||mm==='30'||mm==='60')$('m').value=mm}catch(e){}
 function find(){var s=$('s').value,m=+$('m').value,p=+$('p').value;i=0;
 L=A.filter(function(a){return a.s.indexOf(s)>=0&&a.p<=p}).map(function(a){return {a:a,fit:a.m<=m}});
 L.sort(function(x,y){return (y.fit-x.fit)||(x.fit?(y.a.m-x.a.m)||(y.a.p-x.a.p):x.a.m-y.a.m)});L=L.filter(function(x){return x.fit||!L[0].fit});draw()}
@@ -111,7 +111,7 @@ page('teachers/ten/', 'Class in 10 minutes', 'Pick a subject, the time you have 
 
 # ---------------------------------------------------------------- 3. Take it home
 page('take-home/', 'Take it home', 'Four simple tools for a family shop, in English and Hindi: true cost, right price, money owed and stock to order. Nothing is saved or sent.', '', open(os.path.join(ROOT, 'tools/extras/take-home.html')).read(),
- '.lang{display:inline-flex;gap:0;border:1px solid var(--ledger);border-radius:999px;overflow:hidden}.lang button{border:0;background:#fff;color:var(--ledger);min-height:44px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ledger);color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 18px;align-items:end}.res{background:#F1F6F3;border-left:5px solid var(--ledger);padding:12px 16px;margin-top:16px;border-radius:0 6px 6px 0}.res b.big{display:block;font-size:1.7rem;font-family:Georgia,serif}.term{font-size:.92rem;color:var(--muted);margin:10px 0 0}.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}', '<script src="tools.js"></script>')
+ '.lang{display:inline-flex;gap:0;border:1px solid var(--ledger);border-radius:999px;overflow:hidden}.lang button{border:0;background:#fff;color:var(--ledger);min-height:44px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ledger);color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 18px;align-items:end}.res{background:#F4F4F1;border-left:5px solid var(--ledger);padding:12px 16px;margin-top:16px;border-radius:0 6px 6px 0}.res b.big{display:block;font-size:1.7rem;font-family:Georgia,serif}.term{font-size:.92rem;color:var(--muted);margin:10px 0 0}.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}', '<script src="tools.js"></script>')
 
 # ---------------------------------------------------------------- 4. Railway
 import importlib.util

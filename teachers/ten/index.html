@@ -6,14 +6,14 @@
 <title>Class in 10 minutes — The AI Prof</title>
 <meta name="description" content="Pick a subject, the time you have and whether students have phones. Get one free classroom activity ready to run.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20270103">
 <style>
 main section{padding:28px 0}main h2{font-size:1.5rem;margin-bottom:10px}main h3{font-size:1.1rem;margin:18px 0 6px}
 .narrow{max-width:42em}.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:14px 0}
 .muted{color:var(--muted)}textarea,input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink)}
 p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-width:60px;border-bottom:1px solid var(--ink)}textarea{min-height:84px;resize:vertical}input[type=number]{min-height:48px}label{display:block;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:var(--muted);display:block}
-.btn{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
-.btn.go{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}main li{margin-bottom:6px}:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
+.btn.go{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}main li{margin-bottom:6px}:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
 @media print{header.site,footer.site,.noprint{display:none!important}body{background:#fff;font-size:11pt}.box{border:1px solid #999;break-inside:avoid}.pb{break-before:page}}
 .ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 18px}.ask select{width:100%;min-height:48px}.act h2{margin:4px 0 6px}.act details{margin:12px 0}.act summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.note-w{background:#FBEFD6;padding:8px 12px;border-radius:6px}</style>
 <!-- seo:start -->
@@ -34,7 +34,15 @@ p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-widt
 <body>
 <header class="site"><div class="wrap bar"><a class="wm" href="../../"><img src="../../assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
 <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav class="primary" id="nav-primary" aria-label="Primary"><a href="../../simulations/">Simulations</a><a href="../../reality/">Reality</a><a href="../../cases/">Cases</a><a href="../../teachers/" aria-current=page>Teachers</a><a href="../../about/">About</a></nav></div></header>
+<nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="../../students/">Students</a>
+      <a href="../../teachers/" aria-current="page">Teachers</a>
+      <a href="../../simulations/">Simulations</a>
+      <a href="../../reality/">Reality</a>
+      <a href="../../cases/">Cases</a>
+      <a href="../../about/">About</a>
+      <a class="join" href="../../join/">Join class</a>
+    </nav></div></header>
 <main class="wrap">
 <section><p class="kicker">For teachers</p><h1 style="font-size:2.1rem">Class in 10 minutes</h1><p class="lede narrow">Nothing ready? Choose three things and get one activity you can start now.</p>
 <form class="box ask" id="f" onsubmit="return false"><div><label for="s">Subject</label><select id="s"></select></div><div><label for="m">Time you have</label><select id="m"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div><div><label for="p">Phones</label><select id="p"><option value="0">No phones</option><option value="1">One for each team</option><option value="2">Everyone has one</option></select></div></form>
@@ -46,7 +54,7 @@ p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-widt
 <script src="activities.js"></script><script>
 (function(){var A=window.TEN,$=function(i){return document.getElementById(i)},i=0,L=[];
 var S=[];A.forEach(function(a){a.s.forEach(function(x){if(S.indexOf(x)<0)S.push(x)})});S.sort();$('s').innerHTML=S.map(function(x){return '<option>'+x+'</option>'}).join('');
-try{var q=new URLSearchParams(location.search).get('subject');if(q&&S.indexOf(q)>=0)$('s').value=q}catch(e){}
+try{var P0=new URLSearchParams(location.search),q=P0.get('subject'),mm=P0.get('minutes');if(q&&S.indexOf(q)>=0)$('s').value=q;if(mm==='15'||mm==='30'||mm==='60')$('m').value=mm}catch(e){}
 function find(){var s=$('s').value,m=+$('m').value,p=+$('p').value;i=0;
 L=A.filter(function(a){return a.s.indexOf(s)>=0&&a.p<=p}).map(function(a){return {a:a,fit:a.m<=m}});
 L.sort(function(x,y){return (y.fit-x.fit)||(x.fit?(y.a.m-x.a.m)||(y.a.p-x.a.p):x.a.m-y.a.m)});L=L.filter(function(x){return x.fit||!L[0].fit});draw()}

@@ -136,7 +136,7 @@
     pts.sort(function (x, y) { return x[0] - y[0]; });
     var line = '';
     if (pts.length > 1) line = pts.map(function (p) { return (44 + (p[0] - 0.5) / 6 * 56).toFixed(2) + ',' + (p[1] * 64 + 28); }).join(' ');
-    h += '<svg class="path" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true">' + (line ? '<polyline points="' + line + '" fill="none" stroke="#17202A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/>' : '') + '</svg></div>';
+    h += '<svg class="path" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true">' + (line ? '<polyline points="' + line + '" fill="none" stroke="#0C0C0C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/>' : '') + '</svg></div>';
     return h;
   }
   function head(c, j) { return '<p class="eyebrow">' + (c.replay ? 'Replay of play ' : 'Play ') + c.n + ' &middot; Journey ' + (c.ji + 1) + ' of 2</p>'; }

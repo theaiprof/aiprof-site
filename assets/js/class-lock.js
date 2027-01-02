@@ -45,8 +45,8 @@
     return null;
   }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
-  var BOX = 'position:fixed;inset:0;z-index:1000;overflow:auto;background:#f6f3ec;color:#17202a;padding:20px;font:18px/1.5 system-ui,sans-serif';
-  var FIELD = 'display:block;width:100%;max-width:340px;min-height:52px;margin:6px 0 14px;padding:0 12px;font:inherit;border:1px solid #777;border-radius:6px;background:#fff;color:#17202a';
+  var BOX = 'position:fixed;inset:0;z-index:1000;overflow:auto;background:#F4F4F1;color:#0C0C0C;padding:20px;font:18px/1.5 system-ui,sans-serif';
+  var FIELD = 'display:block;width:100%;max-width:340px;min-height:52px;margin:6px 0 14px;padding:0 12px;font:inherit;border:1px solid #777;border-radius:6px;background:#fff;color:#0C0C0C';
   var BTN = 'min-height:52px;padding:0 22px;margin-right:8px;font:inherit;font-weight:700;border:1px solid #1d5c46;border-radius:6px';
   function panel(inner) { var p = el('<div role="dialog" aria-modal="true" style="' + BOX + '"><div style="max-width:420px;margin:0 auto">' + inner + '</div></div>'); document.body.appendChild(p); return p; }
 

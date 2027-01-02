@@ -33,10 +33,10 @@ def with_course_sim(c):
     return dict(c, links=dict(c['links'], sims=[h] + [x for x in c['links'].get('sims', []) if x != h]))
 
 TYPES = {  # move_type: (label, cover colour)
-    'acquisition': ('Acquisition', '#1E5A47'), 'market-entry': ('Market entry', '#2B4C7E'), 'demerger': ('Demerger', '#5E3F6E'),
-    'restructure': ('Restructure', '#5E3F6E'), 'roadmap': ('Roadmap', '#8A4F0E'), 'pricing': ('Pricing move', '#A2452F'),
-    'turnaround': ('Turnaround', '#7A3B2E'), 'alliance': ('Joint venture', '#1F6B71'), 'rebrand': ('Rebrand', '#434A86'),
-    'supply-shock': ('Supply shock', '#8C2F39'), 'industry-data': ('Industry data', '#34495E'), 'operating-model': ('Operating model', '#4F5F22')}
+    'acquisition': ('Acquisition', '#0C0C0C'), 'market-entry': ('Market entry', '#0C0C0C'), 'demerger': ('Demerger', '#0C0C0C'),
+    'restructure': ('Restructure', '#0C0C0C'), 'roadmap': ('Roadmap', '#0C0C0C'), 'pricing': ('Pricing move', '#0C0C0C'),
+    'turnaround': ('Turnaround', '#0C0C0C'), 'alliance': ('Joint venture', '#0C0C0C'), 'rebrand': ('Rebrand', '#0C0C0C'),
+    'supply-shock': ('Supply shock', '#0C0C0C'), 'industry-data': ('Industry data', '#0C0C0C'), 'operating-model': ('Operating model', '#0C0C0C')}
 RESERVED = {'cards', 'covers', 'data', 'theory'}
 REQUIRED = ['id', 'slug', 'title', 'company', 'sector', 'region', 'move_date', 'move_type', 'subjects', 'courses', 'level', 'theories',
             'summary_short', 'body', 'fit_limits', 'parallels', 'classic_case', 'quiz', 'visual', 'sources', 'links', 'status', 'verified_by']
@@ -123,10 +123,10 @@ def cover(c):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">',
            f'<title id="t">{e(v["alt"])}</title>', f'<rect width="{W}" height="{H}" fill="{bg}"/>',
            '<g stroke="#fff" stroke-opacity=".06" stroke-width="1">' + ''.join(f'<path d="M{x} 0 L{x - 300} {H}"/>' for x in range(0, W + 300, 28)) + '</g>',
-           f'<circle cx="{W - 70}" cy="70" r="150" fill="#E39B2D" fill-opacity=".12"/>',
+           f'<circle cx="{W - 70}" cy="70" r="150" fill="#FF4F1F" fill-opacity=".12"/>',
            f'<text x="40" y="58" font-family="{SANS}" font-size="20" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".8">{e(label.upper())} · {e(fdate(c["move_date"]).upper())}</text>',
            f'<text x="40" y="{H - 34}" font-family="{SANS}" font-size="22" fill="#fff" fill-opacity=".85">{e(c["company"])}</text>',
-           f'<text x="{W - 40}" y="{H - 34}" text-anchor="end" font-family="{SERIF}" font-size="22" font-weight="700" fill="#E39B2D">Reality</text>']
+           f'<text x="{W - 40}" y="{H - 34}" text-anchor="end" font-family="{SERIF}" font-size="22" font-weight="700" fill="#FF4F1F">Reality</text>']
     if v['type'] == 'stat':
         size = 132 if len(d['value']) <= 6 else 110 if len(d['value']) <= 9 else 92
         out.append(f'<text x="40" y="225" font-family="{SERIF}" font-size="{size}" font-weight="700" fill="#fff">{e(d["value"])}</text>')
@@ -141,12 +141,12 @@ def cover(c):
         for k, it in enumerate(items):
             y = top + k * gap; w = max(6, abs(it['value']) / mx * full)
             x = x0 - w if it['value'] < 0 else x0
-            fill = '#F4C987' if it['value'] < 0 else '#E39B2D'
+            fill = '#9A9AA0' if it['value'] < 0 else '#FF4F1F'
             out.append(f'<text x="40" y="{y + 30}" font-family="{SANS}" font-size="22" fill="#fff">{e(it["label"])}</text>')
             out.append(f'<rect x="{x:.0f}" y="{y + 6}" width="{w:.0f}" height="34" rx="4" fill="{fill}"/>')
             if neg:  # values sit inside the bars so long negative numbers never run off the edge
                 tx, anchor = ((x + 10), 'start') if it['value'] < 0 else ((x + w - 10), 'end')
-                out.append(f'<text x="{tx:.0f}" y="{y + 31}" text-anchor="{anchor}" font-family="{SERIF}" font-size="24" font-weight="700" fill="#17202A">{num(it["value"])}</text>')
+                out.append(f'<text x="{tx:.0f}" y="{y + 31}" text-anchor="{anchor}" font-family="{SERIF}" font-size="24" font-weight="700" fill="#0C0C0C">{num(it["value"])}</text>')
             else:
                 out.append(f'<text x="{x + w + 10:.0f}" y="{y + 31}" font-family="{SERIF}" font-size="26" font-weight="700" fill="#fff">{num(it["value"])}</text>')
         if neg: out.append(f'<line x1="{x0}" y1="{top - 4}" x2="{x0}" y2="{top + len(items) * gap}" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>')
@@ -154,7 +154,7 @@ def cover(c):
         n = len(d); a, b = (140, 660) if n > 2 else (190, 610); xs = [a + i * ((b - a) / max(1, n - 1)) for i in range(n)] if n > 1 else [400]
         out.append(f'<line x1="{xs[0]}" y1="210" x2="{xs[-1]}" y2="210" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>')
         for x, it in zip(xs, d):
-            out.append(f'<circle cx="{x:.0f}" cy="210" r="13" fill="#E39B2D" stroke="#fff" stroke-width="3"/>')
+            out.append(f'<circle cx="{x:.0f}" cy="210" r="13" fill="#FF4F1F" stroke="#fff" stroke-width="3"/>')
             out.append(f'<text x="{x:.0f}" y="178" text-anchor="middle" font-family="{SERIF}" font-size="24" font-weight="700" fill="#fff">{e(it["d"])}</text>')
             out.append(f'<text text-anchor="middle" font-family="{SANS}" font-size="20" fill="#fff">{tspans(wrap(it["t"], 16 if n > 2 else 20), round(x), 252, 26)}</text>')
     elif v['type'] == 'tree':
@@ -168,7 +168,7 @@ def cover(c):
             for k, name in enumerate(row):
                 x = x0 + k * (bw + 16); lines = wrap(name, int(bw / 11))[:2]
                 out.append(f'<line x1="{x + bw / 2:.0f}" y1="{y - 18}" x2="{x + bw / 2:.0f}" y2="{y}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>')
-                out.append(f'<rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="64" rx="8" fill="#fff" fill-opacity=".14" stroke="#E39B2D" stroke-width="2"/>')
+                out.append(f'<rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="64" rx="8" fill="#fff" fill-opacity=".14" stroke="#FF4F1F" stroke-width="2"/>')
                 ly = y + (38 if len(lines) == 1 else 27)
                 out.append(f'<text text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="600" fill="#fff">{tspans(lines, round(x + bw / 2), ly, 23)}</text>')
     out.append('</svg>\n')
@@ -184,10 +184,10 @@ def head(title, desc, depth, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#1E5A47">
+<meta name="theme-color" content="#0C0C0C">
 <link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
 <link rel="manifest" href="{up}reality/manifest.webmanifest">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v=20270103">
 <link rel="stylesheet" href="{up}assets/pulse.css">
 <script src="{up}assets/js/pulse-theme.js"></script>
 {extra}</head>
@@ -199,11 +199,13 @@ def head(title, desc, depth, extra=''):
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="{up}students/">Students</a>
+      <a href="{up}teachers/">Teachers</a>
       <a href="{up}simulations/">Simulations</a>
       <a href="{up}reality/" aria-current="page">Reality</a>
       <a href="{up}cases/">Cases</a>
-      <a href="{up}teachers/">Teachers</a>
       <a href="{up}about/">About</a>
+      <a class="join" href="{up}join/">Join class</a>
     </nav>
   </div>
 </header>

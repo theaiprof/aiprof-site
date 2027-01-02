@@ -6,16 +6,16 @@
 <title>Take it home — The AI Prof</title>
 <meta name="description" content="Four simple tools for a family shop, in English and Hindi: true cost, right price, money owed and stock to order. Nothing is saved or sent.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20270103">
 <style>
 main section{padding:28px 0}main h2{font-size:1.5rem;margin-bottom:10px}main h3{font-size:1.1rem;margin:18px 0 6px}
 .narrow{max-width:42em}.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:14px 0}
 .muted{color:var(--muted)}textarea,input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink)}
 p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-width:60px;border-bottom:1px solid var(--ink)}textarea{min-height:84px;resize:vertical}input[type=number]{min-height:48px}label{display:block;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:var(--muted);display:block}
-.btn{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
-.btn.go{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}main li{margin-bottom:6px}:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
+.btn.go{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}main li{margin-bottom:6px}:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
 @media print{header.site,footer.site,.noprint{display:none!important}body{background:#fff;font-size:11pt}.box{border:1px solid #999;break-inside:avoid}.pb{break-before:page}}
-.lang{display:inline-flex;gap:0;border:1px solid var(--ledger);border-radius:999px;overflow:hidden}.lang button{border:0;background:#fff;color:var(--ledger);min-height:44px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ledger);color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 18px;align-items:end}.res{background:#F1F6F3;border-left:5px solid var(--ledger);padding:12px 16px;margin-top:16px;border-radius:0 6px 6px 0}.res b.big{display:block;font-size:1.7rem;font-family:Georgia,serif}.term{font-size:.92rem;color:var(--muted);margin:10px 0 0}.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
+.lang{display:inline-flex;gap:0;border:1px solid var(--ledger);border-radius:999px;overflow:hidden}.lang button{border:0;background:#fff;color:var(--ledger);min-height:44px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ledger);color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 18px;align-items:end}.res{background:#F4F4F1;border-left:5px solid var(--ledger);padding:12px 16px;margin-top:16px;border-radius:0 6px 6px 0}.res b.big{display:block;font-size:1.7rem;font-family:Georgia,serif}.term{font-size:.92rem;color:var(--muted);margin:10px 0 0}.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/take-home/">
 <meta property="og:type" content="website">
@@ -34,7 +34,15 @@ p.ln{display:flex;gap:8px;margin:16px 0 0}p.ln::after{content:"";flex:1;min-widt
 <body>
 <header class="site"><div class="wrap bar"><a class="wm" href="../"><img src="../assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
 <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav class="primary" id="nav-primary" aria-label="Primary"><a href="../simulations/">Simulations</a><a href="../reality/">Reality</a><a href="../cases/">Cases</a><a href="../teachers/">Teachers</a><a href="../about/">About</a></nav></div></header>
+<nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="../students/">Students</a>
+      <a href="../teachers/">Teachers</a>
+      <a href="../simulations/">Simulations</a>
+      <a href="../reality/">Reality</a>
+      <a href="../cases/">Cases</a>
+      <a href="../about/">About</a>
+      <a class="join" href="../join/">Join class</a>
+    </nav></div></header>
 <main class="wrap">
 <section><p class="kicker" data-t="k"></p><h1 style="font-size:2.1rem" data-t="h"></h1><p class="lede narrow" data-t="l"></p>
 <div class="lang noprint" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी <span lang="en">(draft)</span></button></div>

@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Empty Rooms Don't Keep — SIM-003 — Play</title>
+<link rel="stylesheet" href="../../assets/font.css">
 <meta name="description" content="Run a 40-room heritage hotel for a year: price the season, shape monsoon demand, manage peak capacity and staff for the swings. A free services-marketing simulation on perishability and demand–capacity management. No login.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <style>
-:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4;--bad:#9B2C2C;--good:#1E5A47;--soft:#EDE9DF}
+:root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--marigold:#FF4F1F;--card:#FFFFFF;--muted:#55575C;--rule:#DEDEDA;--bad:#9B2C2C;--good:#12703F;--soft:#ECECE8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
-h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2;margin:0 0 .4rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0 0 .4rem}
 h1{font-size:1.5rem}h2{font-size:1.3rem}h3{font-size:1.05rem;margin-top:1rem}
 header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
 header{padding-top:16px;padding-bottom:10px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-.wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--ledger);text-decoration:none}
+.wm{font-family:Archivo,sans-serif;font-weight:700;color:var(--ledger);text-decoration:none}
 .sub{color:var(--muted);font-size:.9rem;margin:2px 0 0;width:100%}
 a{color:var(--ledger)}
 .hud{display:flex;gap:18px;font-size:.85rem;color:var(--muted)}
@@ -29,7 +30,7 @@ a{color:var(--ledger)}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--muted);border-radius:6px;padding:14px;background:#fff;cursor:pointer}
 .opt input{margin-top:5px;flex:none;width:18px;height:18px;accent-color:var(--ledger)}
 .opt:hover{border-color:var(--ledger)}
-.opt.sel{border-color:var(--ledger);box-shadow:inset 0 0 0 2px var(--ledger);background:#F3F8F5}
+.opt.sel{border-color:var(--ledger);box-shadow:inset 0 0 0 2px var(--ledger);background:#FFF3EF}
 .opt b{display:block}
 .opt .cost{font-size:.85rem;color:var(--muted)}
 button{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--ledger);background:#fff;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer}
@@ -42,7 +43,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .kpi div{border:1px solid var(--rule);border-radius:6px;padding:10px;background:#fff}
 .kpi div>span{font-size:.8rem;color:var(--muted)}
-.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;font-family:"Iowan Old Style","Charter","Georgia",serif}
+.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;font-family:Archivo,sans-serif}
 .pos{color:var(--good)}.neg{color:var(--bad)}
 .verdict{border-left:6px solid var(--marigold);padding:6px 0 6px 16px;margin:6px 0 10px}
 .verdict h2{font-size:1.7rem;margin:0}
@@ -394,23 +395,23 @@ function chartSVG(rows, opts){
   max=Math.ceil(max/250)*250;
   var bw=(W-pl-10)/rows.length, y=function(v){ return pt+(H-pt-pb)*(1-v/max); };
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(opts.label)+'">';
-  for(var g=0; g<=max; g+=500){ s+='<line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#EDE9DF"/><text x="'+(pl-6)+'" y="'+(y(g)+4)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="end" fill="#5A6270">'+g+'</text>'; }
+  for(var g=0; g<=max; g+=500){ s+='<line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#ECECE8"/><text x="'+(pl-6)+'" y="'+(y(g)+4)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="end" fill="#55575C">'+g+'</text>'; }
   rows.forEach(function(r,i){
     var x=pl+i*bw+bw*0.15, w=bw*0.7;
     if(opts.mode==='intro'){
       var over=Math.max(0,r.demand-r.cap), inside=Math.min(r.demand,r.cap);
-      s+='<rect x="'+x+'" y="'+y(r.cap)+'" width="'+w+'" height="'+(y(0)-y(r.cap))+'" fill="#fff" stroke="#5A6270" stroke-dasharray="3 2"/>';
-      s+='<rect x="'+x+'" y="'+y(inside)+'" width="'+w+'" height="'+(y(0)-y(inside))+'" fill="#1E5A47"/>';
-      if(over>0) s+='<rect x="'+x+'" y="'+y(r.cap+over)+'" width="'+w+'" height="'+(y(r.cap)-y(r.cap+over))+'" fill="#E39B2D"/>';
+      s+='<rect x="'+x+'" y="'+y(r.cap)+'" width="'+w+'" height="'+(y(0)-y(r.cap))+'" fill="#fff" stroke="#55575C" stroke-dasharray="3 2"/>';
+      s+='<rect x="'+x+'" y="'+y(inside)+'" width="'+w+'" height="'+(y(0)-y(inside))+'" fill="#0C0C0C"/>';
+      if(over>0) s+='<rect x="'+x+'" y="'+y(r.cap+over)+'" width="'+w+'" height="'+(y(r.cap)-y(r.cap+over))+'" fill="#FF4F1F"/>';
     } else {
-      s+='<rect x="'+x+'" y="'+y(r.cap)+'" width="'+w+'" height="'+(y(0)-y(r.cap))+'" fill="#fff" stroke="#5A6270"/>';
-      s+='<rect x="'+x+'" y="'+y(r.occ)+'" width="'+w+'" height="'+(y(0)-y(r.occ))+'" fill="#1E5A47"/>';
+      s+='<rect x="'+x+'" y="'+y(r.cap)+'" width="'+w+'" height="'+(y(0)-y(r.cap))+'" fill="#fff" stroke="#55575C"/>';
+      s+='<rect x="'+x+'" y="'+y(r.occ)+'" width="'+w+'" height="'+(y(0)-y(r.occ))+'" fill="#0C0C0C"/>';
       var top=r.cap;
       if(r.walked>0){ s+='<rect x="'+x+'" y="'+y(top+r.walked)+'" width="'+w+'" height="'+(y(top)-y(top+r.walked))+'" fill="#9B2C2C"/>'; top+=r.walked; }
-      if(r.lost>0){ s+='<rect x="'+x+'" y="'+y(top+r.lost)+'" width="'+w+'" height="'+(y(top)-y(top+r.lost))+'" fill="#E39B2D"/>'; }
+      if(r.lost>0){ s+='<rect x="'+x+'" y="'+y(top+r.lost)+'" width="'+w+'" height="'+(y(top)-y(top+r.lost))+'" fill="#FF4F1F"/>'; }
       s+='<text x="'+(x+w/2)+'" y="'+(y(r.occ)-3)+'" font-size="'+(10*k).toFixed(1)+'" text-anchor="middle" fill="#fff" dy="14">'+Math.round(r.occPct*100)+'%</text>';
     }
-    s+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#5A6270">'+r.m+'</text>';
+    s+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" font-size="'+(11*k).toFixed(1)+'" text-anchor="middle" fill="#55575C">'+r.m+'</text>';
   });
   s+='</svg>';
   return s;

@@ -6,7 +6,7 @@
   var API = 'https://aiprof-classroom.aiprof.workers.dev', KEY = 'aiprof.classroom.token', sent = {};
   function note(text) {
     var n = document.getElementById('class-score');
-    if (!n) { n = document.createElement('p'); n.id = 'class-score'; n.setAttribute('role', 'status'); n.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:999;margin:0;padding:10px 14px;border:1px solid #1d5c46;border-radius:8px;background:#fff;color:#17202a;font:16px/1.4 system-ui,sans-serif;text-align:center'; n.addEventListener('click', function () { n.remove(); }); document.body.appendChild(n); }
+    if (!n) { n = document.createElement('p'); n.id = 'class-score'; n.setAttribute('role', 'status'); n.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:999;margin:0;padding:10px 14px;border:1px solid #1d5c46;border-radius:8px;background:#fff;color:#0C0C0C;font:16px/1.4 system-ui,sans-serif;text-align:center'; n.addEventListener('click', function () { n.remove(); }); document.body.appendChild(n); }
     n.textContent = text;
     clearTimeout(n.timer); n.timer = setTimeout(function () { n.remove(); }, 8000);
   }

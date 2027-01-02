@@ -430,15 +430,15 @@
     var W = 340, H = 210, pl = 34, pr = 34, pt = 14, pb = 30, cw = (W - pl - pr) / 8, maxU = 0, maxP = 1, minP = 0;
     ys.forEach(function (r) { maxU = Math.max(maxU, r.ownBrand); maxP = Math.max(maxP, r.profit); minP = Math.min(minP, r.profit); });
     maxU = maxU || 1;
-    var ih = H - pt - pb, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Life Strip: own-brand units and profit by year" style="max-width:520px;background:#fff;border:1px solid #D8D2C4">';
+    var ih = H - pt - pb, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Life Strip: own-brand units and profit by year" style="max-width:520px;background:#fff;border:1px solid #DEDEDA">';
     ys.forEach(function (r, i) {
       var bh = ih * r.ownBrand / maxU, x = pl + i * cw + 4;
-      s += '<rect x="' + x + '" y="' + (pt + ih - bh) + '" width="' + (cw - 8) + '" height="' + bh + '" fill="#1E5A47"/>';
-      s += '<text x="' + (x + (cw - 8) / 2) + '" y="' + (H - 12) + '" font-size="16" text-anchor="middle" fill="#17202A">Y' + r.t + '</text>';
+      s += '<rect x="' + x + '" y="' + (pt + ih - bh) + '" width="' + (cw - 8) + '" height="' + bh + '" fill="#0C0C0C"/>';
+      s += '<text x="' + (x + (cw - 8) / 2) + '" y="' + (H - 12) + '" font-size="16" text-anchor="middle" fill="#0C0C0C">Y' + r.t + '</text>';
     });
     var span = maxP - minP || 1, pts = ys.map(function (r, i) { return (pl + i * cw + cw / 2) + ',' + (pt + ih * (maxP - r.profit) / span); }).join(' ');
-    s += '<polyline points="' + pts + '" fill="none" stroke="#E39B2D" stroke-width="3"/>';
-    ys.forEach(function (r, i) { s += '<circle cx="' + (pl + i * cw + cw / 2) + '" cy="' + (pt + ih * (maxP - r.profit) / span) + '" r="4" fill="#E39B2D" stroke="#17202A"/>'; });
+    s += '<polyline points="' + pts + '" fill="none" stroke="#FF4F1F" stroke-width="3"/>';
+    ys.forEach(function (r, i) { s += '<circle cx="' + (pl + i * cw + cw / 2) + '" cy="' + (pt + ih * (maxP - r.profit) / span) + '" r="4" fill="#FF4F1F" stroke="#0C0C0C"/>'; });
     var marks = [[3, 'C'], [5, 'M'], [7, 'F']];
     marks.forEach(function (m) { var x = pl + (m[0] - 1) * cw; s += '<line x1="' + x + '" x2="' + x + '" y1="' + pt + '" y2="' + (pt + ih) + '" stroke="#545B66" stroke-dasharray="3 3"/>'; });
     if (minP < 0) { var y0 = pt + ih * maxP / span; s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#9B2C2C"/>'; }

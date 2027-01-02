@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Students — The AI Prof</title>
+<meta name="description" content="Students: join your class with a code, try three business decisions, and play free simulations on your own. No login needed to play.">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20270103">
+<link rel="stylesheet" href="../assets/home.css?v=20270103">
+<script src="../assets/data/catalogue.js?v=20270103" defer></script>
+<script src="../assets/js/class-lock.js?v=20270103" defer></script>
+<script src="../assets/js/home.js?v=20270103" defer></script>
+<script src="../assets/js/prof-bit-chat.js?v=20270103" defer></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://aiprof.org.in/students/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Prof">
+<meta property="og:title" content="For Students — The AI Prof">
+<meta property="og:description" content="Students: join your class with a code, try three business decisions, and play free simulations on your own. No login needed to play.">
+<meta property="og:url" content="https://aiprof.org.in/students/">
+<meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiprof.org.in/#org", "name": "The AI Prof", "url": "https://aiprof.org.in/", "logo": "https://aiprof.org.in/assets/img/logo-512.png", "email": "hey@aiprof.org.in", "description": "An initiative offering free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers."}, {"@type": "WebPage", "name": "For Students", "url": "https://aiprof.org.in/students/", "description": "Students: join your class with a code, try three business decisions, and play free simulations on your own. No login needed to play.", "isPartOf": {"@id": "https://aiprof.org.in/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiprof.org.in/"}, {"@type": "ListItem", "position": 2, "name": "For Students", "item": "https://aiprof.org.in/students/"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="wm" href="../"><img src="../assets/img/logo-mark.svg" alt="" width="30" height="30">The AI Prof</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="../students/" aria-current="page">Students</a>
+      <a href="../teachers/">Teachers</a>
+      <a href="../simulations/">Simulations</a>
+      <a href="../reality/">Reality</a>
+      <a href="../cases/">Cases</a>
+      <a href="../about/">About</a>
+      <a class="join" href="../join/">Join class</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap page-head">
+    <h1>You’re the manager now.</h1>
+    <div>
+      <p class="lede" style="margin-bottom:16px">Try a decision here, then run the full simulation. Have a code from your teacher? Type it below.</p>
+      <form class="join-form" data-join="../" novalidate>
+            <input id="code-st" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher">
+            <button class="cta solid-ledger" type="submit">Join</button>
+            <p class="join-msg" role="alert"></p>
+          </form>
+    </div>
+  </div>
+  <section style="padding-top:8px" aria-label="Three decisions">
+    <div class="wrap desk">
+      <div class="tile t-ink" id="credit">
+        <p class="who-dept" style="color:#FF8A66">Accounting</p>
+        <h2>Sell on credit, and watch the cash.</h2>
+        <div class="meters">
+          <div class="profit"><strong></strong><span>Profit in the books</span><i></i></div>
+          <div class="cash"><strong></strong><span>Cash in the bank</span><i></i></div>
+        </div>
+        <div>
+          <div class="range-top"><label for="cr">Share of sales on credit</label><output for="cr">10%</output></div>
+          <input id="cr" type="range" min="0" max="40" step="5" value="10">
+        </div>
+        <p class="say" aria-live="polite"></p>
+        <p class="fine">Invented shop. <a href="../simulations/sim-007-kirana-ledger/">Keep the full books: The Kirana Ledger</a></p>
+      </div>
+      <div class="tile t-sig" id="rival">
+        <p class="who-dept">Strategy</p>
+        <h2>Your rival just cut prices by 10%.</h2>
+        <div class="picks">
+          <button type="button" data-reply="match" aria-pressed="false">Match the cut</button>
+          <button type="button" data-reply="hold" aria-pressed="false">Hold the price</button>
+          <button type="button" data-reply="shift" aria-pressed="false">Serve a different buyer</button>
+        </div>
+        <p class="say" aria-live="polite">There is no free answer. Choose one and see what it costs.</p>
+        <p class="fine"><a href="../simulations/sim-013-tint-war/">Fight the whole price war: Tint War</a></p>
+      </div>
+      <div class="tile t-wide" id="invest">
+        <p class="who-dept" style="color:var(--accent-ink)">Finance</p>
+        <h2>You have ₹50 lakh. What gets funded?</h2>
+        <div class="proj">
+          <button type="button" data-cost="20" data-npv="8" aria-pressed="false">New oven<small>Costs ₹20 lakh</small></button>
+          <button type="button" data-cost="25" data-npv="9" aria-pressed="false">Second shop<small>Costs ₹25 lakh</small></button>
+          <button type="button" data-cost="15" data-npv="5" aria-pressed="false">Online store<small>Costs ₹15 lakh</small></button>
+          <button type="button" data-cost="10" data-npv="-2" aria-pressed="false">Office redesign<small>Costs ₹10 lakh</small></button>
+        </div>
+        <div class="budget" aria-hidden="true"><i></i></div>
+        <p class="say" aria-live="polite">Choose projects until the money runs out.</p>
+        <p class="fine">Invented business. <a href="../simulations/sim-008-capital-call/">Argue it properly: Capital Call</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ladder-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-h" id="ladder-h">Play on your own.</h2><p><span data-sim-count>26</span> simulations in the browser. No login needed. A few class games also work alone through a solo mode.</p></div>
+      <div class="ladder">
+        <a href="../simulations/?stage=Basic"><b>Basic</b><span>One core idea. No earlier paper needed.</span><em data-stage-count="Basic">See the simulations</em></a>
+        <a href="../simulations/?stage=Mid"><b>Mid</b><span>Apply a framework and make trade-offs.</span><em data-stage-count="Mid">See the simulations</em></a>
+        <a href="../simulations/?stage=Advanced"><b>Advanced</b><span>Judge under uncertainty, with rivals or clashing goals.</span><em data-stage-count="Advanced">See the simulations</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="more-h">Also yours.</h2>
+      <div class="cards">
+        <a class="card" href="../railway/"><p class="eyebrow">Explore</p><h3>Prof Bit’s Railway</h3><p>Ten towns of invented businesses. Each station has a problem for you.</p></a>
+        <a class="card" href="../reality/"><p class="eyebrow">Revise</p><h3>Reality and practice games</h3><p>Real business news tied to theory, with quick quizzes.</p></a>
+        <a class="card" href="../cases/lab/"><p class="eyebrow">Teams</p><h3>Student Case Lab</h3><p>Write a one-page case about a business near your home.</p></a>
+        <a class="card" href="../take-home/"><p class="eyebrow">Families · हिंदी</p><h3>Take it home</h3><p>Cost, price, money owed and stock for a family shop.</p></a>
+        <a class="card" href="../prof-bit/"><p class="eyebrow">Help</p><h3>Ask Prof Bit</h3><p>Name a topic or a course and get the simulation that teaches it.</p></a>
+        <a class="card" href="https://wa.me/?text=Check%20out%20The%20AI%20Prof%20%E2%80%94%20free%20business%20simulations%20for%20class%3A%20https%3A%2F%2Faiprof.org.in%2Fteachers%2F"><p class="eyebrow">Your class</p><h3>Tell your teacher</h3><p>Send them the teachers page on WhatsApp.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap footer-grid">
+    <p>Good education for every curious student, anywhere. The AI Prof is a free initiative for practice-based business education. Content <a href="../about/#licence">CC BY-NC-SA 4.0</a>, code MIT.</p>
+    <nav aria-label="Footer">
+      <a href="../about/#contribute">Contribute</a>
+      <a href="../about/#licence">Licence</a>
+      <a href="../about/#privacy">Privacy</a>
+      <a href="mailto:hey@aiprof.org.in">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>document.querySelector('.menu-toggle').addEventListener('click', function(){ var o = document.getElementById('nav-primary').classList.toggle('open'); this.setAttribute('aria-expanded', o); });</script>
+</body>
+</html>

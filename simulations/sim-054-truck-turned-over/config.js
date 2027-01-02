@@ -5,9 +5,9 @@
   function R(x){ return (x < -0.5 ? '−' : '') + '₹' + N(x); }
   function road(m){
     var xs = [24, 74, 124, 178, 232, 280], lab = ['Shed', 'Marked', 'Loaded', 'Road', 'Gate', 'Store'];
-    return '<svg viewBox="0 0 304 84" style="width:100%;max-width:520px;display:block;margin:12px 0 4px" role="img" aria-label="Who bears the loss at each point: ' + m.rows.map(function(r, i){ return lab[i] + ', ' + (r.buyer ? 'buyer' : r.argued ? 'argued' : r.ins ? 'insurer' : 'you'); }).join('; ') + '"><path d="M10 34H294" stroke="#D8D2C4" stroke-width="10" stroke-linecap="round"/><path d="M14 34H290" stroke="#fff" stroke-width="1.5" stroke-dasharray="8 6"/>'
-      + m.rows.map(function(r, i){ var col = r.buyer ? '#1E5A47' : r.argued ? '#E39B2D' : r.ins ? '#3B5B92' : '#9B2C2C', w = r.buyer ? 'Buyer' : r.argued ? 'Argued' : r.ins ? 'Insurer' : 'You';
-        return '<circle cx="' + xs[i] + '" cy="34" r="11" fill="' + col + '"/><g font-size="10" text-anchor="middle"><text x="' + xs[i] + '" y="14" fill="#17202A">' + lab[i] + '</text><text x="' + xs[i] + '" y="62" fill="' + col + '" font-weight="700">' + w + '</text></g>'; }).join('') + '</svg><p class="note">If the load is destroyed at each point, who bears the loss under your contract.</p>';
+    return '<svg viewBox="0 0 304 84" style="width:100%;max-width:520px;display:block;margin:12px 0 4px" role="img" aria-label="Who bears the loss at each point: ' + m.rows.map(function(r, i){ return lab[i] + ', ' + (r.buyer ? 'buyer' : r.argued ? 'argued' : r.ins ? 'insurer' : 'you'); }).join('; ') + '"><path d="M10 34H294" stroke="#DEDEDA" stroke-width="10" stroke-linecap="round"/><path d="M14 34H290" stroke="#fff" stroke-width="1.5" stroke-dasharray="8 6"/>'
+      + m.rows.map(function(r, i){ var col = r.buyer ? '#0C0C0C' : r.argued ? '#FF4F1F' : r.ins ? '#3B5B92' : '#9B2C2C', w = r.buyer ? 'Buyer' : r.argued ? 'Argued' : r.ins ? 'Insurer' : 'You';
+        return '<circle cx="' + xs[i] + '" cy="34" r="11" fill="' + col + '"/><g font-size="10" text-anchor="middle"><text x="' + xs[i] + '" y="14" fill="#0C0C0C">' + lab[i] + '</text><text x="' + xs[i] + '" y="62" fill="' + col + '" font-weight="700">' + w + '</text></g>'; }).join('') + '</svg><p class="note">If the load is destroyed at each point, who bears the loss under your contract.</p>';
   }
   var IX = {
     'split':'<strong>You separated two things most people join.</strong> You kept ownership until payment and moved the risk to the buyer at loading. The Act lets a contract do this, if it says so clearly.',
