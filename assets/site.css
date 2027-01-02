@@ -167,3 +167,6 @@ body:has(#pb-chat-inline) .pbc-launch{display:none}
 section[aria-label="Filters"]{padding-bottom:0}
 section[aria-label="Filters"]+section#results{padding-top:0}
 #results .group-h:first-of-type{margin-top:18px}
+
+/* the chat button leaves room under the page on phones: keep that room the footer colour */
+@media (max-width:520px){footer.site{box-shadow:0 72px 0 #0C0C0C}}
