@@ -6,9 +6,12 @@
 <title>For Teachers — The AI Prof</title>
 <meta name="description" content="How to run a free classroom business simulation, and how registered teachers get the teaching notes.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg?v=20270103">
-<link rel="stylesheet" href="../assets/site.css?v=20270103b">
-<link rel="stylesheet" href="../assets/home.css?v=20270103b">
+<link rel="stylesheet" href="../assets/site.css?v=20270104">
+<link rel="stylesheet" href="../assets/home.css?v=20270104">
+<link rel="stylesheet" href="../assets/depth.css?v=20270104">
 <script src="../assets/js/prof-bit-chat.js?v=20270103" defer></script>
+<script src="../assets/js/depth.js?v=20270104" defer></script>
+<script src="../assets/js/home.js?v=20270104" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/teachers/">
 <meta property="og:type" content="website">
@@ -42,8 +45,8 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <div class="page-head">
+<main>
+  <div class="depth-head" data-line="teachers"><div class="wrap page-head">
     <h1>Teach it in one hour.</h1>
     <div>
       <p class="lede" style="margin-bottom:16px">Never run a simulation before? Every one here has a student brief and a marking rubric, open to all, and a teaching note for registered teachers.</p>
@@ -51,6 +54,8 @@
       <p style="margin:6px 0 0"><a class="link-strong" href="../classroom/teacher.html">Teacher sign-in: my classes</a></p>
     </div>
   </div>
+  </div>
+  <div class="wrap">
   <section aria-labelledby="hour-h" style="padding-top:8px">
     <h2 id="hour-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">A one-hour class plan</h2>
     <ol class="hour">
@@ -58,6 +63,11 @@
       <li><b>30 min</b>Students decide on their phones or in a lab.</li>
       <li><b>20 min</b>Debrief with the teaching note and grade with the rubric.</li>
     </ol>
+    <div class="walk" id="walk" hidden>
+      <label for="walk-r">Walk through the hour</label>
+      <input id="walk-r" type="range" min="0" max="59" value="0">
+      <p aria-live="polite"><b id="walk-min">Minute 0</b> <span id="walk-say"></span></p>
+    </div>
     <p class="muted" style="margin:0">A suggested plan. Each simulation page gives its own timing. Built around the Delhi University BMS syllabus, and useful for B.Com, BBA and MBA classes too. We are independent: the university has not reviewed or approved this site.</p>
   </section>
   <section class="code-box" aria-labelledby="today-h" style="padding:24px">
@@ -123,6 +133,7 @@
       </div>
     </div>
   </section>
+  </div>
 </main>
 <footer class="site">
   <div class="wrap footer-grid">

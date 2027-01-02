@@ -10,7 +10,7 @@
 <style>
 :root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--marigold:#FF4F1F;--card:#FFFFFF;--muted:#55575C;--rule:#DEDEDA;--bad:#9B2C2C;--good:#12703F}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
 h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0 0 .5rem}
 h1{font-size:1.5rem}h2{font-size:1.2rem}h3{font-size:1rem}
 header,main{max-width:960px;margin:0 auto;padding:0 16px}
@@ -45,6 +45,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
 @media print{nav.tabs,.row,textarea,input,select,button,.noprint{display:none!important}section.card{border:none;padding:0}body{background:#fff}}
 </style>
+<link rel="stylesheet" href="../../assets/frame.css?v=20270104">
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/simulations/sim-002-zero-sum-trading/play.html">
 <meta property="og:type" content="website">
@@ -61,8 +62,9 @@ footer{max-width:960px;margin:24px auto;padding:16px;border-top:1px solid var(--
 <!-- seo:end -->
 </head>
 <body>
+<div class="ap-frame noprint"><div class="ap-in"><a class="ap-home" href="../../"><img src="../../assets/img/logo-mark.svg?v=20270103" alt="" width="28" height="28">The AI Prof</a><nav aria-label="Site"><a href="../../simulations/" aria-current="true">Simulations</a><a href="../../cases/">Cases</a><a href="../../students/" class="ap-x">Students</a><a href="../../teachers/" class="ap-x">Teachers</a></nav></div></div>
 <header>
-  <a class="wm" href="../../">The AI Prof</a>
+  <a class="wm ap-dup" href="../../">The AI Prof</a>
   <h1>Zero-Sum Trading — Facilitator Console</h1>
   <p class="sub">SIM-002 · Everything runs and stays on this device. <a href="./">Guide, brief and rubric</a></p>
 </header>

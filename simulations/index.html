@@ -6,8 +6,10 @@
 <title>Free business simulations by subject and topic — The AI Prof</title>
 <meta name="description" content="Free classroom business simulations by subject and topic: marketing, finance, strategy and more, each with a student brief and rubric, and a teaching note for registered teachers.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg?v=20270103">
-<link rel="stylesheet" href="../assets/site.css?v=20270103b">
+<link rel="stylesheet" href="../assets/site.css?v=20270104">
+<link rel="stylesheet" href="../assets/depth.css?v=20270104">
 <script src="../assets/data/catalogue.js?v=20270103b"></script>
+<script src="../assets/js/depth.js?v=20270104"></script>
 <script src="../assets/js/prof-bit.js?v=20270103" defer></script>
 <script src="../assets/js/prof-bit-chat.js?v=20270103" defer></script>
 <!-- seo:start -->
@@ -43,9 +45,10 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <section style="padding-top:40px">
-    <h1 style="font-size:2rem">Simulations</h1>
+<main>
+  <div class="depth-head" data-line="simulations"><section class="wrap" style="padding-top:40px;padding-bottom:30px">
+    <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin-bottom:6px">Pick a decision to make.</h1>
+    <p class="lede">Simulations by subject, level and topic. No login to play.</p>
     <div class="lib-search">
       <label for="paper">Your subject</label>
       <select id="paper" class="lib-paper"><option value="">All simulations</option></select>
@@ -53,8 +56,9 @@
       <input id="q" type="search" placeholder="e.g. pricing, SERVQUAL, 7 Ps, stock market, hotel" autocomplete="off">
       <p class="lib-hint">Try: <button type="button" class="hint" data-q="yield management">yield management</button><button type="button" class="hint" data-q="service quality">service quality</button><button type="button" class="hint" data-q="positioning">positioning</button><button type="button" class="hint" data-q="investing">investing</button></p>
     </div>
-  </section>
-  <section aria-label="Filters" style="padding-top:0">
+  </section></div>
+  <div class="wrap">
+  <section aria-label="Filters" style="padding-top:20px">
     <p class="lib-label">Level</p>
     <div class="subject-chips" id="stages" role="group" aria-label="Filter by level"></div>
     <details class="lib-more"><summary>More filters</summary>
@@ -125,6 +129,7 @@
       <a class="link-strong" href="../about/#contribute">Suggest or contribute →</a>
     </div>
   </section>
+  </div>
 </main>
 <footer class="site">
   <div class="wrap footer-grid">
@@ -164,7 +169,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
   function card(s){
     var soon = s.status === 'Coming soon';
     return (soon ? '<div class="card dashed" data-id="' + s.id + '">' : '<a class="card" href="../' + s.href + '" data-id="' + s.id + '">')
-      + (s.thumb ? '<div class="thumb"><img src="../' + s.thumb + '" alt="' + esc(s.thumbAlt) + '" width="900" height="333" loading="lazy"></div>' : '<div class="thumb-placeholder" aria-hidden="true">Coming soon</div>')
+      + (s.thumb ? '<div class="thumb"><img src="../' + s.thumb + '" alt="' + esc(s.thumbAlt) + '" width="900" height="333" loading="lazy"></div>' : soon ? '<div class="thumb-placeholder" aria-hidden="true">Coming soon</div>' : (window.APCOVER ? APCOVER(s.subjects[0]) : ''))
       + '<div class="card-tags"><span class="stage stage-' + s.stage.toLowerCase() + '">' + esc(s.stage) + '</span>' + (soon ? '<span class="meta">In rebuild</span>' : '<span class="tag">' + esc(s.status) + '</span>') + '<span class="meta">' + s.level.join(' / ') + '</span></div>'
       + '<h3>' + esc(s.title) + '</h3><p>' + esc(s.summary) + '</p>'
       + '<div class="tagset"><span>' + (s.runtime === 'browser' ? 'In browser' : 'Prompt pack') + '</span><span>' + esc(s.area) + '</span>' + (s.minutes ? '<span>' + esc(s.minutes) + '</span>' : '') + '</div>'
@@ -210,6 +215,7 @@ document.querySelector('.menu-toggle').addEventListener('click', function(){
       count.textContent = list.length ? plural(list) + (term ? ' for “' + term + '”' : '') : '';
     }
     res.innerHTML = html;
+    if (window.APREVEAL) APREVEAL(res.querySelectorAll('.card'));
     tilt();
     try {
       var u = new URL(location.href);
