@@ -1,5 +1,5 @@
 /* SIM-023 Kaveri Fresh: the screens for students, the teacher and the class board. MIT licence. */
-import { ROLES, NAMES, HEADS, MINE, STEPS, LIMIT, AWAY_MIN, GUESSERS, FACTS, OWNERS, TARGETS, words } from '../../server/game.js';
+import { ROLES, NAMES, HEADS, MINE, STEPS, LIMIT, AWAY_MIN, GUESSERS, FACTS, words } from '../../server/kaveri-shared.js';
 
 const WRITES = { board: 'Policy (up to 40 words), then the six choices you expect', bh: 'Plan (up to 50 words)', mkt: 'Choices 1 and 2', ops: 'Choices 3 and 4', fin: 'Choices 5 and 6' };
 const READS = { board: 'Company story and the owners’ note; the choices only after the policy', bh: 'Facts and the policy', mkt: 'Facts and the plan', ops: 'Facts and the plan', fin: 'Facts and the plan' };
@@ -15,8 +15,8 @@ const at = (step, mode) => ({ read: 1, board: 2, plan: 3, check: 4, talk1: 4, ta
 /* "B · Small" reads better than a bare letter. */
 const pickName = (i, x) => x ? x + ' · ' + FACTS.rows[i][x === 'A' ? 1 : 2].split(':')[0] : 'not marked';
 const DEBRIEF = ['Board: which word in your policy was read differently from what you meant?', 'Business Head: what did you add or drop?', 'Function heads: did you follow the paper or your target?', 'Whose guess at the policy was closer to it than the plan was?', 'Class: the Board’s marks are the intended strategy. The six choices are the realised strategy. Where did they part, and at which handover?', 'Did talking remove the conflict, or only make it visible?'];
-/* For the teacher only. */
-const TEACHER_NOTES = ['Call the gap an implementation gap: intended against realised. Do not call it emergent strategy: emergent means a pattern built up over time, and one round of six choices shows no pattern.', 'Say the trade-offs aloud. With the no-preservatives recipe, or with no bank loan, at most three of the four private targets can be met with nothing going wrong.', 'With two options per choice, a team matches about three of six by luck. Read the gap, not only the score.'];
+/* The last question is about talking, so the written version leaves it out. */
+const debrief = mode => mode === 'talk' ? DEBRIEF : DEBRIEF.slice(0, -1);
 const SCORE_RULES = ['Team score, out of 15: 2 points for each of the six choices that matches what your Board expected.', 'Plus 1 point for each problem avoided: out of money, rotting stock, wasted campaign.', 'Minus 2 for each role that sends nothing or leaves it half done.', 'Your private target is your own point, not the team’s. The Board has no target of its own.'];
 const STAY = 'Stay on this page until the scores show. If you switch apps or tabs, or lock your phone, for 5 seconds or more, your teacher sees it.';
 const BEFORE = ['Turn on Do Not Disturb, so calls and messages do not pop up.', 'Set your screen to stay on for as long as your phone allows, and keep it charged.', 'Do not pull down notifications, open other apps or reload this page while you play.'];
@@ -134,33 +134,34 @@ export function start({ root, screen, api, classId, poll = true }) {
   }
   const options = (i, value, set) => [h('p', { class: 'field' }, h('b', null, (i + 1) + '. ' + FACTS.rows[i][0])), h('div', { class: 'opts', role: 'group' }, ['A', 'B'].map((x, j) =>
     h('button', { type: 'button', class: value === x ? 'on' : '', 'aria-pressed': String(value === x), onclick: () => set(x) }, h('b', null, x + '. '), FACTS.rows[i][j + 1])))];
-  const targetCard = () => card(h('h3', null, 'Your private target'), h('p', null, data.view.targets[role]), h('p', { class: 'small muted' }, 'Keep it to yourself.'));
+  const targetCard = () => data.view.targets[role] ? card(h('h3', null, 'Your private target'), h('p', null, data.view.targets[role]), h('p', { class: 'small muted' }, 'Keep it to yourself.')) : null;
 
   function job() {
     const v = data.view, names = data.names, box = h('div', { class: 'card now' });
     const who = v.waiting.map(r => NAMES[r] + (names[r] ? ' (' + names[r] + ')' : '')).join(', ');
     const wait = (t) => box.append(h('h2', null, t || 'Wait'), h('p', null, who ? 'Waiting for: ' + who + '.' : 'Wait for the clock.'));
-    const final = (key, label, name) => h('div', { class: 'row' }, twice(key, label, 'Tap again. You cannot change it after.', () => { clearTimeout(tick); send(name, { ...extras(name), send: true }); }, 'primary'));
+    const final = (key, label, name, sure) => h('div', { class: 'row' }, twice(key, label, sure || 'Tap again. You cannot change it after.', () => { clearTimeout(tick); send(name, { ...extras(name), send: true }); }, 'primary'));
     const clashButton = () => twice('clash', 'CLASH: I cannot follow this and meet my target', 'Tap again to raise CLASH', () => send('clash'), 'danger');
     const is = r => role === r;
     if (v.step === 'read') {
       if (v.ready.includes(role)) wait('You are ready');
-      else box.append(h('h2', null, 'Read your job, your target and the facts below'), h('p', null, TURN[role]), h('p', null, 'Then press the button at the bottom.'));
+      else box.append(h('h2', null, v.targets[role] ? 'Read your job, your target and the facts below' : 'Read your job and the facts below'), h('p', null, TURN[role]), h('p', null, 'Then press the button at the bottom.'));
     } else if (v.step === 'board' && is('board') && !v.policy.sent) {
       box.append(h('h2', null, 'Write the company policy, alone'), h('p', null, 'Say what matters most and what must not happen. Only the Business Head will read it.'), h('p', { class: 'paper' }, v.owners), ...writing('policy', 'Company policy', LIMIT.policy, v.policy.text),
         h('p', { class: 'small muted' }, 'After you send it, the list of choices opens.'), final('send-policy', 'Send the policy', 'policy'));
     } else if (v.step === 'plan' && is('board') && !v.marked) {
-      box.append(h('h2', null, 'Mark what you expect your team to choose'), h('p', null, 'Your policy is locked. Nobody sees these marks until the game is over. Mark them before the clock ends.'),
+      box.append(h('h2', null, 'Mark what you expect your team to choose'), h('p', null, 'Your policy is locked. Nobody sees these marks until the game is over. Do not tell anyone what you mark, even during a talk. Mark them before the clock ends.'),
         ...[0, 1, 2, 3, 4, 5].map(i => options(i, expected()[i], x => { const e = expected().slice(); e[i] = x; typed[v.step + ':expect'] = e; render(true); draft('expect', () => extras('expect')); })).flat(),
         final('send-expect', 'Send what I expect', 'expect'));
     } else if (GUESSERS[role]?.includes(v.step) && !v.guess[role]?.sent) {
       box.append(h('h2', null, 'While you wait: guess the Board’s policy'), h('p', null, 'What do you think the Board wrote? Nobody else sees it until the end. It is not scored.'), ...writing('guess', 'My guess', LIMIT.guess, v.guess[role]?.text), final('send-guess', 'Lock my guess', 'guess'));
     } else if (v.step === 'plan' && is('bh') && !v.planSent) {
-      box.append(h('h2', null, 'Read the policy and write the plan'), h('p', null, 'The function heads see only your plan. You cannot explain it aloud.'), ...writing('plan', 'Your plan', LIMIT.plan, v.draft), final('send-plan', 'Send the plan', 'plan'));
+      box.append(h('h2', null, 'Read the policy and write the plan'), h('p', null, 'The function heads see only your plan. You cannot explain it aloud.'), ...writing('plan', 'Your plan', LIMIT.plan, v.draft), final('send-plan', 'Send the plan', 'plan', data.game.mode === 'talk' ? 'Tap again. Only a CLASH talk reopens it.' : ''));
       if (data.game.mode === 'talk' && !v.clashBy.includes('bh')) box.append(h('div', { class: 'row' }, clashButton()));
       else if (v.clashBy.includes('bh')) box.append(h('p', null, h('b', null, 'CLASH raised. '), 'Still send your plan. The talk comes after the function heads read it.'));
     } else if ((v.step === 'talk1' && (is('board') || is('bh'))) || v.step === 'talk2') {
       box.append(h('h2', null, v.step === 'talk1' ? 'Talk now: Board and Business Head' : 'Talk now: the whole team'), h('p', null, 'Talk about the clash. The Business Head may rewrite the plan.'));
+      if (is('board')) box.append(h('p', null, h('b', null, 'Do not say what you marked.')));
       if (is('bh')) box.append(...writing('plan', 'New plan', LIMIT.plan, v.draft), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', onclick: () => send('plan', { ...extras('plan'), send: true }) }, 'Send the new plan')));
     } else if (v.step === 'check' && HEADS.includes(role) && !v.seen[role]) {
       box.append(h('h2', null, 'Read the plan'), h('p', null, 'Can you follow it and still meet your target?'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', onclick: () => send('follow') }, 'Yes, I can'), clashButton()));
@@ -181,14 +182,14 @@ export function start({ root, screen, api, classId, poll = true }) {
       list(['Choices that match the Board: ' + r.matched + ' of 6 (+' + r.parts.intent + ')', 'Problems avoided: ' + r.parts.safe + ' of 3 (+' + r.parts.safe + ')', r.missed.length ? 'Not sent: ' + r.missed.map(x => NAMES[x]).join(', ') + ' (' + r.parts.missed + ')' : 'Everyone sent their part']),
       h('p', null, r.wrong.length ? 'Gone wrong: ' + r.wrong.join(', ') + '.' : 'Nothing went wrong.'),
       h('p', null, 'Online sales ' + crore(r.online) + ', shop sales ' + crore(r.shop) + ', total ' + crore(r.total) + '. Spend ₹' + r.spend + ' crore from a budget of ₹' + r.budget + ' crore.')),
-    own.length ? card(h('h2', null, 'Your own target'), h('ul', null, own.map(([x, met]) => h('li', null, TARGETS[x] + ' ', h('span', { class: met ? 'in-ok' : 'in-no' }, met ? '✓ met, 1 point for you' : '✗ missed'))))) : null,
+    own.length ? card(h('h2', null, 'Your own target'), h('ul', null, own.map(([x, met]) => h('li', null, v.targets[x] + ' ', h('span', { class: met ? 'in-ok' : 'in-no' }, met ? '✓ met, 1 point for you' : '✗ missed'))))) : null,
     card(h('h2', null, 'What the Board meant and what happened'),
       h('p', null, h('b', null, 'Policy')), h('div', { class: 'paper' }, v.policy.text || 'The Board sent nothing.'),
       h('p', null, h('b', null, 'Plan')), h('div', { class: 'paper' }, v.plan || 'No plan was sent.'),
       guesses.length ? [h('p', null, h('b', null, 'What people guessed the policy said')), guesses.map(([x, t]) => h('div', { class: 'paper' }, h('b', null, NAMES[x] + ': '), t))] : null,
       h('div', { class: 'scroll' }, h('table', null, h('tr', null, ['Choice', 'Board expected', 'Team did'].map(x => h('th', null, x))), FACTS.rows.map((row, i) => h('tr', null, h('th', null, (i + 1) + '. ' + row[0]), h('td', null, pickName(i, v.expect[i])), h('td', { class: v.picks[i] && v.expect[i] === v.picks[i] ? 'in-ok' : 'in-no' }, v.picks[i] ? pickName(i, v.picks[i]) : pickName(i, r.choices[i]) + ' (nothing sent)'))))),
       h('p', { class: 'small muted' }, 'When a function head sends nothing, the company drifts to the low-spend option.')),
-    details('debrief', 'Talk about it', true, list(DEBRIEF, 'ol'))];
+    details('debrief', 'Talk about it', true, list(debrief(data.game.mode), 'ol'))];
   }
   const crore = n => (n >= 0 ? '+' : '−') + '₹' + Math.abs(n) + ' crore';
 
@@ -204,7 +205,7 @@ export function start({ root, screen, api, classId, poll = true }) {
       const free = ROLES.filter(r => !d.names[r]).length;
       out.push(card(h('h2', null, 'Your team runs Kaveri Fresh, a snack company'), h('p', null, 'The top person writes a policy. It travels down on paper, and others must act on it. The company and every number are invented.')),
         h('div', { class: 'card' }, h('h2', null, 'Before you pick a role'), list(BEFORE), h('p', null, h('b', null, STAY)),
-          h('ul', null, h('li', null, 'Once you send something, you cannot change it.'), h('li', null, data.game.mode === 'talk' ? 'No talking, unless someone raises CLASH.' : 'No talking until the scores.')),
+          h('ul', null, h('li', null, data.game.mode === 'talk' ? 'Once you send something, you cannot change it. One exception: after a CLASH, the Business Head may rewrite the plan.' : 'Once you send something, you cannot change it.'), h('li', null, data.game.mode === 'talk' ? 'No talking, unless someone raises CLASH.' : 'No talking until the scores.'), data.game.mode === 'talk' && h('li', null, 'The Board never says what it marked, even in a talk.')),
           v.mine.length ? null : h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: agreed, onchange: e => { agreed = e.target.checked; render(true); } }), h('span', null, 'I have read this and turned on Do Not Disturb.'))),
         h('div', { class: 'card now' }, h('h2', null, v.mine.length ? 'You are the ' + NAMES[v.mine[0]] : 'Pick one role'),
           h('p', null, 'The clock starts when all five roles are taken. Still free: ' + free + '.'),
@@ -259,7 +260,7 @@ export function start({ root, screen, api, classId, poll = true }) {
         t.policy || t.plan ? details('text' + t.id, 'What they wrote', false, h('p', null, h('b', null, 'Policy')), h('div', { class: 'paper' }, t.policy || 'Nothing yet.'), h('p', null, h('b', null, 'Plan')), h('div', { class: 'paper' }, t.plan || 'Nothing sent yet.'), Object.entries(t.guesses).map(([x, g]) => h('p', { class: 'small' }, h('b', null, NAMES[x] + ' guessed: '), g.text))) : null,
         t.result ? h('p', null, h('b', null, t.result.points + ' / 15'), ' · gap ' + t.result.gap + ' of 6 · own targets met: ' + (Object.entries(t.result.own).filter(([, met]) => met).map(([x]) => NAMES[x]).join(', ') || 'none') + (t.result.wrong.length ? ' · ' + t.result.wrong.join(', ') : '')) : null));
     }
-    out.push(details('debrief', 'Debrief (only on your screen)', false, list(DEBRIEF, 'ol'), h('h3', null, 'Owners’ note the Board saw'), h('p', null, OWNERS), h('h3', null, 'Private targets'), h('ul', null, ['bh', 'mkt', 'ops', 'fin'].map(x => h('li', null, h('b', null, NAMES[x] + ': '), TARGETS[x]))), h('h3', null, 'Notes for you'), list(TEACHER_NOTES)),
+    out.push(details('debrief', 'Debrief (only on your screen)', false, list(debrief(d.game.mode), 'ol'), h('h3', null, 'Owners’ note the Board saw'), h('p', null, d.sheet.owners), h('h3', null, 'Private targets'), h('ul', null, ['bh', 'mkt', 'ops', 'fin'].map(x => h('li', null, h('b', null, NAMES[x] + ': '), d.sheet.targets[x]))), h('h3', null, 'Notes for you'), list(d.sheet.notes)),
       card(h('h3', null, 'Run it again'), h('p', { class: 'small muted' }, 'A new game starts every team afresh. Earlier games stay saved until you delete them.'), opener(),
         h('div', { class: 'row' }, twice('delete', 'Delete all Kaveri Fresh data for this class', 'Tap again to delete for good', () => teach('delete'), 'danger'))));
     return out;

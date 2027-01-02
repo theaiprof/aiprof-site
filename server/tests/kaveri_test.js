@@ -97,6 +97,10 @@ is('typed choices count, nothing typed is missed', end.result.choices.join('') =
 is('two points a match, one a problem avoided, targets kept out of the team score', end.result.matched === 4 && end.result.parts.intent === 8 && end.result.points === Math.max(0, 8 + end.result.parts.safe - 2));
 is('a student sees only their own target', Object.keys(end.result.own).join() === 'board'.slice(0, 0) && Object.keys((await get('c')).view.result.own).join() === 'mkt' && !('targets' in end.result) && Object.keys((await get('c')).view.targets).join() === 'mkt');
 is('the owners note stays with the Board', !!(await get('a')).view.owners && !(await get('c')).view.owners);
+const page = ['../../simulations/sim-023-kaveri-fresh/kf.js', '../../simulations/sim-023-kaveri-fresh/live.js', '../kaveri-shared.js'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+is('the page carries no private text', [KF.OWNERS, ...Object.values(KF.TARGETS), ...KF.TEACHER_NOTES].every(t => !page.includes(t)) && !/from '[^']*game\.js'/.test(page));
+is('the Board has no private target', !('board' in KF.TARGETS) && !('board' in (await get('a')).view.targets));
+is('the teacher screen gets the sheet from the server', (await teach('get')).sheet.targets.fin === KF.TARGETS.fin);
 is('guesses open at the end', (await get('d')).view.guesses.mkt === 'Grow fast');
 is('the team sees its score', (await get('f')).view.result.points === end.result.points);
 board = await call('kfBoard', { classId }, kid.g.token);

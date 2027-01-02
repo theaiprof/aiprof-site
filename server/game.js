@@ -1,48 +1,23 @@
 /* SIM-023 Kaveri Fresh: the rules of the live team game. No database and no screen code here,
-   so the Worker and the tests run exactly the same rules. MIT licence; game text CC BY-NC-SA 4.0. */
-export const ROLES = ['board', 'bh', 'mkt', 'ops', 'fin'];
-export const NAMES = { board: 'Board', bh: 'Business Head', mkt: 'Marketing Head', ops: 'Operations Head', fin: 'Finance Head' };
-export const HEADS = ['mkt', 'ops', 'fin'];
-export const MINE = { mkt: [0, 1], ops: [2, 3], fin: [4, 5] };
-export const STEPS = { lobby: 'Picking roles', read: 'Read the facts', board: 'Board writes the policy', plan: 'Business Head writes the plan', check: 'Function heads read the plan', talk1: 'Board and Business Head talk', talk2: 'Whole team talks', choose: 'Function heads choose', done: 'Finished' };
-export const MINUTES = { written: { read: 7, board: 6, plan: 7, choose: 8 }, talk: { read: 7, board: 6, plan: 7, check: 3, talk1: 3, talk2: 5, choose: 3 } };
-export const LIMIT = { policy: 40, plan: 50, guess: 40 };
-/* Who writes a private guess at the policy while waiting, and until which step. */
-export const GUESSERS = { bh: ['board'], mkt: ['board', 'plan'], ops: ['board', 'plan'], fin: ['board', 'plan'] };
+   so the Worker and the tests run exactly the same rules.
+   The page never loads this file; it loads kaveri-shared.js. MIT licence; game text CC BY-NC-SA 4.0. */
+import { ROLES, NAMES, HEADS, MINE, STEPS, MINUTES, LIMIT, GUESSERS, AWAY_MIN, FACTS, words } from './kaveri-shared.js';
+export { ROLES, NAMES, HEADS, MINE, STEPS, MINUTES, LIMIT, GUESSERS, AWAY_MIN, FACTS, words };
 export const GRACE = 4000;
-/* Shorter absences, such as a banner tapped away, are not flagged. */
-export const AWAY_MIN = 5000;
 
-export const FACTS = {
-  intro: 'Kaveri Fresh sells snacks and ready-to-cook food. Sales are ₹140 crore a year: ₹101 crore through neighbourhood shops and ₹39 crore online through 10-minute delivery apps. Online is growing fast.',
-  rows: [
-    ['Online campaign', 'Big: costs ₹10 crore, online sales +₹10 crore', 'Small: costs ₹3 crore, online sales +₹4 crore'],
-    ['Online discounts', 'Yes: online +₹4 crore, shop sales −₹6 crore', 'No: no change'],
-    ['Recipe', 'No preservatives: costs ₹4 crore, food lasts 30 days', 'Natural stabiliser: costs ₹1 crore, food lasts 90 days, cannot be called preservative-free'],
-    ['Products sold online', '12: costs ₹3 crore, online sales +₹4 crore', '4: costs nothing'],
-    ['Unsold stock in shops', 'Take it back: costs ₹2 crore', 'Refuse: shop sales −₹3 crore, or −₹8 crore if food lasts 30 days'],
-    ['Budget', '₹12 crore, own cash', '₹20 crore, with a bank loan']
-  ],
-  wrong: [
-    ['Out of money', 'total spend is more than the budget'],
-    ['Rotting stock', '30-day food (3A) and shops cannot return it (5B)'],
-    ['Wasted campaign', 'big campaign (1A) with only 4 products (4B). Online sales then fall by ₹4 crore']
-  ]
-};
 export const OWNERS = 'The investors want fast growth this year. The founder wants food with no preservatives. The family dislikes bank loans. The shopkeepers built this company. You may not be able to please all four. Decide what matters most.';
 export const TARGETS = {
-  board: 'Say what matters most, in your policy.',
   bh: 'Total sales up by ₹10 crore or more.',
   mkt: 'Online sales up by ₹12 crore or more.',
   ops: 'Choices 3 and 4 cost ₹4 crore or less together.',
   fin: 'Total spend fits the budget, and no loan unless spend is above ₹12 crore.'
 };
+export const TEACHER_NOTES = ['Call the gap an implementation gap: intended against realised. Do not call it emergent strategy: emergent means a pattern built up over time, and one round of six choices shows no pattern.', 'Say the trade-offs aloud. With the no-preservatives recipe, or with no bank loan, at most three of the four private targets can be met with nothing going wrong.', 'With two options per choice, a team matches about three of six by luck. Read the gap, not only the score.', 'In the talk version, the Board must not say what it marked. Stop a Board that does.'];
 /* What the company does when a function head sends nothing: the low-spend option. */
 export const DRIFT = ['B', 'B', 'B', 'B', 'B', 'A'];
 
 export const fresh = () => ({ seats: {}, step: 'lobby', ends: null, left: null, ready: {}, policy: { text: '', expect: [null, null, null, null, null, null], sent: false, marked: false }, guess: {}, plan: { text: '', final: '', sent: false }, picks: [null, null, null, null, null, null], sent: {}, clash: [], seen: {}, away: {} });
 
-export const words = t => String(t || '').trim().split(/\s+/).filter(Boolean);
 export const cut = (t, n) => { const w = words(t); return w.length > n ? w.slice(0, n).join(' ') : String(t || '').trim(); };
 /* The kit's rule: no choice numbers or A/B letters on paper. */
 /* "1A", "1a", "3 B", "choice 2" or "option A"; not "2 a day". */
@@ -256,7 +231,7 @@ export function score(s) {
 export function view(s, uid) {
   const mine = rolesOf(s, uid), has = r => mine.includes(r), done = s.step === 'done', talking = s.step === 'talk1' || s.step === 'talk2';
   const v = { step: s.step, run: s.run || 0, ends: s.ends, left: s.left, mine, taken: ROLES.filter(r => s.seats[r]), waiting: waiting(s), rounds: rounds(s), ready: Object.keys(s.ready), clash: s.clash.length > 0, clashBy: s.clash.slice() };
-  v.targets = Object.fromEntries(mine.map(r => [r, TARGETS[r]]));
+  v.targets = Object.fromEntries(mine.filter(r => TARGETS[r]).map(r => [r, TARGETS[r]]));
   if (has('board')) v.owners = OWNERS;
   if (has('board') || done || (has('bh') && PAST.board.includes(s.step))) v.policy = { text: s.policy.text, sent: s.policy.sent };
   if (has('board') || done) v.expect = s.policy.expect;
