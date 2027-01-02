@@ -128,23 +128,62 @@
     }
   }
 
-  /* Students | Teachers. #students and #teachers open the matching side. */
-  var tabs = $$('.who-tabs button');
-  if (tabs.length) {
+  /* Tabs. A visitor can link straight to their own view, e.g. #teachers or #partners. */
+  $$('[data-tabs]').forEach(function(set){
+    var tabs = $$('[role=tab]', set), panels = $$('[role=tabpanel]', set);
     var pick = function(k){
-      tabs.forEach(function(b){ var on = b.getAttribute('data-who') === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-      $$('.who-panel').forEach(function(p){ p.hidden = p.getAttribute('data-who') !== k; });
+      tabs.forEach(function(b){ var on = b.getAttribute('data-tab') === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+      panels.forEach(function(p){ p.hidden = p.getAttribute('data-tab') !== k; });
     };
     tabs.forEach(function(b, i){
-      b.addEventListener('click', function(){ pick(b.getAttribute('data-who')); });
+      b.addEventListener('click', function(){ pick(b.getAttribute('data-tab')); });
       b.addEventListener('keydown', function(e){
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var n = tabs[(i + 1) % tabs.length]; pick(n.getAttribute('data-who')); n.focus();
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        var n = tabs[(i + step + tabs.length) % tabs.length]; pick(n.getAttribute('data-tab')); n.focus();
       });
     });
-    var fromHash = function(){ var h = location.hash.slice(1); if (h === 'students' || h === 'teachers') pick(h); };
-    pick('students'); fromHash(); window.addEventListener('hashchange', fromHash);
+    var fromHash = function(){ var h = location.hash.slice(1); if (tabs.some(function(b){ return b.getAttribute('data-tab') === h; })) pick(h); };
+    pick(tabs[0].getAttribute('data-tab')); fromHash(); window.addEventListener('hashchange', fromHash);
+  });
+
+  /* Suggestions under the search box, from the same catalogue as the library. */
+  var find = $('#find-q');
+  if (find && window.AIPROF) {
+    var list = $('#find-list');
+    find.addEventListener('input', function(){
+      var term = find.value.trim();
+      var hits = term.length < 3 ? [] : window.AIPROF.search(term, {}).filter(function(s){ return s.play && s.status !== 'Coming soon'; }).slice(0, 4);
+      list.innerHTML = hits.map(function(s){ return '<li><a href="' + esc(s.href) + '"><b>' + esc(s.title) + '</b> ' + esc(s.subjects[0]) + '</a></li>'; }).join('')
+        || (term.length < 3 ? '' : '<li class="none">No match yet. Try another word, or ask us below.</li>');
+    });
   }
+
+  /* Real screens: pick one, or let them turn unless the device asks for less motion. */
+  var slider = $('#slider');
+  if (slider) {
+    var shots = $$('.slides img', slider), dots = $$('.dots button', slider), at = 0, timer = null;
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var go = function(i){
+      at = (i + shots.length) % shots.length;
+      shots.forEach(function(im, k){ im.hidden = k !== at; });
+      dots.forEach(function(d, k){ d.setAttribute('aria-pressed', k === at ? 'true' : 'false'); });
+    };
+    var stop = function(){ if (timer) { window.clearInterval(timer); timer = null; } };
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ stop(); still = true; go(k); }); });
+    var run = function(){ stop(); if (!still) timer = window.setInterval(function(){ go(at + 1); }, 6000); };
+    slider.addEventListener('mouseenter', stop); slider.addEventListener('mouseleave', run);
+    slider.addEventListener('focusin', stop);
+    run();
+  }
+
+  /* Topic request: writes the mail in the visitor's own app. Nothing is sent from here. */
+  var send = $('#ask-send');
+  if (send) send.addEventListener('click', function(){
+    var note = $('#ask-note').value.trim();
+    window.location.href = 'mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request')
+      + '&body=' + encodeURIComponent((note || '(describe the topic or paste a syllabus line here)') + '\n\nSent from aiprof.org.in');
+  });
 
   var C = window.AIPROF;
   var live = C ? C.sims.filter(function(s){ return s.play && s.status !== 'Coming soon'; }) : [];

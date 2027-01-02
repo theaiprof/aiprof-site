@@ -9,13 +9,14 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg?v=20270103">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=20270104">
-<link rel="stylesheet" href="assets/home.css?v=20270104b">
+<link rel="stylesheet" href="assets/home.css?v=20270105">
 <link rel="stylesheet" href="assets/depth.css?v=20270104b">
 <script src="assets/data/catalogue.js?v=20270103b" defer></script>
 <script src="assets/data/pulse-index.js?v=20270103" defer></script>
 <script src="assets/js/class-lock.js?v=20270103" defer></script>
 <script src="assets/js/depth.js?v=20270104" defer></script>
-<script src="assets/js/home.js?v=20270104" defer></script>
+<script src="assets/js/home.js?v=20270105" defer></script>
+<script src="assets/js/prof-bit.js?v=20270103" defer></script>
 <script src="assets/js/prof-bit-chat.js?v=20270103" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/">
@@ -53,20 +54,28 @@
 <main>
   <section class="hl" id="hotel" aria-labelledby="hl-h">
     <div class="hl-floor" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hl-day">
-        <span id="day-label">Try a decision</span>
-        <div class="days" id="days" role="group" aria-label="Choose a business" hidden></div>
-      </div>
-      <div class="hl-top">
+    <div class="wrap hl-top">
+      <div class="hl-brand">
+        <p class="hl-kicker">Theory · Tool · Reality</p>
         <h1 id="hl-h">Every decision moves the line.</h1>
-        <div class="hl-ask">
-          <p id="ask">Your 40-room hotel fills 16 rooms at ₹4,000 a night and loses ₹10,400 a day in the monsoon. What do you do?</p>
-          <div class="moves" role="group" aria-label="Your move">
-            <button type="button" data-move="0" aria-pressed="false">Cut the price to ₹3,000</button>
-            <button type="button" data-move="1" aria-pressed="false">Hold at ₹4,000</button>
-            <button type="button" data-move="2" aria-pressed="false">Sell 12 rooms to a company</button>
-          </div>
+        <p class="hl-sub">Free business simulations for every classroom.</p>
+        <p class="hl-lede">A student brief and rubric with every simulation, teaching notes for registered teachers, and UG and PG levels in most. No login to play, and it runs on a phone over a slow connection.</p>
+        <div class="hl-actions">
+          <a class="cta" href="simulations/">Browse simulations</a>
+          <a class="cta ghost" href="join/">Join your class</a>
+        </div>
+        <p class="hl-more"><a href="teachers/">I’m a teacher: where do I start?</a> <a href="reality/">Business news with theory</a></p>
+      </div>
+      <div class="hl-play">
+        <div class="hl-day">
+          <span id="day-label">Try a decision</span>
+          <div class="days" id="days" role="group" aria-label="Choose a business" hidden></div>
+        </div>
+        <p id="ask">Your 40-room hotel fills 16 rooms at ₹4,000 a night and loses ₹10,400 a day in the monsoon. What do you do?</p>
+        <div class="moves" role="group" aria-label="Your move">
+          <button type="button" data-move="0" aria-pressed="false">Cut the price to ₹3,000</button>
+          <button type="button" data-move="1" aria-pressed="false">Hold at ₹4,000</button>
+          <button type="button" data-move="2" aria-pressed="false">Sell 12 rooms to a company</button>
         </div>
       </div>
     </div>
@@ -92,9 +101,44 @@
     </div>
   </section>
 
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>to play, for every student</dt><dd>₹0</dd></div>
+        <div><dt>logins needed to play</dt><dd>0</dd></div>
+        <div><dt>runs on a slow connection</dt><dd>3G</dd></div>
+        <div><dt>simulations</dt><dd data-count="sims">26</dd></div>
+        <div><dt>subjects</dt><dd data-count="subjects">10</dd></div>
+      </dl>
+      <p>Built around the Delhi University BMS syllabus, and useful for B.Com, BBA and MBA classes too. We are independent: the university has not reviewed or approved this site.</p>
+    </div>
+  </section>
+
   <section class="tape" aria-label="New on the site" hidden>
     <div class="tape-view"><ul class="tape-run"></ul></div>
     <button type="button" class="tape-btn" aria-pressed="false">Pause</button>
+  </section>
+
+  <section class="who" aria-labelledby="who-h" id="start">
+    <span id="students"></span><span id="teachers"></span><span id="families"></span><span id="colleges"></span><span id="partners"></span>
+    <div class="wrap">
+      <h2 class="sec-h" id="who-h">Who are you here as?</h2>
+      <div data-tabs="who">
+        <div class="who-tabs" role="tablist" aria-labelledby="who-h"><button type="button" role="tab" id="tab-students" data-tab="students" aria-controls="panel-students" aria-selected="true">Student</button><button type="button" role="tab" id="tab-teachers" data-tab="teachers" aria-controls="panel-teachers" aria-selected="false">Teacher</button><button type="button" role="tab" id="tab-families" data-tab="families" aria-controls="panel-families" aria-selected="false">Parent or family</button><button type="button" role="tab" id="tab-colleges" data-tab="colleges" aria-controls="panel-colleges" aria-selected="false">College leader</button><button type="button" role="tab" id="tab-partners" data-tab="partners" aria-controls="panel-partners" aria-selected="false">Funder or partner</button></div>
+        <div class="who-panel" id="panel-students" data-tab="students" role="tabpanel" aria-labelledby="tab-students"><div class="trio"><div><h3>Join your class</h3><p>Type the code your teacher shows on the screen.</p><form class="join-form" data-join="" novalidate><input id="code-st" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher"><button class="cta solid-ledger" type="submit">Join</button><p class="join-msg" role="alert"></p></form></div><div><h3>Play on your own</h3><p><span data-sim-count>26</span> simulations, tagged Basic, Mid or Advanced. Start with Basic.</p><a class="cta outline" href="simulations/?stage=Basic">Start with Basic</a></div><div><h3>You’re the manager</h3><p>Three quick decisions on credit, a price war and ₹50 lakh. Know a teacher? <a href="https://wa.me/?text=Check%20out%20The%20AI%20Prof%20%E2%80%94%20free%20business%20simulations%20for%20class%2C%20no%20login%3A%20https%3A%2F%2Faiprof.org.in">Send this site on WhatsApp</a>.</p><a class="cta" href="students/">Open the students page</a></div></div></div><div class="who-panel" id="panel-teachers" data-tab="teachers" role="tabpanel" aria-labelledby="tab-teachers" hidden><div class="trio"><div><h3>Never run one before?</h3><p>Every simulation has a student brief and a marking rubric. Registered teachers also get the teaching note, free: timing, answers and debrief questions.</p><a class="cta" href="teachers/">Run your first simulation</a></div><div><h3>Class in 10 minutes</h3><p>Pick a subject, your time, and phones or no phones. Get one activity to run now.</p><a class="cta outline" href="teachers/ten/">Find an activity</a></div><div><h3>Your classes</h3><p>Sign in to make class codes and see leaderboards. Faculty workshops are in preparation.</p><a class="cta outline" href="classroom/teacher.html">Teacher sign-in</a></div></div></div><div class="who-panel" id="panel-families" data-tab="families" role="tabpanel" aria-labelledby="tab-families" hidden><div class="trio"><div><h3>What your child does here</h3><p>Makes business decisions for invented firms, sees the result and learns the idea behind it. Free, with no advertising and no account needed to play.</p><a class="cta outline" href="about/#privacy">How data is handled</a></div><div><h3>Take it home · हिंदी</h3><p>Four simple tools for a family shop: cost, price, money owed and stock.</p><a class="cta" href="take-home/">Open the tools</a></div><div><h3>Learn the books of a shop</h3><p>The Kirana Ledger runs one festival month of a grocery store.</p><a class="cta outline" href="simulations/sim-007-kirana-ledger/">See the ledger game</a></div></div></div><div class="who-panel" id="panel-colleges" data-tab="colleges" role="tabpanel" aria-labelledby="tab-colleges" hidden><div class="trio"><div><h3>What it costs</h3><p>Nothing for students. Teaching notes are free for registered teachers. A phone browser is enough, and nothing needs installing.</p><a class="cta outline" href="simulations/">See all subjects</a></div><div><h3>What you should know</h3><p>No advertising, cookies or analytics. Class sign-in is optional, and the privacy note says what it stores.</p><a class="cta outline" href="about/#privacy">Read the privacy note</a></div><div><h3>Bring it to your department</h3><p>Ask about a faculty workshop on teaching with simulations. Dates are not fixed yet.</p><a class="cta" href="mailto:hey@aiprof.org.in?subject=Faculty%20workshop%20request">Request a workshop</a></div></div></div><div class="who-panel" id="panel-partners" data-tab="partners" role="tabpanel" aria-labelledby="tab-partners" hidden><div class="trio"><div><h3>The mission</h3><p>Practice-based business education for students and teachers who cannot pay for commercial simulations.</p><a class="cta outline" href="about/">About this initiative</a></div><div><h3>What is already live</h3><p><span data-sim-count>26</span> simulations, 3 cases and <span data-count="stories">20</span> short business stories with theory. Content is open (CC BY-NC-SA 4.0) and the code is MIT.</p><a class="cta outline" href="reality/">See the business stories</a></div><div><h3>Support the work</h3><p>Organisations that want to fund, host a workshop or partner can write to us at hey@aiprof.org.in.</p><a class="cta" href="mailto:hey@aiprof.org.in?subject=Supporting%20The%20AI%20Prof">Partner or support</a></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="how-h" style="margin-bottom:28px">Theory, then a tool, then reality.</h2>
+      <div class="three">
+        <div><p class="eyebrow">1 · Theory</p><p>The concept in one page, mapped to the syllabus topic it teaches.</p></div>
+        <div><p class="eyebrow">2 · Tool</p><p>Students make real decisions and live with the results, in the browser.</p></div>
+        <div><p class="eyebrow">3 · Reality</p><p>A guided debrief connects what happened in class to how real firms behave. <a href="reality/">See recent business moves, explained with theory</a></p></div>
+      </div>
+    </div>
   </section>
 
   <section class="layers" id="layers" aria-labelledby="layers-h">
@@ -109,54 +153,34 @@
     </div>
   </section>
 
-  <section class="who" aria-label="Start as a student or a teacher" id="start">
-    <span id="students"></span><span id="teachers"></span>
+  <section aria-labelledby="explore-h" id="explore">
     <div class="wrap">
-      <div class="who-tabs" role="tablist" aria-label="Who are you">
-        <button type="button" role="tab" id="tab-students" data-who="students" aria-controls="panel-students" aria-selected="true">Students</button>
-        <button type="button" role="tab" id="tab-teachers" data-who="teachers" aria-controls="panel-teachers" aria-selected="false">Teachers</button>
+      <div class="sec-head">
+        <h2 class="sec-h" id="explore-h">Explore.</h2>
+        <form class="find" action="simulations/" method="get" role="search">
+          <label for="find-q">Find a simulation by topic</label>
+          <div><input id="find-q" name="q" type="search" placeholder="e.g. pricing, SERVQUAL, hotel" autocomplete="off"><button class="cta solid-ledger" type="submit">Search</button></div>
+          <ul id="find-list" aria-live="polite"></ul>
+        </form>
       </div>
-      <div class="who-panel" id="panel-students" data-who="students" role="tabpanel" aria-labelledby="tab-students">
-        <div class="trio">
-          <div>
-            <h3>Join your class</h3>
-            <p>Type the code your teacher shows on the screen.</p>
-            <form class="join-form" data-join="" novalidate>
-            <input id="code-top" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher">
-            <button class="cta solid-ledger" type="submit">Join</button>
-            <p class="join-msg" role="alert"></p>
-          </form>
-          </div>
-          <div>
-            <h3>Play on your own</h3>
-            <p><span data-sim-count>26</span> simulations, each tagged Basic, Mid or Advanced. Start with Basic. No login needed.</p>
-            <a class="cta outline" href="simulations/?stage=Basic">Start with Basic</a>
-          </div>
-          <div>
-            <h3>You’re the manager</h3>
-            <p>Credit, a price war, ₹50 lakh to invest. Three quick decisions, then the full simulations.</p>
-            <a class="cta" href="students/">Open the students page</a>
-          </div>
+      <div data-tabs="explore">
+        <div class="who-tabs small" role="tablist" aria-label="Explore"><button type="button" role="tab" id="tab-course" data-tab="course" aria-controls="panel-course" aria-selected="true">By course</button><button type="button" role="tab" id="tab-newest" data-tab="newest" aria-controls="panel-newest" aria-selected="false">Newest</button><button type="button" role="tab" id="tab-cases" data-tab="cases" aria-controls="panel-cases" aria-selected="false">Cases</button></div>
+        <div id="panel-course" data-tab="course" role="tabpanel" aria-labelledby="tab-course">
+          <div class="cards"><a class="card" href="simulations/sim-002-zero-sum-trading/"><div class="thumb"><img src="assets/img/card-thumb-sim002.webp?v=20270103" alt="Cumulative standings table from a real Zero-Sum Trading session" width="900" height="333" loading="lazy"></div><span class="tag">Pilot</span><h3>Zero-Sum Trading</h3><p class="meta">Finance · Strategy · UG and PG · 60–75 min per round · solo practice</p><p>Fund or Divest a company before and after a team pitch, staking ₹1–15 Cr. The wrong side pays the right side.</p></a><a class="card" href="simulations/?q=DSC%2016"><div class="thumb"><img src="assets/img/card-thumb-sim012.svg?v=20270103" alt="A profit ladder beside a value chain, from Initiating Coverage" width="900" height="333" loading="lazy"></div><span class="tag">New</span><h3>Business Strategies: four simulations, one per unit</h3><p class="meta">DU BMS DSC 16 · UG and PG · 60 min in class · solo modes</p><p>The Stranger Test (vision and mission), Initiating Coverage (industry analysis and value chain), Tint War (competitive moves) and Review Cycle (portfolio choice and control).</p></a><a class="card" href="simulations/?q=principles%20of%20marketing"><div class="thumb"><img src="assets/img/card-thumb-sim016.svg?v=20270103" alt="A crowd divided into groups, from Cut the Crowd" width="900" height="333" loading="lazy"></div><span class="tag">New</span><h3>Principles of Marketing: seven simulations</h3><p class="meta">DU BMS DSC 6 and B.Com/BA Prog DSC 3.1 · UG · class games and solo</p><p>Every unit: the marketing environment (Trace, Ripple), buyers and STP (Cut the Crowd, Kaun Lega?), product (Shelf Life), price and channels (Gate to Galli) and promotion (Cut Through).</p></a><a class="card" href="simulations/?q=services"><div class="thumb"><img src="assets/img/card-thumb-sim004.webp?v=20270103" alt="SERVQUAL scores from Mind the Gap" width="900" height="333" loading="lazy"></div><span class="tag">New</span><h3>Services Marketing: four simulations, one a real case</h3><p class="meta">Marketing · UG and PG · 25–50 min each · play solo, no login</p><p>Last Berth (Indian Railways’ 2016 flexi fares, calibrated to the CAG audit), Empty Rooms Don’t Keep (demand and capacity), Mind the Gap (service quality) and Seven Ps, One Promise (positioning).</p></a><a class="card" href="simulations/"><div class="thumb"><img src="assets/img/card-thumb-sim008.svg?v=20270103" alt="Bars showing the net present value of four projects" width="900" height="333" loading="lazy"></div><span class="tag">New</span><h3>Core courses: five simulations</h3><p class="meta">Economics · Accounting · Finance · OB/HR · UG and PG levels in each</p><p>Chai Cart Economics (demand and cost), The Kirana Ledger (final accounts and cash), Costing Floor (cost decisions), Capital Call (NPV and IRR) and First Team (motivation and leadership).</p></a><a class="card" href="simulations/"><div class="thumb"><img src="assets/img/card-thumb-sim051.svg?v=20270103" alt="Three kitchen stations with a card between each, from Pull the Card" width="900" height="333" loading="lazy"></div><span class="tag">New</span><h3>Operations, statistics, law and IT: five simulations</h3><p class="meta">UG and PG · 15–35 min each</p><p>Pull the Card (lean), The Rare Fault (Bayes), Groups That Were Not There (clustering), When the Truck Turned Over (sale of goods) and Three Numbers (reports).</p></a></div>
+          <p><a class="link-strong" href="simulations/">See the full library</a></p>
         </div>
-      </div>
-      <div class="who-panel" id="panel-teachers" data-who="teachers" role="tabpanel" aria-labelledby="tab-teachers" hidden>
-        <h3 class="sec-h" style="font-size:1.8rem;margin-bottom:18px">Teach it in one hour.</h3>
-        <ol class="hour">
-          <li><b>10 min</b>Share the brief and a class code.</li>
-          <li><b>30 min</b>Students decide on their phones.</li>
-          <li><b>20 min</b>Debrief with the teaching note.</li>
-        </ol>
-        <p class="muted" style="margin:0 0 18px">A suggested plan. Each simulation page gives its own timing.</p>
-        <div class="btn-row">
-          <a class="cta" href="teachers/ten/">Find a class activity</a>
-          <a class="cta outline" href="teachers/">Teachers page</a>
-          <a class="link-strong" href="classroom/teacher.html">Teacher sign-in</a>
+        <div id="panel-newest" data-tab="newest" role="tabpanel" aria-labelledby="tab-newest" hidden>
+          <div class="cards" id="fresh"><a class="card" href="simulations/"><h3>All simulations</h3><p>Browse by subject and level.</p></a></div>
+        </div>
+        <div id="panel-cases" data-tab="cases" role="tabpanel" aria-labelledby="tab-cases" hidden>
+          <div class="cards"><a class="card" href="cases/blinkit-buys-the-shelf/"><p class="eyebrow">Real company, public sources</p><h3>Blinkit buys the shelf</h3><p>Blinkit moved from selling for others to owning its stock. Now Instamart may be allowed to do the same. Should it?</p></a><a class="card" href="cases/four-point-six-stars/"><p class="eyebrow">Invented company</p><h3>Four point six stars</h3><p>Nine days before the festive sale, an intern finds that 900 of a hair oil’s five-star reviews were bought. The founder wants to wait.</p></a><a class="card" href="cases/the-6000-kurta-order/"><p class="eyebrow">Invented company</p><h3>The 6,000-kurta order</h3><p>An export buyer wants 6,000 kurtas before Diwali. The accountant says yes. The floor supervisor asks who will stitch them.</p></a></div>
+          <p class="muted">Short cases with one decision each. Teaching notes open for registered teachers. <a class="link-strong" href="cases/">Open all cases</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="shape-h">
+  <section class="band" aria-labelledby="shape-h" id="subjects">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-h" id="shape-h">Pick the shape you’re studying.</h2><p>Theory, then a tool you decide with, then the same idea in a real company.</p></div>
       <div class="shapes" id="shapes"></div>
@@ -164,14 +188,41 @@
     </div>
   </section>
 
-  <section aria-labelledby="fresh-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="sec-h" id="fresh-h">Newest on the site.</h2><p><a href="prof-bit/">Not sure what to pick? Ask Prof Bit</a></p></div>
-      <div class="cards" id="fresh"><a class="card" href="simulations/"><h3>All simulations</h3><p>Browse by subject and level.</p></a></div>
+  <section aria-labelledby="screens-h" id="inside">
+    <div class="wrap inside">
+      <div>
+        <h2 class="sec-h" id="screens-h">See it working.</h2>
+        <div class="pb-strip">
+          <div class="pb-strip-bit" data-prof-bit="welcome" data-follow aria-hidden="true"></div>
+          <div>
+            <p class="pb-bubble">Namaste! I’m <strong>Prof Bit</strong>, your guide to the simulations here. Tell me a topic or a course, and I’ll find the simulation that teaches it. I cheer good reasoning, and when a result goes wrong, I help you work out why.</p>
+            <a class="link-strong" href="prof-bit/">Ask Prof Bit for a simulation</a>
+          </div>
+        </div>
+        <p class="muted">Prof Bit is built to support teachers, never to replace them.</p>
+      </div>
+      <figure class="slider" id="slider">
+        <div class="browser-frame">
+          <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="slides">
+            <img src="assets/img/screen-standings.webp" alt="Class standings in the Zero-Sum Trading console after one sample round, with anonymous student codes S01 to S08" width="965" height="670" loading="lazy">
+            <img src="assets/img/screen-scoring.webp" alt="Scoring a sample round: verdict revealed, loss pool and winners calculated" width="926" height="330" loading="lazy" hidden>
+          </div>
+        </div>
+        <div class="dots" role="group" aria-label="Choose a screen"><button type="button" aria-pressed="true">Standings</button><button type="button" aria-pressed="false">Scoring a round</button></div>
+        <figcaption class="img-caption">Real screens from the Zero-Sum Trading console, with sample entries.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="news" aria-labelledby="news-h">
+  <section class="band" aria-labelledby="new-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="new-h">Start somewhere new.</h2>
+      <div class="cards four"><a class="card" href="railway/"><p class="eyebrow">Students</p><h3>Prof Bit’s Railway</h3><p>Ride through ten towns of invented businesses. Each station has a problem for you.</p></a><a class="card" href="teachers/ten/"><p class="eyebrow">Teachers</p><h3>Class in 10 minutes</h3><p>Pick a subject, your time, and phones or no phones. Get one activity to run now.</p></a><a class="card" href="take-home/"><p class="eyebrow">Families · हिंदी</p><h3>Take it home</h3><p>Four simple tools for a family shop: cost, price, money owed and stock.</p></a><a class="card" href="cases/lab/"><p class="eyebrow">Student teams</p><h3>Student Case Lab</h3><p>Write a one-page case about a business near your home.</p></a></div>
+    </div>
+  </section>
+
+  <section class="news" aria-labelledby="news-h" id="news">
     <div class="wrap">
       <div class="news-grid">
         <div>
@@ -193,16 +244,26 @@
 
   <section class="zero-band" aria-labelledby="zero-h">
     <div class="wrap zero-grid">
-      <div><h2 id="zero-h">₹0. For every curious student.</h2>
-        <dl class="counts"><div><dt>simulations</dt><dd data-count="sims">26</dd></div><div><dt>subjects</dt><dd data-count="subjects">10</dd></div><div><dt>real business stories</dt><dd data-count="stories">20</dd></div></dl></div>
+      <h2 id="zero-h">Free for those who cannot pay.</h2>
       <div>
-        <label for="code-end">Class code from your teacher</label>
-        <form class="join-form" data-join="" novalidate>
-            <input id="code-end" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher">
-            <button class="cta solid-ledger" type="submit">Join</button>
-            <p class="join-msg" role="alert"></p>
-          </form>
-        <p style="margin:12px 0 0">No code? No login needed to play. <a href="simulations/" style="color:#0C0C0C;font-weight:700">Pick a simulation</a></p>
+        <p class="big">Every simulation, brief and rubric on this site is free, and you need no account to play. Teaching notes are free for registered teachers.</p>
+        <p>If you want more students to have this, fund it, host a workshop or share a simulation that works in your classroom.</p>
+        <div class="btn-row"><a class="cta solid-ledger" href="mailto:hey@aiprof.org.in?subject=Supporting%20The%20AI%20Prof">Partner or support</a> <a class="cta outline" href="about/#contribute">Contribute a simulation</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ask-h" id="request">
+    <div class="wrap">
+      <h2 class="sec-h" id="ask-h">Don’t see your topic?</h2>
+      <p class="lede" style="margin:10px 0 18px">Tell us the topic or paste a line from your syllabus. This opens your own email app with the note already written. Nothing is uploaded or stored here.</p>
+      <div class="request-box">
+        <label for="ask-note">Topic or syllabus line</label>
+        <textarea id="ask-note" placeholder="e.g. Working capital management for a 2nd-year UG commerce course"></textarea>
+        <div class="row">
+          <button type="button" class="cta" id="ask-send">Email this request</button>
+          <span class="muted">No mail app? Write to <code>hey@aiprof.org.in</code></span>
+        </div>
       </div>
     </div>
   </section>
