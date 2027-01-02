@@ -6,8 +6,9 @@
 <title>For Teachers — The AI Prof</title>
 <meta name="description" content="How to run a free classroom business simulation, and how registered teachers get the teaching notes.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/js/prof-bit-chat.js?v=20270102" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=20270103">
+<link rel="stylesheet" href="../assets/home.css?v=20270103">
+<script src="../assets/js/prof-bit-chat.js?v=20270103" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/teachers/">
 <meta property="og:type" content="website">
@@ -31,28 +32,44 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="../students/">Students</a>
+      <a href="../teachers/" aria-current="page">Teachers</a>
       <a href="../simulations/">Simulations</a>
       <a href="../reality/">Reality</a>
       <a href="../cases/">Cases</a>
-      <a href="./" aria-current="page">Teachers</a>
       <a href="../about/">About</a>
+      <a class="join" href="../join/">Join class</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
-  <section style="padding-top:40px;display:flex;flex-direction:column;gap:16px">
-    <p class="kicker">For teachers</p>
-    <h1 style="font-size:2.2rem;max-width:18em">Never run a simulation before? Start here.</h1>
-    <p class="lede" style="max-width:38em">Every simulation on this site comes with a student brief and a marking rubric, open to all, and a teaching note for registered teachers. This page gets you from "never done this" to running your first session.</p>
-    <p style="max-width:42em;color:var(--muted)">Built around the Delhi University BMS syllabus, and useful for B.Com, BBA and MBA classes too. We are independent: the university has not reviewed or approved this site.</p>
-    <p><a class="cta" href="notes/">Open the teaching notes</a> <a class="cta outline" href="../classroom/teacher.html">Teacher sign-in: my classes</a> <a class="cta outline" href="#access">Get teacher access</a></p>
-    <p><b>Class starting soon?</b> <a href="ten/">Class in 10 minutes</a> finds one ready activity for your subject, with or without phones.</p>
+  <div class="page-head">
+    <h1>Teach it in one hour.</h1>
+    <div>
+      <p class="lede" style="margin-bottom:16px">Never run a simulation before? Every one here has a student brief and a marking rubric, open to all, and a teaching note for registered teachers.</p>
+      <div class="btn-row"><a class="cta" href="notes/">Open the teaching notes</a> <a class="cta outline" href="#access">Get teacher access</a></div>
+      <p style="margin:6px 0 0"><a class="link-strong" href="../classroom/teacher.html">Teacher sign-in: my classes</a></p>
+    </div>
+  </div>
+  <section aria-labelledby="hour-h" style="padding-top:8px">
+    <h2 id="hour-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">A one-hour class plan</h2>
+    <ol class="hour">
+      <li><b>10 min</b>Share the brief and a class code.</li>
+      <li><b>30 min</b>Students decide on their phones or in a lab.</li>
+      <li><b>20 min</b>Debrief with the teaching note and grade with the rubric.</li>
+    </ol>
+    <p class="muted" style="margin:0">A suggested plan. Each simulation page gives its own timing. Built around the Delhi University BMS syllabus, and useful for B.Com, BBA and MBA classes too. We are independent: the university has not reviewed or approved this site.</p>
+  </section>
+  <section class="code-box" aria-labelledby="today-h" style="padding:24px">
+    <h2 id="today-h" style="font-size:1.7rem">Class starting soon? How long do you have?</h2>
+    <p class="muted" style="margin:0">Class in 10 minutes finds one ready activity for your subject, with or without phones.</p>
+    <div class="btn-row"><a class="cta" href="ten/?minutes=15">15 minutes</a> <a class="cta" href="ten/?minutes=30">30 minutes</a> <a class="cta" href="ten/?minutes=60">60 minutes</a></div>
   </section>
 
   <section>
     <div class="shot-row" style="align-items:center">
       <div class="steps" style="flex:1 1 420px">
-        <h2 style="font-size:1.6rem;flex-basis:100%">Run your first simulation: a 30-minute playbook</h2>
+        <h2 style="font-size:1.8rem;flex-basis:100%">Your first simulation, in four steps</h2>
         <div><h3 style="font-size:1.1rem">1. Pick a simulation</h3><p style="color:var(--muted)">Browse the <a href="../simulations/">library</a> and match one to a topic you're already teaching.</p></div>
         <div><h3 style="font-size:1.1rem">2. Read the teaching note</h3><p style="color:var(--muted)">Sign in with your <a href="#access">teacher code</a>. The note gives timing, what every decision teaches, the answers, and debrief questions. Choose UG or PG level where offered.</p></div>
         <div><h3 style="font-size:1.1rem">3. Hand out the brief</h3><p style="color:var(--muted)">Print or share the student brief so the class knows the rules before you start.</p></div>
@@ -101,6 +118,18 @@
     <h2 style="font-size:1.6rem">Faculty training</h2>
     <p style="max-width:40em;color:var(--muted)">Free online workshops on teaching with simulations are in preparation, with no fixed date yet. To request one for your department, write to <span class="copy-row"><code id="email-training">hey@aiprof.org.in</code><button type="button" class="copy-btn" data-copy-target="email-training">Copy</button></span> or <a href="mailto:hey@aiprof.org.in?subject=Faculty%20training%20request">open your mail app</a>.</p>
   </section>
+  <section id="request">
+    <h2 style="font-size:1.8rem">Don't see your topic?</h2>
+    <p style="max-width:40em;color:var(--muted);margin-bottom:14px">Tell us the topic or paste a line from your syllabus. This opens your own email app with the note already written. Nothing is uploaded or stored here.</p>
+    <div class="request-box">
+      <label for="syllabus-note" style="font-size:.9rem;color:var(--muted)">Topic or syllabus line</label>
+      <textarea id="syllabus-note" placeholder="e.g. Working capital management for a 2nd-year UG commerce course"></textarea>
+      <div class="row">
+        <button type="button" class="cta" id="syllabus-send">Email this request</button>
+        <span style="font-size:.85rem;color:var(--muted)">No mail app? Write to <span class="copy-row"><code id="email-request">hey@aiprof.org.in</code><button type="button" class="copy-btn" data-copy-target="email-request">Copy</button></span></span>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site">
   <div class="wrap footer-grid">
@@ -126,6 +155,10 @@ document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function(btn){
       .catch(function(){ btn.textContent = text; })
       .finally(function(){ setTimeout(function(){ btn.textContent = 'Copy'; btn.removeAttribute('data-copied'); }, 2000); });
   });
+});
+document.getElementById('syllabus-send').addEventListener('click', function(){
+  var note = document.getElementById('syllabus-note').value.trim();
+  location.href = 'mailto:hey@aiprof.org.in?subject=' + encodeURIComponent('Simulation request') + '&body=' + encodeURIComponent((note || '(describe the topic or paste a syllabus line here)') + '\n\n— sent from aiprof.org.in');
 });
 </script>
 </body>

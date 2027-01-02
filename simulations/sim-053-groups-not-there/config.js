@@ -1,16 +1,16 @@
 /* SIM-053 Groups That Were Not There: content for the shared engine. Fictional business and customers. Content CC BY-NC-SA 4.0, code MIT. */
 (function(root){
-  var C = root.GROUPS, P = C.P, K = C.K, TH = {UG:[2800, 1800], PG:[3400, 2400]}, COL = ['#1E5A47', '#E39B2D', '#9B2C2C', '#3B5B92', '#5A6270', '#8A5AA8'];
+  var C = root.GROUPS, P = C.P, K = C.K, TH = {UG:[2800, 1800], PG:[3400, 2400]}, COL = ['#0C0C0C', '#FF4F1F', '#9B2C2C', '#3B5B92', '#55575C', '#8A5AA8'];
   function N(x){ return Math.round(Math.abs(x)).toLocaleString('en-IN'); }
   function R(x){ return (x < -0.5 ? '−' : '') + '₹' + N(x); }
   function mark(x, y, j){ // shape as well as colour, so that groups can be told apart without colour
-    var c = j < 0 ? '#5A6270' : COL[j], s = 4; x = +x; y = +y;
+    var c = j < 0 ? '#55575C' : COL[j], s = 4; x = +x; y = +y;
     return j === 1 ? '<rect x="' + (x - s) + '" y="' + (y - s) + '" width="8" height="8" fill="' + c + '"/>' : j === 2 ? '<path d="M' + x + ' ' + (y - 5) + 'L' + (x + 5) + ' ' + (y + 4) + 'H' + (x - 5) + 'Z" fill="' + c + '"/>' : j === 3 ? '<path d="M' + x + ' ' + (y - 5) + 'L' + (x + 5) + ' ' + y + 'L' + x + ' ' + (y + 5) + 'L' + (x - 5) + ' ' + y + 'Z" fill="' + c + '"/>' : j === 4 ? '<path d="M' + (x - 4) + ' ' + (y - 4) + 'l8 8m0 -8l-8 8" stroke="' + c + '" stroke-width="2.5"/>' : j === 5 ? '<circle cx="' + x + '" cy="' + y + '" r="3.5" fill="#fff" stroke="' + c + '" stroke-width="2.5"/>' : '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + c + '"/>';
   }
   function plot(D, lab, cap){
-    return '<figure style="margin:10px 0"><svg viewBox="0 0 320 220" style="width:100%;max-width:460px;display:block;background:#fff;border:1px solid #D8D2C4;border-radius:6px" role="img" aria-label="' + cap + '"><path d="M34 8V190H312" fill="none" stroke="#17202A"/>'
+    return '<figure style="margin:10px 0"><svg viewBox="0 0 320 220" style="width:100%;max-width:460px;display:block;background:#fff;border:1px solid #DEDEDA;border-radius:6px" role="img" aria-label="' + cap + '"><path d="M34 8V190H312" fill="none" stroke="#0C0C0C"/>'
       + D.map(function(d, i){ return mark((34 + d.v / 14 * 274).toFixed(1), (190 - d.s / 1150 * 178).toFixed(1), lab ? lab[i] : -1); }).join('')
-      + '<g font-size="11" fill="#5A6270"><text x="172" y="212" text-anchor="middle">Visits a month</text><text x="34" y="203" text-anchor="middle">0</text><text x="308" y="203" text-anchor="middle">14</text><text transform="translate(13 100) rotate(-90)" text-anchor="middle">₹ a visit</text><text x="38" y="18">1,150</text></g></svg><figcaption class="note">' + cap + '</figcaption></figure>';
+      + '<g font-size="11" fill="#55575C"><text x="172" y="212" text-anchor="middle">Visits a month</text><text x="34" y="203" text-anchor="middle">0</text><text x="308" y="203" text-anchor="middle">14</text><text transform="translate(13 100) rotate(-90)" text-anchor="middle">₹ a visit</text><text x="38" y="18">1,150</text></g></svg><figcaption class="note">' + cap + '</figcaption></figure>';
   }
   var IX = {
     'big-number-wins':'<strong>Rupees drowned the visits.</strong> Spending runs into hundreds and visits only up to about 13. Measured as they are, a gap of ₹50 counts far more than a gap of 5 visits. The method could not see that two kinds of customer spend alike but come very differently.',

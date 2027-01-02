@@ -5,7 +5,7 @@
   function R(x){ return (x < -0.5 ? '−' : '') + '₹' + N(x); }
   function curve(){
     var w = 300, h = 90, pts = []; for (var t = 0; t <= 480; t += 10) pts.push((10 + t / 480 * (w - 20)).toFixed(1) + ',' + (h - 20 - C.rate(Math.min(t, 479)) / 3 * 60).toFixed(1));
-    return '<svg viewBox="0 0 300 92" style="width:100%;max-width:420px;display:block;margin:10px 0" role="img" aria-label="Buyers through the day: steady until two o’clock, rising after that, busiest from half past three to five, then falling"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#1E5A47" stroke-width="3"/><path d="M10 72H290" stroke="#17202A" stroke-width="1"/><g font-size="11" fill="#5A6270"><text x="8" y="87">10 am</text><text x="150" y="87" text-anchor="middle">2 pm</text><text x="292" y="87" text-anchor="end">6 pm</text></g></svg><p class="note">Samosas asked for through the day. Busiest from 3:30 to 5.</p>';
+    return '<svg viewBox="0 0 300 92" style="width:100%;max-width:420px;display:block;margin:10px 0" role="img" aria-label="Buyers through the day: steady until two o’clock, rising after that, busiest from half past three to five, then falling"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#0C0C0C" stroke-width="3"/><path d="M10 72H290" stroke="#0C0C0C" stroke-width="1"/><g font-size="11" fill="#55575C"><text x="8" y="87">10 am</text><text x="150" y="87" text-anchor="middle">2 pm</text><text x="292" y="87" text-anchor="end">6 pm</text></g></svg><p class="note">Samosas asked for through the day. Busiest from 3:30 to 5.</p>';
   }
   var IX = {
     'cards-ignored':'<strong>The cards did nothing.</strong> Filling followed the morning plan, so nobody waited for a tray to come back. A limit works only if the station before it must obey it.',
@@ -79,7 +79,7 @@
       return {score:m.profit, m:m, verdict:{rank:v[0], title:v[1], line:v[2]},
         chips:[['Waiting at each step', m.push ? 'No limit' : 'Up to ' + N(per)], ['Filling to sale counter', N(m.wait) + ' min'], ['Thrown away', N(m.wasted)]],
         kpis:[['Profit for the day', R(m.profit), m.profit < 0 ? 'neg' : 'pos'], ['Sold', N(m.sold)], ['Buyers sent away', N(m.lost), m.lost > 150 ? 'neg' : ''], ['Too salty', N(m.scrap), m.scrap ? 'neg' : '']],
-        chart:'<p class="note" style="margin:14px 0 4px">Where every samosa went: green sold, red salty, grey cold, yellow left over.</p><div style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:#EDE9DF" role="img" aria-label="Sold ' + m.sold + ', salty ' + m.scrap + ', cold ' + m.cold + ', left over ' + m.left + '">' + bar(m.sold, '#1E5A47', 'sold') + bar(m.scrap, '#9B2C2C', 'salty') + bar(m.cold, '#5A6270', 'cold') + bar(m.left, '#E39B2D', 'left') + '</div>',
+        chart:'<p class="note" style="margin:14px 0 4px">Where every samosa went: green sold, red salty, grey cold, yellow left over.</p><div style="display:flex;height:22px;border-radius:5px;overflow:hidden;background:#ECECE8" role="img" aria-label="Sold ' + m.sold + ', salty ' + m.scrap + ', cold ' + m.cold + ', left over ' + m.left + '">' + bar(m.sold, '#0C0C0C', 'sold') + bar(m.scrap, '#9B2C2C', 'salty') + bar(m.cold, '#55575C', 'cold') + bar(m.left, '#FF4F1F', 'left') + '</div>',
         tables:[{title:'The day in numbers', note:'The day is run tray by tray. The same rules always give the same day.', head:['', 'Samosas', '₹'], rows:rows}],
         interactions:ix.map(function(i){ return {id:i.id, bad:i.bad, t:IX[i.id]}; })};
     },

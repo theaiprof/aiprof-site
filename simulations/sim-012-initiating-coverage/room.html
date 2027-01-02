@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Initiating Coverage: projector</title>
+<link rel="stylesheet" href="../../assets/font.css">
 <meta name="description" content="Initiating Coverage: projector">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
@@ -33,7 +34,7 @@ body{display:flex;flex-direction:column;font-size:clamp(17px,1.9vw,30px);backgro
 .faces div.down{background:var(--ledger);color:#fff}
 .faces b{font-size:1.8em}
 .faces small{font-size:.55em;color:var(--muted)}
-.close{font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:2.2em;line-height:1.3;margin-top:12vh;max-width:24em}
+.close{font-family:Archivo,sans-serif;font-size:2.2em;line-height:1.3;margin-top:12vh;max-width:24em}
 .src{font-size:.6em;color:var(--muted)}
 .setup label{display:block;font-size:.75em;font-weight:700;margin-top:.6em}
 .setup input{max-width:12em;font-size:.9em}
@@ -115,7 +116,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
     byGrowth.forEach(function (d, i) {
       if (i >= n) return;
       var j = byRung.indexOf(d);
-      s += '<line x1="245" y1="' + y(j) + '" x2="655" y2="' + y(i) + '" stroke="' + (G[d] === 1 ? '#9B2C2C' : '#1E5A47') + '" stroke-width="5"/>';
+      s += '<line x1="245" y1="' + y(j) + '" x2="655" y2="' + y(i) + '" stroke="' + (G[d] === 1 ? '#9B2C2C' : '#0C0C0C') + '" stroke-width="5"/>';
     });
     s += '</svg><p class="note">' + esc(PACK.ladderKey.swap || '') + '. Scoring: ' + esc(PACK.ladderKey.rule || '') + '</p>';
     return s;
@@ -125,13 +126,13 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
   function network(opts) {
     opts = opts || {};
     var lab = (D().boxes) || {}, s = '<svg viewBox="0 0 900 420" style="width:100%;max-width:1100px" role="img" aria-label="Value chain boxes and keyed strands">';
-    s += '<text x="20" y="30" font-size="20" fill="#5A6270">Support activities</text><text x="20" y="410" font-size="20" fill="#5A6270">Primary activities</text>';
+    s += '<text x="20" y="30" font-size="20" fill="#55575C">Support activities</text><text x="20" y="410" font-size="20" fill="#55575C">Primary activities</text>';
     (PACK ? PACK.strandKey : []).forEach(function (k) {
       var a = POS[k.a], b = POS[k.b]; if (!a || !b) return;
-      var col = '#1E5A47', dash = '', cls = '';
+      var col = '#0C0C0C', dash = '', cls = '';
       if (opts.cutBy) {
         var sv = surv(k.k);
-        if (opts.cutBy >= 1 && sv && !sv.S) { col = '#E39B2D'; dash = '12 9'; cls = 'dim'; }
+        if (opts.cutBy >= 1 && sv && !sv.S) { col = '#FF4F1F'; dash = '12 9'; cls = 'dim'; }
         if (opts.cutBy >= 2 && sv && !sv.T) { cls = 'dim'; if (sv.S) { col = '#9B2C2C'; dash = '4 6'; } }
       }
       if (opts.knock && opts.knock.indexOf(k.k) >= 0) cls = 'dim';
@@ -142,9 +143,9 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
     });
     Object.keys(POS).forEach(function (b) {
       var p = POS[b], td = b === 'TD';
-      s += '<rect x="' + (p[0] - 70) + '" y="' + (p[1] - 38) + '" width="140" height="76" rx="8" fill="#fff" stroke="#17202A" stroke-width="2"' + (td ? ' stroke-dasharray="6 6"' : '') + '/>' +
+      s += '<rect x="' + (p[0] - 70) + '" y="' + (p[1] - 38) + '" width="140" height="76" rx="8" fill="#fff" stroke="#0C0C0C" stroke-width="2"' + (td ? ' stroke-dasharray="6 6"' : '') + '/>' +
         '<text x="' + p[0] + '" y="' + (p[1] - 6) + '" text-anchor="middle" font-size="22" font-weight="700">' + (td ? 'Technology' : b) + '</text>' +
-        '<text x="' + p[0] + '" y="' + (p[1] + 20) + '" text-anchor="middle" font-size="15" fill="#5A6270">' + esc(td ? '(empty box)' : (lab[b] || '')) + '</text>';
+        '<text x="' + p[0] + '" y="' + (p[1] + 20) + '" text-anchor="middle" font-size="15" fill="#55575C">' + esc(td ? '(empty box)' : (lab[b] || '')) + '</text>';
     });
     return s + '</svg>';
   }
@@ -152,24 +153,24 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
   function valueChain() {
     var sup = ['Firm infrastructure', 'Human resource management', 'Technology development', 'Procurement'], pri = ['Inbound logistics', 'Operations', 'Outbound logistics', 'Marketing and sales', 'Service'];
     var s = '<svg viewBox="0 0 900 330" style="width:100%;max-width:1000px" role="img" aria-label="Porter value chain: support activities above primary activities, margin on the right">';
-    sup.forEach(function (t, i) { s += '<rect x="20" y="' + (20 + i * 42) + '" width="720" height="38" fill="#EDE9DF" stroke="#17202A"/><text x="380" y="' + (45 + i * 42) + '" text-anchor="middle" font-size="20">' + t + '</text>'; });
-    pri.forEach(function (t, i) { s += '<rect x="' + (20 + i * 144) + '" y="200" width="144" height="110" fill="#fff" stroke="#17202A"/><text x="' + (92 + i * 144) + '" y="260" text-anchor="middle" font-size="17">' + t + '</text>'; });
-    s += '<path d="M740 20 L880 165 L740 310 Z" fill="#E39B2D" stroke="#17202A"/><text x="790" y="172" font-size="22" font-weight="700">Margin</text></svg>';
+    sup.forEach(function (t, i) { s += '<rect x="20" y="' + (20 + i * 42) + '" width="720" height="38" fill="#ECECE8" stroke="#0C0C0C"/><text x="380" y="' + (45 + i * 42) + '" text-anchor="middle" font-size="20">' + t + '</text>'; });
+    pri.forEach(function (t, i) { s += '<rect x="' + (20 + i * 144) + '" y="200" width="144" height="110" fill="#fff" stroke="#0C0C0C"/><text x="' + (92 + i * 144) + '" y="260" text-anchor="middle" font-size="17">' + t + '</text>'; });
+    s += '<path d="M740 20 L880 165 L740 310 Z" fill="#FF4F1F" stroke="#0C0C0C"/><text x="790" y="172" font-size="22" font-weight="700">Margin</text></svg>';
     return s;
   }
   function diamond(labels) {
     labels = labels || {};
     var s = '<svg viewBox="0 0 900 470" style="width:100%;max-width:1000px" role="img" aria-label="Porter’s Diamond: four corners, government and chance outside">' +
-      '<defs><marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A6270"/></marker></defs>' +
-      '<polygon points="450,60 720,235 450,410 180,235" fill="none" stroke="#1E5A47" stroke-width="4"/>' +
-      '<line x1="450" y1="60" x2="450" y2="410" stroke="#1E5A47" stroke-width="2"/><line x1="180" y1="235" x2="720" y2="235" stroke="#1E5A47" stroke-width="2"/>';
+      '<defs><marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575C"/></marker></defs>' +
+      '<polygon points="450,60 720,235 450,410 180,235" fill="none" stroke="#0C0C0C" stroke-width="4"/>' +
+      '<line x1="450" y1="60" x2="450" y2="410" stroke="#0C0C0C" stroke-width="2"/><line x1="180" y1="235" x2="720" y2="235" stroke="#0C0C0C" stroke-width="2"/>';
     var C = [['strategy', 'Firm strategy, structure and rivalry', 450, 40], ['factor', 'Factor conditions', 150, 225], ['demand', 'Demand conditions', 750, 225], ['related', 'Related and supporting industries', 450, 445]];
     C.forEach(function (c) {
       s += '<text x="' + c[2] + '" y="' + c[3] + '" text-anchor="middle" font-size="22" font-weight="700">' + c[1] + '</text>';
       if (labels[c[0]]) s += '<text x="' + c[2] + '" y="' + (c[3] + (c[0] === 'related' ? -30 : 28)) + '" text-anchor="middle" font-size="17" fill="#8a5a12">' + esc(labels[c[0]]) + '</text>';
     });
-    s += '<text x="60" y="80" font-size="20" font-style="italic">Government</text><line x1="150" y1="90" x2="280" y2="170" stroke="#5A6270" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>' +
-      '<text x="760" y="80" font-size="20" font-style="italic">Chance</text><line x1="790" y1="90" x2="640" y2="170" stroke="#5A6270" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>';
+    s += '<text x="60" y="80" font-size="20" font-style="italic">Government</text><line x1="150" y1="90" x2="280" y2="170" stroke="#55575C" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>' +
+      '<text x="760" y="80" font-size="20" font-style="italic">Chance</text><line x1="790" y1="90" x2="640" y2="170" stroke="#55575C" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#dm)"/>';
     if (labels.government) s += '<text x="20" y="115" font-size="15" fill="#8a5a12">' + esc(labels.government) + '</text>';
     if (labels.chance) s += '<text x="880" y="115" text-anchor="end" font-size="15" fill="#8a5a12">' + esc(labels.chance) + '</text>';
     return s + '</svg>';
@@ -302,16 +303,16 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
     { id: 'P-22', steps: function () { return D().step2 ? D().step2.arrows.length : 0; }, render: function () {
       var s = D().step2; if (!s) return '<h1>Macro to force to profit.</h1>' + NOFILE;
       var h = '<h1>' + esc(s.title) + '</h1><svg viewBox="0 0 900 380" style="width:100%;max-width:1100px" role="img" aria-label="Macro events, forces and profit">' +
-        '<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17202A"/></marker></defs>' +
+        '<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0C0C0C"/></marker></defs>' +
         '<text x="110" y="30" text-anchor="middle" font-size="22" font-weight="700">PESTEL</text><text x="450" y="30" text-anchor="middle" font-size="22" font-weight="700">Five forces</text>' +
-        '<text x="790" y="30" text-anchor="middle" font-size="22" font-weight="700">Industry profit</text><text x="790" y="350" text-anchor="middle" font-size="20" fill="#5A6270">Market size</text>';
+        '<text x="790" y="30" text-anchor="middle" font-size="22" font-weight="700">Industry profit</text><text x="790" y="350" text-anchor="middle" font-size="20" fill="#55575C">Market size</text>';
       s.arrows.forEach(function (a, i) {
         var y = 80 + i * 70, on = i < step;
         h += '<text x="10" y="' + (y + 6) + '" font-size="17"' + (on ? '' : ' class="dim"') + '>' + esc(a.left) + '</text>';
         if (!on) return;
-        if (a.bypass) h += '<path d="M220 ' + y + ' Q500 ' + (y + 160) + ' 700 335" fill="none" stroke="#E39B2D" stroke-width="4" marker-end="url(#am)"/><text x="470" y="' + (y + 70) + '" font-size="16" fill="#8a5a12" text-anchor="middle">' + esc(a.right) + '</text>';
-        else h += '<line x1="220" y1="' + y + '" x2="330" y2="' + y + '" stroke="#17202A" stroke-width="3" marker-end="url(#am)"/><text x="450" y="' + (y + 6) + '" font-size="17" text-anchor="middle">' + esc(a.mid) + '</text>' +
-          '<line x1="575" y1="' + y + '" x2="690" y2="' + y + '" stroke="#17202A" stroke-width="3" marker-end="url(#am)"/><text x="700" y="' + (y + 6) + '" font-size="17">' + esc(a.right) + '</text>';
+        if (a.bypass) h += '<path d="M220 ' + y + ' Q500 ' + (y + 160) + ' 700 335" fill="none" stroke="#FF4F1F" stroke-width="4" marker-end="url(#am)"/><text x="470" y="' + (y + 70) + '" font-size="16" fill="#8a5a12" text-anchor="middle">' + esc(a.right) + '</text>';
+        else h += '<line x1="220" y1="' + y + '" x2="330" y2="' + y + '" stroke="#0C0C0C" stroke-width="3" marker-end="url(#am)"/><text x="450" y="' + (y + 6) + '" font-size="17" text-anchor="middle">' + esc(a.mid) + '</text>' +
+          '<line x1="575" y1="' + y + '" x2="690" y2="' + y + '" stroke="#0C0C0C" stroke-width="3" marker-end="url(#am)"/><text x="700" y="' + (y + 6) + '" font-size="17">' + esc(a.right) + '</text>';
       });
       return h + '</svg>';
     } },

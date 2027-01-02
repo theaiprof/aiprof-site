@@ -7,7 +7,7 @@
   function cur(c, level){ return C.sim(Object.assign({dial:'B', where:'A', act:'A', invest:'A', alarm:'B'}, c), level).m; }
   function grid(m){ // one square for every beep (or for every few), leaky ones in red
     var n = Math.round(m.beeps), unit = n > 400 ? Math.ceil(n / 300) : 1, tot = Math.round(n / unit), red = Math.round(m.tp / unit), cols = 30, s = '';
-    for (var i = 0; i < tot; i++) s += '<rect x="' + (i % cols) * 10 + '" y="' + Math.floor(i / cols) * 10 + '" width="8" height="8" fill="' + (i < red ? '#9B2C2C' : '#D8D2C4') + '"/>';
+    for (var i = 0; i < tot; i++) s += '<rect x="' + (i % cols) * 10 + '" y="' + Math.floor(i / cols) * 10 + '" width="8" height="8" fill="' + (i < red ? '#9B2C2C' : '#DEDEDA') + '"/>';
     return '<p class="note" style="margin:14px 0 6px">Every beep of the shift' + (unit > 1 ? ' (one square = ' + unit + ' beeps)' : '') + '. Red: really leaking. Grey: a good packet.</p><svg viewBox="0 0 300 ' + Math.ceil(tot / cols) * 10 + '" style="width:100%;max-width:480px;display:block" role="img" aria-label="' + N(m.tp) + ' of ' + N(m.beeps) + ' beeps were real leaks">' + s + '</svg>';
   }
   var IX = {

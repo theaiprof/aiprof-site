@@ -1,7 +1,7 @@
 /* SIM-019 Shelf Life: shared styles for the bench, the projector, Unboxed and the public pages.
    Site palette (DEC-011): warm paper, ink, ledger green, marigold focus. System fonts only. */
-:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--ledger-soft:#E3EFE9;--marigold:#E39B2D;--mari-soft:#FBEBD2;--card:#FFFFFF;
---muted:#545B66;--rule:#D8D2C4;--soft:#EDE9DF;--bad:#9B2C2C;--bad-bg:#FBE4E1;--good:#1E5A47;--good-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6}
+:root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--ledger-soft:#E3EFE9;--marigold:#FF4F1F;--mari-soft:#FBEBD2;--card:#FFFFFF;
+--muted:#545B66;--rule:#DEDEDA;--soft:#ECECE8;--bad:#9B2C2C;--bad-bg:#FBE4E1;--good:#12703F;--good-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;overflow-wrap:break-word}

@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero-Sum Trading — Practice Solo</title>
+<link rel="stylesheet" href="../../assets/font.css">
 <meta name="description" content="Play SIM-002 Zero-Sum Trading on your own against a simulated class of 17 investors. Free, no login, runs entirely in your browser.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
 <style>
-:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4;--bad:#9B2C2C;--good:#1E5A47}
+:root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--marigold:#FF4F1F;--card:#FFFFFF;--muted:#55575C;--rule:#DEDEDA;--bad:#9B2C2C;--good:#12703F}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
-h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2;margin:0 0 .4rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0 0 .4rem}
 h1{font-size:1.5rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
 header{padding-top:16px;padding-bottom:10px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-.wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:var(--ledger);text-decoration:none}
+.wm{font-family:Archivo,sans-serif;font-weight:700;color:var(--ledger);text-decoration:none}
 .sub{color:var(--muted);font-size:.9rem;margin:2px 0 0;width:100%}
 .hud{display:flex;gap:18px;font-size:.85rem;color:var(--muted)}
 .hud b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -37,7 +38,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
 .kpi div{border:1px solid var(--rule);border-radius:6px;padding:10px}
-.kpi b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;font-family:"Iowan Old Style","Charter","Georgia",serif}
+.kpi b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;font-family:Archivo,sans-serif}
 .pos{color:var(--good)}.neg{color:var(--bad)}
 .note{font-size:.88rem;color:var(--muted)}
 .hidden{display:none !important}

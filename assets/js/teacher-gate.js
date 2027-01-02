@@ -16,7 +16,7 @@
   function show(key, no){
     return dec(key, $('locked').textContent, rel).then(function(bytes){
       var html = new TextDecoder().decode(bytes), hash = location.hash;
-      var bar = '<div id="teacher-bar" style="background:#17202A;color:#fff;font:14px/1.5 sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between"><span>Teacher copy ' + (no ? 'no. ' + no : '(owner)') + '. Contains answers: please do not share with students.</span><span><a style="color:#fff" href="' + root + 'teachers/notes/">All teaching notes</a> · <a style="color:#fff" href="#" onclick="try{sessionStorage.removeItem(\'' + KEY + '\');localStorage.removeItem(\'' + KEY + '\')}catch(e){}location.reload();return false">Sign out</a></span></div>';
+      var bar = '<div id="teacher-bar" style="background:#0C0C0C;color:#fff;font:14px/1.5 sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between"><span>Teacher copy ' + (no ? 'no. ' + no : '(owner)') + '. Contains answers: please do not share with students.</span><span><a style="color:#fff" href="' + root + 'teachers/notes/">All teaching notes</a> · <a style="color:#fff" href="#" onclick="try{sessionStorage.removeItem(\'' + KEY + '\');localStorage.removeItem(\'' + KEY + '\')}catch(e){}location.reload();return false">Sign out</a></span></div>';
       html = html.replace(/<body[^>]*>/, function(m){ return m + bar; });
       function put(){
         document.open(); document.write(html); document.close();

@@ -26,13 +26,13 @@
     var line = pts.map(function(p, i){ return (i ? 'L' : 'M') + X(qs[i]).toFixed(1) + ' ' + Y(p).toFixed(1); }).join(' ');
     var cap = X(m.cap), you = X(m.wantDay), py = Y(m.price);
     return '<h3>Your demand curve and your capacity (before any rival)</h3><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px" role="img" aria-label="Demand curve for your chai with your price and your daily capacity">'
-      + '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" stroke="#5A6270"/><line x1="' + x0 + '" y1="15" x2="' + x0 + '" y2="' + y0 + '" stroke="#5A6270"/>'
-      + [8, 10, 12, 14, 16].map(function(p){ return '<text x="' + (x0 - 8) + '" y="' + (Y(p) + 4) + '" font-size="15" text-anchor="end" fill="#5A6270">₹' + p + '</text>'; }).join('')
-      + [0, 400, 800].filter(function(q){ return q <= qmax; }).map(function(q){ return '<text x="' + X(q) + '" y="' + (y0 + 16) + '" font-size="15" text-anchor="middle" fill="#5A6270">' + q + '</text>'; }).join('')
-      + '<text x="' + (W - 10) + '" y="' + (y0 + 34) + '" font-size="15" text-anchor="end" fill="#5A6270">cups a day</text>'
-      + '<path d="' + line + '" fill="none" stroke="#1E5A47" stroke-width="3"/>'
-      + '<line x1="' + cap + '" y1="15" x2="' + cap + '" y2="' + y0 + '" stroke="#E39B2D" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (cap > W - 120 ? cap - 4 : cap + 4) + '" text-anchor="' + (cap > W - 120 ? 'end' : 'start') + '" y="30" font-size="15" fill="#8a5a0f">capacity ' + m.cap + '</text>'
-      + '<circle cx="' + you + '" cy="' + py + '" r="7" fill="#E39B2D" stroke="#17202A" stroke-width="2"/><text x="' + (you > W - 170 ? you - 10 : you + 10) + '" y="' + (py - 10) + '" font-weight="700" text-anchor="' + (you > W - 170 ? 'end' : 'start') + '" font-size="15" fill="#17202A">you: ₹' + m.price + ', ' + cups(m.wantDay) + ' wanted</text></svg>'
+      + '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" stroke="#55575C"/><line x1="' + x0 + '" y1="15" x2="' + x0 + '" y2="' + y0 + '" stroke="#55575C"/>'
+      + [8, 10, 12, 14, 16].map(function(p){ return '<text x="' + (x0 - 8) + '" y="' + (Y(p) + 4) + '" font-size="15" text-anchor="end" fill="#55575C">₹' + p + '</text>'; }).join('')
+      + [0, 400, 800].filter(function(q){ return q <= qmax; }).map(function(q){ return '<text x="' + X(q) + '" y="' + (y0 + 16) + '" font-size="15" text-anchor="middle" fill="#55575C">' + q + '</text>'; }).join('')
+      + '<text x="' + (W - 10) + '" y="' + (y0 + 34) + '" font-size="15" text-anchor="end" fill="#55575C">cups a day</text>'
+      + '<path d="' + line + '" fill="none" stroke="#0C0C0C" stroke-width="3"/>'
+      + '<line x1="' + cap + '" y1="15" x2="' + cap + '" y2="' + y0 + '" stroke="#FF4F1F" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (cap > W - 120 ? cap - 4 : cap + 4) + '" text-anchor="' + (cap > W - 120 ? 'end' : 'start') + '" y="30" font-size="15" fill="#8a5a0f">capacity ' + m.cap + '</text>'
+      + '<circle cx="' + you + '" cy="' + py + '" r="7" fill="#FF4F1F" stroke="#0C0C0C" stroke-width="2"/><text x="' + (you > W - 170 ? you - 10 : you + 10) + '" y="' + (py - 10) + '" font-weight="700" text-anchor="' + (you > W - 170 ? 'end' : 'start') + '" font-size="15" fill="#0C0C0C">you: ₹' + m.price + ', ' + cups(m.wantDay) + ' wanted</text></svg>'
       + '<p class="note">Green: cups customers want each day at each price, for your product and spot. Dashed: the most your setup can make. Where the dot sits right of the dashed line, customers are turned away.</p>';
   }
   root.SIM = {

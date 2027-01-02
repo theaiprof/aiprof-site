@@ -2,7 +2,7 @@
 Run: python3 tools/visual/four_point_six_stars.py  ->  cases/four-point-six-stars/visual.html   Code MIT; drawings and text CC BY-NC-SA 4.0."""
 import html, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-INK, LED, MAR, PAP, SOFT, MUT, RED, WH = '#17202A', '#1E5A47', '#E39B2D', '#F6F3EC', '#D8D2C4', '#5A6270', '#9B2C2C', '#fff'
+INK, LED, MAR, PAP, SOFT, MUT, RED, WH = '#0C0C0C', '#0C0C0C', '#FF4F1F', '#F4F4F1', '#DEDEDA', '#55575C', '#9B2C2C', '#fff'
 R = lambda x, y, w, h, f, r=0, s='', o='': f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}"' + (f' stroke="{s}" stroke-width="4"' if s else '') + o + '/>'
 C = lambda x, y, r, f, o='': f'<circle cx="{x}" cy="{y}" r="{r}" fill="{f}"{o}/>'
 P = lambda d, f='none', s=INK, w=4, o='': f'<path d="{d}" fill="{f}"' + (f' stroke="{s}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"' if s else '') + o + '/>'
@@ -58,11 +58,11 @@ A['page'] = ('A phone shows a hair oil with a row of stars. A dashed line marks 
     R(0, 0, 480, 360, '#DCE6E0') + phone(56, 26, 176, 308, bottle(144, 168, 1.05) + stars(84, 246, 4, 14) + star(204, 246, 14, SOFT) + f'<clipPath id="h"><rect x="190" y="230" width="17" height="32"/></clipPath><g clip-path="url(#h)">{star(204, 246, 14)}</g>' + R(82, 278, 124, 26, MAR, 6))
     + R(300, 60, 54, 244, WH, 8, INK) + R(303, 92, 48, 209, LED) + P('M284 104 H440', s=RED, w=5, o=' stroke-dasharray="12 9"') + P('M404 176 V122 M388 140 L404 120 L420 140', s=INK, w=6))
 A['offer'] = ('A shadowy hand offers a bag spilling five-pointed stars, with coins beside it.',
-    R(0, 0, 480, 360, '#2B3A4E') + P('M480 250 C400 230 330 214 268 214 C240 214 238 240 262 246 L330 262 C380 290 430 312 480 316Z', '#17202A', '') + P('M150 130 C96 176 92 276 160 292 H262 C322 276 318 176 268 130Z', MAR, '') + P('M150 130 C180 110 240 110 268 130 C240 146 180 146 150 130Z', '#B97716', '') + ''.join(star(a, b, r, '#FFE2A6') for a, b, r in ((190, 112, 20), (232, 92, 24), (268, 120, 16), (150, 84, 14), (300, 72, 15), (110, 128, 12), (206, 54, 13))) + star(208, 214, 34, PAP) + ''.join(R(48 - i % 2 * 4, 306 - i * 13, 66, 11, '#C9CED4', 5) for i in range(5)))
+    R(0, 0, 480, 360, '#2B3A4E') + P('M480 250 C400 230 330 214 268 214 C240 214 238 240 262 246 L330 262 C380 290 430 312 480 316Z', '#0C0C0C', '') + P('M150 130 C96 176 92 276 160 292 H262 C322 276 318 176 268 130Z', MAR, '') + P('M150 130 C180 110 240 110 268 130 C240 146 180 146 150 130Z', '#B97716', '') + ''.join(star(a, b, r, '#FFE2A6') for a, b, r in ((190, 112, 20), (232, 92, 24), (268, 120, 16), (150, 84, 14), (300, 72, 15), (110, 128, 12), (206, 54, 13))) + star(208, 214, 34, PAP) + ''.join(R(48 - i % 2 * 4, 306 - i * 13, 66, 11, '#C9CED4', 5) for i in range(5)))
 A['dev'] = ('Dev, a young intern in glasses, stands at the door holding a laptop, looking nervous. Meher turns towards him.',
     room('#EFE6D2') + R(272, 40, 172, 320, '#8A5A34') + R(286, 54, 144, 306, '#F9EFD9') + person('dev', 358, 206, .92, 'worry', -1, 'hold') + R(306, 300, 104, 50, '#2B3A4E', 6, INK) + C(340, 308, 11, '#9A623C') + C(378, 308, 11, '#9A623C') + person('meher', 112, 196, 1.05, 'calm', 1))
 A['nights'] = ('A bar chart of reviews by night. Most nights are low; three nights in a row shoot up, coloured red.',
-    R(0, 0, 480, 360, '#17202A') + R(28, 26, 424, 290, WH, 10) + P('M62 280 H424 M62 280 V54', s=MUT) + ''.join(R(76 + i * 26, 280 - h, 17, h, RED if h > 100 else LED, 3) for i, h in enumerate((12, 18, 10, 16, 14, 206, 224, 190, 15, 20, 13, 18, 14))) + C(236, 40, 0, RED) + P('M196 60 C176 48 176 300 196 292 M292 60 C312 48 312 300 292 292', s=RED, w=4, o=' stroke-dasharray="8 8"') + C(382, 96, 20, '#F3E3C3') + P('M382 80 A20 20 0 1 0 398 108 A26 26 0 0 1 382 80Z', MAR, ''))
+    R(0, 0, 480, 360, '#0C0C0C') + R(28, 26, 424, 290, WH, 10) + P('M62 280 H424 M62 280 V54', s=MUT) + ''.join(R(76 + i * 26, 280 - h, 17, h, RED if h > 100 else LED, 3) for i, h in enumerate((12, 18, 10, 16, 14, 206, 224, 190, 15, 20, 13, 18, 14))) + C(236, 40, 0, RED) + P('M196 60 C176 48 176 300 196 292 M292 60 C312 48 312 300 292 292', s=RED, w=4, o=' stroke-dasharray="8 8"') + C(382, 96, 20, '#F3E3C3') + P('M382 80 A20 20 0 1 0 398 108 A26 26 0 0 1 382 80Z', MAR, ''))
 A['invoice'] = ('An old paper invoice pulled from a file, with a row of stars and a paid stamp.',
     R(0, 0, 480, 360, '#CFC7B6') + P('M40 130 H190 L212 156 H440 V336 H40Z', '#B97716', '') + '<g transform="rotate(-5 240 160)">' + R(118, 14, 244, 262, WH, 4, INK) + R(140, 36, 96, 14, INK, 3) + ''.join(R(140, 66 + i * 20, w, 8, SOFT, 3) for i, w in enumerate((190, 164, 178))) + stars(156, 144, 5, 13, 32) + R(140, 170, 200, 3, INK) + R(262, 182, 78, 14, INK, 3) + '</g><g transform="rotate(-18 200 250)">' + R(158, 178, 96, 42, 'none', 8, RED) + P('M186 200 l11 11 l28 -24', s=RED, w=7) + '</g>' + P('M40 232 H440 V336 H40Z', MAR, ''))
 A['buried'] = ('A tall stack of cards with stars presses down on a few cards marked with red exclamation signs at the bottom.',
@@ -105,7 +105,7 @@ page = f'''<!doctype html>
 <title>Four point six stars: visual case — The AI Prof</title>
 <meta name="description" content="A business ethics case told in twelve pictures: bought reviews, hidden complaints and a founder who wants to wait. Free, no login.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
-<link rel="stylesheet" href="../../assets/sim.css">
+<link rel="stylesheet" href="../../assets/sim.css?v=20270103">
 <style>
 header,main,footer{{max-width:1000px}}main{{padding-bottom:28px}}
 .strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:18px 0}}
@@ -117,7 +117,7 @@ header,main,footer{{max-width:1000px}}main{{padding-bottom:28px}}
 .say b{{display:block;font-size:.82rem;color:var(--ledger)}}.say.nar{{border:0;padding:0 2px}}
 .ch{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}}
 .ch label{{display:block;background:#fff;border:2px solid var(--muted);border-radius:8px;padding:12px 14px;cursor:pointer}}
-.ch label:has(input:checked){{border-color:var(--ledger);background:#F3F8F5;box-shadow:inset 0 0 0 1px var(--ledger)}}.ch label:has(input:focus-visible){{outline:3px solid var(--marigold);outline-offset:2px}}
+.ch label:has(input:checked){{border-color:var(--ledger);background:#FFF3EF;box-shadow:inset 0 0 0 1px var(--ledger)}}.ch label:has(input:focus-visible){{outline:3px solid var(--marigold);outline-offset:2px}}
 .ch input{{width:18px;height:18px;accent-color:var(--ledger);vertical-align:-3px;margin:0 6px 0 0}}.ch b{{font-size:1.05rem}}.ch span{{display:block;margin-top:4px}}
 main li{{margin-bottom:8px}}textarea{{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--muted);border-radius:4px}}
 @media print{{.noprint{{display:none!important}}.strip{{grid-template-columns:1fr 1fr 1fr;gap:10px}}.pn{{break-inside:avoid;font-size:10pt}}}}

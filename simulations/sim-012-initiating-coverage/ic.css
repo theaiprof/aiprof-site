@@ -1,14 +1,14 @@
 /* SIM-012 Initiating Coverage: shared styles for desk.html, room.html and fingerprints.html. Site tokens, system fonts. */
-:root{--paper:#F6F3EC;--ink:#17202A;--ledger:#1E5A47;--marigold:#E39B2D;--card:#FFFFFF;--muted:#5A6270;--rule:#D8D2C4;--bad:#9B2C2C;--good:#1E5A47;--soft:#EDE9DF;--grey:#686E77}
+:root{--paper:#FFFFFF;--ink:#0C0C0C;--ledger:#0C0C0C;--marigold:#FF4F1F;--card:#FFFFFF;--muted:#55575C;--rule:#DEDEDA;--bad:#9B2C2C;--good:#12703F;--soft:#ECECE8;--grey:#686E77}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
-h1,h2,h3{font-family:"Iowan Old Style","Charter","Georgia",serif;line-height:1.2;margin:0 0 .4rem}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.2;margin:0 0 .4rem}
 h1{font-size:1.45rem}h2{font-size:1.25rem}h3{font-size:1.05rem;margin-top:1rem}
 a{color:var(--ledger)}
 .bar{background:var(--ledger);color:#fff}
 .bar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.bar .wm{font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;color:#fff;text-decoration:none}
+.bar .wm{font-family:Archivo,sans-serif;font-weight:700;color:#fff;text-decoration:none}
 .bar .ctx{font-size:.82rem;color:#d7e6df}
 main{max-width:760px;margin:0 auto;padding:12px 16px 64px}
 footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule)}
@@ -17,7 +17,7 @@ footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;font-size:.82rem;col
 .note{font-size:.88rem;color:var(--muted)}
 .small{font-size:.85rem}
 .muted{color:var(--muted)}
-.big{font-size:2.6rem;font-family:"Iowan Old Style","Charter","Georgia",serif;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.big{font-size:2.6rem;font-family:Archivo,sans-serif;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--ledger);color:var(--ledger);border-radius:4px;padding:1px 8px}
 .tag.warn{border-color:var(--marigold);color:#8a5a12}
 .tag.bad{border-color:var(--bad);color:var(--bad)}

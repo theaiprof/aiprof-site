@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The AI Prof — Free business simulations for every classroom</title>
-<meta name="description" content="Free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers. No login to play, no fees, works on a phone.">
+<meta name="description" content="Free, practice-based business simulations for students and teachers. Make a decision, see what happens, learn the theory. No login to play, works on a phone.">
+<meta name="theme-color" content="#0C0C0C">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/js/prof-bit-chat.js?v=20270102" defer></script>
-<script src="assets/js/prof-bit.js?v=20261223" defer></script>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=20270103">
+<link rel="stylesheet" href="assets/home.css?v=20270103">
+<script src="assets/data/catalogue.js?v=20270103" defer></script>
+<script src="assets/data/pulse-index.js?v=20270103" defer></script>
+<script src="assets/js/class-lock.js?v=20270103" defer></script>
+<script src="assets/js/home.js?v=20270103" defer></script>
+<script src="assets/js/prof-bit-chat.js?v=20270103" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://aiprof.org.in/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The AI Prof">
 <meta property="og:title" content="The AI Prof — Free business simulations for every classroom">
-<meta property="og:description" content="Free, practice-based business and commerce education: browser simulations with student briefs and rubrics, and teaching notes for registered teachers. No login to play, no fees, works on a phone.">
+<meta property="og:description" content="Free, practice-based business simulations for students and teachers. Make a decision, see what happens, learn the theory. No login to play, works on a phone.">
 <meta property="og:url" content="https://aiprof.org.in/">
 <meta property="og:image" content="https://aiprof.org.in/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -27,205 +33,153 @@
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="wm" href="./"><img src="assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
+    <a class="wm" href="./"><img src="assets/img/logo-mark.svg" alt="" width="30" height="30">The AI Prof</a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="primary" id="nav-primary" aria-label="Primary">
+      <a href="students/">Students</a>
+      <a href="teachers/">Teachers</a>
       <a href="simulations/">Simulations</a>
       <a href="reality/">Reality</a>
       <a href="cases/">Cases</a>
-      <a href="teachers/">Teachers</a>
       <a href="about/">About</a>
+      <a class="join" href="join/">Join class</a>
     </nav>
   </div>
 </header>
 <main>
-  <section class="hero wrap">
-    <div class="hero-art" aria-hidden="true" id="hero-art">
-      <svg class="float-shape f1" width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="30" width="10" height="26" rx="2" fill="var(--marigold)"/><rect x="24" y="18" width="10" height="38" rx="2" fill="var(--ledger)"/><rect x="40" y="6" width="10" height="50" rx="2" fill="var(--marigold)"/></svg>
-    </div>
-    <div class="copy reveal">
-      <p class="kicker">Theory · Tool · Reality</p>
-      <h1>Free business simulations for every classroom.</h1>
-      <p class="lede">A teaching guide, student brief and rubric with every simulation; UG and PG levels in most. No login, no fees, runs on a phone over a slow connection.</p>
-      <div class="hero-actions">
-        <a class="cta" href="simulations/">Browse simulations</a>
-        <a class="cta outline" href="join/">Students: join your class</a>
-        <a class="cta outline" href="reality/">Business news with theory</a>
-        <a class="link-strong" href="teachers/">I'm a teacher: where do I start?</a>
-      </div>
-      <p class="muted" style="font-size:.92rem;margin:14px 0 0;max-width:36em">Built around the Delhi University BMS syllabus, and useful for B.Com, BBA and MBA classes too. We are independent: the university has not reviewed or approved this site.</p>
-      <div class="statline">
-        <div class="stat"><b>₹0</b><span>Cost, always</span></div>
-        <div class="stat"><b>0</b><span>Logins or accounts</span></div>
-        <div class="stat"><b>3G</b><span>Runs on a slow connection</span></div>
-      </div>
-    </div>
-    <div class="visual reveal">
-      <div class="slider" id="hero-slider">
-        <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="slider-track" id="slider-track">
-          <div class="slide">
-            <img src="assets/img/home-console.webp" alt="The SIM-002 Zero-Sum Trading facilitator console, running in a browser" width="1400" height="645" loading="eager">
-          </div>
-          <div class="slide">
-            <div class="mascot-pane">
-              <div class="pb-slide" data-prof-bit="idea" aria-hidden="true"></div>
-              <p>Meet Prof Bit: it helps you find the right simulation and walks students through the newest ones. Built to support teachers, never to replace them.</p>
-            </div>
-          </div>
-          <div class="slide">
-            <img src="assets/img/standings.webp?v=2" alt="Cumulative standings produced by the console after one sample round, with anonymous student codes S01 to S08" width="1400" height="776" loading="lazy">
-          </div>
-        </div>
-        <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Hero images">
-          <button type="button" role="tab" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" role="tab" aria-current="false" aria-label="Slide 2"></button>
-          <button type="button" role="tab" aria-current="false" aria-label="Slide 3"></button>
+  <section class="hl" id="hotel" aria-labelledby="hl-h">
+    <div class="wrap hl-top">
+      <h1 id="hl-h">Every decision moves the line.</h1>
+      <div class="hl-ask">
+        <p>Your 40-room hotel fills 16 rooms at ₹4,000 a night and loses ₹10,400 a day in the monsoon. What do you do?</p>
+        <div class="moves" role="group" aria-label="Your move">
+          <button type="button" data-move="cut" aria-pressed="false">Cut the price to ₹3,000</button>
+          <button type="button" data-move="hold" aria-pressed="false">Hold at ₹4,000</button>
+          <button type="button" data-move="corp" aria-pressed="false">Sell 12 rooms to a company</button>
         </div>
       </div>
-      <p class="img-caption">Real screens from the real console, no mockups.</p>
     </div>
-  </section>
-  <section class="wrap" style="padding-top:8px" aria-labelledby="new-h">
-    <h2 id="new-h" style="font-size:1.6rem">Start somewhere new</h2>
-    <div class="cards">
-      <a class="card" href="railway/"><p class="eyebrow">Students</p><h3>Prof Bit’s Railway</h3><p style="margin:0">Ride through ten towns of invented businesses. Each station has a problem for you.</p></a>
-      <a class="card" href="teachers/ten/"><p class="eyebrow">Teachers</p><h3>Class in 10 minutes</h3><p style="margin:0">Pick a subject, your time, and phones or no phones. Get one activity to run now.</p></a>
-      <a class="card" href="take-home/"><p class="eyebrow">Families · हिंदी</p><h3>Take it home</h3><p style="margin:0">Four simple tools for a family shop: cost, price, money owed and stock.</p></a>
-      <a class="card" href="cases/lab/"><p class="eyebrow">Student teams</p><h3>Student Case Lab</h3><p style="margin:0">Write a one-page case about a business near your home.</p></a>
+    <div class="line-box" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <path class="zero" d="M0 240h1440"/>
+        <path class="past" d="M0 62C130 70 190 120 320 168S560 276 700 282"/>
+        <path class="open" d="M700 282C880 290 1100 296 1440 296M700 282C880 276 1100 282 1440 282M700 282C880 268 1060 215 1440 215"/>
+        <path class="chosen" d=""/>
+      </svg>
+      <span class="lab-zero">Break-even</span><span class="dot"></span><span class="lab-now">Today</span>
     </div>
-  </section>
-
-  <section class="wrap pb-strip">
-    <div class="pb-strip-bit" data-prof-bit="welcome" data-follow aria-hidden="true"></div>
-    <div class="pb-strip-copy">
-      <p class="pb-bubble">Namaste! I'm <strong>Prof Bit</strong>, your guide to the simulations here. Tell me a topic or a course, and I'll find the simulation that teaches it. I cheer good reasoning, and when a result goes wrong, I help you work out why.</p>
-      <a class="link-strong" href="prof-bit/">Ask Prof Bit for a simulation →</a>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap three">
-      <div class="reveal"><p class="eyebrow">1 · Theory</p><p>The concept in one page, mapped to the syllabus topic it teaches.</p></div>
-      <div class="reveal"><p class="eyebrow">2 · Tool</p><p>Students make real decisions and live with the results, in the browser.</p></div>
-      <div class="reveal"><p class="eyebrow">3 · Reality</p><p>A guided debrief connects what happened in class to how real firms behave. <a href="reality/">See recent business moves, explained with theory →</a></p></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="explore">
-    <h2 style="font-size:1.8rem">Explore</h2>
-    <div class="tabbar" id="explore-tabs" role="tablist" aria-label="Explore">
-      <button type="button" role="tab" aria-selected="true" data-panel="panel-sims">Simulations</button>
-      <button type="button" role="tab" aria-selected="false" data-panel="panel-cases">Cases</button>
-      <button type="button" role="tab" aria-selected="false" data-panel="panel-teachers">Teachers</button>
-    </div>
-
-    <div class="tabpanel active" id="panel-sims" role="tabpanel">
-      <div class="cards">
-        <a class="card reveal" href="simulations/sim-002-zero-sum-trading/">
-          <div class="thumb"><img src="assets/img/card-thumb-sim002.webp" alt="Cumulative standings table from a real Zero-Sum Trading session" width="900" height="333" loading="lazy"></div>
-          <span class="tag">Pilot</span>
-          <h3>Zero-Sum Trading</h3>
-          <p class="meta">Finance · Strategy · UG &amp; PG · 60–75 min per round · solo practice available</p>
-          <p>Fund or Divest a company before and after a team pitch, staking ₹1–15 Cr. The wrong side pays the right side.</p>
-        </a>
-        <a class="card reveal" href="simulations/?q=DSC%2016">
-          <div class="thumb"><img src="assets/img/card-thumb-sim012.svg" alt="A five-rung profit ladder beside a value chain of boxes joined by strands, one cut, from Initiating Coverage" width="900" height="333" loading="lazy"></div>
-          <span class="tag">New</span>
-          <h3>Business Strategies: four simulations, one per unit</h3>
-          <p class="meta">DU BMS DSC 16 · UG &amp; PG · 60 min in class · solo modes</p>
-          <p>The Stranger Test (vision and mission), Initiating Coverage (industry analysis and value chain), Tint War (competitive moves) and Review Cycle (portfolio choice and control).</p>
-        </a>
-        <a class="card reveal" href="simulations/?q=principles%20of%20marketing">
-          <div class="thumb"><img src="assets/img/card-thumb-sim016.svg" alt="A crowd of small figures divided by two dashed cuts, with one group picked out, from Cut the Crowd" width="900" height="333" loading="lazy"></div>
-          <span class="tag">New</span>
-          <h3>Principles of Marketing: seven simulations</h3>
-          <p class="meta">DU BMS DSC 6 and B.Com/BA Prog DSC 3.1 · UG · class games and solo</p>
-          <p>Every unit: the marketing environment (Trace, Ripple), buyers and STP (Cut the Crowd, Kaun Lega?), product (Shelf Life), price and channels (Gate to Galli) and promotion (Cut Through).</p>
-        </a>
-        <a class="card reveal" href="simulations/?q=services">
-          <div class="thumb"><img src="assets/img/card-thumb-sim004.webp" alt="SERVQUAL scores from the Mind the Gap simulation" width="900" height="333" loading="lazy"></div>
-          <span class="tag">New</span>
-          <h3>Services Marketing: four simulations, one a real case</h3>
-          <p class="meta">Marketing · UG &amp; PG · 25–40 min each · play solo, no login</p>
-          <p>Last Berth (Indian Railways' 2016 flexi fares, calibrated to the CAG audit), Empty Rooms Don't Keep (demand and capacity), Mind the Gap (service quality) and Seven Ps, One Promise (positioning).</p>
-        </a>
-        <a class="card reveal" href="simulations/">
-          <div class="thumb"><img src="assets/img/card-thumb-sim008.svg" alt="Bars showing the net present value of four projects" width="900" height="333" loading="lazy"></div>
-          <span class="tag">New</span>
-          <h3>Core courses: four new simulations</h3>
-          <p class="meta">Economics · Accounting · Finance · OB/HR · UG and PG levels in each</p>
-          <p>Chai Cart Economics (demand and cost), The Kirana Ledger (final accounts and cash), Capital Call (NPV and IRR) and First Team (motivation and leadership).</p>
-        </a>
+    <div class="wrap hl-out">
+      <strong id="hotel-result" aria-live="polite">Three choices. Three different futures.</strong>
+      <div>
+        <p id="hotel-why" aria-live="polite">Make your call and watch the line, then read why it moved.</p>
+        <p id="hotel-next" hidden><a class="cta" href="simulations/sim-003-empty-rooms/">Run the whole hotel year</a></p>
+        <small>An invented hotel. A room costs ₹900 to serve, and the hotel costs ₹60,000 a day to run.</small>
       </div>
-      <p style="margin-top:18px"><a class="link-strong" href="simulations/">See the full library →</a></p>
+    </div>
+  </section>
 
-      <div class="shot-row" style="margin-top:8px">
+  <section class="who" aria-label="Start as a student or a teacher" id="start">
+    <span id="students"></span><span id="teachers"></span>
+    <div class="wrap">
+      <div class="who-tabs" role="tablist" aria-label="Who are you">
+        <button type="button" role="tab" id="tab-students" data-who="students" aria-controls="panel-students" aria-selected="true">Students</button>
+        <button type="button" role="tab" id="tab-teachers" data-who="teachers" aria-controls="panel-teachers" aria-selected="false">Teachers</button>
+      </div>
+      <div class="who-panel" id="panel-students" data-who="students" role="tabpanel" aria-labelledby="tab-students">
+        <div class="trio">
+          <div>
+            <h3>Join your class</h3>
+            <p>Type the code your teacher shows on the screen.</p>
+            <form class="join-form" data-join="" novalidate>
+            <input id="code-top" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher">
+            <button class="cta solid-ledger" type="submit">Join</button>
+            <p class="join-msg" role="alert"></p>
+          </form>
+          </div>
+          <div>
+            <h3>Play on your own</h3>
+            <p><span data-sim-count>26</span> simulations, each tagged Basic, Mid or Advanced. Start with Basic. No login needed.</p>
+            <a class="cta outline" href="simulations/?stage=Basic">Start with Basic</a>
+          </div>
+          <div>
+            <h3>You’re the manager</h3>
+            <p>Credit, a price war, ₹50 lakh to invest. Three quick decisions, then the full simulations.</p>
+            <a class="cta" href="students/">Open the students page</a>
+          </div>
+        </div>
+      </div>
+      <div class="who-panel" id="panel-teachers" data-who="teachers" role="tabpanel" aria-labelledby="tab-teachers" hidden>
+        <h3 class="sec-h" style="font-size:1.8rem;margin-bottom:18px">Teach it in one hour.</h3>
+        <ol class="hour">
+          <li><b>10 min</b>Share the brief and a class code.</li>
+          <li><b>30 min</b>Students decide on their phones.</li>
+          <li><b>20 min</b>Debrief with the teaching note.</li>
+        </ol>
+        <p class="muted" style="margin:0 0 18px">A suggested plan. Each simulation page gives its own timing.</p>
+        <div class="btn-row">
+          <a class="cta" href="teachers/ten/">Find a class activity</a>
+          <a class="cta outline" href="teachers/">Teachers page</a>
+          <a class="link-strong" href="classroom/teacher.html">Teacher sign-in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="shape-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-h" id="shape-h">Pick the shape you’re studying.</h2><p>Theory, then a tool you decide with, then the same idea in a real company.</p></div>
+      <div class="shapes" id="shapes"></div>
+      <p style="margin:28px 0 0"><a class="link-strong" href="simulations/">See all <span data-sim-count>26</span> simulations</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="fresh-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-h" id="fresh-h">Newest on the site.</h2><p><a href="prof-bit/">Not sure what to pick? Ask Prof Bit</a></p></div>
+      <div class="cards" id="fresh"><a class="card" href="simulations/"><h3>All simulations</h3><p>Browse by subject and level.</p></a></div>
+    </div>
+  </section>
+
+  <section class="news" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="news-grid">
         <div>
-          <div class="browser-frame">
-            <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="assets/img/round-scoring.webp?v=2" alt="Scoring a sample round: eight anonymous students' entries checked, verdict revealed, loss pool and winners calculated" width="1400" height="929" loading="lazy">
-          </div>
-          <p class="img-caption">Paste entries, check them, reveal the verdict — the pool and ranks compute instantly.</p>
+          <h2 id="news-h">Profit? Look again.</h2>
+          <p>Vodafone Idea reported a profit of ₹34,552 crore for FY26. It came from one-time gains of ₹58,607 crore. Before those gains and tax, the year was a loss of ₹24,059 crore.</p>
+          <p><a class="link-strong" href="reality/vodafone-idea-fy26/">Read the strategy behind it</a></p>
+          <p class="src">Source: <a href="https://www.myvi.in/documents/106724/171100/VIL-Annual-Report-2025-26.pdf" rel="noopener">Vodafone Idea annual report 2025-26</a>, consolidated.</p>
         </div>
+        <svg viewBox="0 0 560 330" role="img" aria-label="Reported profit 34,552 crore rupees. One-time gains 58,607 crore. Before one-time gains and tax, a loss of 24,059 crore.">
+          <path d="M0 196h560" stroke="#8A8A8A" stroke-width="2"/><path d="M10 94h150v102H10z" fill="#fff"/><path d="M204 23h150v173H204z" fill="#5C5C60"/><path d="M398 196h150v71H398z" fill="#FF4F1F"/>
+          <g fill="#fff" font-size="24" font-weight="700" font-family="Archivo,sans-serif"><text x="10" y="80">₹34,552 cr</text><text x="204" y="16">₹58,607 cr</text><text x="398" y="182">−₹24,059 cr</text></g>
+          <g fill="#D6D6D2" font-size="17" font-family="Archivo,sans-serif"><text x="10" y="304">Reported</text><text x="204" y="304">One-time gains</text><text x="398" y="304">Before them</text></g>
+        </svg>
       </div>
-    </div>
-
-    <div class="tabpanel" id="panel-cases" role="tabpanel">
-      <div class="tab-intro">
-        <div class="mascot-small" data-prof-bit="chai" aria-hidden="true"></div>
-        <div class="copy">
-          <h3 style="font-size:1.3rem">Case studies with teaching notes</h3>
-          <p style="color:var(--muted);max-width:36em">Three cases to start with: Blinkit owning its stock, a start-up with bought reviews, and an export order that looks profitable. Teaching notes open for registered teachers.</p>
-          <p><a class="link-strong" href="cases/">Open Cases →</a></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="tabpanel" id="panel-teachers" role="tabpanel">
-      <div class="tab-intro">
-        <div class="mascot-small" data-prof-bit="think" aria-hidden="true"></div>
-        <div class="copy">
-          <h3 style="font-size:1.3rem">Never run a simulation before?</h3>
-          <p style="color:var(--muted);max-width:36em">Every simulation comes with a student brief and a marking rubric. Registered teachers also get the teaching note, free: timing, answers and debrief questions.</p>
-          <p><a class="link-strong" href="teachers/">Run your first simulation: a 30-minute playbook →</a></p>
-        </div>
-      </div>
+      <ul class="headlines" id="headlines"></ul>
+      <p style="margin:18px 0 0"><a class="link-strong" href="reality/">All business news, explained with theory</a></p>
     </div>
   </section>
 
-  <section class="band band-ledger">
-    <div class="wrap" style="display:flex;flex-direction:column;gap:20px">
-      <h2 style="font-size:1.8rem">Free for those who cannot pay</h2>
-      <p style="max-width:40em;font-size:1.1rem">Every simulation, guide, brief and rubric on this site is free, with no accounts and no fees.</p>
-      <a class="cta outline" style="border-color:#fff;color:#fff" href="about/">About this initiative</a>
-    </div>
-  </section>
-
-  <section class="wrap" id="request">
-    <h2 style="font-size:1.8rem">Don't see your topic?</h2>
-    <p style="max-width:40em;color:var(--muted)">Tell us the topic or paste a line from your syllabus. This opens your own email app with the note already written — nothing is uploaded, nothing is stored here.</p>
-    <div class="request-box">
-      <label for="syllabus-note" style="font-size:.9rem;color:var(--muted)">Topic or syllabus line</label>
-      <textarea id="syllabus-note" placeholder="e.g. Working capital management for a 2nd-year UG commerce course"></textarea>
-      <div class="row">
-        <button type="button" class="cta" id="syllabus-send">Email this request</button>
-        <span style="font-size:.85rem;color:var(--muted)">Opens <span class="copy-row"><code id="email-request">hey@aiprof.org.in</code><button type="button" class="copy-btn" data-copy-target="email-request">Copy</button></span> in your mail app — no mail app set up? Copy the address instead.</span>
+  <section class="zero-band" aria-labelledby="zero-h">
+    <div class="wrap zero-grid">
+      <h2 id="zero-h">₹0. For every curious student.</h2>
+      <div>
+        <label for="code-end">Class code from your teacher</label>
+        <form class="join-form" data-join="" novalidate>
+            <input id="code-end" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Class or team code" aria-label="Class or team code from your teacher">
+            <button class="cta solid-ledger" type="submit">Join</button>
+            <p class="join-msg" role="alert"></p>
+          </form>
+        <p style="margin:12px 0 0">No code? No login needed to play. <a href="simulations/" style="color:#0C0C0C;font-weight:700">Pick a simulation</a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="for-students" style="padding-top:0">
-    <div class="band" style="border-radius:8px;padding:20px 24px">
-      <p style="margin:0">Are you a student, not a teacher? <a href="simulations/">Browse what's free to play</a>, or share this site with your teacher: <a href="https://wa.me/?text=Check%20out%20The%20AI%20Prof%20%E2%80%94%20free%20business%20simulations%20for%20class%2C%20no%20login%3A%20https%3A%2F%2Faiprof.org.in">send on WhatsApp</a>.</p>
     </div>
   </section>
 </main>
 <footer class="site">
   <div class="wrap footer-grid">
-    <p>The AI Prof is an initiative for free, practice-based business education. Content <a href="about/#licence">CC BY-NC-SA 4.0</a>, code MIT.</p>
+    <p>Good education for every curious student, anywhere. The AI Prof is a free initiative for practice-based business education. Content <a href="about/#licence">CC BY-NC-SA 4.0</a>, code MIT.</p>
     <nav aria-label="Footer">
       <a href="about/#contribute">Contribute</a>
       <a href="about/#licence">Licence</a>
@@ -234,118 +188,6 @@
     </nav>
   </div>
 </footer>
-<script>
-document.querySelector('.menu-toggle').addEventListener('click', function(){
-  var n = document.getElementById('nav-primary'), open = n.classList.toggle('open');
-  this.setAttribute('aria-expanded', open);
-});
-// Lightweight scroll parallax on the hero shapes. No library; skipped entirely
-// for reduced-motion users and off narrow-viewport layouts handle fine since
-// the art is hidden there anyway (see CSS).
-(function(){
-  var art = document.getElementById('hero-art');
-  if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ticking = false;
-  function update(){
-    var y = window.scrollY || 0;
-    art.style.transform = 'translateY(' + Math.min(y * 0.15, 60) + 'px)';
-    ticking = false;
-  }
-  window.addEventListener('scroll', function(){
-    if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-})();
-
-// Hero slider: 3 slides, dot nav, autoplay paused on hover/focus and off for
-// reduced-motion users. No library.
-(function(){
-  var track = document.getElementById('slider-track');
-  var dots = document.querySelectorAll('#slider-dots button');
-  var slider = document.getElementById('hero-slider');
-  if (!track || !dots.length) return;
-  var n = dots.length, i = 0, timer = null;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(idx){
-    i = (idx + n) % n;
-    track.style.transform = 'translateX(-' + (i * 100) + '%)';
-    dots.forEach(function(d, k){ d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-  }
-  dots.forEach(function(d, k){ d.addEventListener('click', function(){ go(k); restart(); }); });
-  function tick(){ go(i + 1); }
-  function start(){ if (!reduced) timer = window.setInterval(tick, 5500); }
-  function stop(){ if (timer) { window.clearInterval(timer); timer = null; } }
-  function restart(){ stop(); start(); }
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', start);
-  slider.addEventListener('focusin', stop);
-  slider.addEventListener('focusout', start);
-  start();
-})();
-
-// Hero 3D tilt: the console-screenshot slider tilts toward the pointer on
-// desktop. CSS 3D transforms only (perspective + rotateX/Y), no library,
-// no extra bytes beyond this script. Pointer-fine devices only (mouse/
-// trackpad) — touch devices keep the slider flat, since a continuous
-// touch-tracked tilt fights with scrolling. Off for reduced-motion.
-(function(){
-  var hero = document.querySelector('.hero');
-  var slider = document.getElementById('hero-slider');
-  if (!hero || !slider) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-  hero.addEventListener('mousemove', function(e){
-    var r = hero.getBoundingClientRect();
-    var px = (e.clientX - r.left) / r.width - 0.5;
-    var py = (e.clientY - r.top) / r.height - 0.5;
-    var rotY = px * 10, rotX = py * -8;
-    slider.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
-  });
-  hero.addEventListener('mouseleave', function(){
-    slider.style.transform = '';
-  });
-})();
-
-// Explore tabs: Simulations / Cases / Teachers, swapped client-side, no
-// navigation. Images inside inactive panels keep loading="lazy" so they
-// are not fetched until a panel is shown and scrolled to.
-(function(){
-  var tabs = document.querySelectorAll('#explore-tabs button');
-  tabs.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      tabs.forEach(function(b){ b.setAttribute('aria-selected', 'false'); });
-      document.querySelectorAll('.tabpanel').forEach(function(p){ p.classList.remove('active'); });
-      btn.setAttribute('aria-selected', 'true');
-      document.getElementById(btn.dataset.panel).classList.add('active');
-    });
-  });
-})();
-
-// Syllabus request: builds a mailto: link client-side and opens it. No form
-// submission, no server, nothing stored (DEC-013 compliant - this never
-// transmits or saves the text anywhere, it only hands it to the visitor's
-// own mail client).
-(function(){
-  var btn = document.getElementById('syllabus-send');
-  if (!btn) return;
-  btn.addEventListener('click', function(){
-    var note = document.getElementById('syllabus-note').value.trim();
-    var subject = encodeURIComponent('Simulation request');
-    var body = encodeURIComponent((note || '(describe the topic or paste a syllabus line here)') + '\n\n— sent from aiprof.org.in');
-    window.location.href = 'mailto:hey@aiprof.org.in?subject=' + subject + '&body=' + body;
-  });
-})();
-
-// Copy-to-clipboard for the email address, since mailto: links do nothing on a
-// device with no mail app configured (common on shared lab computers).
-document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var text = document.getElementById(btn.dataset.copyTarget).textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-      .then(function(){ btn.textContent = 'Copied'; btn.dataset.copied = 'true'; })
-      .catch(function(){ btn.textContent = text; })
-      .finally(function(){ setTimeout(function(){ btn.textContent = 'Copy'; btn.removeAttribute('data-copied'); }, 2000); });
-  });
-});
-</script>
+<script>document.querySelector('.menu-toggle').addEventListener('click', function(){ var o = document.getElementById('nav-primary').classList.toggle('open'); this.setAttribute('aria-expanded', o); });</script>
 </body>
 </html>
