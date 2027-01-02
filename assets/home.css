@@ -219,9 +219,16 @@
 .facts p{margin:0;color:var(--muted);font-size:.92rem;max-width:62em}
 /* roles */
 .who h2{margin-bottom:6px}
-.who-tabs{overflow-x:auto;scrollbar-width:thin}
+.who-tabs{flex-wrap:wrap}
 .who-tabs button{flex:0 0 auto;max-width:none;padding:0 18px;font-size:clamp(1.05rem,1.8vw,1.35rem);white-space:nowrap}
 .who-tabs.small{margin:0 0 20px}.who-tabs.small button{min-height:48px;font-size:1.05rem}
+/* narrower screens: every choice visible as a pill */
+@media (max-width:900px){
+.who-tabs{gap:8px;border-bottom:0}
+.who-tabs button{min-height:44px;margin:0;padding:0 14px;font-size:1rem;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink)}
+.who-tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.who-tabs.small button{min-height:44px;font-size:1rem}
+}
 .trio a:not(.cta){font-weight:700}
 .sec-head .find{flex:1 1 320px;max-width:520px}
 .find label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
