@@ -13,7 +13,7 @@ HEAD = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg?v=20270103">
 {extra}</head>
 <body>
 '''

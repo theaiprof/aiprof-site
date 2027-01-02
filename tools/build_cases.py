@@ -29,7 +29,7 @@ def page(title, desc, crumb, h1, body, robots=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{robots}<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+{robots}<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg?v=20270103">
 <link rel="stylesheet" href="../../assets/sim.css?v=20270103">
 {CSS}
 </head>

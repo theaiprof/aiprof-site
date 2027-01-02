@@ -115,7 +115,7 @@ def num(v):
     s = f'{a:,.0f}' if a >= 100 else (f'{a:g}')
     return ('-' if v < 0 else '') + s
 
-SERIF = "Iowan Old Style, Charter, Georgia, serif"
+SERIF = "Archivo, -apple-system, Segoe UI, Roboto, Noto Sans, sans-serif"
 SANS = "-apple-system, Segoe UI, Roboto, Noto Sans, sans-serif"
 def cover(c):
     label, bg = TYPES[c['move_type']]
@@ -185,16 +185,16 @@ def head(title, desc, depth, extra=''):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0C0C0C">
-<link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg">
+<link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg?v=20270103">
 <link rel="manifest" href="{up}reality/manifest.webmanifest">
-<link rel="stylesheet" href="{up}assets/site.css?v=20270103">
+<link rel="stylesheet" href="{up}assets/site.css?v=20270103b">
 <link rel="stylesheet" href="{up}assets/pulse.css">
 <script src="{up}assets/js/pulse-theme.js"></script>
 {extra}</head>
 <body class="pulse-doc">
 <header class="site">
   <div class="wrap bar">
-    <a class="wm" href="{up}"><img src="{up}assets/img/logo-mark.svg" alt="" width="28" height="28">The AI Prof</a>
+    <a class="wm" href="{up}"><img src="{up}assets/img/logo-mark.svg?v=20270103" alt="" width="28" height="28">The AI Prof</a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>

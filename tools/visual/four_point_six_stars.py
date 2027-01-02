@@ -104,7 +104,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four point six stars: visual case — The AI Prof</title>
 <meta name="description" content="A business ethics case told in twelve pictures: bought reviews, hidden complaints and a founder who wants to wait. Free, no login.">
-<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo-mark.svg?v=20270103">
 <link rel="stylesheet" href="../../assets/sim.css?v=20270103">
 <style>
 header,main,footer{{max-width:1000px}}main{{padding-bottom:28px}}

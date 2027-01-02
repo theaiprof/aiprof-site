@@ -2,8 +2,9 @@
 
 /* 1. the decision and its line */
 .hl{padding:clamp(28px,5vw,60px) 0 44px}
-.hl-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:22px 64px;align-items:end}
-.hl h1{font-size:clamp(2.9rem,7.4vw,6rem);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.hl-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:22px 56px;align-items:end}
+@media (max-width:980px){.hl-top{grid-template-columns:minmax(0,1fr)}}
+.hl h1{font-size:clamp(2.9rem,6.4vw,4.9rem);line-height:.95;letter-spacing:-.05em;font-weight:800}
 .hl-ask p{margin:0 0 14px;font-size:1.18rem;max-width:32em}
 .moves{display:flex;flex-wrap:wrap;gap:8px}
 .moves button{min-height:50px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font:700 1rem var(--font);cursor:pointer;background:var(--card);color:var(--ink)}
@@ -84,8 +85,8 @@
 .zero-band .join-msg{color:#0C0C0C}
 
 /* students: the manager's desk */
-.page-head{padding:clamp(30px,5vw,56px) 0 28px;display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end;justify-content:space-between}
-.page-head h1{flex:1 1 520px;font-size:clamp(2.7rem,6.4vw,5.2rem);line-height:.98;letter-spacing:-.05em;font-weight:800}
+.page-head{padding-top:clamp(30px,5vw,56px);padding-bottom:28px;display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end;justify-content:space-between}
+.page-head h1{flex:1 1 520px;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:.98;letter-spacing:-.05em;font-weight:800}
 .page-head>div{flex:0 1 420px}
 .desk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
 .tile{border:1.5px solid var(--ink);border-radius:22px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:16px;background:#fff;color:#0C0C0C}
@@ -117,9 +118,9 @@
 .budget.over i{background:var(--bad)}
 .say{min-height:3.2em}
 .tile .fine{font-size:.86rem;opacity:.85}
-.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;align-items:end}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;align-items:start}
 .ladder a{text-decoration:none;border-top:9px solid var(--ink);padding:16px 20px 0 0;display:block}
-.ladder a:nth-child(2){border-top-color:var(--marigold);margin-top:0}
+.ladder a:nth-child(2){border-top-color:var(--marigold)}
 .ladder b{display:block;font-size:1.7rem;letter-spacing:-.03em}
 .ladder span{display:block;color:var(--muted)}
 .ladder em{display:block;font-style:normal;font-weight:700;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
