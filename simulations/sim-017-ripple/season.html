@@ -207,11 +207,11 @@ body.dark .bar{background:#111}
   }
   function roomMap() {
     var L = R.LAYOUTS[S.layout], W = 1200, H = 560, h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Room map: firm tables in the middle, actor tables around the walls">';
-    h += '<rect x="4" y="4" width="' + (W - 8) + '" height="' + (H - 8) + '" fill="#fff" stroke="#1F3557" stroke-width="4"/>';
-    h += '<text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3557">Front: teacher and screen</text>';
+    h += '<rect x="4" y="4" width="' + (W - 8) + '" height="' + (H - 8) + '" fill="#fff" stroke="#0C0C0C" stroke-width="4"/>';
+    h += '<text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0C0C0C">Front: teacher and screen</text>';
     var walls = { door: [], side: [], back: [], front: [] };
     L.teams.forEach(function (t) { walls[t.wall].push(t.label); });
-    function box(x, y, w, label) { var ls = wrap(label, 16); return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (22 + ls.length * 24) + '" rx="6" fill="#E1EFF0" stroke="#13646B" stroke-width="2"/>' + ls.map(function (l, i) { return '<text x="' + (x + w / 2) + '" y="' + (y + 30 + i * 24) + '" text-anchor="middle" font-size="20" fill="#18202C">' + esc(l) + '</text>'; }).join(''); }
+    function box(x, y, w, label) { var ls = wrap(label, 16); return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (22 + ls.length * 24) + '" rx="6" fill="#E1EFF0" stroke="#B4310A" stroke-width="2"/>' + ls.map(function (l, i) { return '<text x="' + (x + w / 2) + '" y="' + (y + 30 + i * 24) + '" text-anchor="middle" font-size="20" fill="#0C0C0C">' + esc(l) + '</text>'; }).join(''); }
     walls.door.forEach(function (l, i) { h += box(20, 90 + i * 120, 190, l); });
     h += '<text x="115" y="' + (H - 20) + '" text-anchor="middle" font-size="18" fill="#4F5866">Door wall</text><text x="' + (W - 115) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="18" fill="#4F5866">Side wall</text>';
     walls.side.forEach(function (l, i) { h += box(W - 210, 90 + i * 120, 190, l); });
@@ -221,9 +221,9 @@ body.dark .bar{background:#111}
     var n = L.firms;
     for (var f = 1; f <= n; f++) {
       var x = 600 + (f - (n + 1) / 2) * 150, y = 290;
-      h += '<circle cx="' + x + '" cy="' + y + '" r="64" fill="#1F3557"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">' + esc(firm(f)) + '</text>';
+      h += '<circle cx="' + x + '" cy="' + y + '" r="64" fill="#0C0C0C"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">' + esc(firm(f)) + '</text>';
     }
-    h += '<text x="600" y="385" text-anchor="middle" font-size="20" fill="#1F3557">Firm tables: the dairies</text>';
+    h += '<text x="600" y="385" text-anchor="middle" font-size="20" fill="#0C0C0C">Firm tables: the dairies</text>';
     return h + '</svg>';
   }
   var DASH = ['', '12 8'];
@@ -242,34 +242,34 @@ body.dark .bar{background:#111}
     });
     var fpos = [{ x: 122, y: 46 }, { x: W - 122, y: 46 }];
     var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ripple diagram for ' + esc(season(s).name) + ': each force and the actors who carried it">';
-    h += '<defs>' + se.truth.map(function (x, i) { return '<marker id="ar' + i + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F3557"/></marker>'; }).join('') + '</defs>';
+    h += '<defs>' + se.truth.map(function (x, i) { return '<marker id="ar' + i + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0C0C0C"/></marker>'; }).join('') + '</defs>';
     h += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="470" ry="300" fill="none" stroke="#9AA3AF" stroke-width="2" stroke-dasharray="4 8"/>';
     se.truth.forEach(function (x, i) { // lines first, so boxes sit on top of them
       var fp = fpos[i];
       se.diagram.filter(function (d) { return d.force === x; }).forEach(function (d) {
         var p = pos[d.actor], end = edge(p.x, p.y, p.w / 2 + 3, p.h / 2 + 3, fp.x, fp.y + 34), st = edge(fp.x, fp.y, 112, 34, p.x, p.y);
-        h += '<line x1="' + st[0].toFixed(1) + '" y1="' + st[1].toFixed(1) + '" x2="' + end[0].toFixed(1) + '" y2="' + end[1].toFixed(1) + '" stroke="#1F3557" stroke-width="3" stroke-dasharray="' + DASH[i] + '" marker-end="url(#ar' + i + ')" opacity=".55"/>';
+        h += '<line x1="' + st[0].toFixed(1) + '" y1="' + st[1].toFixed(1) + '" x2="' + end[0].toFixed(1) + '" y2="' + end[1].toFixed(1) + '" stroke="#0C0C0C" stroke-width="3" stroke-dasharray="' + DASH[i] + '" marker-end="url(#ar' + i + ')" opacity=".55"/>';
       });
     });
-    h += '<circle cx="' + cx + '" cy="' + cy + '" r="72" fill="#1F3557"/><text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">The</text><text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">dairies</text>';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="72" fill="#0C0C0C"/><text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">The</text><text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">dairies</text>';
     acts.forEach(function (a) {
       var p = pos[a], x = p.x, y = p.y;
-      h += '<rect x="' + (x - p.w / 2) + '" y="' + (y - p.h / 2) + '" width="' + p.w + '" height="' + p.h + '" rx="8" fill="#E1EFF0" stroke="#13646B" stroke-width="2"/>';
-      h += '<text x="' + x + '" y="' + (y - p.h / 2 + 26) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#18202C">' + esc(a + ' ' + R.ACTORS[a].short) + '</text>';
-      p.lines.forEach(function (l, k) { h += '<text x="' + x + '" y="' + (y - p.h / 2 + 50 + k * 22) + '" text-anchor="middle" font-size="18" fill="#18202C">' + esc(l) + '</text>'; });
+      h += '<rect x="' + (x - p.w / 2) + '" y="' + (y - p.h / 2) + '" width="' + p.w + '" height="' + p.h + '" rx="8" fill="#E1EFF0" stroke="#B4310A" stroke-width="2"/>';
+      h += '<text x="' + x + '" y="' + (y - p.h / 2 + 26) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#0C0C0C">' + esc(a + ' ' + R.ACTORS[a].short) + '</text>';
+      p.lines.forEach(function (l, k) { h += '<text x="' + x + '" y="' + (y - p.h / 2 + 50 + k * 22) + '" text-anchor="middle" font-size="18" fill="#0C0C0C">' + esc(l) + '</text>'; });
     });
     se.truth.forEach(function (x, i) {
       var fp = fpos[i];
-      h += '<rect x="' + (fp.x - 112) + '" y="' + (fp.y - 34) + '" width="224" height="68" rx="8" fill="#1F3557"' + (i ? ' stroke="#fff" stroke-width="3" stroke-dasharray="12 6"' : '') + '/><text x="' + fp.x + '" y="' + (fp.y + 9) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">' + esc(R.FORCE_NAME[x]) + '</text>';
+      h += '<rect x="' + (fp.x - 112) + '" y="' + (fp.y - 34) + '" width="224" height="68" rx="8" fill="#0C0C0C"' + (i ? ' stroke="#fff" stroke-width="3" stroke-dasharray="12 6"' : '') + '/><text x="' + fp.x + '" y="' + (fp.y + 9) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">' + esc(R.FORCE_NAME[x]) + '</text>';
     });
     h += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="18" fill="#4F5866">Corners: the two macro forces. Boxes: the micro actors who carried them to the dairies. Solid and dashed lines tell the forces apart.</text>';
     return h + '</svg>';
   }
   function blankRings() {
     var h = '<svg viewBox="0 0 900 640" role="img" aria-label="Two blank rings: inner ring micro actors, outer ring macro forces">';
-    h += '<circle cx="450" cy="320" r="300" fill="#fff" stroke="#1F3557" stroke-width="4" stroke-dasharray="10 8"/><circle cx="450" cy="320" r="185" fill="#F3F6FA" stroke="#13646B" stroke-width="4"/><circle cx="450" cy="320" r="62" fill="#1F3557"/><text x="450" y="328" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Dairy</text>';
-    ['Company', 'Suppliers', 'Intermediaries', 'Customers', 'Competitors', 'Publics'].forEach(function (t, i) { var a = -Math.PI / 2 + i * Math.PI / 3; h += '<text x="' + (450 + 124 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 124 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" fill="#18202C">' + t + '</text>'; });
-    R.FORCES.forEach(function (x, i) { var a = -Math.PI / 3 + i * Math.PI / 3; h += '<text x="' + (450 + 245 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 245 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3557">' + R.FORCE_NAME[x] + '</text>'; });
+    h += '<circle cx="450" cy="320" r="300" fill="#fff" stroke="#0C0C0C" stroke-width="4" stroke-dasharray="10 8"/><circle cx="450" cy="320" r="185" fill="#F3F6FA" stroke="#B4310A" stroke-width="4"/><circle cx="450" cy="320" r="62" fill="#0C0C0C"/><text x="450" y="328" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Dairy</text>';
+    ['Company', 'Suppliers', 'Intermediaries', 'Customers', 'Competitors', 'Publics'].forEach(function (t, i) { var a = -Math.PI / 2 + i * Math.PI / 3; h += '<text x="' + (450 + 124 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 124 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" fill="#0C0C0C">' + t + '</text>'; });
+    R.FORCES.forEach(function (x, i) { var a = -Math.PI / 3 + i * Math.PI / 3; h += '<text x="' + (450 + 245 * Math.cos(a)).toFixed(0) + '" y="' + (328 + 245 * Math.sin(a)).toFixed(0) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#0C0C0C">' + R.FORCE_NAME[x] + '</text>'; });
     return h + '</svg>';
   }
 

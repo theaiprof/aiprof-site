@@ -288,22 +288,22 @@
     return h;
   }
   /* ---------- charts ---------- */
-  var PAT = '<defs><pattern id="pdot" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><circle cx="6" cy="6" r="2.4" fill="#26323F"/></pattern>' +
-    '<pattern id="phatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fff"/><rect width="5" height="12" fill="#26323F"/></pattern>' +
-    '<pattern id="pcross" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><path d="M0 0L12 12M12 0L0 12" stroke="#26323F" stroke-width="2.4"/></pattern>' +
+  var PAT = '<defs><pattern id="pdot" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><circle cx="6" cy="6" r="2.4" fill="#0C0C0C"/></pattern>' +
+    '<pattern id="phatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fff"/><rect width="5" height="12" fill="#0C0C0C"/></pattern>' +
+    '<pattern id="pcross" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><path d="M0 0L12 12M12 0L0 12" stroke="#0C0C0C" stroke-width="2.4"/></pattern>' +
     '<pattern id="pneg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="#fff"/><rect width="3" height="10" fill="#A3221B"/></pattern></defs>';
   function P9() {
     var t = E.trays(D(), SZ()), W = 1000, H = 420, x0 = 60, y0 = 360, max = 1;
     t.cells.forEach(function (c) { max = Math.max(max, c.bought + c.tdw + c.tdg + c.ns); });
     var sc = 300 / max, bw = 52, g = '';
-    var keys = [['bought', '#26323F', 'Bought'], ['tdw', 'url(#pdot)', 'Waiting'], ['tdg', 'url(#phatch)', 'Too dear gone'], ['ns', 'url(#pcross)', 'Not on the shelf']];
+    var keys = [['bought', '#0C0C0C', 'Bought'], ['tdw', 'url(#pdot)', 'Waiting'], ['tdg', 'url(#phatch)', 'Too dear gone'], ['ns', 'url(#pcross)', 'Not on the shelf']];
     t.cells.forEach(function (c, i) {
       var gi = Math.floor(i / 3), x = x0 + gi * 235 + (i % 3) * (bw + 12), y = y0;
       keys.forEach(function (k) {
         var v = c[k[0]]; if (!v) return; var hh = v * sc; y -= hh;
         var best = t.best && t.best.w === c.w && t.best.L === c.L && t.best.cat === k[0];
-        g += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + hh + '" fill="' + k[1] + '" stroke="' + (best ? '#A24A1E' : '#26323F') + '" stroke-width="' + (best ? 6 : 1.5) + '"/>';
-        if (hh >= 26) g += '<text x="' + (x + bw / 2) + '" y="' + (y + hh / 2 + 9) + '" text-anchor="middle" font-size="24" font-weight="800" fill="' + (k[0] === 'bought' ? '#fff' : '#26323F') + '" stroke="' + (k[0] === 'bought' ? 'none' : '#fff') + '" stroke-width="' + (k[0] === 'bought' ? 0 : 5) + '" paint-order="stroke">' + v + '</text>';
+        g += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + hh + '" fill="' + k[1] + '" stroke="' + (best ? '#B4310A' : '#0C0C0C') + '" stroke-width="' + (best ? 6 : 1.5) + '"/>';
+        if (hh >= 26) g += '<text x="' + (x + bw / 2) + '" y="' + (y + hh / 2 + 9) + '" text-anchor="middle" font-size="24" font-weight="800" fill="' + (k[0] === 'bought' ? '#fff' : '#0C0C0C') + '" stroke="' + (k[0] === 'bought' ? 'none' : '#fff') + '" stroke-width="' + (k[0] === 'bought' ? 0 : 5) + '" paint-order="stroke">' + v + '</text>';
         else g += '<text x="' + (x + bw + 2) + '" y="' + (y + hh / 2 + 8) + '" font-size="20" fill="currentColor">' + v + '</text>';
       });
       g += '<text x="' + (x + bw / 2) + '" y="' + (y0 + 28) + '" text-anchor="middle" font-size="22" fill="currentColor">' + c.L + '</text>';
@@ -311,7 +311,7 @@
     });
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Stacked bars of buyers by Wave and place: bought, waiting, too dear gone, not on the shelf">' + PAT +
       '<line x1="40" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" stroke="currentColor" stroke-width="2"/>' + g + '</svg>';
-    var leg = '<ul class="legend" style="font-size:22px">' + keys.map(function (k) { return '<li><svg width="26" height="26" aria-hidden="true">' + PAT + '<rect width="26" height="26" fill="' + k[1] + '" stroke="#26323F"/></svg>' + k[2] + (k[0] === 'tdw' ? ' (came back next Wave)' : '') + '</li>'; }).join('') + '</ul>';
+    var leg = '<ul class="legend" style="font-size:22px">' + keys.map(function (k) { return '<li><svg width="26" height="26" aria-hidden="true">' + PAT + '<rect width="26" height="26" fill="' + k[1] + '" stroke="#0C0C0C"/></svg>' + k[2] + (k[0] === 'tdw' ? ' (came back next Wave)' : '') + '</li>'; }).join('') + '</ul>';
     var bestTxt = t.best ? 'Outlined: Wave ' + t.best.w + ' ' + E.LOC_NAME[t.best.L] + ', ' + (t.best.cat === 'tdg' ? 'Too dear (gone)' : 'Not on the shelf') + ' ' + t.best.n +
       (t.ties.length ? '. Tied: ' + t.ties.map(function (x) { return 'Wave ' + x.w + ' ' + E.LOC_NAME[x.L] + ', ' + (x.cat === 'tdg' ? 'Too dear (gone)' : 'Not on the shelf'); }).join('; ') : '') + '.' : '';
     var tbl = '';
@@ -334,16 +334,16 @@
       var line = [];
       r.rows.forEach(function (x, i) {
         var cx = x0 + 20 + i * cw;
-        if (x.units) { g += '<rect x="' + cx + '" y="' + yU(x.units) + '" width="60" height="' + (y0 - yU(x.units)) + '" fill="#B9B2A4" stroke="#26323F" stroke-width="1.5"/>'; }
+        if (x.units) { g += '<rect x="' + cx + '" y="' + yU(x.units) + '" width="60" height="' + (y0 - yU(x.units)) + '" fill="#B9B2A4" stroke="#0C0C0C" stroke-width="1.5"/>'; }
         g += '<text x="' + (cx + 30) + '" y="' + (yU(x.units) - 8) + '" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">' + x.units + '</text>';
         g += '<text x="' + (cx + 30) + '" y="' + (y0 + 28) + '" text-anchor="middle" font-size="22" fill="currentColor">W' + x.w + '</text>';
         if (x.mrp !== null) line.push([cx + 30, yP(x.mrp), x.mrp]);
-        if (x.avgShelf !== null) g += '<circle cx="' + (cx + 30) + '" cy="' + yP(x.avgShelf) + '" r="8" fill="#fff" stroke="#26323F" stroke-width="3"/>';
+        if (x.avgShelf !== null) g += '<circle cx="' + (cx + 30) + '" cy="' + yP(x.avgShelf) + '" r="8" fill="#fff" stroke="#0C0C0C" stroke-width="3"/>';
         if (copies && x.w === 3) g += '<text x="' + (cx + 30) + '" y="' + (y0 + 54) + '" text-anchor="middle" font-size="18" fill="currentColor">copies</text>';
       });
       if (line.length) {
-        g += '<polyline points="' + line.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '" fill="none" stroke="#26323F" stroke-width="3" stroke-dasharray="10 6"/>';
-        line.forEach(function (p) { g += '<rect x="' + (p[0] - 6) + '" y="' + (p[1] - 6) + '" width="12" height="12" fill="#26323F"/><text x="' + (p[0] + 10) + '" y="' + (p[1] - 10) + '" font-size="20" fill="currentColor">' + E.inr(p[2]) + '</text>'; });
+        g += '<polyline points="' + line.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '" fill="none" stroke="#0C0C0C" stroke-width="3" stroke-dasharray="10 6"/>';
+        line.forEach(function (p) { g += '<rect x="' + (p[0] - 6) + '" y="' + (p[1] - 6) + '" width="12" height="12" fill="#0C0C0C"/><text x="' + (p[0] + 10) + '" y="' + (p[1] - 10) + '" font-size="20" fill="currentColor">' + E.inr(p[2]) + '</text>'; });
       }
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + E.BRAND[r.m] + ': lamps sold per Wave as bars, MRP as a dashed line, average shelf price as dots">' +
         '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" stroke="currentColor" stroke-width="2"/>' + g + '</svg>';
@@ -362,14 +362,14 @@
     var negMax = 0, posMax = 1;
     pt.rows.forEach(function (r) { negMax = Math.max(negMax, -Math.min(0, r.maker)); posMax = Math.max(posMax, r.cost + Math.max(0, r.maker) + Math.max(0, r.wholesale) + Math.max(0, r.retail) + r.kept); });
     var W = 1180, lab = 250, avail = W - lab - 20, sc = avail / (negMax + posMax), zero = lab + negMax * sc, rowH = 78, H = pt.rows.length * rowH + 20, g = '';
-    var segs = [['cost', 'maker\'s cost', '#26323F', '#fff'], ['maker', 'maker', '#E7B497', '#26323F'], ['wholesale', 'wholesale', 'url(#pdot)', '#26323F'], ['retail', 'shop', 'url(#phatch)', '#26323F']];
+    var segs = [['cost', 'maker\'s cost', '#0C0C0C', '#fff'], ['maker', 'maker', '#E7B497', '#0C0C0C'], ['wholesale', 'wholesale', 'url(#pdot)', '#0C0C0C'], ['retail', 'shop', 'url(#phatch)', '#0C0C0C']];
     pt.rows.forEach(function (r, i) {
       var y = 10 + i * rowH, x = zero;
       g += '<text x="0" y="' + (y + 24) + '" font-size="22" font-weight="700" fill="currentColor">' + (i + 1) + '. ' + E.BRAND[r.brand] + ', Wave ' + r.wave + '</text><text x="0" y="' + (y + 50) + '" font-size="20" fill="currentColor">shelf ' + E.inr(r.shelf) + ', MRP ' + E.inr(r.mrp) + '</text>';
       segs.forEach(function (s) {
         var v = r[s[0]], w = Math.abs(v) * sc; if (!v) return;
         var xx = v < 0 ? zero - w : x;
-        g += '<rect x="' + xx + '" y="' + y + '" width="' + w + '" height="44" fill="' + (v < 0 ? 'url(#pneg)' : s[2]) + '" stroke="#26323F" stroke-width="1.5"/>';
+        g += '<rect x="' + xx + '" y="' + y + '" width="' + w + '" height="44" fill="' + (v < 0 ? 'url(#pneg)' : s[2]) + '" stroke="#0C0C0C" stroke-width="1.5"/>';
         var txt = s[1] + ' ' + (pctMode ? E.pct1(v / r.shelf) : E.inr(v));
         if (w > txt.length * 10.5) g += '<text x="' + (xx + w / 2) + '" y="' + (y + 29) + '" text-anchor="middle" font-size="19" font-weight="700" fill="' + s[3] + '" stroke="' + (s[3] === '#fff' ? 'none' : '#fff') + '" stroke-width="4" paint-order="stroke">' + txt + '</text>';
         else g += '<text x="' + (xx + 2) + '" y="' + (y + 66) + '" font-size="17" fill="currentColor">' + txt + '</text>';

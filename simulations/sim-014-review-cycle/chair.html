@@ -219,11 +219,11 @@ body.chair main{max-width:1280px}
   };
   function bcgSvg(h) {
     var W = 600, H = 360, x = function (r) { return 40 + (Math.log(2.0) - Math.log(r)) / (Math.log(2.0) - Math.log(0.1)) * (W - 60); }, y = function (g) { return H - 40 - g / 30 * (H - 70); };
-    var dot = function (d, k) { var cx = x(d[1]), cy = y(d[2]); return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="' + (k === 'A' ? '#26323F' : '#A24A1E') + '"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 6).toFixed(1) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">' + k + '</text>'; };
+    var dot = function (d, k) { var cx = x(d[1]), cy = y(d[2]); return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="' + (k === 'A' ? '#0C0C0C' : '#B4310A') + '"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 6).toFixed(1) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">' + k + '</text>'; };
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BCG grid with definitions A and B for ' + esc(RC.NAMES[h.u]) + '">' +
-      '<rect x="40" y="30" width="' + (W - 60) + '" height="' + (H - 70) + '" fill="#FBFAF7" stroke="#26323F"/>' +
-      '<line x1="' + x(1).toFixed(1) + '" y1="30" x2="' + x(1).toFixed(1) + '" y2="' + (H - 40) + '" stroke="#26323F" stroke-dasharray="6 4"/>' +
-      '<line x1="40" y1="' + y(10).toFixed(1) + '" x2="' + (W - 20) + '" y2="' + y(10).toFixed(1) + '" stroke="#26323F" stroke-dasharray="6 4"/>' +
+      '<rect x="40" y="30" width="' + (W - 60) + '" height="' + (H - 70) + '" fill="#FBFAF7" stroke="#0C0C0C"/>' +
+      '<line x1="' + x(1).toFixed(1) + '" y1="30" x2="' + x(1).toFixed(1) + '" y2="' + (H - 40) + '" stroke="#0C0C0C" stroke-dasharray="6 4"/>' +
+      '<line x1="40" y1="' + y(10).toFixed(1) + '" x2="' + (W - 20) + '" y2="' + y(10).toFixed(1) + '" stroke="#0C0C0C" stroke-dasharray="6 4"/>' +
       '<text x="' + ((40 + x(1)) / 2).toFixed(0) + '" y="52" text-anchor="middle" font-size="15" fill="#545B66">Star</text><text x="' + ((x(1) + W - 20) / 2).toFixed(0) + '" y="52" text-anchor="middle" font-size="15" fill="#545B66">Question mark</text>' +
       '<text x="' + ((40 + x(1)) / 2).toFixed(0) + '" y="' + (H - 50) + '" text-anchor="middle" font-size="15" fill="#545B66">Cash cow</text><text x="' + ((x(1) + W - 20) / 2).toFixed(0) + '" y="' + (H - 50) + '" text-anchor="middle" font-size="15" fill="#545B66">Dog</text>' +
       '<text x="40" y="' + (H - 14) + '" font-size="14" fill="#1A1D24">RMS 2.0 (high)</text><text x="' + (W - 20) + '" y="' + (H - 14) + '" text-anchor="end" font-size="14" fill="#1A1D24">0.1 (low)</text><text x="' + x(1).toFixed(0) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="14" fill="#1A1D24">1.0</text>' +

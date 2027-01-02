@@ -16,7 +16,7 @@ def page(path, title, desc, nav, body, css='', js='', lang='en'):
 <meta name="description" content="{e(desc)}">
 <link rel="icon" type="image/svg+xml" href="{up}assets/img/logo-mark.svg?v=20270103">
 <link rel="stylesheet" href="{up}assets/site.css?v=20270104">
-<link rel="stylesheet" href="{up}assets/depth.css?v=20270104">
+<link rel="stylesheet" href="{up}assets/depth.css?v=20270104b">
 <script src="{up}assets/js/depth.js?v=20270104" defer></script>
 <style>
 main section{{padding:28px 0}}main h2{{font-size:1.5rem;margin-bottom:10px}}main h3{{font-size:1.1rem;margin:18px 0 6px}}

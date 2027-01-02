@@ -1,6 +1,6 @@
 /* SIM-020 Gate to Galli: styles for the landing page, console (projector), ledger and Rate List (phones) and print.
    Same look as the rest of the site: warm paper, slate masthead, copper rule, system fonts only. */
-:root{--paper:#F4F4F1;--ink:#1A1D24;--slate:#26323F;--slate2:#3B4A5A;--copper:#B4310A;--copper-soft:#FFEDE7;--rule:#DEDEDA;--card:#FFFFFF;
+:root{--paper:#F4F4F1;--ink:#1A1D24;--slate:#0C0C0C;--slate2:#3B4A5A;--copper:#B4310A;--copper-soft:#FFEDE7;--rule:#DEDEDA;--card:#FFFFFF;
 --muted:#545B66;--green:#1D6B3A;--green-bg:#E3F1E7;--amber:#7A4F00;--amber-bg:#FFF1D6;--red:#A3221B;--red-bg:#FBE4E1;--focus:#2F6BFF}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}

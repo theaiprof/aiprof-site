@@ -23,7 +23,7 @@ a.card.rise.in:hover{transform:translateY(-6px);transition-delay:0ms}
 .depth-head{position:relative;overflow:hidden;color:#fff;
   background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 100%,#0C0C0C}
 .depth-head>*{position:relative;z-index:1}
-.depth-head .head-line{position:absolute;z-index:0;right:0;bottom:0;width:min(70%,760px);height:100%;opacity:.9;pointer-events:none}
+.depth-head .head-line{position:absolute;z-index:0;right:0;bottom:0;width:min(44%,600px);height:100%;opacity:.9;pointer-events:none}
 .head-line path{fill:none;stroke:#FF4F1F;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .depth-head .lede,.depth-head .muted,.depth-head p{color:#E4E4E0}
 .depth-head a:not(.cta){color:#fff}
@@ -37,9 +37,9 @@ a.card.rise.in:hover{transform:translateY(-6px);transition-delay:0ms}
 
 @media (max-width:640px){.depth-head .head-line{width:100%;opacity:.35}}
 @media (prefers-reduced-motion:no-preference){
-  .head-line path{stroke-dasharray:1;animation:drawline 1.4s cubic-bezier(.3,.6,.2,1) both}
+  .head-line{animation:wipe 1.4s cubic-bezier(.3,.6,.2,1) both}
 }
-@keyframes drawline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.card,.cover svg{transition:none}a.card:hover{transform:none}a.card:hover .cover svg{transform:none}}
 @media print{.rise{opacity:1!important;transform:none!important}.scroll-line,.head-line{display:none}}
 
