@@ -27,7 +27,7 @@ a.card.rise.in:hover{transform:translateY(-6px);transition-delay:0ms}
 .head-line path{fill:none;stroke:#FF4F1F;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .depth-head .lede,.depth-head .muted,.depth-head p{color:#E4E4E0}
 .depth-head a:not(.cta){color:#fff}
-.depth-head .cta.outline{border-color:#fff;color:#fff}.depth-head .cta.outline:hover{background:#fff;color:#0C0C0C}
+.depth-head .cta.outline{border-color:#fff;color:#fff;background:#0C0C0C}.depth-head .cta.outline:hover{background:#fff;color:#0C0C0C}
 .depth-head .cta.solid-ledger{background:#FF4F1F;border-color:#FF4F1F;color:#0C0C0C}
 .depth-head .cta.solid-ledger:hover{background:#fff;border-color:#fff}
 .depth-head .join-form input{background:#fff;color:#0C0C0C;border-color:#fff}
