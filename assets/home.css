@@ -13,13 +13,13 @@
 .days button[aria-pressed=true]{background:#fff;border-color:#fff;color:#0C0C0C}
 .hl-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:22px 56px;align-items:end}
 @media (max-width:980px){.hl-top{grid-template-columns:minmax(0,1fr)}}
-.hl h1{font-size:clamp(2.9rem,6.4vw,4.9rem);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.hl h1{font-size:clamp(2.9rem,min(6.4vw,10vh),4.9rem);line-height:.95;letter-spacing:-.05em;font-weight:800}
 .hl-ask p{margin:0 0 14px;font-size:1.18rem;max-width:32em;color:#E4E4E0}
 .moves{display:flex;flex-wrap:wrap;gap:8px}
 .moves button{min-height:50px;padding:0 20px;border:1.5px solid #fff;border-radius:999px;font:700 1rem var(--font);cursor:pointer;background:rgba(12,12,12,.6);color:#fff;transition:transform .2s ease,background-color .2s ease}
 .moves button:hover{background:#2A2A2E;transform:translateY(-3px)}
 .moves button[aria-pressed=true]{background:#FF4F1F;border-color:#FF4F1F;color:#0C0C0C}
-.line-box{height:clamp(220px,28vw,340px);margin-top:10px}
+.line-box{height:clamp(190px,min(28vw,28vh),300px);margin-top:4px}
 .line-box svg{display:block;width:100%;height:100%;overflow:visible}
 .line-box path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round}
 .line-box .zero{stroke:#8A8A90;stroke-width:1.5;stroke-dasharray:3 7}
@@ -33,14 +33,14 @@
 .line-box .lab-zero{left:var(--pad);top:calc(66.7% + 6px);color:#B9B9B3}
 .line-box .lab-now{left:48.6%;top:calc(78.3% + 16px);transform:translateX(-50%);font-weight:700}
 .line-box .dot{left:48.6%;top:78.3%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FF4F1F;border:5px solid #0C0C0C;transition:top .35s ease}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes draw{from{clip-path:inset(-80px 100% -80px -20px)}to{clip-path:inset(-80px -20px -80px -20px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,31,.7)}100%{box-shadow:0 0 0 22px rgba(255,79,31,0)}}
 @media (prefers-reduced-motion:no-preference){
-  .line-box .past.draw,.line-box .chosen.draw{stroke-dasharray:1;animation:draw .9s cubic-bezier(.3,.6,.2,1) both}
+  .line-box .past.draw,.line-box .chosen.draw{animation:draw .9s cubic-bezier(.3,.6,.2,1) backwards}
   .line-box .dot{animation:pulse 1.8s ease-out infinite}
 }
 @media (prefers-reduced-motion:reduce){.line-box .dot,.line-box .open,.moves button{transition:none}}
-.hl-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px 64px;align-items:start;margin:8px 0 34px;padding:24px clamp(18px,3vw,34px);
+.hl-out{scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px 64px;align-items:start;margin:8px 0 34px;padding:24px clamp(18px,3vw,34px);
   background:#fff;color:#0C0C0C;border-radius:20px;border-top:6px solid #FF4F1F;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .hl-out strong{font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
 .hl-out p{margin:0 0 8px;max-width:34em}

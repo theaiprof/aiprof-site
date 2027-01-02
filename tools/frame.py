@@ -53,6 +53,10 @@ def main():
                 # the page's own "The AI Prof" link would say the same thing twice
                 text = re.sub(r'<a class="wm"( href="(?:\.\./)+(?:index\.html)?")>The AI Prof</a>',
                               r'<a class="wm ap-dup"\1>The AI Prof</a>', text)
+            if 'class="ap-frame' in text:
+                text = re.sub(r'<a class="wm2"( href="(?:\.\./)+")>The AI Prof</a>', r'<a class="wm2 ap-dup"\1>The AI Prof</a>', text)
+                text = re.sub(r'<span><a href="((?:\.\./)+)">The AI Prof</a> · ', r'<span><span class="ap-dup"><a href="\1">The AI Prof</a> · </span>', text)
+                text = re.sub(r'(>The AI Prof</a>\s*<span class="ctx">)·\s*', r'\1', text)
             if text != old:
                 open(path, 'w', encoding='utf-8').write(text)
                 done += 1
